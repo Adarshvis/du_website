@@ -1,0 +1,242 @@
+/* ==========================================================================
+	USF News: Homepage Stylesheet
+    Author: Wayne Espinola, USF University Communications and Marketing
+    Author URL: http://www.usf.edu/news/
+   ========================================================================== */
+
+
+/*  ==========================================================================
+     Highlighted Content
+    ==========================================================================  */
+.content .highlighted-content {
+	background-color: #3f565e;
+	color: #fff;
+}
+.content .highlighted-content_inner {
+	align-items: stretch;
+}
+.content .highlighted-content a, 
+.content .highlighted-content_icon {
+	color: #fff;
+}
+
+
+/* ==========================================================================
+    USF Magazine
+   ========================================================================== */
+.content .usf-magazine-wrapper {
+	display: flex;
+	margin: 0 auto;
+	max-width: 1000px;
+	padding: 1em;
+	justify-content: space-between;
+	flex-direction: column;
+}
+
+.content .usf-magazine-image {
+	max-width: 580px;	
+}
+
+.content .usf-magazine-content {
+	margin: 0;
+	padding-top: 1em;
+}
+
+.content .usf-magazine-title {
+	color: #006747;
+	font-family: 'Barlow Condensed', sans-serif;
+	font-size: 1.5em;
+	font-weight: 400;
+}
+
+.content .usf-magazine-title-link {
+	font-weight: 600;
+}
+
+.content .usf-magazine-copy {
+	margin-top: 1em;
+}
+
+.content .usf-magazine-issue-link {
+	font-family: 'Barlow Condensed', sans-serif;
+	font-size: 1.25em;
+	text-transform: uppercase;
+}
+
+@media screen and (min-width: 500px) {
+
+.content .usf-magazine-wrapper {
+	padding: 2em;
+}
+	
+}
+
+@media screen and (min-width: 650px) {
+
+.content .usf-magazine-wrapper {
+	padding: 3em;
+	flex-direction: row;
+}
+
+.content .usf-magazine-image {
+	width: 60%;	
+}
+
+.content .usf-magazine-content {
+	width: 35%;
+}
+
+.content .usf-magazine-title {
+	font-size: 1.7em;
+}
+
+}
+   
+@media screen and (min-width: 800px) {
+ 
+.content .usf-magazine-title {
+	font-size: 2.5em;
+}
+   
+} 
+
+/*  ==========================================================================
+     Twitter Feed
+    ==========================================================================  */
+.content .twitter-feed-wrapper {
+	display: flex;
+	flex-direction: column;
+	margin: 3em auto 1em auto;
+	max-width: 1000px;
+	border-top: 2px solid #e6e6e6;
+}
+
+.content .twitter-feed-icon {
+	position: relative;
+	color: #1DA1F2;
+	width: 30px;
+	height: 30px;
+	margin: 0 auto;
+	top: -15px;
+	background-color: #fff;
+}
+
+.content .twitter-feed-content {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	margin: 0;
+	padding: 1em;
+}
+
+.content .twitter-feed-tweet {
+	margin: 0;
+	max-width: 100%;
+	padding-bottom: 2em;
+}
+
+.content .twitter-retweet {
+	margin: 0;
+	color: #666666;
+	padding-bottom: .5em;
+}
+
+.content .twitter-handle, 
+.content .twitter-handle-link {
+	margin: 0;
+	color: #008568;
+	font-weight: 500;
+	font-size: 1.125em;
+}
+
+.content .twitter-tweet-copy {
+	margin: 0;
+	padding-top: 0.5em;
+}
+
+.content .twitter-tweet-copy-link, 
+.content .twitter-tweet-copy-link:visited {
+	color: #000;
+	font-weight: 100;
+}
+.content .twitter-tweet-copy-link:hover, 
+.content .twitter-tweet-copy-link:active, 
+.content .twitter-tweet-copy-link:focus {
+	text-decoration: none;
+}
+.content .twitter-tweet-copy-link:hover .twitter-tweet-copy-text, 
+.content .twitter-tweet-copy-link:active .twitter-tweet-copy-text, 
+.content .twitter-tweet-copy-link:focus .twitter-tweet-copy-text {
+	text-decoration: underline;
+}
+
+
+.content .twitter-feed-tweet img {
+	max-width: 320px;
+	width: 100%;
+	padding: .5em 0;
+}
+
+.content .twitter-feed-tweet span {
+	color: #666666;
+}
+
+.content .twitter-like-icon svg {
+	width: 20px;
+	height: 20px;
+}
+.content .twitter-retweet-icon svg {
+	width: 25px;
+	height: 20px;
+}
+
+.content .twitter-retweet-number {
+	padding-right: 1em;
+}
+.content .twitter-retweet-number, 
+.content .twitter-like-number {
+	padding-left: 5px;
+}
+
+@media screen and (min-width: 500px) {
+
+.content .twitter-feed-icon {
+	width: 40px;
+	height: 40px;
+	top: -20px;
+}
+
+}
+
+@media screen and (min-width: 650px) {
+.content .twitter-feed-wrapper {
+	margin: 3em auto;
+}
+
+.content .twitter-feed-content {
+	flex-direction: row;
+}
+
+.content .twitter-feed-tweet {
+	max-width: 32%;
+}
+
+}
+
+@media screen and (min-width: 800px) {
+
+.content .twitter-feed-icon {
+	width: 50px;
+	height: 50px;
+	top: -25px;
+}
+
+}
+
+@media screen and (min-width: 1000px) {
+	
+.content .twitter-feed-content {
+	padding: 0;
+}
+
+}

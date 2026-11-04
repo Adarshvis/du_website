@@ -1,0 +1,92 @@
+/* ==========================================================================
+	USF News: Listing Stylesheet
+    Author: Wayne Espinola, USF University Communications and Marketing
+    Author URL: http://www.usf.edu/news/
+   ========================================================================== */
+
+/* ==========================================================================
+	Listing Filter
+   ========================================================================== */
+.content .news-filter-options * { margin-top: 0; }
+
+.content .styled-select {
+	background: #eeeeee url("../images/select-down-arrow.jpg") no-repeat right center;
+	height: 34px;
+	overflow: hidden;
+	width: 240px;
+	margin: 0.5em;
+}
+
+.content .styled-select select {
+	background: transparent;
+	border: 1px solid #ccc;
+	box-sizing: border-box;
+	font-size: 1em;
+	height: 34px;
+	padding: 5px; /* If you add too much padding here, the options won't show in IE */
+	width: 268px;
+	color: #666666;
+}
+
+.content .news-filter-options {
+	display: flex;
+	flex: 1 auto;
+	flex-direction: column;
+	align-items: center;
+/* 	justify-content: center; */
+}
+.content .news-filter-options p {
+	line-height: 1em;
+	margin: 0;
+	color: #222;
+	font-style: italic;
+}
+.content .news-filter-status {
+	margin: 0.5em 1em 2em 0;
+}
+.content .news-filter-status p {
+	color: #666;
+	line-height: 1.5em;
+	padding: 0 1em 0 0;
+	font-size: 1em;
+	font-style: italic;
+/* 	text-align: center; */
+}
+.content .news-filter-status + .main-stories {
+	margin-top: 1.5em;
+}
+.content .filter-button, 
+.content .filter-button:visited {
+	background-color: #3f565e; /* Green */
+    border: none;
+    color: #ffffff;
+	padding: 7px 15px;
+	margin: 0 5px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 14px;
+	text-transform: uppercase;
+}
+.content .filter-button:hover, 
+.content .filter-button:active, 
+.content .filter-button:focus {
+	background-color: #444;
+	color: #ffffff;
+	text-decoration: underline;
+}
+.no-js .content .news-filter-options, 
+.no-js .content .news-filter-status,
+.no-urlsearchparams .content .news-filter-options, 
+.no-urlsearchparams .content .news-filter-status { 
+	display: none;
+}
+
+@media screen and (min-width: 600px) {
+	.content .news-filter-options {
+		flex-direction: row;
+	}
+	.content .news-filter-options p {
+		margin: 1em 1em 1em 0;
+	}
+}

@@ -1,0 +1,68 @@
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<link rel="stylesheet" href="{{root}}assets/css/fonts.css"><meta property="landing_page" content="true">
+<link type="text/css" rel="stylesheet" href="{{root}}assets/css/tokens.css">
+<link type="text/css" rel="stylesheet" href="{{root}}assets/css/base-utilities.css">
+<link type="text/css" rel="stylesheet" href="{{root}}assets/css/ui-components.css">
+<link type="text/css" rel="stylesheet" href="{{root}}assets/css/styles.css">
+<link type="text/css" rel="stylesheet" href="{{root}}assets/css/legacy-global.css">
+<link type="text/css" rel="stylesheet" href="{{root}}assets/css/legacy-home.css">
+<script src="{{root}}assets/js/jquery.min.js"></script>
+<script src="{{root}}assets/js/functions.js"></script>
+<script src="{{root}}assets/js/legacy-functions.js"></script>
+<script src="{{root}}assets/js/home-functions.js"></script>
+      <title>USF World | University of South Florida</title>
+      
+      
+      <meta name="Description" content="USF World works to promote a global culture on campus, internationalize student success, enhance global initiatives within the university system and deepen global engagement with the Tampa Bay community.">
+      
+      <meta name="Keywords" content="University of South Florida, USF World, Education Abroad, Office of International Services, International Research, Fulbright, Peace Corps, Study Abroad, Global Discovery Hub, International Admissions and Onboarding, and International Community Engagement.">
+      
+      <meta name="Author" content="University of South Florida">
+      
+      <script>
+			var calURL = "#";
+			function change_calURL(calPath, guid, recID)
+			{
+			calURL = "http://webcal.forest.usf.edu/cal/event/eventView.do?b%3Dde%26calPath%3D" + calPath + "%26guid%3D" + guid + "%26recurrenceId%3D" + recID;
+			calURL = decodeURIComponent(calURL);
+			}
+		</script><script>
+				$(document).ready(function() {
+				$('.u-rotator').each(function() {
+				$(this).flexslider({
+				fadeFirstSlide: false,
+				slideshow: true,
+				touch: false,
+				slideshowSpeed: 6250,
+				pauseOnHover: true,
+				pausePlay: true,
+				pauseText: '<span class="u-hidden">Pause slide rotation</span>' + '<span class="u-icon u-rotator_pause"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" aria-hidden="true"><path fill="currentColor" d="M128 64H0V448H128V64zm192 0H192V448H320V64z"/></svg></span>',
+				playText: '<span class="u-hidden">Start slide rotation</span>' + '<span class="u-icon u-rotator_play"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512" aria-hidden="true"><path fill="currentColor" d="M384 256L0 32V480L384 256z"/></svg></span>',
+				manualControls: $(this).find('.u-rotator_controls li a'),
+				customDirectionNav: $(this).find('.u-rotator_navigation > a'),
+				start: function(slider) { 
+				slideHeight(); 
+				if (slider.vars.slideshow === false) {
+				slider.pause();
+				
+				} 
+				
+				if (slider.vars.slideshow === true) {
+				slider.play();
+				console.log("Show pause button")
+				};
+				},
+				after: function() { slideHeight(); }
+				});
+
+				
+				
+				$(window).on("resize", function() { 
+				slideHeight();	
+				});
+				});
+				});
+			</script>

@@ -1,0 +1,55 @@
+<script>
+	/* =================================================
+		Change modal triggers from links to buttons
+		================================================= */
+	$('.modal-video-play').each(function() {
+		$(this).replaceWith('<button type="button" class="' + $(this).attr("class") + '" data-video-id="' + $(this).attr("data-video-id") + '" data-modal-name="' + $(this).attr("data-modal-name") + '">' + $(this).html() + '</button>');
+	});
+	
+	
+	/* =================================================
+		Play Spotlight Video in Modal Window
+		If link is clicked, add video overlay, and play video.
+		================================================= */
+	const dialog = document.getElementById("modal-video");
+	const dialogClose = document.getElementById("modal-video-close");
+	const videoContainer = document.getElementById("modal-video-container");
+	
+	var popupVideoUrl;
+	
+	function hideModalVideo() {
+		setTimeout(() => {
+			dialog.close();
+		}, 600);
+		$(dialog).animate({opacity: 0}, 600).removeAttr("aria-label");
+		$(videoContainer).html('');
+	}
+
+	$('.modal-video-play').click(function() {
+		popupVideoUrl = $(this).attr("data-video-id");
+		
+		$(dialog).animate({opacity: 1}, 600).attr("aria-label", $(this).attr("data-modal-name"));
+		dialog.showModal();
+		
+		$(videoContainer).html('<iframe src="https://www.youtube.com/embed/' + popupVideoUrl + '?autoplay=1&rel=0" allow="autoplay; fullscreen" frameborder="0"></iframe>');
+	});
+
+	/* If user clicks anywhere outside of the video or the close div, close the modal. */
+	$(dialog).click(function (event) {
+		hideModalVideo();
+	}).children().click(function (event) {
+		return false;
+	});
+
+	$(dialogClose).click(function (event) {
+		hideModalVideo();
+	});
+
+	/* If user hits the Esc key, close the modal. */	
+	document.onkeydown = function(evt) {
+		evt = evt || window.event;
+		if (evt.keyCode == 27) {
+			hideModalVideo();
+		}
+	};
+</script>

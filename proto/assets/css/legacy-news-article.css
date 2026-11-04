@@ -1,0 +1,157 @@
+/* ==========================================================================
+	USF News: Article Standard and Enhanced Stylesheet
+    Author: Wayne Espinola, USF University Communications and Marketing
+    Author URL: http://www.usf.edu/news/
+   ========================================================================== */
+
+/* ==========================================================================
+	Main Article Content
+   ========================================================================== */
+.content .mainContent_well .u-wrapper:not(.at-a-glance__inner) {
+	padding: 0;
+}
+.content .news-two-col-grid {
+	display: flex;
+	flex-direction: column;
+}
+
+.content .news-two-col-grid:before, 
+.content .news-two-col-grid:after {
+    content: none;
+}
+
+@media screen and (min-width: 850px) {
+	.content .news-two-col-grid {
+		flex-direction: row;
+		justify-content: space-between;
+	}
+	.content .news-two-col-1-2 {
+		margin: 0;
+		width: 49%;
+	}
+}
+
+
+/* ==========================================================================
+	Article Hero/Spotlight
+   ========================================================================== */
+.content .articleHero .spotlight {
+	height: 46vw;
+	max-height: 30em;
+}
+.content .mainContent > .articleHero .spotlight--box {
+	max-height: 42em;
+}
+
+.content .articleHero #spotlight_play {
+	height: 100%;
+}
+
+/*.spotlight-box {
+    margin: 0 auto;
+}*/
+
+.content .article-body .u-wrapper:not(.at-a-glance__inner) {
+	padding: 0;
+}
+.content .article-hero-caption {
+	color: #556265;
+}
+.content .article-hero-caption, 
+.content .article-hero-caption p + p {
+	margin-top: 1em;
+}
+
+
+/* ==========================================================================
+	Article Byline
+   ========================================================================== */
+.content .article-byline {
+	color: #3f565e;
+	font: 600 1.25em/1em 'Barlow Condensed', sans-serif;
+	margin-top: 1em;
+	padding: 0;
+	text-transform: uppercase;
+}
+
+.content .article-byline li { margin: 0; }
+.content .article-type-icon { display: none; }
+
+.content .article-byline a,
+.content .article-byline a:visited {
+	font-weight: 600;
+}
+
+@media screen and (min-width: 500px) {
+	.content .article-byline li {
+		float: left;
+		padding: 0 .75em;
+		border-right: 2px solid #CCC;
+	}
+
+	.content .article-byline li:first-child { padding-left: 0; }
+	.content .article-byline li:last-child { border-right: none; }
+	.content .article-type-icon { display: inline; }
+}
+
+@media screen and (min-width: 850px) {
+	.content .article-enhanced-byline-social {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		margin: 0;
+	}
+	.content .article-enhanced-byline-social .a2a_kit {
+		margin-top: 1.5em;
+	}
+}
+
+/* ==========================================================================
+	Article Social Icons - AddToAny
+   ========================================================================== */
+.content .a2a_kit a {
+	margin-top: 0;
+}
+
+.content .a2a_s_email {
+	background-color: #555555 !important;
+}
+
+.content .a2a_s_a2a {
+	background-color: #777777 !important;
+}
+
+
+/* ==========================================================================
+	Article Enhanced Snippets
+   ========================================================================== */
+.content .article-pullquote {
+	color: #006747;
+	font-size: 1.25em;
+	line-height: 1.25em;
+}
+.content .media-medium-right iframe {
+	width: 100%;
+}
+
+@media screen and (min-width: 850px) {
+.content .article-pullquote {
+	font-size: 1.5em;
+	max-width: 33%;
+}
+
+.content .article-pullquote-right {
+	float: right;
+	padding: 0.75em 0 0.75em 0.75em;
+	margin: 0.75em 0 0.75em 0.75em;
+	border-left: 1px solid #ccc;
+}
+
+.content .article-pullquote-left {
+	float: left;
+	padding: 0.75em 0.75em 0.75em 0;
+	margin: 0.75em 0.75em 0.75em 0;
+	border-right: 1px solid #ccc;
+}
+
+}

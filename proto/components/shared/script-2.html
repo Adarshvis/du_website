@@ -1,0 +1,37 @@
+<script>
+	$(document).ready(function() {
+		if (!$('html').hasClass('lt-ie9')) {
+			// Adapted from Matt Hornsby's 'Better Fluid Tables' solution
+			// http://forrst.com/posts/Better_Fluid_Tables-II7
+
+			$('.content table').each(function() {
+				var table = $(this);
+
+				$('th', table).each(function(c) {
+					var column = $(this).text();
+
+					$('tr', table).each(function() {
+						$('td', this).eq(c).attr('data-usf-tblcolumn', column);
+					});             
+				});
+			});
+
+			function tableRespond() {
+				$('.content table').each(function() {
+					if (720 > $('.content').width()) {
+						$(this).addClass('responsive-table');
+					}
+					else {
+						$(this).removeClass('responsive-table');
+					}
+				});
+			}
+
+			tableRespond();
+
+			$(window).on("resize", function() {
+				tableRespond();
+			});
+		}
+	});
+</script>

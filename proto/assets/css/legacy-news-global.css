@@ -1,0 +1,805 @@
+/* ==========================================================================
+	Global stylesheet for USF News
+    Author: Wayne Espinola, USF University Communications and Marketing
+    Author URL: http://www.usf.edu/news/
+   ========================================================================== */
+
+/* ==========================================================================
+	Base styles
+   ========================================================================== */
+.content ::selection { background: #b3d4fc; text-shadow: none; }
+
+.content audio, 
+.content canvas, 
+.content iframe, 
+.content img, 
+.content svg, 
+.content video { vertical-align: middle; }
+
+.content fieldset { border: 0; margin: 0; padding: 0; }
+.content textarea { resize: vertical; }
+
+.browserupgrade { margin: 0.2em 0; background: #ccc; color: #000; padding: 0.2em 0; }
+
+.content .article-body h2 { 
+	color: #006747;
+	font-size: 1.25em; 
+	text-transform: uppercase;
+	letter-spacing: 1px;
+}
+.content .article-body h3 { 
+	color: #3f565e;
+	font-size: 1.125em;
+}
+.content .article-body h4,
+.content .article-body h5 {
+	color: #000;
+	font-size: 1em;
+}
+.content .article-body h4 { 
+	text-transform: uppercase;
+}
+
+/*  ==========================================================================
+     Header - Top Bar, Logo, Main Navigation
+    ==========================================================================  */
+.content .mainContent--news .mainContent_heading {
+	display: inline-block;
+	text-transform: none;
+}
+
+.content .u-more {
+	text-transform: uppercase;
+	font-family: 'Barlow Condensed', sans-serif;
+	font-size: 1.25em;
+}
+
+@media screen and (min-width: 850px) {
+	.content .mainContent--news .mainContent_aside {
+		margin-left: 2em;
+	}
+}
+
+
+/* ==========================================================================
+	Spotlight
+   ========================================================================== */
+.content .spotlight-wrapper { max-width: 1000px; }
+
+.content .spotlight-wrapper, 
+.content .spotlight-box { margin: 0 auto; }
+
+.content .spotlight-box {
+	max-width: 1000px;
+	position: relative;
+	height: 46vw;
+	max-height: 668px;
+	color: #fff;
+}
+
+.content .spotlight-video, 
+.content .spotlight-image, 
+.content .spotlight-image-full {
+	background: #fff url(../../images/spotlight.jpg) no-repeat;
+	background-size: cover;
+}
+
+.content .spotlight-image-full {
+	background: linear-gradient(0deg, rgba(0,0,0,0.7) 20%, rgba(0,0,0,0) 50%), #fff url(../../images/spotlight.jpg) no-repeat;
+	background-size: auto, cover;
+	position: relative;
+	margin-top: 0;
+}
+
+.content #spotlight-image-link, 
+.content #spotlight-play-video {
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	z-index: 1;
+	max-height: 668px;
+}
+
+.content .button-play-video {
+	position: absolute;
+	top: 1em;
+	right: 1em;
+	height: 50px;
+	width: 50px;
+}
+
+.content .button-play-video svg {
+	height: 100%;
+	width: 100%;
+}
+
+.content #spotlight-play-video:hover .video-button-fill {
+	opacity: 1 !important;
+} 
+
+.content .spotlight-content {
+	position: absolute;
+	padding: 1em;
+	bottom: 0;
+    z-index: 2;
+}
+
+.content .spotlight-image-full .spotlight-content { background: none; }
+
+.content .spotlight-content p span { padding: 0 .3em; }
+.content .spotlight-content p span:first-child { padding-left: 0; }
+.content .spotlight-details span + span { border-left: 1px solid #fff; }
+.content .spotlight-content a { color: #fff; }
+
+.content .spotlight-title, 
+.content .spotlight-details {
+	font-family: 'Barlow Condensed', sans-serif;
+	text-transform: uppercase;
+}
+
+.content .spotlight-title { font-size: 1.3em; }
+.content .spotlight-details { font-size: 1em; }
+
+.content .spotlight-details, 
+.content .spotlight-details a { font-weight: 600; }
+
+.content .spotlight-copy a {
+	display: block;
+	font-weight: 400;
+}
+
+@media screen and (min-width: 500px) {	
+	.content .spotlight-content { padding: 1.5em; }
+	.content .spotlight-title { font-size: 2em; }
+	.content .spotlight-details { font-size: 1.1em; margin-top: 1.36em;}
+	.content .spotlight-content p span { padding: 0 .4em; }
+}
+
+@media screen and (max-width: 849px) {
+	.content .spotlight-copy { margin-top: 0.75em; }
+	.content .spotlight-details { margin-top: 0; }
+}
+
+@media screen and (min-width: 850px) {	
+	.content .button-play-video {
+		top: 2em;
+		right: 2em;
+		height: 100px;
+		width: 100px;
+	}
+	
+	.content .spotlight-title { font-size: 2.6em; }
+	.content .spotlight-details { font-size: 1.2em; margin-top: 1.25em; }
+
+	.content .spotlight-copy a {
+		font-size: 2em;
+		line-height: 1.25em;
+	}
+}
+
+@media screen and (min-width: 1000px) {
+	.content .button-play-video {
+		height: 110px;
+		width: 110px;
+	}
+}
+
+
+/* ==========================================================================
+	Spotlight
+   ========================================================================== */
+.content .spotlight { position: relative; }
+
+.content .spotlight--box {
+	margin-left: auto;
+	margin-right: auto;
+	max-width: 1000px;
+}
+
+.content .spotlight_wrapper { margin-top: 0; }
+.content .spotlight_content { z-index: 2; }
+.content .spotlight_heading { font-size: 2.6em; }
+.content .spotlight_text { margin-top: 0.75em; }
+.content .spotlight_title { font-size: 1.5em; line-height: 1.5em; }
+.content .spotlight_title a { display: block; font-weight: 400; }
+
+.content .spotlight_heading, 
+.content .spotlight_details {
+	text-transform: uppercase;
+}
+.content .spotlight_details { 
+	font-family: 'Barlow Condensed', sans-serif;
+	font-size: 1.1em; 
+	margin-top: 0.75em; 
+}
+.content .spotlight_details span { padding: 0 .3em; }
+.content .spotlight_details span:first-child { padding-left: 0; }
+.content .spotlight_details span + span { border-left: 2px solid #ddd; }
+
+.content .spotlight_details, 
+.content .spotlight_details a { font-weight: 600; }
+
+.content #spotlight_imageLink, 
+.content #spotlight_play {
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	z-index: 1;
+	max-height: 668px;
+}
+.content .spotlight_playButton {
+	position: absolute;
+	top: 1em;
+	right: 1em;
+	height: 50px;
+	width: 50px;
+}
+.content #spotlight_play:hover .spotlight_playButtonFill {
+	opacity: 1 !important;
+} 
+
+@media screen and (max-width: 499px) {
+	.content .spotlight_heading { padding-top: 4em; }
+	.content .mainContent_well .spotlight_text { padding: 0; }
+	.content .spotlight_details { color: #3f565e; }
+	
+	.content #spotlight_imageLink, 
+	.content #spotlight_play { height: 14.3em; }
+}
+
+@media screen and (min-width: 500px) {	
+	.content .spotlight.hero--image { padding-bottom: 1.5em; }
+	
+	.content .spotlight--box .spotlight_content { padding: 0 1.5em; }
+	
+	.content .spotlight_content, 
+	.content .spotlight_content a { color: #fff; }
+	
+	.content .spotlight_content p span { padding: 0 .4em; }
+	
+	.content #spotlight_imageLink, 
+	.content #spotlight_play { top: 0; }
+}
+
+@media screen and (min-width: 850px) {
+	.content .spotlight_playButton {
+		top: 2em;
+		right: 2em;
+		height: 100px;
+		width: 100px;
+	}
+	.content .mainContent_well .spotlight {
+		height: 46vw;
+		max-height: 30em;
+		padding: 0;
+	}
+	.content .mainContent_well .spotlight .spotlight_content {
+		position: absolute;
+		bottom: 1.5em;
+		left: 0;
+		padding: 0 1.5em;
+	}
+	.content .mainContent_well .spotlight_text { font-size: 1em; }
+}
+
+@media screen and (min-width: 1000px) {
+	.content .spotlight--box {
+		height: 46vw;
+		max-height: 42em;
+		padding: 0;
+	}
+	.content .spotlight--box .spotlight_content {
+		position: absolute;
+		bottom: 1.5em;
+		left: 0;
+	}
+	.content .mainContent > .spotlight .spotlight_playButton {
+		height: 110px;
+		width: 110px;
+	}
+}
+
+
+
+/* ==========================================================================
+    Modal Window for Video
+   ========================================================================== */
+.content #full-video-overlay {
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 3;
+	height: 100%;
+	width: 100%;
+	background-color: #000000;
+	opacity: 0.8;
+	display: none;
+	cursor: pointer;
+	margin-top: 0;
+}
+.content #close-video-overlay {
+	display: none;
+	position: absolute;
+	top: 1em;
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 5;
+	margin-top: 0;
+}
+.content #close-video-overlay a {
+	color: #fff;
+	font-size: 1em;
+	font-weight: 600;
+	margin: 1em;
+}
+.content #full-video {
+	display: none;
+	position: absolute;
+	top: 2%;
+	left: 2.5%;
+	width: 95%;
+	z-index: 5;
+}
+.content #full-video-container {
+	position: relative;
+	padding-bottom: 56.25%;
+	padding-top: 30px;
+	height: 0;
+	overflow: visible;
+}
+.content #full-video-container iframe {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+}
+
+
+/* ==========================================================================
+    Modal Window for Video
+   ========================================================================== */
+.content #spotlight-full-video-overlay {
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 3;
+	height: 100%;
+	width: 100%;
+	background-color: #000000;
+	opacity: 0.8;
+	display: none;
+	cursor: pointer;
+	margin-top: 0;
+}
+.content #spotlight-close-video-overlay {
+	display: none;
+	position: absolute;
+	top: 1em;
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 5;
+	margin-top: 0;
+}
+.content #spotlight-close-video-overlay a {
+	color: #fff;
+	font-size: 1em;
+	font-weight: 600;
+	margin: 1em;
+}
+.content #spotlight-full-video {
+	display: none;
+	position: absolute;
+	top: 2%;
+	left: 2.5%;
+	width: 95%;
+	z-index: 5;
+}
+.content #spotlight-full-video-container {
+	position: relative;
+	padding-bottom: 56.25%;
+	padding-top: 30px;
+	height: 0;
+	overflow: visible;
+}
+.content #spotlight-full-video-container iframe {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+}
+
+
+/* ==========================================================================
+    News Items
+   ==========================================================================  */
+.content .newsItems .newsItem_headline {
+	font-size: 1.125em;
+	letter-spacing: 0;
+	text-transform: none;
+}
+.content .newsItems_grid .newsItem_imageLink + .newsItem_headline {
+	margin-top: 1em;
+}
+.content .newsItem_summary, 
+.content .newsItem_details {
+	margin-top: .5em;
+}
+.content .newsItem_details {
+	color: #3f565e;
+	font-family: 'Barlow Condensed', sans-serif;
+	font-size: 1.1em;
+	text-transform: uppercase;
+}
+.content .newsItem_details, 
+.content .newsItem_details a {
+	font-weight: 600;
+}
+.content .newsItem_category, 
+.content .newsItem_details [class^=icon-image] {
+	color: #466069;
+	text-transform: uppercase;
+}
+
+.content .newsItem_details span {
+	padding: 0 .3em 0 .3em;
+	border-left: 2px solid #dddddd;
+}
+
+.content .newsItem_details span:first-child {
+	padding-left: 0;
+	border-left: none;
+}
+
+.content .newsItems_grid:not(.newsItems_featured) .newsItem img {
+	max-height: 214px;
+}
+
+.content .newsItems_grid.newsItems_feed .newsItem_headline a { font-weight: 400; }
+.content .newsItems_grid.newsItems_feed .newsItem_details { color: #fff; }
+
+.content .newsItems_list.newsItems_feed .newsItem_headline { font-size: 1em; }
+.content .newsItems_list.newsItems_feed .newsItem_headline a { font-weight: 600; }
+.content .newsItems_list.newsItems_feed .newsItem + .newsItem { margin-top: 0.75em; }
+
+@media screen and (max-width: 499px) {
+	.content .newsItems_list .newsItem {
+		border-bottom: 1px solid #efeff0;
+		padding-bottom: 1.5em;
+	}
+	.content .newsItems_list.newsItems_feed .newsItem {
+		padding-bottom: 0.75em;
+	}
+	.content .newsItems_list .newsItem_imageLink {
+		display: none;
+	}
+}
+
+@media screen and (min-width: 500px) {
+	.content .newsItems_grid {
+		align-items: flex-start;
+		display: flex;
+		flex-wrap: wrap;
+	}
+	.content .newsItems_grid .newsItem {
+		flex-shrink: 1;
+		margin-left: 2%;
+		width: 49%;
+	}
+	.content .newsItems_grid .newsItem:nth-child(-n+2) {
+		margin-top: 0;
+	}
+	.content .newsItems_grid .newsItem:nth-child(2n+1) {
+		margin-left: 0;
+	}	
+	.content .newsItems_featured .newsItem_summary, 
+	.content .newsItems_featured .newsItem_details {
+		margin-top: 1em;
+	}
+	
+	.content .newsItems_list .newsItem:before, 
+	.content .newsItems_list .newsItem:after { content:""; display:table; }
+	
+    .content .newsItems_list .newsItem:after { clear:both; }
+    .content .newsItems_list .newsItem { *zoom:1; }
+
+	.content .newsItems_list .newsItem_imageLink {
+		float: left;
+		max-width: 172px;
+	}
+	
+	.content .newsItems_list .newsItem_headline { margin-top: 0; }
+	
+	.content .newsItems_list .newsItem_imageLink ~ .newsItem_headline,
+	.content .newsItems_list .newsItem_imageLink ~ .newsItem_summary,
+	.content .newsItems_list .newsItem_imageLink ~ .newsItem_details {
+		padding-left: 196px;
+	}
+	
+	.content .newsItems_grid.newsItems_feed {
+		justify-content: space-between;
+	}
+	.content .newsItems_grid.newsItems_feed .newsItem {
+		margin-left: 0;
+		width: 45%;
+	}
+}
+
+@media screen and (min-width: 650px) {
+	.content .newsItems_grid:not(.newsItems_featured) .newsItem {
+		margin-left: 2%;
+		width: 32%;
+	}
+	.content .newsItems_grid .newsItem:nth-child(-n+3) {
+		margin-top: 0;
+	}
+	.content .newsItems_grid:not(.newsItems_featured) .newsItem:nth-child(3n+1) {
+		margin-left: 0;
+	}
+	
+	.content .newsItems_grid.newsItems_feed .newsItem {
+		margin-left: 0;
+		width: 30%;
+	}
+}
+
+@media screen and (min-width: 850px) {
+	.content .newsItems_grid .newsItem_headline {
+		font-size: 1.375em;
+	}
+	.content .newsItems_featured .newsItem_headline {
+		font-size: 1.5em;
+		line-height: 1.25em;
+	}
+	.content .newsItems_list .newsItem_headline {
+		font-size: 1.25em;
+	}
+	.content .newsItems_details {
+		font-size: 1.2em;
+	}	
+}
+
+
+/* ==========================================================================
+    News Feed
+   ==========================================================================  */
+	.content .newsFeed {
+		display: inline-block;
+		margin: 0 0 0 1em;
+	}	
+	.content .newsFeed_icon {
+		width: 24px;
+		height: 27px;
+	}
+	.no-inlinesvg .content .newsFeed_icon, 
+	.no-js .content .newsFeed_icon { 
+		background: url("../images/rss-green.png") center center no-repeat; 
+	}
+
+
+/*  ==========================================================================
+     News Footer
+    ==========================================================================  */
+.content .newsFooter_items {
+	border-top: 2px solid #e6e6e6;
+	margin-top: 3em;
+	padding-top: 1em;
+}
+
+/*  ==========================================================================
+     News Widgets
+    ==========================================================================  */
+.content .newsWidget_heading {
+	color: #3f565e;
+	text-transform: uppercase;
+	font: 600 1.5em 'Barlow Condensed', sans-serif;
+	margin-bottom: .5em;
+}
+.content .newsWidget_text, 
+.content [class^=newsWidget_list] {
+	margin-top: 0.5em;
+}
+.content .newsWidget_list li + li { 
+	margin-top: 0.75em; 
+}
+.content .newsWidget_list--h {
+	display: flex;
+	flex-wrap: wrap;
+}
+.content .newsWidget_list--h li + li {
+	border-left: 1px solid #ccc;
+	margin-top: 0;
+	padding: 0 0.5em;
+}
+.content .newsWidget_list--h li:first-child {
+	padding-right: 0.5em;
+}
+
+@media screen and (min-width: 500px) {
+	.content .newsWidget_icon {
+		width: 40px;
+		height: 40px;
+		top: -20px;
+	}
+}
+
+@media screen and (min-width: 800px) {
+	.content .newsWidget_icon {
+		width: 60px;
+		height: 60px;
+		top: -30px;
+	}
+}
+
+
+/* ==========================================================================
+    Article Type Icons
+   ========================================================================== */
+.content .icon-image, 
+.content .icon-video, 
+.content .icon-audio, 
+.content .icon-text {
+	display: inline-block;
+	margin-top: 0;
+	height: 20px;
+	width: 20px;
+}
+.no-inlinesvg .content .icon-image, .no-js .content .icon-image {
+	background: url("../images/image-grey.png") center center no-repeat;
+}
+.no-inlinesvg .content .icon-video, .no-js .content .icon-video {
+	background: url("../images/video-grey.png") center center no-repeat;
+}
+.no-inlinesvg .content .icon-audio, .no-js .content .icon-audio {
+	background: url("../images/audio-grey.png") center center no-repeat;
+}
+.no-inlinesvg .content .icon-text, .no-js .content .icon-article {
+	background: url("../images/text-grey.png") center center no-repeat;
+}
+
+.no-inlinesvg .content .spotlight-details .icon-image, .no-js .content .spotlight-details .icon-image {
+	background: url("../images/image-white.png") center center no-repeat;
+}
+.no-inlinesvg .content .spotlight-details .icon-video, .no-js .content .spotlight-details .icon-video {
+	background: url("../images/video-white.png") center center no-repeat;
+}
+.no-inlinesvg .content .spotlight-details .icon-audio, .no-js .content .spotlight-details .icon-audio {
+	background: url("../images/audio-white.png") center center no-repeat;
+}
+.no-inlinesvg .content .spotlight-details .icon-text, .no-js .content .spotlight-details .icon-article {
+	background: url("../images/text-white.png") center center no-repeat;
+}
+
+
+/* ==========================================================================
+    Helper classes
+   ========================================================================== */
+.content .visuallyhidden.focusable:active,
+.content .visuallyhidden.focusable:focus {
+    clip: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    position: static;
+    width: auto;
+    white-space: inherit;
+}
+
+/*
+ * Hide visually and from screen readers, but maintain layout
+ */
+
+.content .invisible {
+    visibility: hidden;
+}
+
+/*
+ * Clearfix: contain floats
+ *
+ * For modern browsers
+ * 1. The space content is one way to avoid an Opera bug when the
+ *    `contenteditable` attribute is included anywhere else in the document.
+ *    Otherwise it causes space to appear at the top and bottom of elements
+ *    that receive the `clearfix` class.
+ * 2. The use of `table` rather than `block` is only necessary if using
+ *    `:before` to contain the top-margins of child elements.
+ */
+@media screen and (min-width: 500px) {
+.content .clearfix:before,
+.content .clearfix:after {
+    content: " "; /* 1 */
+    display: table; /* 2 */
+}
+
+.content .clearfix:after {
+    clear: both;
+}
+	
+}
+
+/* ==========================================================================
+   EXAMPLE Media Queries for Responsive Design.
+   These examples override the primary ('mobile first') styles.
+   Modify as content requires.
+   ========================================================================== */
+
+@media only screen and (min-width: 35em) {
+    /* Style adjustments for viewports that meet the condition */
+}
+
+/* ==========================================================================
+   Print styles.
+   Inlined to avoid the additional HTTP request:
+   https://www.phpied.com/delay-loading-your-print-css/
+   ========================================================================== */
+
+@media print {
+    .content *,
+    .content *:before,
+    .content *:after {
+        background: transparent !important;
+        color: #000 !important; /* Black prints faster */
+        -webkit-box-shadow: none !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+    }
+
+    .content a,
+    .content a:visited {
+        text-decoration: underline;
+    }
+
+    .content a[href]:after {
+        content: " (" attr(href) ")";
+    }
+
+    .content abbr[title]:after {
+        content: " (" attr(title) ")";
+    }
+
+    /*
+     * Don't show links that are fragment identifiers,
+     * or use the `javascript:` pseudo protocol
+     */
+
+    .content a[href^="#"]:after,
+    .content a[href^="javascript:"]:after {
+        content: "";
+    }
+
+    .content pre {
+        white-space: pre-wrap !important;
+    }
+    .content pre,
+    .content blockquote {
+        border: 1px solid #999;
+        page-break-inside: avoid;
+    }
+
+    /*
+     * Printing Tables:
+     * http://css-discuss.incutio.com/wiki/Printing_Tables
+     */
+
+    .content thead {
+        display: table-header-group;
+    }
+
+    .content tr,
+    .content img {
+        page-break-inside: avoid;
+    }
+
+    .content p,
+    .content h2,
+    .content h3 {
+        orphans: 3;
+        widows: 3;
+    }
+
+    .content h2,
+    .content h3 {
+        page-break-after: avoid;
+    }
+}

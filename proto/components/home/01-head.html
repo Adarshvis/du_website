@@ -1,0 +1,73 @@
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<link rel="stylesheet" href="{{root}}assets/css/fonts.css"><meta property="landing_page" content="true">
+<link type="text/css" rel="stylesheet" href="{{root}}assets/css/tokens.css">
+<link type="text/css" rel="stylesheet" href="{{root}}assets/css/base-utilities.css">
+<link type="text/css" rel="stylesheet" href="{{root}}assets/css/ui-components.css">
+<link type="text/css" rel="stylesheet" href="{{root}}assets/css/styles.css">
+<script src="{{root}}assets/js/jquery.min.js"></script>
+<script src="{{root}}assets/js/functions.js"></script>
+<script src="{{root}}assets/js/home-functions.js"></script>
+      <link rel="canonical" href="https://www.usf.edu">
+      <title>Welcome to the University of South Florida | Tampa, St. Petersburg, FL</title>
+      		
+      		
+      <meta name="Description" content="The University of South Florida (USF) is a high-impact, global research university dedicated to student success serving Tampa and St. Petersburg.">
+      		
+      <meta name="Keywords" content="USF, University of South Florida, Tampa, St. Petersburg, USF Health, USF Athletics, USF News, events, calendar, apply, admissions, about, academics, research, myusf, careers, campus life, campus resources, Florida universities, Florida colleges">
+      		
+      <meta name="Author" content="University of South Florida">
+      		
+      	<script>
+			$(document).ready(function() { 
+				const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+				
+				const $audienceSelect = $('#audience-select');
+const $gatewayButton = $('#audience-gateway-button');
+const $gatewayButtonChoice = $('#audience-gateway-button-choice');
+
+const $audienceOptions = $('.audience-gateway--no-js li a').map(function() {
+	return `<option value="${$(this).attr('href')}">${$(this).text()}</option>`;
+}).get().join('');
+
+$audienceSelect.html('<option value="{{root}}about-usf/index.html" disabled selected>Choose your next step</option>' + $audienceOptions);
+
+function setAudienceButton() {
+	const $selected = $audienceSelect.find(':selected');
+	const label = $selected.is('[disabled]') ? 'About USF' : $selected.text();
+	$gatewayButton.attr('href', $selected.val());
+	$gatewayButtonChoice.text(label);
+}
+
+setAudienceButton();
+
+$audienceSelect.on('change', setAudienceButton);
+					heroVideo(reducedMotion);
+				
+				
+				
+				if (!reducedMotion) {
+					
+function animateSlideIn() {
+	var $window = $(window);
+	var windowBottom = $window.scrollTop() + $window.height();
+
+	$('.animate').each(function() {
+		var $this = $(this);
+		var animateTrigger = $this.offset().top - 100;
+
+		if (windowBottom > animateTrigger) {
+			$this.addClass('animate-trigger');
+		}
+	});
+}
+animateSlideIn();
+
+$(window).on('scroll', function() {
+	animateSlideIn();
+}); 
+				}
+			});
+		</script><script async="" src="https://www.instagram.com/embed.js"></script>

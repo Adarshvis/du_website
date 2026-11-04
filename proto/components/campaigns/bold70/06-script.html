@@ -1,0 +1,18 @@
+<script>
+					$(document).ready(function() {
+					$('.snippetRotator').each(function() {
+					$(this).flexslider({
+					slideshow: false,
+					touch: false,
+					animation: 'slide',
+					manualControls: $(this).find('.snippetRotator_controls li a'),
+					customDirectionNav: $(this).find('.snippetRotator_navigation > a')
+					});
+					});
+
+					slideHeight();
+					$(window).resize(function() { 
+					slideHeight();  
+					});
+					});
+				</script>
