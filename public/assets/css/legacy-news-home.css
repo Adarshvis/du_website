@@ -43,7 +43,7 @@
 }
 
 .content .usf-magazine-title {
-	color: #006747;
+	color: var(--color-primary-usfgreen);
 	font-family: 'Barlow Condensed', sans-serif;
 	font-size: 1.5em;
 	font-weight: 400;

@@ -126,7 +126,7 @@
 	Article Enhanced Snippets
    ========================================================================== */
 .content .article-pullquote {
-	color: #006747;
+	color: var(--color-primary-usfgreen);
 	font-size: 1.25em;
 	line-height: 1.25em;
 }

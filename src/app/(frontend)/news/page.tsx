@@ -1,102 +1,74 @@
 import React from 'react'
 import Link from 'next/link'
 import type { Metadata } from 'next'
-import { getLatestNews } from '@/lib/payload'
+import { getLatestNews, getSiteSettingsData, mediaOf } from '@/lib/payload'
 
-export const metadata: Metadata = {
-  title: 'News & Stories | University of South Florida',
-  description: 'Stay updated with the latest university discoveries, student accomplishments, research impact, and community highlights.',
+export const dynamic = 'force-dynamic'
+
+export async function generateMetadata(): Promise<Metadata> {
+  const s = await getSiteSettingsData()
+  return {
+    title: s?.newsListing?.heading || undefined,
+    description: s?.newsListing?.metaDescription || undefined,
+  }
 }
 
 export default async function NewsListingPage() {
-  const newsDocs = await getLatestNews(12)
-
-  const articles = newsDocs.length > 0 ? newsDocs : [
-    {
-      title: 'USF reaches record $775 million in research funding, leading to more real-world impact and solutions',
-      slug: 'record-775-million-research-funding',
-      category: 'Research & Innovation',
-      publishedAt: '2026-10-15',
-      excerpt: 'Federal support and private investment power another historic year for university research initiatives.',
-      imageUrl: '/assets/images/research-homepage.jpg',
-    },
-    {
-      title: 'How USF’s partnership with Embarc Collective is opening doors for students',
-      slug: 'embarc-collective-partnership',
-      category: 'Student Life',
-      publishedAt: '2026-10-12',
-      excerpt: 'Internships and incubator mentoring give undergraduate entrepreneurs direct access to high-growth tech firms.',
-      imageUrl: '/assets/images/embarc-homepage.jpg',
-    },
-    {
-      title: 'New AI-powered mosquito trap could help curb dengue outbreaks',
-      slug: 'ai-mosquito-trap-curbs-dengue',
-      category: 'Research & Innovation',
-      publishedAt: '2026-10-08',
-      excerpt: 'Bioengineering researchers deploy machine learning sensors to track vector-borne disease vectors in real time.',
-      imageUrl: '/assets/images/homepage.jpg',
-    },
-    {
-      title: 'USF-founded startup tests personalized hydration tracker with student-athletes',
-      slug: 'startup-tests-hydration-tracker',
-      category: 'Athletics',
-      publishedAt: '2026-09-28',
-      excerpt: 'Wearable micro-sensor technology developed in USF laboratories enhances performance and player safety.',
-      imageUrl: '/assets/images/syp-homepage.jpg',
-    },
-  ]
+  const [settings, articles] = await Promise.all([getSiteSettingsData(), getLatestNews(50)])
+  const cfg = settings?.newsListing
 
   return (
-    <div className="section section--white py-10">
-      <div className="container">
-        <div className="sectionHero u-jumbotron u-jumbotron--overlay mb-8">
-          <div className="u-wrapper">
-            <div className="sectionHero_content u-jumbotron_content">
-              <h1 className="sectionHero_heading u-jumbotron_heading">
-                <span>USF News & Stories</span>
-              </h1>
-              <div className="sectionHero_text u-jumbotron_text">
-                <p>Groundbreaking research, student achievements, and university momentum across Tampa Bay.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <nav className="breadcrumbs u-wrapper u-clearfix mb-6">
-          <ul className="breadcrumb_menu u-list">
-            <li className="breadcrumb_item"><Link className="breadcrumb_link" href="/">Home</Link></li>
-            <li className="breadcrumb_item">News</li>
-          </ul>
-        </nav>
-
-        <div className="card-group card-group--featured animate-group">
-          {articles.map((item: any, idx: number) => {
-            const img = item.featuredImage?.url || item.imageUrl || '/assets/images/tour.jpeg'
-            const linkHref = item.slug ? `/news/${item.slug}` : '#'
-            return (
-              <div key={idx} className="card card--usfgreen animate animate--stagger animate--slide-in">
-                <div className="card__image">
-                  <img loading="lazy" src={img} alt={item.title} />
-                </div>
-                <div className="card__content">
-                  {item.category && <div className="card__category">{item.category}</div>}
-                  <h3 className="card__heading">
-                    <Link href={linkHref} className="card__link">
+    <div id="content" className="content" role="main">
+      <div className="mainContent mainContent--news u-wrapper">
+        {cfg?.heading && (
+          <h1 id="content-title" className="mainContent_heading">
+            {cfg.heading}
+          </h1>
+        )}
+        {cfg?.intro && <p>{cfg.intro}</p>}
+        <div className="newsItems">
+          <div className="newsItems_grid">
+            {articles.map((item) => {
+              const img = mediaOf(item.listingImage) || mediaOf(item.featuredImage)
+              const href = item.externalUrl || `/news/${item.slug}`
+              const external = Boolean(item.externalUrl)
+              const date = item.publishedAt
+                ? new Date(item.publishedAt).toLocaleDateString('en-US', {
+                    month: 'long',
+                    day: 'numeric',
+                    year: 'numeric',
+                    timeZone: 'UTC',
+                  })
+                : null
+              const linkProps = external ? { target: '_blank', rel: 'noopener' } : {}
+              return (
+                <div key={item.id} className="newsItem">
+                  {img?.url && (
+                    <Link className="newsItem_imageLink" href={href} {...linkProps}>
+                      <img src={img.url} alt={img.alt || ''} />
+                    </Link>
+                  )}
+                  <h2 className="newsItem_headline">
+                    <Link href={href} {...linkProps}>
                       {item.title}
                     </Link>
-                  </h3>
-                  {item.excerpt && (
-                    <div className="card__description">
-                      <p>{item.excerpt}</p>
-                    </div>
-                  )}
+                  </h2>
+                  {item.excerpt && <p className="newsItem_summary">{item.excerpt}</p>}
+                  <p className="newsItem_details">
+                    {date && <span className="newsItem_date">{date}</span>}
+                    {item.category && (
+                      <span className="newsItem_category">
+                        <Link href="/news">{item.category}</Link>
+                      </span>
+                    )}
+                  </p>
                 </div>
-              </div>
-            )
-          })}
+              )
+            })}
+          </div>
+          {articles.length === 0 && cfg?.emptyText && <p>{cfg.emptyText}</p>}
         </div>
       </div>
     </div>
   )
 }
-

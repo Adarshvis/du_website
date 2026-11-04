@@ -27,15 +27,8 @@ export const News: CollectionConfig = {
     },
     {
       name: 'category',
-      type: 'select',
-      defaultValue: 'Campus News',
-      options: [
-        { label: 'Campus News', value: 'Campus News' },
-        { label: 'Research & Innovation', value: 'Research & Innovation' },
-        { label: 'Student Life', value: 'Student Life' },
-        { label: 'Athletics', value: 'Athletics' },
-        { label: 'Community', value: 'Community' },
-      ],
+      type: 'text',
+      label: 'Category (free text; separate several with commas)',
       admin: {
         position: 'sidebar',
       },
@@ -47,6 +40,7 @@ export const News: CollectionConfig = {
         position: 'sidebar',
       },
     },
+    { name: 'tags', type: 'text', label: 'Tags (comma separated, shown in the article footer)' },
     {
       name: 'author',
       type: 'text',
@@ -56,12 +50,24 @@ export const News: CollectionConfig = {
       name: 'featuredImage',
       type: 'upload',
       relationTo: 'media',
-      label: 'Featured Image',
+      label: 'Featured Image (article hero; also the listing thumbnail unless a listing image is set)',
     },
     {
-      name: 'fallbackImageUrl',
+      name: 'listingImage',
+      type: 'upload',
+      relationTo: 'media',
+      label: 'Listing Thumbnail (optional)',
+    },
+    {
+      name: 'heroVideoUrl',
       type: 'text',
-      label: 'Fallback Image Path (e.g. /assets/images/...)',
+      label: 'Hero Video Embed URL (e.g. YouTube embed; replaces hero image if set)',
+    },
+    { name: 'heroCaption', type: 'textarea', label: 'Hero Caption' },
+    {
+      name: 'externalUrl',
+      type: 'text',
+      label: 'External URL (listing links here instead of the article page)',
     },
     {
       name: 'excerpt',

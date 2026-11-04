@@ -4,25 +4,55 @@ import React, { useRef, useState, useEffect } from 'react'
 import Link from 'next/link'
 
 export type HeroVideoProps = {
-  badge?: string
-  headline?: string
+  heading?: string
   subheadline?: string
-  videoUrl?: string
-  posterImageUrl?: string
+  videoSrc?: string
+  posterSrc?: string
+  description?: string
   primaryButtonText?: string
   primaryButtonUrl?: string
   secondaryButtonText?: string
   secondaryButtonUrl?: string
+  playLabel?: string
+  pauseLabel?: string
+  className?: string
+  style?: React.CSSProperties
 }
 
+const ARROW = (
+  <span className="arrow-link__icon u-icon">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" aria-hidden="true">
+      <path fill="currentColor" d="M566.6 342.6C579.1 330.1 579.1 309.8 566.6 297.3L406.6 137.3C394.1 124.8 373.8 124.8 361.3 137.3C348.8 149.8 348.8 170.1 361.3 182.6L466.7 288L96 288C78.3 288 64 302.3 64 320C64 337.7 78.3 352 96 352L466.7 352L361.3 457.4C348.8 469.9 348.8 490.2 361.3 502.7C373.8 515.2 394.1 515.2 406.6 502.7L566.6 342.7z" />
+    </svg>
+  </span>
+)
+
+const HeroLink: React.FC<{ text?: string; url?: string }> = ({ text, url }) =>
+  text && url ? (
+    <div>
+      <Link className="arrow-link" href={url}>
+        <span className="arrow-link__content">
+          <span className="arrow-link__text">{text}</span>
+          {ARROW}
+        </span>
+      </Link>
+    </div>
+  ) : null
+
 export const HeroVideo: React.FC<HeroVideoProps> = ({
-  badge = '70 Years of Bold',
-  headline,
-  subheadline = 'Celebrating how far we’ve come while building a bolder future',
-  videoUrl = '/assets/videos/hoco-26-hero.mp4',
-  posterImageUrl = '/assets/images/hoco-26.jpeg',
-  primaryButtonText = 'Explore our story',
-  primaryButtonUrl = '/campaigns/bold70',
+  heading,
+  subheadline,
+  videoSrc,
+  posterSrc,
+  description,
+  primaryButtonText,
+  primaryButtonUrl,
+  secondaryButtonText,
+  secondaryButtonUrl,
+  playLabel,
+  pauseLabel,
+  className = '',
+  style,
 }) => {
   const videoRef = useRef<HTMLVideoElement>(null)
   const [isPlaying, setIsPlaying] = useState(false)
@@ -51,14 +81,14 @@ export const HeroVideo: React.FC<HeroVideoProps> = ({
   }
 
   return (
-    <div id="hero" className="hero">
+    <div id="hero" className={`hero ${className}`.trim()} style={style}>
       <div id="hero-controls" className="hero__controls">
         <button
           type="button"
           id="hero-play-pause"
           className={`hero__play-pause ${isPlaying ? 'hero__pause' : 'hero__play'}`}
           onClick={togglePlay}
-          aria-label={isPlaying ? 'Pause video' : 'Play video'}
+          aria-label={isPlaying ? pauseLabel : playLabel}
         >
           <span className="play-icon u-icon">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" aria-hidden="true">
@@ -77,18 +107,18 @@ export const HeroVideo: React.FC<HeroVideoProps> = ({
         ref={videoRef}
         id="hero-video"
         className="hero__video"
-        poster={posterImageUrl}
+        poster={posterSrc}
         muted
         loop
         playsInline
       >
-        <source id="hero-video-source" src={videoUrl} type="video/mp4" />
+        {videoSrc && <source id="hero-video-source" src={videoSrc} type="video/mp4" />}
       </video>
 
-      <span className="u-hidden">University of South Florida campus life and student experiences</span>
+      {description && <span className="u-hidden">{description}</span>}
 
       <div id="hero-content" className="hero__content container px-4">
-        <h1 className="hero__heading">{badge || headline}</h1>
+        <h1 className="hero__heading">{heading}</h1>
         {subheadline && <p className="hero__text">{subheadline}</p>}
         {primaryButtonText && primaryButtonUrl && (
           <div className="hero__links">

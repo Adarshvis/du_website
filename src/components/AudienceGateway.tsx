@@ -10,22 +10,19 @@ export type GatewayOption = {
 export type AudienceGatewayProps = {
   title?: string
   options?: GatewayOption[]
-  buttonLabelPrefix?: string
+  buttonLabel?: string
+  buttonSrPrefix?: string
+  style?: React.CSSProperties
+  className?: string
 }
 
 export const AudienceGateway: React.FC<AudienceGatewayProps> = ({
-  title = 'Start your journey:',
-  options = [
-    { label: 'Undergraduate Majors', url: 'https://www.usf.edu/undergrad-catalog-programs-a-z' },
-    { label: 'Cost Calculator', url: 'https://tup-ofa.forest.usf.edu/cost_calculator' },
-    { label: 'Financial Aid', url: '/financial-aid/getstarted.html' },
-    { label: 'Check Application Status', url: 'https://discover.usf.edu/apply/status' },
-    { label: 'Graduate Programs', url: 'https://www.usf.edu/gradprograms' },
-    { label: 'Future Freshman Students', url: '/admissions/freshmen' },
-    { label: 'Future Transfer Students', url: '/admissions/transfer' },
-    { label: 'Future International Students', url: '/admissions/international' },
-    { label: 'Future Medical Students', url: 'https://health.usf.edu/education' },
-  ],
+  title,
+  options = [],
+  buttonLabel,
+  buttonSrPrefix,
+  style,
+  className = '',
 }) => {
   const [selectedUrl, setSelectedUrl] = useState(options[0]?.url || '#')
   const [selectedLabel, setSelectedLabel] = useState(options[0]?.label || '')
@@ -38,7 +35,7 @@ export const AudienceGateway: React.FC<AudienceGatewayProps> = ({
   }
 
   return (
-    <div className="audience-gateway">
+    <div className={`audience-gateway ${className}`.trim()} style={style}>
       <div className="audience-gateway--js">
         <div className="audience-gateway__inner">
           <div className="audience-gateway__label">
@@ -67,7 +64,7 @@ export const AudienceGateway: React.FC<AudienceGatewayProps> = ({
             >
               <span className="button__content">
                 <span>
-                  Get Info<span className="u-hidden"> for </span>
+                  {buttonLabel}<span className="u-hidden"> {buttonSrPrefix} </span>
                   <span id="audience-gateway-button-choice" className="u-hidden">
                     {selectedLabel}
                   </span>

@@ -100,3 +100,23 @@ export async function getUpcomingEvents(limit = 4) {
   }
 }
 
+
+export async function getNewsBySlug(slug: string) {
+  const payload = await getSafePayload()
+  if (!payload) return null
+  try {
+    const res = await payload.find({
+      collection: 'news',
+      where: { slug: { equals: slug }, status: { equals: 'published' } },
+      limit: 1,
+    })
+    return res.docs[0] || null
+  } catch (e) {
+    return null
+  }
+}
+
+/** Returns the populated media doc, or null when unset / unpopulated (id only). */
+export function mediaOf(m: unknown): { url?: string | null; alt?: string | null } | null {
+  return m && typeof m === 'object' ? (m as any) : null
+}

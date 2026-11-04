@@ -35,6 +35,8 @@ export default buildConfig({
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
   db: postgresAdapter({
+    // PAYLOAD_PUSH=false skips the interactive dev schema push (npm run db:push applies it non-interactively)
+    push: process.env.PAYLOAD_PUSH !== 'false',
     pool: {
       connectionString: process.env.DATABASE_URI || 'postgresql://postgres:postgres@127.0.0.1:5432/du_cms',
     },

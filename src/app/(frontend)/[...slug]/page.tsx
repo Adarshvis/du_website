@@ -1,9 +1,8 @@
 import React from 'react'
-import { notFound } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
 import type { Metadata } from 'next'
 import { BlockRenderer } from '@/components/BlockRenderer'
-import { getPageBySlug } from '@/lib/payload'
-import { findPrototypeFile, parsePrototypeHtmlFile } from '@/lib/prototypeLoader'
+import { getPageBySlug, mediaOf } from '@/lib/payload'
 
 type PageProps = {
   params: Promise<{
@@ -11,104 +10,36 @@ type PageProps = {
   }>
 }
 
+// Legacy links end in .html or /index.html; /news/<year>/<article>.html maps to /news/<article>.
+function cleanSlug(segments: string[]) {
+  let parts = segments.map((s) => decodeURIComponent(s))
+  const last = parts.length - 1
+  parts[last] = parts[last].replace(/\.html?$/i, '')
+  if (parts[last] === 'index') parts = parts.slice(0, last)
+  if (parts[0] === 'news' && parts.length === 3) parts = ['news', parts[2]]
+  return parts.join('/')
+}
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params
-  const slugPath = slug.join('/')
-
-  // 1. Check Payload CMS
-  const pageDoc = await getPageBySlug(slugPath)
-  if (pageDoc?.title) {
-    return {
-      title: `${pageDoc.title} | University of South Florida`,
-      description: pageDoc.metaDescription || undefined,
-    }
-  }
-
-  // 2. Check Prototype File
-  const protoMatch = findPrototypeFile(slugPath)
-  if (protoMatch) {
-    const parsed = parsePrototypeHtmlFile(protoMatch.filePath, protoMatch.slug)
-    if (parsed) {
-      return {
-        title: `${parsed.title} | University of South Florida`,
-        description: parsed.metaDescription || undefined,
-      }
-    }
-  }
-
-  const formattedTitle = slug[slug.length - 1]
-    .replace(/-/g, ' ')
-    .replace(/\.html$/, '')
-    .replace(/\b\w/g, (c) => c.toUpperCase())
-
+  const pageDoc = await getPageBySlug(cleanSlug(slug))
+  if (!pageDoc) return {}
+  const og = mediaOf((pageDoc as any).ogImage)
   return {
-    title: `${formattedTitle} | University of South Florida`,
+    title: pageDoc.title,
+    description: pageDoc.metaDescription || undefined,
+    openGraph: og?.url ? { images: [og.url] } : undefined,
   }
 }
 
 export default async function DynamicPage({ params }: PageProps) {
   const { slug } = await params
-  const slugPath = slug.join('/')
+  const clean = cleanSlug(slug)
 
-  // 1. Load from Payload CMS Pages collection
-  const pageDoc = await getPageBySlug(slugPath)
+  if (clean !== slug.join('/')) redirect(clean ? `/${clean}` : '/')
 
-  if (pageDoc?.layout && pageDoc.layout.length > 0) {
-    return <BlockRenderer blocks={pageDoc.layout} />
-  }
+  const pageDoc = await getPageBySlug(clean)
+  if (!pageDoc) notFound()
 
-  // 2. Fallback: If not yet seeded in CMS, build structured blocks from prototype
-  const protoMatch = findPrototypeFile(slugPath)
-  if (protoMatch) {
-    const parsed = parsePrototypeHtmlFile(protoMatch.filePath, protoMatch.slug)
-    if (parsed) {
-      const fallbackBlocks: any[] = [
-        {
-          blockType: 'interiorHero',
-          title: parsed.title,
-          tagline: parsed.metaDescription || 'University of South Florida',
-          bgImageUrl: '/assets/images/about-hero.jpg',
-          backgroundColor: 'evergreen',
-          overlay: 'overlay',
-          alignment: 'left',
-        },
-        {
-          blockType: 'sidebarPageLayout',
-          sidebarTitle: 'Secondary Navigation',
-          sidebarLinks: [
-            { label: 'Overview', url: '/about-usf', isActive: slugPath === 'about-usf' },
-            { label: 'Mission', url: '/about-usf/mission-vision.html', isActive: slugPath.includes('mission') },
-            { label: 'History and Traditions', url: '/about-usf/history-traditions.html', isActive: slugPath.includes('history') },
-            { label: 'Facts and Statistics', url: '/about-usf/facts-statistics.html', isActive: slugPath.includes('facts') },
-            { label: 'Student Consumer Information', url: '/about-usf/student-consumer-information.html', isActive: slugPath.includes('consumer') },
-            { label: 'Leadership', url: '/about-usf/leadership.html', isActive: slugPath.includes('leadership') },
-            { label: 'Accreditation', url: '/about-usf/accreditation.html', isActive: slugPath.includes('accreditation') },
-            { label: 'Visit USF', url: '/about-usf/visit-usf.html', isActive: slugPath.includes('visit') },
-          ],
-          mainHeading: parsed.title,
-          leadParagraph: parsed.metaDescription,
-          sections: [
-            {
-              heading: 'About This Program & Department',
-              body: 'The University of South Florida is dedicated to student success and empowering individuals to maximize their potential for lifelong achievement.',
-              linkText: 'Explore More at USF',
-              linkUrl: '/about-usf',
-            },
-          ],
-          calloutBanner: {
-            showCallout: true,
-            calloutHeading: 'USF joins prestigious AAU',
-            calloutDescription:
-              'Being an AAU member formalizes USF’s position as a leading research university and Florida’s fastest-rising institution of higher learning.',
-            calloutImageUrl: '/assets/images/about-aau-400x400.jpg',
-            calloutLinkUrl: 'https://www.usf.edu/news/2024/aau-membership-helping-accelerate-usfs-impact.aspx',
-            calloutLinkText: 'Read Announcement',
-          },
-        },
-      ]
-      return <BlockRenderer blocks={fallbackBlocks} />
-    }
-  }
-
-  notFound()
+  return <BlockRenderer blocks={pageDoc.layout || []} breadcrumbs={pageDoc.breadcrumbs || []} wrap pageSlug={clean} />
 }

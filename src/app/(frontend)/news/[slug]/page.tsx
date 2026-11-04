@@ -1,151 +1,170 @@
 import React from 'react'
-import fs from 'fs'
-import path from 'path'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
-import { getSafePayload } from '@/lib/payload'
+import { RichText } from '@payloadcms/richtext-lexical/react'
+import { getNewsBySlug, getSiteSettingsData, mediaOf } from '@/lib/payload'
 
 type ArticleProps = {
-  params: Promise<{
-    slug: string
-  }>
+  params: Promise<{ slug: string }>
 }
 
+const cleanSlug = (s: string) => decodeURIComponent(s).replace(/\.html?$/i, '')
+
 export async function generateMetadata({ params }: ArticleProps): Promise<Metadata> {
-  const { slug } = await params
-  const payload = await getSafePayload()
-
-  if (payload) {
-    try {
-      const res = await payload.find({
-        collection: 'news',
-        where: { slug: { equals: slug } },
-        limit: 1,
-      })
-      if (res.docs[0]) {
-        return {
-          title: `${res.docs[0].title} | USF News`,
-          description: res.docs[0].excerpt || undefined,
-        }
-      }
-    } catch (e) {
-      // fallback
-    }
-  }
-
-  const title = slug.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+  const article = await getNewsBySlug(cleanSlug((await params).slug))
+  if (!article) return {}
+  const img = mediaOf(article.featuredImage)
   return {
-    title: `${title} | USF News`,
+    title: article.title,
+    description: article.excerpt || undefined,
+    openGraph: img?.url ? { images: [img.url] } : undefined,
   }
 }
 
 export default async function NewsArticlePage({ params }: ArticleProps) {
-  const { slug } = await params
+  const [article, settings] = await Promise.all([
+    getNewsBySlug(cleanSlug((await params).slug)),
+    getSiteSettingsData(),
+  ])
+  if (!article) notFound()
+  const cfg = settings?.newsListing
+  const split = (s?: string | null) => (s || '').split(',').map((t) => t.trim()).filter(Boolean)
+  const cats = split(article.category)
+  const tags = split((article as any).tags)
 
-  // 1. Check Payload CMS News collection
-  const payload = await getSafePayload()
-  if (payload) {
-    try {
-      const res = await payload.find({
-        collection: 'news',
-        where: { slug: { equals: slug } },
-        limit: 1,
+  const hero = mediaOf(article.featuredImage)
+  const date = article.publishedAt
+    ? new Date(article.publishedAt).toLocaleDateString('en-US', {
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric',
+        timeZone: 'UTC',
       })
-      const article = res.docs[0]
-      if (article) {
-        return (
-          <article className="section section--white py-12">
-            <div className="container" style={{ maxWidth: '860px', margin: '0 auto' }}>
-              <nav className="breadcrumbs mb-6">
-                <ul className="breadcrumb_menu u-list">
-                  <li className="breadcrumb_item"><Link href="/">Home</Link></li>
-                  <li className="breadcrumb_item"><Link href="/news">News</Link></li>
-                  <li className="breadcrumb_item">{article.category || 'Story'}</li>
+    : null
+
+  return (
+    <div id="content" className="content" role="main">
+      <div className="mainContent mainContent--news">
+        {(article.heroVideoUrl || hero?.url) && (
+          <div className="articleHero u-wrapper">
+            <div className="u-media">
+              {article.heroVideoUrl ? (
+                <iframe id="hero_iframe" src={article.heroVideoUrl} title={article.title} />
+              ) : (
+                <img src={hero!.url!} alt={hero!.alt || article.title} />
+              )}
+            </div>
+            {article.heroCaption && (
+              <div className="article-hero-caption">
+                <p>
+                  <em>{article.heroCaption}</em>
+                </p>
+              </div>
+            )}
+          </div>
+        )}
+        <div className="articleContent u-wrapper">
+          <h1 id="content-title" className="mainContent_heading">
+            {article.title}
+          </h1>
+          <div className="article-enhanced-byline-social">
+            <ul className="article-byline u-list u-clearfix">
+              {date && <li className="article-publish-date">{date}</li>}
+              {article.category && (
+                <li className="article-category">
+                  <Link className="article-category-link" href="/news">
+                    {article.category}
+                  </Link>
+                </li>
+              )}
+              {article.author && <li className="article-author">By {article.author}</li>}
+            </ul>
+          </div>
+          <div className="article-body u-clearfix">
+            {article.content && <RichText data={article.content} />}
+          </div>
+          {cfg?.returnLabel && (
+            <p>
+              <Link className="u-more widget_moreLink article-return-to-listing" href="/news">
+                {cfg.returnLabel}
+              </Link>
+            </p>
+          )}
+        </div>
+      </div>
+      <div className="newsFooter u-wrapper">
+        <div className="newsFooter_items u-flex--large">
+          <div className="u-flexItem--large">
+            {[
+              ['Category', cats, 'article-category-link'],
+              ['Tags', tags, 'article-tag-link'],
+            ].map(
+              ([title, list, cn]: any) =>
+                list.length > 0 && (
+                  <div className="newsWidget" key={title}>
+                    <h2 className="newsWidget_heading">{title}</h2>
+                    <p className="newsWidget_text">
+                      {list.map((c: string, i: number) => (
+                        <React.Fragment key={c}>
+                          {i > 0 && ', '}
+                          <Link className={cn} href="/news">
+                            {c}
+                          </Link>
+                        </React.Fragment>
+                      ))}
+                    </p>
+                  </div>
+                ),
+            )}
+            {(cfg?.archiveText || cfg?.archiveYears?.length) && (
+              <div className="newsWidget">
+                <h2 className="newsWidget_heading">News Archive</h2>
+                {cfg?.archiveText && <p className="newsWidget_text">{cfg.archiveText}</p>}
+                <ul className="newsWidget_list--h u-list">
+                  {cfg?.archiveYears?.map((y) => (
+                    <li key={y.id}>
+                      <Link href={y.url}>{y.label}</Link>
+                    </li>
+                  ))}
                 </ul>
-              </nav>
-
-              <header className="article__header mb-8">
-                {article.category && (
-                  <span className="card__category mb-2 inline-block">{article.category}</span>
-                )}
-                <h1 className="mainContent_heading" style={{ fontSize: '2.5rem', lineHeight: 1.2 }}>
-                  {article.title}
-                </h1>
-                <div className="article__meta text-muted mt-2" style={{ color: '#555' }}>
-                  {article.author && <span>By {article.author} &bull; </span>}
-                  {article.publishedAt && <span>{new Date(article.publishedAt).toLocaleDateString()}</span>}
+              </div>
+            )}
+          </div>
+          {cfg?.inTheNews?.length ? (
+            <div className="u-flexItem--large">
+              <div className="newsWidget">
+                <h2 className="newsWidget_heading">{cfg.inTheNewsHeading}</h2>
+                <div className="newsItems newsWidget_text">
+                  <div className="newsItems_list newsItems_feed">
+                    {cfg.inTheNews.map((n) => (
+                      <div className="newsItem" key={n.id}>
+                        <h3 className="newsItem_headline">
+                          <a href={n.url} target="_blank" rel="noopener">
+                            {n.title}
+                          </a>
+                        </h3>
+                        {n.date && (
+                          <p className="newsItem_details">
+                            <span className="newsItem_date">{n.date}</span>
+                          </p>
+                        )}
+                      </div>
+                    ))}
+                    {cfg.inTheNewsMoreUrl && (
+                      <p className="more-usf-itn">
+                        <a className="more-usf-itn-link u-more" href={cfg.inTheNewsMoreUrl}>
+                          {cfg.inTheNewsMoreLabel}
+                        </a>
+                      </p>
+                    )}
+                  </div>
                 </div>
-              </header>
-
-              {(article.featuredImage || article.fallbackImageUrl) && (
-                <div className="article__media mb-8">
-                  <img
-                    src={(article.featuredImage as any)?.url || article.fallbackImageUrl}
-                    alt={article.title}
-                    style={{ width: '100%', height: 'auto', borderRadius: '4px' }}
-                  />
-                </div>
-              )}
-
-              {article.excerpt && (
-                <div className="article__lead mb-6" style={{ fontSize: '1.25rem', fontWeight: 500 }}>
-                  <p>{article.excerpt}</p>
-                </div>
-              )}
-
-              <div className="article__body content-area">
-                {/* Rich text / body */}
-                {article.content && typeof article.content === 'string' ? (
-                  <div dangerouslySetInnerHTML={{ __html: article.content }} />
-                ) : (
-                  <p>Full article details available in admin.</p>
-                )}
               </div>
             </div>
-          </article>
-        )
-      }
-    } catch (e) {
-      // Continue to check proto fallback
-    }
-  }
-
-  // 2. Check proto/news directory for pre-existing articles
-  const protoDir = path.join(process.cwd(), 'proto', 'news')
-  const possiblePaths = [
-    path.join(protoDir, '2026', `${slug}.html`),
-    path.join(protoDir, `${slug}.html`),
-  ]
-
-  let matchedFile: string | null = null
-  for (const p of possiblePaths) {
-    if (fs.existsSync(p) && fs.statSync(p).isFile()) {
-      matchedFile = p
-      break
-    }
-  }
-
-  if (matchedFile) {
-    const rawHtml = fs.readFileSync(matchedFile, 'utf8')
-    const contentMatch = rawHtml.match(/<div id="content"[^>]*>([\s\S]*?)<\/div>\s*<footer/i) ||
-      rawHtml.match(/<div id="content"[^>]*>([\s\S]*?)<\/body>/i)
-
-    let contentHtml = contentMatch ? contentMatch[1] : ''
-    contentHtml = contentHtml
-      .replace(/(\.\.\/)+assets\//g, '/assets/')
-      .replace(/assets\//g, '/assets/')
-      .replace(/(\.\.\/)+/g, '/')
-      .replace(/href="([^":]+)\.html"/g, 'href="/$1"')
-
-    return (
-      <div
-        className="content-imported"
-        dangerouslySetInnerHTML={{ __html: contentHtml }}
-      />
-    )
-  }
-
-  notFound()
+          ) : null}
+        </div>
+      </div>
+    </div>
+  )
 }
-

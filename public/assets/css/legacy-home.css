@@ -75,7 +75,7 @@ Hero
 
 .content .hero--video .hero_cta,
 .content .hero--video .hero_cta:visited {
-	background-color: #006747;
+	background-color: var(--color-primary-usfgreen);
 	border-radius: 4px;
 	color: #fff;
 	display: block;
@@ -92,7 +92,7 @@ Hero
 .content .hero--video .hero_cta:active,
 .content .hero--video .hero_cta:focus {
 	background-color: #fff;
-	color: #006747;
+	color: var(--color-primary-usfgreen);
 }
 
 .content .hero--video button.hero_cta {
@@ -187,7 +187,7 @@ Hero
 	.content #hero_control:active, 
 	.content #hero_control:hover, 
 	.content #hero_control:focus {
-		background-color: #006747;
+		background-color: var(--color-primary-usfgreen);
 		cursor: pointer;
 		display: block;
 		position: absolute;
@@ -226,7 +226,7 @@ Hero
 		height: 0;
 	}
 	.content .hero_pause:after {
-		background: #006747;
+		background: var(--color-primary-usfgreen);
 		content: "";
 		position: absolute;
 		left: 20px;
@@ -396,7 +396,7 @@ Brand
 Research
 ==========================================================================  */
 .content .research {
-	background-color: #006747;
+	background-color: var(--color-primary-usfgreen);
 	color: #fff;
 	margin-top: 3em;
 	padding: 1.5em 0;
@@ -527,10 +527,10 @@ Remove top margin of:
 }
 .content .highlighted-content--default button.highlighted-content_imageLink,
 .content .highlighted-content--light button.highlighted-content_imageLink {
-	color: #006747;
+	color: var(--color-primary-usfgreen);
 }
 .content .highlighted-content--dark {
-	background-color: #006747;
+	background-color: var(--color-primary-usfgreen);
 }
 .content .highlighted-content--dark,
 .content .highlighted-content--dark a, 
@@ -550,7 +550,7 @@ Remove top margin of:
 .content .highlighted-content--dark a.c-button-single:hover, 
 .content .highlighted-content--dark a.c-button-single:active, 
 .content .highlighted-content--dark a.c-button-single:focus {
-	background-color: #006747;
+	background-color: var(--color-primary-usfgreen);
 }
 
 .content .highlighted-content--black {
@@ -604,7 +604,7 @@ Remove top margin of:
 	max-width: 550px;
 }
 .content .highlighted-content_heading {
-	color: #006747;
+	color: var(--color-primary-usfgreen);
 	font: 600 2.5em/1.2em "Barlow Condensed", sans-serif;
 	text-transform: uppercase;
 }
@@ -620,7 +620,7 @@ Remove top margin of:
 	top: -10px;
 }
 .content .highlighted-content_ctaIcon {
-	color: #006747;
+	color: var(--color-primary-usfgreen);
 	margin: 0 auto;
 	height: 125px;
 	width: 125px;
@@ -682,7 +682,7 @@ Campuses
 .content .campus_items { margin-top: 3em; }
 
 .content .campuses_heading {
-	color: #006747;
+	color: var(--color-primary-usfgreen);
 	font-size: 3em;
 	line-height: 1em;
 	-webkit-transition: font-size .5s ease, line-height .5s ease;
@@ -691,7 +691,7 @@ Campuses
 
 .content .campus_link, 
 .content .campus_link:visited {
-	background-color: #006747;
+	background-color: var(--color-primary-usfgreen);
 	color: #fff;
 	display: block;
 	margin: 0 auto;
@@ -709,7 +709,7 @@ Campuses
 	margin-top: 0;
 	padding: 0.5em;
 	position: relative;
-	background-color: #006747;
+	background-color: var(--color-primary-usfgreen);
 }
 .content .campus_image { 
 	-webkit-transition: transform 1s ease;
@@ -993,7 +993,7 @@ Widget - Features
 	.content .feature_text { padding: 0 3em 3em; }
 
 	.content .feature_category {
-		background-color: #006747;
+		background-color: var(--color-primary-usfgreen);
 		font-family: "Barlow Condensed", sans-serif;
 		letter-spacing: 1px;
 		position: absolute;
@@ -1093,7 +1093,7 @@ Widget - Instagram
 .js .content .instagram_link:hover .instagram_wrapper,
 .js .content .instagram_link:active .instagram_wrapper,
 .js .content .instagram_link:focus .instagram_wrapper {
-	background-color: #006747;
+	background-color: var(--color-primary-usfgreen);
 	color: #fff;
 	margin-top: 0;
 	position: absolute;
@@ -1288,7 +1288,7 @@ Widget - Visit
 	height: 2em;
 }
 .content .widget_visitSubmit {
-	background-color: #006747;
+	background-color: var(--color-primary-usfgreen);
 	border: none;
 	color: #fff;
 	cursor: pointer;
@@ -1309,7 +1309,7 @@ Widget - Homepage Image Grid
 }
 
 .content .widget_imageGrid .widget_textTitle {
-	color: #006747;
+	color: var(--color-primary-usfgreen);
 	font-size: 2em;
 }
 
@@ -1377,7 +1377,7 @@ Widget - Slider
 	max-width: 700px;
 }
 .content .widget_sliderText p + p {
-	color: #006747;
+	color: var(--color-primary-usfgreen);
 	font-size: 1.2em;
 	margin-top: 1.25em;
 }
@@ -1479,7 +1479,7 @@ Widget - Slider
 	.content .widgetSlider_controlLink.flex-active:after {
 		border-right: 15px solid transparent;
 		border-left: 15px solid transparent;
-		border-top: 15px solid #006747;
+		border-top: 15px solid var(--color-primary-usfgreen);
 		content: "";
 		height: 0;
 		left: 50%;

@@ -52,11 +52,6 @@ export const Locations: CollectionConfig = {
       label: 'Campus Image',
     },
     {
-      name: 'fallbackImageUrl',
-      type: 'text',
-      label: 'Fallback Image Path',
-    },
-    {
       name: 'mapUrl',
       type: 'text',
       label: 'Map / Directions Link',

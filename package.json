@@ -7,27 +7,32 @@
     "dev": "next dev",
     "build": "payload generate:importmap && next build",
     "start": "next start",
-    "seed": "tsx src/scripts/seed.ts",
+    "db:push": "tsx --env-file=.env src/scripts/push-schema.ts",
+    "import:proto": "tsx --env-file=.env src/scripts/import-proto.ts",
+    "verify:proto": "node src/scripts/verify-proto.mjs",
     "lint": "next lint",
     "generate:importmap": "payload generate:importmap",
     "generate:types": "payload generate:types",
     "generate:schema": "payload-graphql generate:schema"
   },
   "dependencies": {
-    "@payloadcms/db-postgres": "^3.30.0",
-    "@payloadcms/next": "^3.30.0",
-    "@payloadcms/richtext-lexical": "^3.30.0",
+    "@payloadcms/db-postgres": "3.92.1",
+    "@payloadcms/next": "3.92.1",
+    "@payloadcms/richtext-lexical": "3.92.1",
     "graphql": "^16.10.0",
-    "next": "^15.2.9",
-    "payload": "^3.30.0",
+    "next": "~15.4.11",
+    "payload": "3.92.1",
     "react": "^19.0.1",
     "react-dom": "^19.0.1",
     "sharp": "^0.33.5"
   },
   "devDependencies": {
+    "@types/jsdom": "^30.0.0",
     "@types/node": "^22.13.10",
     "@types/react": "19.0.10",
     "@types/react-dom": "19.0.4",
+    "cheerio": "^1.2.0",
+    "jsdom": "^30.1.3",
     "tsx": "^4.23.15",
     "typescript": "^5.8.2"
   }

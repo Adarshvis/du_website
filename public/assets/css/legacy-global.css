@@ -85,7 +85,7 @@ Base
 .content a:visited {
 	-webkit-transition: text-decoration 1s;
 	transition: text-decoration 1s;
-	color: #006747;
+	color: var(--color-primary-usfgreen);
 	font-weight: 700;
 	text-decoration: none;
 }
@@ -93,7 +93,7 @@ Base
 .content a:active,
 .content a:focus {
 	background-color: transparent;
-	color: #006747;
+	color: var(--color-primary-usfgreen);
 	text-decoration: underline;
 }
 .content table a {
@@ -101,7 +101,7 @@ Base
 }
 
 .content .mainContent h3 {
-	color: #006747;
+	color: var(--color-primary-usfgreen);
 	font-size: 1.25em;
 	text-transform: uppercase;
 	letter-spacing: 1px;
@@ -408,7 +408,7 @@ Rotator
 .content .u-rotator_next {
 	color: #ffffff;
 	background: rgba(0, 103, 71, 0.9);
-	border: 1px solid #005432;
+	border: 1px solid var(--color-secondary-evergreen);
 	position: absolute;
 	margin-top: 0;
 	width: 55px;
@@ -430,7 +430,7 @@ Rotator
 .content .u-rotator_pause,
 .content .u-rotator_play {
 	background: rgba(0, 103, 71, 0.9);
-	border: 1px solid #005432;
+	border: 1px solid var(--color-secondary-evergreen);
 	width: 20px;
 	height: 20px;
 	padding: 5px;
@@ -448,7 +448,7 @@ Rotator
 .content .u-rotator_next:focus,
 .content .u-rotator_pause:focus,
 .content .u-rotator_play:focus {
-	color: #006747;
+	color: var(--color-primary-usfgreen);
 	background-color: #ffffff;
 	-webkit-transition: all 0.5s ease-out;
 	transition: all 0.5s ease-out;
@@ -574,7 +574,7 @@ html[xmlns] .content .u-rotator_slides {
 .content .flex-play:focus .u-rotator_play,
 .content .flex-pause:hover .u-rotator_pause,
 .content .flex-pause:focus .u-rotator_pause {
-	color: #006747;
+	color: var(--color-primary-usfgreen);
 	background-color: #ffffff;
 	-webkit-transition: all 0.5s ease-out;
 	transition: all 0.5s ease-out;
@@ -699,7 +699,7 @@ Buttons
 .content .u-btn:hover,
 .content .u-btn:active,
 .content .u-btn:focus {
-	background-color: #006747;
+	background-color: var(--color-primary-usfgreen);
 	border-radius: 4px;
 	box-sizing: border-box;
 	color: #fff;
@@ -723,7 +723,7 @@ Buttons
 .content a.snippetButton:visited,
 .content a.c-button-single,
 .content a.c-button-single:visited {
-	background-color: #006747;
+	background-color: var(--color-primary-usfgreen);
 
 	-webkit-box-sizing: border-box;
 	-moz-box-sizing: border-box;
@@ -763,7 +763,7 @@ Chatbot
 }
 
 .u-chatbot_header {
-	background-color: #006747;
+	background-color: var(--color-primary-usfgreen);
 	margin-top: 0;
 	padding: 1em;
 }
@@ -794,7 +794,7 @@ Chatbot
 }
 
 .u-chatbot_messageName {
-	color: #006747;
+	color: var(--color-primary-usfgreen);
 	font: 600 1.25em/1.5em "Barlow Condensed", sans-serif;
 	margin: 0 0 0 5px;
 	text-transform: uppercase;
@@ -850,7 +850,7 @@ Chatbot
 }
 
 #u-chatbot_submit {
-	background-color: #006747;
+	background-color: var(--color-primary-usfgreen);
 	color: #fff;
 	cursor: pointer;
 	font: 400 1.25em/1em "Barlow Condensed", sans-serif;
@@ -905,17 +905,17 @@ Zammo
 }
 
 #zammoBotUIComponent #zammoBotUIComponent--chatFrame {
-	border-color: #006747;
+	border-color: var(--color-primary-usfgreen);
 }
 
 #zammoBotUIComponent #zammoBotUIComponent--chatFrame--chat .right-msg .msg-bubble,
 #zammoBotUIComponent #zammoBotUIComponent--chatFrame--chat .msger-chat-list-new-message .msger-chat-list-new-message-button {
-	background-color: #006747;
+	background-color: var(--color-primary-usfgreen);
 }
 
 #zammoBotUIComponent #zammoBotUIComponent--chatFrame--header--closeIcon,
 #zammoBotUIComponent #zammoBotUIComponent--chatIcon {
-	background-color: #006747;
+	background-color: var(--color-primary-usfgreen);
 	border: 1px solid #fff;
 }
 
@@ -929,17 +929,17 @@ Zammo
 }
 
 #zammoBotUIComponent #zammoBotUIComponent--chatFrame--chat .msg-button-div {
-	color: #006747;
-	border-color: #006747;
+	color: var(--color-primary-usfgreen);
+	border-color: var(--color-primary-usfgreen);
 }
 
 #zammoBotUIComponent #zammoBotUIComponent--chatFrame--chat .msg-button-div:hover {
 	color: #fff;
-  background-color: #006747;
+  background-color: var(--color-primary-usfgreen);
 }
 
 #zammoBotUIComponent #zammo-url {
-	color: #006747;
+	color: var(--color-primary-usfgreen);
 }
 
 #zammoBotUIComponent .ac-container.ac-adaptiveCard.mdc-card .ac-textBlock {
@@ -948,8 +948,8 @@ Zammo
 
 #zammoBotUIComponent .ac-container.ac-adaptiveCard.mdc-card button,
 #zammoBotUIComponent .mdc-button:not(:disabled) {
-	border-color: #006747;
-	color: #006747;
+	border-color: var(--color-primary-usfgreen);
+	color: var(--color-primary-usfgreen);
 }
 
 #zammoBotUIComponent .ac-container.ac-adaptiveCard.mdc-card button:hover,
@@ -958,7 +958,7 @@ Zammo
 #zammoBotUIComponent .mdc-button:not(:disabled):hover,
 #zammoBotUIComponent .mdc-button:not(:disabled):focus,
 #zammoBotUIComponent .mdc-button:not(:disabled):active {
-	background-color: #006747;
+	background-color: var(--color-primary-usfgreen);
 	color: #fff;
 }
 
@@ -1008,7 +1008,7 @@ Main Content
 }
 
 .content .mainContent_heading {
-	color: #006747;
+	color: var(--color-primary-usfgreen);
 	font: 600 2.5em/1.2em "Barlow Condensed", sans-serif;
 	text-transform: uppercase;
 }
@@ -1041,7 +1041,7 @@ Date Component
 }
 
 .content .dateItem_block {
-	background-color: #006747;
+	background-color: var(--color-primary-usfgreen);
 	color: #fff;
 	padding: 0.5em 0;
 	font-size: 1.5em;
@@ -1072,7 +1072,7 @@ Date Component
 }
 
 .content .dateItem_link .dateItem_heading {
-	color: #006747;
+	color: var(--color-primary-usfgreen);
 	font: 600 1.5em/1em "Barlow Condensed", sans-serif;
 	letter-spacing: 0;
 	text-transform: uppercase;
@@ -1145,7 +1145,7 @@ Widget - Calls to Action - Default
 	transform: translateY(-50%);
 }
 .content .cta_headline {
-	color: #006747;
+	color: var(--color-primary-usfgreen);
 	font: 600 1.5em/1em "Barlow Condensed", sans-serif;
 	margin-top: 0;
 	text-transform: uppercase;

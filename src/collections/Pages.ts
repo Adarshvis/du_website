@@ -1,22 +1,5 @@
 import type { CollectionConfig } from 'payload'
-import {
-  HeroBannerBlock,
-  InteriorHeroBlock,
-  SidebarPageLayoutBlock,
-  InfoSectionGridBlock,
-  FeatureCalloutBlock,
-  AudienceGatewayBlock,
-  TrendingHighlightsBlock,
-  BuiltForFutureBlock,
-  StatsCounterBlock,
-  LiveLifeBlock,
-  OneUsfBlock,
-  EventsFeedBlock,
-  FeaturedNewsBlock,
-  MomentStartsNowBlock,
-  RichTextBlock,
-  AccordionBlock,
-} from '../blocks'
+import { pageBlocks } from '../blocks'
 
 export const Pages: CollectionConfig = {
   slug: 'pages',
@@ -69,24 +52,7 @@ export const Pages: CollectionConfig = {
       type: 'blocks',
       label: 'Page Content & Layout Blocks',
       required: true,
-      blocks: [
-        HeroBannerBlock,
-        InteriorHeroBlock,
-        SidebarPageLayoutBlock,
-        InfoSectionGridBlock,
-        FeatureCalloutBlock,
-        AudienceGatewayBlock,
-        TrendingHighlightsBlock,
-        BuiltForFutureBlock,
-        StatsCounterBlock,
-        LiveLifeBlock,
-        OneUsfBlock,
-        EventsFeedBlock,
-        FeaturedNewsBlock,
-        MomentStartsNowBlock,
-        RichTextBlock,
-        AccordionBlock,
-      ],
+      blocks: pageBlocks,
     },
   ],
 }

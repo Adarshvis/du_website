@@ -36,7 +36,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 ### 4. Admin Dashboard
 Access the Payload CMS Admin interface:
 - **URL**: [http://localhost:3000/admin](http://localhost:3000/admin)
-- **First-time setup**: You will be prompted to create your initial Superadmin account (or run `pnpm seed` when Postgres is active).
+- **First-time setup**: You will be prompted to create your initial Superadmin account (or run `npm run import:proto`, which also imports the whole prototype into the CMS).
 
 ---
 
