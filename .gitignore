@@ -34,9 +34,6 @@ tsconfig.tsbuildinfo
 # =========================================================================
 # Payload CMS User Uploads & Cache
 # =========================================================================
-public/media/*
-!public/media/.gitkeep
-media/
 *.sqlite
 *.sqlite-journal
 
