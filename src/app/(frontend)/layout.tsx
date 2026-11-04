@@ -5,7 +5,7 @@ import { Footer } from '@/components/Footer'
 import { AlertBanner } from '@/components/AlertBanner'
 import { ScrollAnimator } from '@/components/ScrollAnimator'
 import { HEX_RE } from '@/globals/fields'
-import { FONTS, PALETTE, THEME_ROLES, resolveColor } from '@/globals/palette'
+import { FONTS, THEME_ROLES, resolveColor } from '@/globals/palette'
 import {
   getHeaderData,
   getFooterData,
@@ -15,7 +15,7 @@ import {
 } from '@/lib/payload'
 
 const hex = (v?: string | null) => (v && HEX_RE.test(v) ? v : null)
-const fontKey = (v: unknown): keyof typeof FONTS => (typeof v === 'string' && v in FONTS ? (v as keyof typeof FONTS) : 'poppins')
+const fontKey = (v: unknown): keyof typeof FONTS => (typeof v === 'string' && v in FONTS ? (v as keyof typeof FONTS) : 'default')
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettingsData()
@@ -42,23 +42,20 @@ function themeCss(settings: any, header: any, footer: any) {
     if (d) rules.push(`${sel}{${d}}`)
   }
   // Palette values are trusted constants; custom values pass HEX_RE in resolveColor.
+  // A role left on "Original" resolves to null and is dropped, so the stylesheet's own colors apply.
   const family = FONTS[fontKey(t.font)].family // null = keep stylesheet fonts (rule() drops nulls)
+  const color = Object.fromEntries(THEME_ROLES.map((r) => [r.name, resolveColor(t, r.name)]))
   rule(':root', [
-    ...Object.entries(PALETTE).map(([k, v]) => [`--du-${k}`, v] as [string, string]),
-    ...THEME_ROLES.flatMap((r) => {
-      const c = resolveColor(t, r.name, r.default)
-      return r.vars.map((v) => [v, c] as [string, string])
-    }),
-    ['--du-font', family],
+    ...THEME_ROLES.flatMap((r) => r.vars.map((v) => [v, color[r.name]] as [string, string | null])),
     ['--font-family-primary', family],
     ['--font-family-secondary', family],
   ])
-  rule('body', [['background-color', 'var(--theme-page-bg)'], ['font-family', family]])
-  rule('#content a:not(.button)', [['color', 'var(--theme-link)']])
+  rule('body', [['background-color', color.background], ['font-family', family]])
+  rule('#content a:not(.button)', [['color', color.link]])
   rule('.button--primary', [
-    ['background-color', 'var(--theme-button-bg)'],
-    ['border-color', 'var(--theme-button-bg)'],
-    ['color', 'var(--theme-button-text)'],
+    ['background-color', color.buttonBackground],
+    ['border-color', color.buttonBackground],
+    ['color', color.buttonText],
   ])
   rule('.header__global', [['background-color', hex(header?.backgroundColor)]])
   rule('.header__nav-link,.header__utilities-link:not(.button)', [['color', hex(header?.textColor)]])

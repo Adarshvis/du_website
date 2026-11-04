@@ -22,8 +22,11 @@ DATABASE_URI=postgresql://postgres:postgres@127.0.0.1:5432/du_cms
 # Payload session and token encryption key
 PAYLOAD_SECRET=du_cms_super_secret_payload_encryption_key_2026_usf_portal!
 
+# Server port (used by `pnpm dev` / `pnpm start`)
+PORT=3000
+
 # Site base URL
-NEXT_PUBLIC_SERVER_URL=http://localhost:3000
+NEXT_PUBLIC_SERVER_URL=http://localhost:${PORT}
 ```
 
 ### 3. Development Server
@@ -31,11 +34,11 @@ Run the unified Next.js + Payload CMS development server:
 ```powershell
 pnpm dev
 ```
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open `http://localhost:<PORT>` in your browser (the port comes from `PORT` in `.env`).
 
 ### 4. Admin Dashboard
 Access the Payload CMS Admin interface:
-- **URL**: [http://localhost:3000/admin](http://localhost:3000/admin)
+- **URL**: `http://localhost:<PORT>/admin`
 - **First-time setup**: You will be prompted to create your initial Superadmin account (or run `npm run import:proto`, which also imports the whole prototype into the CMS).
 
 ---

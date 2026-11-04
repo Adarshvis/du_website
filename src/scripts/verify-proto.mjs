@@ -3,7 +3,7 @@
 import * as cheerio from 'cheerio'
 import fs from 'fs'
 import path from 'path'
-const base = process.argv.find((a) => a.startsWith('http')) || 'http://localhost:3100'
+const base = process.argv.find((a) => a.startsWith('http')) || (process.env.PORT ? `http://localhost:${process.env.PORT}` : process.env.NEXT_PUBLIC_SERVER_URL)
 const only = process.argv.find((a) => a.startsWith('--only='))?.slice(7)
 const verbose = process.argv.includes('-v')
 const PROTO = 'proto'

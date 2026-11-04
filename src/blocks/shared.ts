@@ -2,7 +2,7 @@ import type { Field } from 'payload'
 
 const HEX = /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/
 const validateHex = (v: unknown) =>
-  !v || (typeof v === 'string' && HEX.test(v)) ? true : 'Use a hex color such as #652B7C or #fff'
+  !v || (typeof v === 'string' && HEX.test(v)) ? true : 'Use a hex color such as #006747 or #fff'
 
 export const colorPresets = [
   { label: 'White (#FFFFFF)', value: 'white' },
@@ -25,7 +25,7 @@ const hexField = (name: string, label: string): Field => ({
   type: 'text',
   label,
   validate: validateHex,
-  admin: { description: 'Optional custom hex (e.g. #652B7C). Overrides the preset above.' },
+  admin: { description: 'Optional custom hex (e.g. #006747). Overrides the preset above.' },
 })
 
 const appearanceFields: Field[] = [

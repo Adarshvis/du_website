@@ -171,12 +171,12 @@ export interface Page {
         backgroundColor?:
           ('white' | 'usfgreen' | 'evergreen' | 'apple' | 'gold' | 'sand' | 'dark' | 'slate' | 'transparent') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         backgroundColorCustom?: string | null;
         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         textColorCustom?: string | null;
         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
@@ -199,12 +199,12 @@ export interface Page {
         backgroundColor?:
           ('white' | 'usfgreen' | 'evergreen' | 'apple' | 'gold' | 'sand' | 'dark' | 'slate' | 'transparent') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         backgroundColorCustom?: string | null;
         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         textColorCustom?: string | null;
         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
@@ -238,12 +238,12 @@ export interface Page {
         backgroundColor?:
           ('white' | 'usfgreen' | 'evergreen' | 'apple' | 'gold' | 'sand' | 'dark' | 'slate' | 'transparent') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         backgroundColorCustom?: string | null;
         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         textColorCustom?: string | null;
         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
@@ -298,12 +298,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -346,12 +346,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -423,12 +423,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -530,12 +530,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -593,12 +593,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -647,12 +647,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -747,12 +747,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -842,12 +842,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -959,12 +959,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -1014,12 +1014,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -1067,12 +1067,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -1113,12 +1113,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -1174,12 +1174,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -1241,12 +1241,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -1330,12 +1330,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -1378,12 +1378,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -1455,12 +1455,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -1562,12 +1562,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -1625,12 +1625,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -1679,12 +1679,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -1779,12 +1779,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -1874,12 +1874,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -1991,12 +1991,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -2046,12 +2046,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -2099,12 +2099,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -2145,12 +2145,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -2206,12 +2206,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -2273,12 +2273,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -2344,12 +2344,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -2410,12 +2410,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -2458,12 +2458,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -2535,12 +2535,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -2642,12 +2642,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -2705,12 +2705,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -2759,12 +2759,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -2859,12 +2859,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -2954,12 +2954,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -3071,12 +3071,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -3126,12 +3126,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -3179,12 +3179,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -3225,12 +3225,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -3286,12 +3286,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -3353,12 +3353,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -3443,13 +3443,13 @@ export interface Page {
                                                       )
                                                     | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   backgroundColorCustom?: string | null;
                                                   textColor?:
                                                     ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   textColorCustom?: string | null;
                                                   backgroundImage?: (number | null) | Media;
@@ -3493,13 +3493,13 @@ export interface Page {
                                                       )
                                                     | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   backgroundColorCustom?: string | null;
                                                   textColor?:
                                                     ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   textColorCustom?: string | null;
                                                   backgroundImage?: (number | null) | Media;
@@ -3572,13 +3572,13 @@ export interface Page {
                                                       )
                                                     | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   backgroundColorCustom?: string | null;
                                                   textColor?:
                                                     ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   textColorCustom?: string | null;
                                                   backgroundImage?: (number | null) | Media;
@@ -3682,13 +3682,13 @@ export interface Page {
                                                       )
                                                     | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   backgroundColorCustom?: string | null;
                                                   textColor?:
                                                     ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   textColorCustom?: string | null;
                                                   backgroundImage?: (number | null) | Media;
@@ -3748,13 +3748,13 @@ export interface Page {
                                                       )
                                                     | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   backgroundColorCustom?: string | null;
                                                   textColor?:
                                                     ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   textColorCustom?: string | null;
                                                   backgroundImage?: (number | null) | Media;
@@ -3804,13 +3804,13 @@ export interface Page {
                                                       )
                                                     | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   backgroundColorCustom?: string | null;
                                                   textColor?:
                                                     ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   textColorCustom?: string | null;
                                                   backgroundImage?: (number | null) | Media;
@@ -3906,13 +3906,13 @@ export interface Page {
                                                       )
                                                     | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   backgroundColorCustom?: string | null;
                                                   textColor?:
                                                     ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   textColorCustom?: string | null;
                                                   backgroundImage?: (number | null) | Media;
@@ -4010,13 +4010,13 @@ export interface Page {
                                                       )
                                                     | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   backgroundColorCustom?: string | null;
                                                   textColor?:
                                                     ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   textColorCustom?: string | null;
                                                   backgroundImage?: (number | null) | Media;
@@ -4129,13 +4129,13 @@ export interface Page {
                                                       )
                                                     | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   backgroundColorCustom?: string | null;
                                                   textColor?:
                                                     ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   textColorCustom?: string | null;
                                                   backgroundImage?: (number | null) | Media;
@@ -4186,13 +4186,13 @@ export interface Page {
                                                       )
                                                     | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   backgroundColorCustom?: string | null;
                                                   textColor?:
                                                     ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   textColorCustom?: string | null;
                                                   backgroundImage?: (number | null) | Media;
@@ -4241,13 +4241,13 @@ export interface Page {
                                                       )
                                                     | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   backgroundColorCustom?: string | null;
                                                   textColor?:
                                                     ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   textColorCustom?: string | null;
                                                   backgroundImage?: (number | null) | Media;
@@ -4289,13 +4289,13 @@ export interface Page {
                                                       )
                                                     | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   backgroundColorCustom?: string | null;
                                                   textColor?:
                                                     ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   textColorCustom?: string | null;
                                                   backgroundImage?: (number | null) | Media;
@@ -4353,13 +4353,13 @@ export interface Page {
                                                       )
                                                     | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   backgroundColorCustom?: string | null;
                                                   textColor?:
                                                     ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   textColorCustom?: string | null;
                                                   backgroundImage?: (number | null) | Media;
@@ -4422,13 +4422,13 @@ export interface Page {
                                                       )
                                                     | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   backgroundColorCustom?: string | null;
                                                   textColor?:
                                                     ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   textColorCustom?: string | null;
                                                   backgroundImage?: (number | null) | Media;
@@ -4495,12 +4495,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -4543,12 +4543,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -4605,12 +4605,12 @@ export interface Page {
                                 )
                               | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             backgroundColorCustom?: string | null;
                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             textColorCustom?: string | null;
                             backgroundImage?: (number | null) | Media;
@@ -4653,12 +4653,12 @@ export interface Page {
                                 )
                               | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             backgroundColorCustom?: string | null;
                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             textColorCustom?: string | null;
                             backgroundImage?: (number | null) | Media;
@@ -4730,12 +4730,12 @@ export interface Page {
                                 )
                               | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             backgroundColorCustom?: string | null;
                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             textColorCustom?: string | null;
                             backgroundImage?: (number | null) | Media;
@@ -4837,12 +4837,12 @@ export interface Page {
                                 )
                               | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             backgroundColorCustom?: string | null;
                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             textColorCustom?: string | null;
                             backgroundImage?: (number | null) | Media;
@@ -4900,12 +4900,12 @@ export interface Page {
                                 )
                               | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             backgroundColorCustom?: string | null;
                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             textColorCustom?: string | null;
                             backgroundImage?: (number | null) | Media;
@@ -4954,12 +4954,12 @@ export interface Page {
                                 )
                               | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             backgroundColorCustom?: string | null;
                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             textColorCustom?: string | null;
                             backgroundImage?: (number | null) | Media;
@@ -5054,12 +5054,12 @@ export interface Page {
                                 )
                               | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             backgroundColorCustom?: string | null;
                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             textColorCustom?: string | null;
                             backgroundImage?: (number | null) | Media;
@@ -5149,12 +5149,12 @@ export interface Page {
                                 )
                               | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             backgroundColorCustom?: string | null;
                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             textColorCustom?: string | null;
                             backgroundImage?: (number | null) | Media;
@@ -5266,12 +5266,12 @@ export interface Page {
                                 )
                               | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             backgroundColorCustom?: string | null;
                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             textColorCustom?: string | null;
                             backgroundImage?: (number | null) | Media;
@@ -5321,12 +5321,12 @@ export interface Page {
                                 )
                               | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             backgroundColorCustom?: string | null;
                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             textColorCustom?: string | null;
                             backgroundImage?: (number | null) | Media;
@@ -5374,12 +5374,12 @@ export interface Page {
                                 )
                               | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             backgroundColorCustom?: string | null;
                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             textColorCustom?: string | null;
                             backgroundImage?: (number | null) | Media;
@@ -5420,12 +5420,12 @@ export interface Page {
                                 )
                               | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             backgroundColorCustom?: string | null;
                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             textColorCustom?: string | null;
                             backgroundImage?: (number | null) | Media;
@@ -5481,12 +5481,12 @@ export interface Page {
                                 )
                               | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             backgroundColorCustom?: string | null;
                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             textColorCustom?: string | null;
                             backgroundImage?: (number | null) | Media;
@@ -5548,12 +5548,12 @@ export interface Page {
                                 )
                               | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             backgroundColorCustom?: string | null;
                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             textColorCustom?: string | null;
                             backgroundImage?: (number | null) | Media;
@@ -5637,12 +5637,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -5686,12 +5686,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -5764,12 +5764,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -5872,12 +5872,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -5936,12 +5936,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -5991,12 +5991,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -6092,12 +6092,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -6189,12 +6189,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -6307,12 +6307,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -6363,12 +6363,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -6417,12 +6417,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -6464,12 +6464,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -6526,12 +6526,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -6594,12 +6594,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -6666,12 +6666,12 @@ export interface Page {
                                 )
                               | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             backgroundColorCustom?: string | null;
                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             textColorCustom?: string | null;
                             backgroundImage?: (number | null) | Media;
@@ -6732,12 +6732,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -6781,12 +6781,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -6859,12 +6859,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -6967,12 +6967,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -7031,12 +7031,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -7086,12 +7086,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -7187,12 +7187,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -7284,12 +7284,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -7402,12 +7402,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -7458,12 +7458,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -7512,12 +7512,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -7559,12 +7559,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -7621,12 +7621,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -7689,12 +7689,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -7786,14 +7786,14 @@ export interface Page {
                                                                 )
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             backgroundColorCustom?: string | null;
                                                             textColor?:
                                                               | ('default' | 'white' | 'charcoal' | 'green' | 'gold')
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             textColorCustom?: string | null;
                                                             backgroundImage?: (number | null) | Media;
@@ -7839,14 +7839,14 @@ export interface Page {
                                                                 )
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             backgroundColorCustom?: string | null;
                                                             textColor?:
                                                               | ('default' | 'white' | 'charcoal' | 'green' | 'gold')
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             textColorCustom?: string | null;
                                                             backgroundImage?: (number | null) | Media;
@@ -7921,14 +7921,14 @@ export interface Page {
                                                                 )
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             backgroundColorCustom?: string | null;
                                                             textColor?:
                                                               | ('default' | 'white' | 'charcoal' | 'green' | 'gold')
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             textColorCustom?: string | null;
                                                             backgroundImage?: (number | null) | Media;
@@ -8040,14 +8040,14 @@ export interface Page {
                                                                 )
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             backgroundColorCustom?: string | null;
                                                             textColor?:
                                                               | ('default' | 'white' | 'charcoal' | 'green' | 'gold')
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             textColorCustom?: string | null;
                                                             backgroundImage?: (number | null) | Media;
@@ -8115,14 +8115,14 @@ export interface Page {
                                                                 )
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             backgroundColorCustom?: string | null;
                                                             textColor?:
                                                               | ('default' | 'white' | 'charcoal' | 'green' | 'gold')
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             textColorCustom?: string | null;
                                                             backgroundImage?: (number | null) | Media;
@@ -8174,14 +8174,14 @@ export interface Page {
                                                                 )
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             backgroundColorCustom?: string | null;
                                                             textColor?:
                                                               | ('default' | 'white' | 'charcoal' | 'green' | 'gold')
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             textColorCustom?: string | null;
                                                             backgroundImage?: (number | null) | Media;
@@ -8280,14 +8280,14 @@ export interface Page {
                                                                 )
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             backgroundColorCustom?: string | null;
                                                             textColor?:
                                                               | ('default' | 'white' | 'charcoal' | 'green' | 'gold')
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             textColorCustom?: string | null;
                                                             backgroundImage?: (number | null) | Media;
@@ -8387,14 +8387,14 @@ export interface Page {
                                                                 )
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             backgroundColorCustom?: string | null;
                                                             textColor?:
                                                               | ('default' | 'white' | 'charcoal' | 'green' | 'gold')
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             textColorCustom?: string | null;
                                                             backgroundImage?: (number | null) | Media;
@@ -8509,14 +8509,14 @@ export interface Page {
                                                                 )
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             backgroundColorCustom?: string | null;
                                                             textColor?:
                                                               | ('default' | 'white' | 'charcoal' | 'green' | 'gold')
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             textColorCustom?: string | null;
                                                             backgroundImage?: (number | null) | Media;
@@ -8569,14 +8569,14 @@ export interface Page {
                                                                 )
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             backgroundColorCustom?: string | null;
                                                             textColor?:
                                                               | ('default' | 'white' | 'charcoal' | 'green' | 'gold')
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             textColorCustom?: string | null;
                                                             backgroundImage?: (number | null) | Media;
@@ -8627,14 +8627,14 @@ export interface Page {
                                                                 )
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             backgroundColorCustom?: string | null;
                                                             textColor?:
                                                               | ('default' | 'white' | 'charcoal' | 'green' | 'gold')
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             textColorCustom?: string | null;
                                                             backgroundImage?: (number | null) | Media;
@@ -8678,14 +8678,14 @@ export interface Page {
                                                                 )
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             backgroundColorCustom?: string | null;
                                                             textColor?:
                                                               | ('default' | 'white' | 'charcoal' | 'green' | 'gold')
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             textColorCustom?: string | null;
                                                             backgroundImage?: (number | null) | Media;
@@ -8751,14 +8751,14 @@ export interface Page {
                                                                 )
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             backgroundColorCustom?: string | null;
                                                             textColor?:
                                                               | ('default' | 'white' | 'charcoal' | 'green' | 'gold')
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             textColorCustom?: string | null;
                                                             backgroundImage?: (number | null) | Media;
@@ -8823,14 +8823,14 @@ export interface Page {
                                                                 )
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             backgroundColorCustom?: string | null;
                                                             textColor?:
                                                               | ('default' | 'white' | 'charcoal' | 'green' | 'gold')
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             textColorCustom?: string | null;
                                                             backgroundImage?: (number | null) | Media;
@@ -8899,12 +8899,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -8948,12 +8948,12 @@ export interface Page {
                                 )
                               | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             backgroundColorCustom?: string | null;
                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             textColorCustom?: string | null;
                             backgroundImage?: (number | null) | Media;
@@ -8993,12 +8993,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -9056,12 +9056,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -9104,12 +9104,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -9181,12 +9181,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -9288,12 +9288,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -9351,12 +9351,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -9405,12 +9405,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -9505,12 +9505,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -9600,12 +9600,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -9717,12 +9717,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -9772,12 +9772,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -9825,12 +9825,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -9871,12 +9871,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -9932,12 +9932,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -9999,12 +9999,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -10056,12 +10056,12 @@ export interface Page {
         backgroundColor?:
           ('white' | 'usfgreen' | 'evergreen' | 'apple' | 'gold' | 'sand' | 'dark' | 'slate' | 'transparent') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         backgroundColorCustom?: string | null;
         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         textColorCustom?: string | null;
         backgroundImage?: (number | null) | Media;
@@ -10111,12 +10111,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -10159,12 +10159,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -10236,12 +10236,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -10343,12 +10343,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -10406,12 +10406,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -10460,12 +10460,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -10560,12 +10560,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -10655,12 +10655,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -10772,12 +10772,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -10827,12 +10827,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -10880,12 +10880,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -10926,12 +10926,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -10987,12 +10987,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -11054,12 +11054,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -11143,12 +11143,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -11191,12 +11191,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -11268,12 +11268,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -11375,12 +11375,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -11438,12 +11438,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -11492,12 +11492,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -11592,12 +11592,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -11687,12 +11687,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -11804,12 +11804,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -11859,12 +11859,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -11912,12 +11912,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -11958,12 +11958,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -12019,12 +12019,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -12086,12 +12086,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -12157,12 +12157,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -12223,12 +12223,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -12271,12 +12271,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -12348,12 +12348,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -12455,12 +12455,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -12518,12 +12518,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -12572,12 +12572,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -12672,12 +12672,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -12767,12 +12767,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -12884,12 +12884,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -12939,12 +12939,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -12992,12 +12992,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -13038,12 +13038,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -13099,12 +13099,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -13166,12 +13166,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -13256,13 +13256,13 @@ export interface Page {
                                                       )
                                                     | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   backgroundColorCustom?: string | null;
                                                   textColor?:
                                                     ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   textColorCustom?: string | null;
                                                   backgroundImage?: (number | null) | Media;
@@ -13306,13 +13306,13 @@ export interface Page {
                                                       )
                                                     | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   backgroundColorCustom?: string | null;
                                                   textColor?:
                                                     ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   textColorCustom?: string | null;
                                                   backgroundImage?: (number | null) | Media;
@@ -13385,13 +13385,13 @@ export interface Page {
                                                       )
                                                     | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   backgroundColorCustom?: string | null;
                                                   textColor?:
                                                     ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   textColorCustom?: string | null;
                                                   backgroundImage?: (number | null) | Media;
@@ -13495,13 +13495,13 @@ export interface Page {
                                                       )
                                                     | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   backgroundColorCustom?: string | null;
                                                   textColor?:
                                                     ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   textColorCustom?: string | null;
                                                   backgroundImage?: (number | null) | Media;
@@ -13561,13 +13561,13 @@ export interface Page {
                                                       )
                                                     | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   backgroundColorCustom?: string | null;
                                                   textColor?:
                                                     ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   textColorCustom?: string | null;
                                                   backgroundImage?: (number | null) | Media;
@@ -13617,13 +13617,13 @@ export interface Page {
                                                       )
                                                     | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   backgroundColorCustom?: string | null;
                                                   textColor?:
                                                     ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   textColorCustom?: string | null;
                                                   backgroundImage?: (number | null) | Media;
@@ -13719,13 +13719,13 @@ export interface Page {
                                                       )
                                                     | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   backgroundColorCustom?: string | null;
                                                   textColor?:
                                                     ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   textColorCustom?: string | null;
                                                   backgroundImage?: (number | null) | Media;
@@ -13823,13 +13823,13 @@ export interface Page {
                                                       )
                                                     | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   backgroundColorCustom?: string | null;
                                                   textColor?:
                                                     ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   textColorCustom?: string | null;
                                                   backgroundImage?: (number | null) | Media;
@@ -13942,13 +13942,13 @@ export interface Page {
                                                       )
                                                     | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   backgroundColorCustom?: string | null;
                                                   textColor?:
                                                     ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   textColorCustom?: string | null;
                                                   backgroundImage?: (number | null) | Media;
@@ -13999,13 +13999,13 @@ export interface Page {
                                                       )
                                                     | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   backgroundColorCustom?: string | null;
                                                   textColor?:
                                                     ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   textColorCustom?: string | null;
                                                   backgroundImage?: (number | null) | Media;
@@ -14054,13 +14054,13 @@ export interface Page {
                                                       )
                                                     | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   backgroundColorCustom?: string | null;
                                                   textColor?:
                                                     ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   textColorCustom?: string | null;
                                                   backgroundImage?: (number | null) | Media;
@@ -14102,13 +14102,13 @@ export interface Page {
                                                       )
                                                     | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   backgroundColorCustom?: string | null;
                                                   textColor?:
                                                     ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   textColorCustom?: string | null;
                                                   backgroundImage?: (number | null) | Media;
@@ -14166,13 +14166,13 @@ export interface Page {
                                                       )
                                                     | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   backgroundColorCustom?: string | null;
                                                   textColor?:
                                                     ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   textColorCustom?: string | null;
                                                   backgroundImage?: (number | null) | Media;
@@ -14235,13 +14235,13 @@ export interface Page {
                                                       )
                                                     | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   backgroundColorCustom?: string | null;
                                                   textColor?:
                                                     ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   textColorCustom?: string | null;
                                                   backgroundImage?: (number | null) | Media;
@@ -14308,12 +14308,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -14356,12 +14356,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -14418,12 +14418,12 @@ export interface Page {
                                 )
                               | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             backgroundColorCustom?: string | null;
                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             textColorCustom?: string | null;
                             backgroundImage?: (number | null) | Media;
@@ -14466,12 +14466,12 @@ export interface Page {
                                 )
                               | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             backgroundColorCustom?: string | null;
                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             textColorCustom?: string | null;
                             backgroundImage?: (number | null) | Media;
@@ -14543,12 +14543,12 @@ export interface Page {
                                 )
                               | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             backgroundColorCustom?: string | null;
                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             textColorCustom?: string | null;
                             backgroundImage?: (number | null) | Media;
@@ -14650,12 +14650,12 @@ export interface Page {
                                 )
                               | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             backgroundColorCustom?: string | null;
                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             textColorCustom?: string | null;
                             backgroundImage?: (number | null) | Media;
@@ -14713,12 +14713,12 @@ export interface Page {
                                 )
                               | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             backgroundColorCustom?: string | null;
                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             textColorCustom?: string | null;
                             backgroundImage?: (number | null) | Media;
@@ -14767,12 +14767,12 @@ export interface Page {
                                 )
                               | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             backgroundColorCustom?: string | null;
                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             textColorCustom?: string | null;
                             backgroundImage?: (number | null) | Media;
@@ -14867,12 +14867,12 @@ export interface Page {
                                 )
                               | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             backgroundColorCustom?: string | null;
                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             textColorCustom?: string | null;
                             backgroundImage?: (number | null) | Media;
@@ -14962,12 +14962,12 @@ export interface Page {
                                 )
                               | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             backgroundColorCustom?: string | null;
                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             textColorCustom?: string | null;
                             backgroundImage?: (number | null) | Media;
@@ -15079,12 +15079,12 @@ export interface Page {
                                 )
                               | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             backgroundColorCustom?: string | null;
                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             textColorCustom?: string | null;
                             backgroundImage?: (number | null) | Media;
@@ -15134,12 +15134,12 @@ export interface Page {
                                 )
                               | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             backgroundColorCustom?: string | null;
                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             textColorCustom?: string | null;
                             backgroundImage?: (number | null) | Media;
@@ -15187,12 +15187,12 @@ export interface Page {
                                 )
                               | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             backgroundColorCustom?: string | null;
                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             textColorCustom?: string | null;
                             backgroundImage?: (number | null) | Media;
@@ -15233,12 +15233,12 @@ export interface Page {
                                 )
                               | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             backgroundColorCustom?: string | null;
                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             textColorCustom?: string | null;
                             backgroundImage?: (number | null) | Media;
@@ -15294,12 +15294,12 @@ export interface Page {
                                 )
                               | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             backgroundColorCustom?: string | null;
                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             textColorCustom?: string | null;
                             backgroundImage?: (number | null) | Media;
@@ -15361,12 +15361,12 @@ export interface Page {
                                 )
                               | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             backgroundColorCustom?: string | null;
                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             textColorCustom?: string | null;
                             backgroundImage?: (number | null) | Media;
@@ -15450,12 +15450,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -15499,12 +15499,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -15577,12 +15577,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -15685,12 +15685,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -15749,12 +15749,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -15804,12 +15804,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -15905,12 +15905,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -16002,12 +16002,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -16120,12 +16120,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -16176,12 +16176,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -16230,12 +16230,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -16277,12 +16277,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -16339,12 +16339,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -16407,12 +16407,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -16479,12 +16479,12 @@ export interface Page {
                                 )
                               | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             backgroundColorCustom?: string | null;
                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             textColorCustom?: string | null;
                             backgroundImage?: (number | null) | Media;
@@ -16545,12 +16545,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -16594,12 +16594,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -16672,12 +16672,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -16780,12 +16780,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -16844,12 +16844,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -16899,12 +16899,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -17000,12 +17000,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -17097,12 +17097,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -17215,12 +17215,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -17271,12 +17271,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -17325,12 +17325,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -17372,12 +17372,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -17434,12 +17434,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -17502,12 +17502,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -17599,14 +17599,14 @@ export interface Page {
                                                                 )
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             backgroundColorCustom?: string | null;
                                                             textColor?:
                                                               | ('default' | 'white' | 'charcoal' | 'green' | 'gold')
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             textColorCustom?: string | null;
                                                             backgroundImage?: (number | null) | Media;
@@ -17652,14 +17652,14 @@ export interface Page {
                                                                 )
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             backgroundColorCustom?: string | null;
                                                             textColor?:
                                                               | ('default' | 'white' | 'charcoal' | 'green' | 'gold')
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             textColorCustom?: string | null;
                                                             backgroundImage?: (number | null) | Media;
@@ -17734,14 +17734,14 @@ export interface Page {
                                                                 )
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             backgroundColorCustom?: string | null;
                                                             textColor?:
                                                               | ('default' | 'white' | 'charcoal' | 'green' | 'gold')
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             textColorCustom?: string | null;
                                                             backgroundImage?: (number | null) | Media;
@@ -17853,14 +17853,14 @@ export interface Page {
                                                                 )
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             backgroundColorCustom?: string | null;
                                                             textColor?:
                                                               | ('default' | 'white' | 'charcoal' | 'green' | 'gold')
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             textColorCustom?: string | null;
                                                             backgroundImage?: (number | null) | Media;
@@ -17928,14 +17928,14 @@ export interface Page {
                                                                 )
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             backgroundColorCustom?: string | null;
                                                             textColor?:
                                                               | ('default' | 'white' | 'charcoal' | 'green' | 'gold')
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             textColorCustom?: string | null;
                                                             backgroundImage?: (number | null) | Media;
@@ -17987,14 +17987,14 @@ export interface Page {
                                                                 )
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             backgroundColorCustom?: string | null;
                                                             textColor?:
                                                               | ('default' | 'white' | 'charcoal' | 'green' | 'gold')
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             textColorCustom?: string | null;
                                                             backgroundImage?: (number | null) | Media;
@@ -18093,14 +18093,14 @@ export interface Page {
                                                                 )
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             backgroundColorCustom?: string | null;
                                                             textColor?:
                                                               | ('default' | 'white' | 'charcoal' | 'green' | 'gold')
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             textColorCustom?: string | null;
                                                             backgroundImage?: (number | null) | Media;
@@ -18200,14 +18200,14 @@ export interface Page {
                                                                 )
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             backgroundColorCustom?: string | null;
                                                             textColor?:
                                                               | ('default' | 'white' | 'charcoal' | 'green' | 'gold')
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             textColorCustom?: string | null;
                                                             backgroundImage?: (number | null) | Media;
@@ -18322,14 +18322,14 @@ export interface Page {
                                                                 )
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             backgroundColorCustom?: string | null;
                                                             textColor?:
                                                               | ('default' | 'white' | 'charcoal' | 'green' | 'gold')
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             textColorCustom?: string | null;
                                                             backgroundImage?: (number | null) | Media;
@@ -18382,14 +18382,14 @@ export interface Page {
                                                                 )
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             backgroundColorCustom?: string | null;
                                                             textColor?:
                                                               | ('default' | 'white' | 'charcoal' | 'green' | 'gold')
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             textColorCustom?: string | null;
                                                             backgroundImage?: (number | null) | Media;
@@ -18440,14 +18440,14 @@ export interface Page {
                                                                 )
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             backgroundColorCustom?: string | null;
                                                             textColor?:
                                                               | ('default' | 'white' | 'charcoal' | 'green' | 'gold')
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             textColorCustom?: string | null;
                                                             backgroundImage?: (number | null) | Media;
@@ -18491,14 +18491,14 @@ export interface Page {
                                                                 )
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             backgroundColorCustom?: string | null;
                                                             textColor?:
                                                               | ('default' | 'white' | 'charcoal' | 'green' | 'gold')
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             textColorCustom?: string | null;
                                                             backgroundImage?: (number | null) | Media;
@@ -18564,14 +18564,14 @@ export interface Page {
                                                                 )
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             backgroundColorCustom?: string | null;
                                                             textColor?:
                                                               | ('default' | 'white' | 'charcoal' | 'green' | 'gold')
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             textColorCustom?: string | null;
                                                             backgroundImage?: (number | null) | Media;
@@ -18636,14 +18636,14 @@ export interface Page {
                                                                 )
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             backgroundColorCustom?: string | null;
                                                             textColor?:
                                                               | ('default' | 'white' | 'charcoal' | 'green' | 'gold')
                                                               | null;
                                                             /**
-                                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                              */
                                                             textColorCustom?: string | null;
                                                             backgroundImage?: (number | null) | Media;
@@ -18712,12 +18712,12 @@ export interface Page {
                                                 )
                                               | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             backgroundColorCustom?: string | null;
                                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                             /**
-                                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                                              */
                                             textColorCustom?: string | null;
                                             backgroundImage?: (number | null) | Media;
@@ -18761,12 +18761,12 @@ export interface Page {
                                 )
                               | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             backgroundColorCustom?: string | null;
                             textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                             /**
-                             * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
                              */
                             textColorCustom?: string | null;
                             backgroundImage?: (number | null) | Media;
@@ -18806,12 +18806,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -18840,12 +18840,12 @@ export interface Page {
         backgroundColor?:
           ('white' | 'usfgreen' | 'evergreen' | 'apple' | 'gold' | 'sand' | 'dark' | 'slate' | 'transparent') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         backgroundColorCustom?: string | null;
         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         textColorCustom?: string | null;
         backgroundImage?: (number | null) | Media;
@@ -18875,12 +18875,12 @@ export interface Page {
         backgroundColor?:
           ('white' | 'usfgreen' | 'evergreen' | 'apple' | 'gold' | 'sand' | 'dark' | 'slate' | 'transparent') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         backgroundColorCustom?: string | null;
         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         textColorCustom?: string | null;
         backgroundImage?: (number | null) | Media;
@@ -18912,12 +18912,12 @@ export interface Page {
         backgroundColor?:
           ('white' | 'usfgreen' | 'evergreen' | 'apple' | 'gold' | 'sand' | 'dark' | 'slate' | 'transparent') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         backgroundColorCustom?: string | null;
         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         textColorCustom?: string | null;
         backgroundImage?: (number | null) | Media;
@@ -18950,12 +18950,12 @@ export interface Page {
         backgroundColor?:
           ('white' | 'usfgreen' | 'evergreen' | 'apple' | 'gold' | 'sand' | 'dark' | 'slate' | 'transparent') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         backgroundColorCustom?: string | null;
         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         textColorCustom?: string | null;
         backgroundImage?: (number | null) | Media;
@@ -18984,12 +18984,12 @@ export interface Page {
         backgroundColor?:
           ('white' | 'usfgreen' | 'evergreen' | 'apple' | 'gold' | 'sand' | 'dark' | 'slate' | 'transparent') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         backgroundColorCustom?: string | null;
         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         textColorCustom?: string | null;
         backgroundImage?: (number | null) | Media;
@@ -19022,12 +19022,12 @@ export interface Page {
         backgroundColor?:
           ('white' | 'usfgreen' | 'evergreen' | 'apple' | 'gold' | 'sand' | 'dark' | 'slate' | 'transparent') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         backgroundColorCustom?: string | null;
         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         textColorCustom?: string | null;
         backgroundImage?: (number | null) | Media;
@@ -19063,12 +19063,12 @@ export interface Page {
         backgroundColor?:
           ('white' | 'usfgreen' | 'evergreen' | 'apple' | 'gold' | 'sand' | 'dark' | 'slate' | 'transparent') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         backgroundColorCustom?: string | null;
         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         textColorCustom?: string | null;
         backgroundImage?: (number | null) | Media;
@@ -19109,12 +19109,12 @@ export interface Page {
         backgroundColor?:
           ('white' | 'usfgreen' | 'evergreen' | 'apple' | 'gold' | 'sand' | 'dark' | 'slate' | 'transparent') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         backgroundColorCustom?: string | null;
         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         textColorCustom?: string | null;
         backgroundImage?: (number | null) | Media;
@@ -19148,12 +19148,12 @@ export interface Page {
         backgroundColor?:
           ('white' | 'usfgreen' | 'evergreen' | 'apple' | 'gold' | 'sand' | 'dark' | 'slate' | 'transparent') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         backgroundColorCustom?: string | null;
         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         textColorCustom?: string | null;
         backgroundImage?: (number | null) | Media;
@@ -19184,12 +19184,12 @@ export interface Page {
         backgroundColor?:
           ('white' | 'usfgreen' | 'evergreen' | 'apple' | 'gold' | 'sand' | 'dark' | 'slate' | 'transparent') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         backgroundColorCustom?: string | null;
         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         textColorCustom?: string | null;
         backgroundImage?: (number | null) | Media;
@@ -19224,12 +19224,12 @@ export interface Page {
         backgroundColor?:
           ('white' | 'usfgreen' | 'evergreen' | 'apple' | 'gold' | 'sand' | 'dark' | 'slate' | 'transparent') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         backgroundColorCustom?: string | null;
         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         textColorCustom?: string | null;
         backgroundImage?: (number | null) | Media;
@@ -19253,12 +19253,12 @@ export interface Page {
         backgroundColor?:
           ('white' | 'usfgreen' | 'evergreen' | 'apple' | 'gold' | 'sand' | 'dark' | 'slate' | 'transparent') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         backgroundColorCustom?: string | null;
         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         textColorCustom?: string | null;
         backgroundImage?: (number | null) | Media;
@@ -19311,12 +19311,12 @@ export interface Page {
         backgroundColor?:
           ('white' | 'usfgreen' | 'evergreen' | 'apple' | 'gold' | 'sand' | 'dark' | 'slate' | 'transparent') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         backgroundColorCustom?: string | null;
         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         textColorCustom?: string | null;
         backgroundImage?: (number | null) | Media;
@@ -19399,12 +19399,12 @@ export interface Page {
         backgroundColor?:
           ('white' | 'usfgreen' | 'evergreen' | 'apple' | 'gold' | 'sand' | 'dark' | 'slate' | 'transparent') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         backgroundColorCustom?: string | null;
         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         textColorCustom?: string | null;
         backgroundImage?: (number | null) | Media;
@@ -19443,12 +19443,12 @@ export interface Page {
         backgroundColor?:
           ('white' | 'usfgreen' | 'evergreen' | 'apple' | 'gold' | 'sand' | 'dark' | 'slate' | 'transparent') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         backgroundColorCustom?: string | null;
         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         textColorCustom?: string | null;
         backgroundImage?: (number | null) | Media;
@@ -19478,12 +19478,12 @@ export interface Page {
         backgroundColor?:
           ('white' | 'usfgreen' | 'evergreen' | 'apple' | 'gold' | 'sand' | 'dark' | 'slate' | 'transparent') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         backgroundColorCustom?: string | null;
         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         textColorCustom?: string | null;
         backgroundImage?: (number | null) | Media;
@@ -19559,12 +19559,12 @@ export interface Page {
         backgroundColor?:
           ('white' | 'usfgreen' | 'evergreen' | 'apple' | 'gold' | 'sand' | 'dark' | 'slate' | 'transparent') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         backgroundColorCustom?: string | null;
         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         textColorCustom?: string | null;
         backgroundImage?: (number | null) | Media;
@@ -19635,12 +19635,12 @@ export interface Page {
         backgroundColor?:
           ('white' | 'usfgreen' | 'evergreen' | 'apple' | 'gold' | 'sand' | 'dark' | 'slate' | 'transparent') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         backgroundColorCustom?: string | null;
         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         textColorCustom?: string | null;
         backgroundImage?: (number | null) | Media;
@@ -19733,12 +19733,12 @@ export interface Page {
         backgroundColor?:
           ('white' | 'usfgreen' | 'evergreen' | 'apple' | 'gold' | 'sand' | 'dark' | 'slate' | 'transparent') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         backgroundColorCustom?: string | null;
         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         textColorCustom?: string | null;
         backgroundImage?: (number | null) | Media;
@@ -19769,12 +19769,12 @@ export interface Page {
         backgroundColor?:
           ('white' | 'usfgreen' | 'evergreen' | 'apple' | 'gold' | 'sand' | 'dark' | 'slate' | 'transparent') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         backgroundColorCustom?: string | null;
         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         textColorCustom?: string | null;
         backgroundImage?: (number | null) | Media;
@@ -19803,12 +19803,12 @@ export interface Page {
         backgroundColor?:
           ('white' | 'usfgreen' | 'evergreen' | 'apple' | 'gold' | 'sand' | 'dark' | 'slate' | 'transparent') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         backgroundColorCustom?: string | null;
         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         textColorCustom?: string | null;
         backgroundImage?: (number | null) | Media;
@@ -19830,12 +19830,12 @@ export interface Page {
         backgroundColor?:
           ('white' | 'usfgreen' | 'evergreen' | 'apple' | 'gold' | 'sand' | 'dark' | 'slate' | 'transparent') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         backgroundColorCustom?: string | null;
         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         textColorCustom?: string | null;
         backgroundImage?: (number | null) | Media;
@@ -19872,12 +19872,12 @@ export interface Page {
         backgroundColor?:
           ('white' | 'usfgreen' | 'evergreen' | 'apple' | 'gold' | 'sand' | 'dark' | 'slate' | 'transparent') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         backgroundColorCustom?: string | null;
         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         textColorCustom?: string | null;
         backgroundImage?: (number | null) | Media;
@@ -19920,12 +19920,12 @@ export interface Page {
         backgroundColor?:
           ('white' | 'usfgreen' | 'evergreen' | 'apple' | 'gold' | 'sand' | 'dark' | 'slate' | 'transparent') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         backgroundColorCustom?: string | null;
         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         textColorCustom?: string | null;
         backgroundImage?: (number | null) | Media;
@@ -20001,12 +20001,12 @@ export interface Page {
                             )
                           | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         backgroundColorCustom?: string | null;
                         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         textColorCustom?: string | null;
                         backgroundImage?: (number | null) | Media;
@@ -20049,12 +20049,12 @@ export interface Page {
                             )
                           | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         backgroundColorCustom?: string | null;
                         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         textColorCustom?: string | null;
                         backgroundImage?: (number | null) | Media;
@@ -20126,12 +20126,12 @@ export interface Page {
                             )
                           | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         backgroundColorCustom?: string | null;
                         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         textColorCustom?: string | null;
                         backgroundImage?: (number | null) | Media;
@@ -20233,12 +20233,12 @@ export interface Page {
                             )
                           | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         backgroundColorCustom?: string | null;
                         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         textColorCustom?: string | null;
                         backgroundImage?: (number | null) | Media;
@@ -20296,12 +20296,12 @@ export interface Page {
                             )
                           | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         backgroundColorCustom?: string | null;
                         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         textColorCustom?: string | null;
                         backgroundImage?: (number | null) | Media;
@@ -20350,12 +20350,12 @@ export interface Page {
                             )
                           | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         backgroundColorCustom?: string | null;
                         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         textColorCustom?: string | null;
                         backgroundImage?: (number | null) | Media;
@@ -20450,12 +20450,12 @@ export interface Page {
                             )
                           | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         backgroundColorCustom?: string | null;
                         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         textColorCustom?: string | null;
                         backgroundImage?: (number | null) | Media;
@@ -20545,12 +20545,12 @@ export interface Page {
                             )
                           | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         backgroundColorCustom?: string | null;
                         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         textColorCustom?: string | null;
                         backgroundImage?: (number | null) | Media;
@@ -20662,12 +20662,12 @@ export interface Page {
                             )
                           | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         backgroundColorCustom?: string | null;
                         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         textColorCustom?: string | null;
                         backgroundImage?: (number | null) | Media;
@@ -20717,12 +20717,12 @@ export interface Page {
                             )
                           | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         backgroundColorCustom?: string | null;
                         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         textColorCustom?: string | null;
                         backgroundImage?: (number | null) | Media;
@@ -20770,12 +20770,12 @@ export interface Page {
                             )
                           | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         backgroundColorCustom?: string | null;
                         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         textColorCustom?: string | null;
                         backgroundImage?: (number | null) | Media;
@@ -20816,12 +20816,12 @@ export interface Page {
                             )
                           | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         backgroundColorCustom?: string | null;
                         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         textColorCustom?: string | null;
                         backgroundImage?: (number | null) | Media;
@@ -20877,12 +20877,12 @@ export interface Page {
                             )
                           | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         backgroundColorCustom?: string | null;
                         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         textColorCustom?: string | null;
                         backgroundImage?: (number | null) | Media;
@@ -20944,12 +20944,12 @@ export interface Page {
                             )
                           | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         backgroundColorCustom?: string | null;
                         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         textColorCustom?: string | null;
                         backgroundImage?: (number | null) | Media;
@@ -21004,12 +21004,12 @@ export interface Page {
         backgroundColor?:
           ('white' | 'usfgreen' | 'evergreen' | 'apple' | 'gold' | 'sand' | 'dark' | 'slate' | 'transparent') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         backgroundColorCustom?: string | null;
         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         textColorCustom?: string | null;
         backgroundImage?: (number | null) | Media;
@@ -21062,12 +21062,12 @@ export interface Page {
                             )
                           | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         backgroundColorCustom?: string | null;
                         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         textColorCustom?: string | null;
                         backgroundImage?: (number | null) | Media;
@@ -21110,12 +21110,12 @@ export interface Page {
                             )
                           | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         backgroundColorCustom?: string | null;
                         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         textColorCustom?: string | null;
                         backgroundImage?: (number | null) | Media;
@@ -21187,12 +21187,12 @@ export interface Page {
                             )
                           | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         backgroundColorCustom?: string | null;
                         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         textColorCustom?: string | null;
                         backgroundImage?: (number | null) | Media;
@@ -21294,12 +21294,12 @@ export interface Page {
                             )
                           | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         backgroundColorCustom?: string | null;
                         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         textColorCustom?: string | null;
                         backgroundImage?: (number | null) | Media;
@@ -21357,12 +21357,12 @@ export interface Page {
                             )
                           | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         backgroundColorCustom?: string | null;
                         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         textColorCustom?: string | null;
                         backgroundImage?: (number | null) | Media;
@@ -21411,12 +21411,12 @@ export interface Page {
                             )
                           | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         backgroundColorCustom?: string | null;
                         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         textColorCustom?: string | null;
                         backgroundImage?: (number | null) | Media;
@@ -21511,12 +21511,12 @@ export interface Page {
                             )
                           | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         backgroundColorCustom?: string | null;
                         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         textColorCustom?: string | null;
                         backgroundImage?: (number | null) | Media;
@@ -21606,12 +21606,12 @@ export interface Page {
                             )
                           | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         backgroundColorCustom?: string | null;
                         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         textColorCustom?: string | null;
                         backgroundImage?: (number | null) | Media;
@@ -21723,12 +21723,12 @@ export interface Page {
                             )
                           | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         backgroundColorCustom?: string | null;
                         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         textColorCustom?: string | null;
                         backgroundImage?: (number | null) | Media;
@@ -21778,12 +21778,12 @@ export interface Page {
                             )
                           | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         backgroundColorCustom?: string | null;
                         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         textColorCustom?: string | null;
                         backgroundImage?: (number | null) | Media;
@@ -21831,12 +21831,12 @@ export interface Page {
                             )
                           | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         backgroundColorCustom?: string | null;
                         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         textColorCustom?: string | null;
                         backgroundImage?: (number | null) | Media;
@@ -21877,12 +21877,12 @@ export interface Page {
                             )
                           | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         backgroundColorCustom?: string | null;
                         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         textColorCustom?: string | null;
                         backgroundImage?: (number | null) | Media;
@@ -21938,12 +21938,12 @@ export interface Page {
                             )
                           | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         backgroundColorCustom?: string | null;
                         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         textColorCustom?: string | null;
                         backgroundImage?: (number | null) | Media;
@@ -22005,12 +22005,12 @@ export interface Page {
                             )
                           | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         backgroundColorCustom?: string | null;
                         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         textColorCustom?: string | null;
                         backgroundImage?: (number | null) | Media;
@@ -22094,12 +22094,12 @@ export interface Page {
                                             )
                                           | null;
                                         /**
-                                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                                          */
                                         backgroundColorCustom?: string | null;
                                         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                         /**
-                                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                                          */
                                         textColorCustom?: string | null;
                                         backgroundImage?: (number | null) | Media;
@@ -22143,12 +22143,12 @@ export interface Page {
                                             )
                                           | null;
                                         /**
-                                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                                          */
                                         backgroundColorCustom?: string | null;
                                         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                         /**
-                                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                                          */
                                         textColorCustom?: string | null;
                                         backgroundImage?: (number | null) | Media;
@@ -22221,12 +22221,12 @@ export interface Page {
                                             )
                                           | null;
                                         /**
-                                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                                          */
                                         backgroundColorCustom?: string | null;
                                         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                         /**
-                                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                                          */
                                         textColorCustom?: string | null;
                                         backgroundImage?: (number | null) | Media;
@@ -22329,12 +22329,12 @@ export interface Page {
                                             )
                                           | null;
                                         /**
-                                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                                          */
                                         backgroundColorCustom?: string | null;
                                         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                         /**
-                                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                                          */
                                         textColorCustom?: string | null;
                                         backgroundImage?: (number | null) | Media;
@@ -22393,12 +22393,12 @@ export interface Page {
                                             )
                                           | null;
                                         /**
-                                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                                          */
                                         backgroundColorCustom?: string | null;
                                         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                         /**
-                                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                                          */
                                         textColorCustom?: string | null;
                                         backgroundImage?: (number | null) | Media;
@@ -22448,12 +22448,12 @@ export interface Page {
                                             )
                                           | null;
                                         /**
-                                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                                          */
                                         backgroundColorCustom?: string | null;
                                         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                         /**
-                                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                                          */
                                         textColorCustom?: string | null;
                                         backgroundImage?: (number | null) | Media;
@@ -22549,12 +22549,12 @@ export interface Page {
                                             )
                                           | null;
                                         /**
-                                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                                          */
                                         backgroundColorCustom?: string | null;
                                         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                         /**
-                                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                                          */
                                         textColorCustom?: string | null;
                                         backgroundImage?: (number | null) | Media;
@@ -22646,12 +22646,12 @@ export interface Page {
                                             )
                                           | null;
                                         /**
-                                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                                          */
                                         backgroundColorCustom?: string | null;
                                         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                         /**
-                                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                                          */
                                         textColorCustom?: string | null;
                                         backgroundImage?: (number | null) | Media;
@@ -22764,12 +22764,12 @@ export interface Page {
                                             )
                                           | null;
                                         /**
-                                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                                          */
                                         backgroundColorCustom?: string | null;
                                         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                         /**
-                                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                                          */
                                         textColorCustom?: string | null;
                                         backgroundImage?: (number | null) | Media;
@@ -22820,12 +22820,12 @@ export interface Page {
                                             )
                                           | null;
                                         /**
-                                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                                          */
                                         backgroundColorCustom?: string | null;
                                         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                         /**
-                                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                                          */
                                         textColorCustom?: string | null;
                                         backgroundImage?: (number | null) | Media;
@@ -22874,12 +22874,12 @@ export interface Page {
                                             )
                                           | null;
                                         /**
-                                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                                          */
                                         backgroundColorCustom?: string | null;
                                         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                         /**
-                                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                                          */
                                         textColorCustom?: string | null;
                                         backgroundImage?: (number | null) | Media;
@@ -22921,12 +22921,12 @@ export interface Page {
                                             )
                                           | null;
                                         /**
-                                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                                          */
                                         backgroundColorCustom?: string | null;
                                         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                         /**
-                                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                                          */
                                         textColorCustom?: string | null;
                                         backgroundImage?: (number | null) | Media;
@@ -22983,12 +22983,12 @@ export interface Page {
                                             )
                                           | null;
                                         /**
-                                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                                          */
                                         backgroundColorCustom?: string | null;
                                         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                         /**
-                                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                                          */
                                         textColorCustom?: string | null;
                                         backgroundImage?: (number | null) | Media;
@@ -23051,12 +23051,12 @@ export interface Page {
                                             )
                                           | null;
                                         /**
-                                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                                          */
                                         backgroundColorCustom?: string | null;
                                         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                         /**
-                                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                                          */
                                         textColorCustom?: string | null;
                                         backgroundImage?: (number | null) | Media;
@@ -23123,12 +23123,12 @@ export interface Page {
                             )
                           | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         backgroundColorCustom?: string | null;
                         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                         /**
-                         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
                          */
                         textColorCustom?: string | null;
                         backgroundImage?: (number | null) | Media;
@@ -23160,12 +23160,12 @@ export interface Page {
         backgroundColor?:
           ('white' | 'usfgreen' | 'evergreen' | 'apple' | 'gold' | 'sand' | 'dark' | 'slate' | 'transparent') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         backgroundColorCustom?: string | null;
         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         textColorCustom?: string | null;
         backgroundImage?: (number | null) | Media;
@@ -23214,12 +23214,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -23262,12 +23262,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -23339,12 +23339,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -23446,12 +23446,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -23509,12 +23509,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -23563,12 +23563,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -23663,12 +23663,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -23758,12 +23758,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -23875,12 +23875,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -23930,12 +23930,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -23983,12 +23983,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -24029,12 +24029,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -24090,12 +24090,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -24157,12 +24157,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -24246,12 +24246,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -24294,12 +24294,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -24371,12 +24371,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -24478,12 +24478,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -24541,12 +24541,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -24595,12 +24595,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -24695,12 +24695,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -24790,12 +24790,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -24907,12 +24907,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -24962,12 +24962,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -25015,12 +25015,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -25061,12 +25061,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -25122,12 +25122,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -25189,12 +25189,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -25260,12 +25260,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -25326,12 +25326,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -25374,12 +25374,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -25451,12 +25451,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -25558,12 +25558,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -25621,12 +25621,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -25675,12 +25675,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -25775,12 +25775,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -25870,12 +25870,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -25987,12 +25987,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -26042,12 +26042,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -26095,12 +26095,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -26141,12 +26141,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -26202,12 +26202,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -26269,12 +26269,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -26359,13 +26359,13 @@ export interface Page {
                                                       )
                                                     | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   backgroundColorCustom?: string | null;
                                                   textColor?:
                                                     ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   textColorCustom?: string | null;
                                                   backgroundImage?: (number | null) | Media;
@@ -26409,13 +26409,13 @@ export interface Page {
                                                       )
                                                     | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   backgroundColorCustom?: string | null;
                                                   textColor?:
                                                     ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   textColorCustom?: string | null;
                                                   backgroundImage?: (number | null) | Media;
@@ -26488,13 +26488,13 @@ export interface Page {
                                                       )
                                                     | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   backgroundColorCustom?: string | null;
                                                   textColor?:
                                                     ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   textColorCustom?: string | null;
                                                   backgroundImage?: (number | null) | Media;
@@ -26598,13 +26598,13 @@ export interface Page {
                                                       )
                                                     | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   backgroundColorCustom?: string | null;
                                                   textColor?:
                                                     ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   textColorCustom?: string | null;
                                                   backgroundImage?: (number | null) | Media;
@@ -26664,13 +26664,13 @@ export interface Page {
                                                       )
                                                     | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   backgroundColorCustom?: string | null;
                                                   textColor?:
                                                     ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   textColorCustom?: string | null;
                                                   backgroundImage?: (number | null) | Media;
@@ -26720,13 +26720,13 @@ export interface Page {
                                                       )
                                                     | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   backgroundColorCustom?: string | null;
                                                   textColor?:
                                                     ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   textColorCustom?: string | null;
                                                   backgroundImage?: (number | null) | Media;
@@ -26822,13 +26822,13 @@ export interface Page {
                                                       )
                                                     | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   backgroundColorCustom?: string | null;
                                                   textColor?:
                                                     ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   textColorCustom?: string | null;
                                                   backgroundImage?: (number | null) | Media;
@@ -26926,13 +26926,13 @@ export interface Page {
                                                       )
                                                     | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   backgroundColorCustom?: string | null;
                                                   textColor?:
                                                     ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   textColorCustom?: string | null;
                                                   backgroundImage?: (number | null) | Media;
@@ -27045,13 +27045,13 @@ export interface Page {
                                                       )
                                                     | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   backgroundColorCustom?: string | null;
                                                   textColor?:
                                                     ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   textColorCustom?: string | null;
                                                   backgroundImage?: (number | null) | Media;
@@ -27102,13 +27102,13 @@ export interface Page {
                                                       )
                                                     | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   backgroundColorCustom?: string | null;
                                                   textColor?:
                                                     ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   textColorCustom?: string | null;
                                                   backgroundImage?: (number | null) | Media;
@@ -27157,13 +27157,13 @@ export interface Page {
                                                       )
                                                     | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   backgroundColorCustom?: string | null;
                                                   textColor?:
                                                     ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   textColorCustom?: string | null;
                                                   backgroundImage?: (number | null) | Media;
@@ -27205,13 +27205,13 @@ export interface Page {
                                                       )
                                                     | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   backgroundColorCustom?: string | null;
                                                   textColor?:
                                                     ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   textColorCustom?: string | null;
                                                   backgroundImage?: (number | null) | Media;
@@ -27269,13 +27269,13 @@ export interface Page {
                                                       )
                                                     | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   backgroundColorCustom?: string | null;
                                                   textColor?:
                                                     ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   textColorCustom?: string | null;
                                                   backgroundImage?: (number | null) | Media;
@@ -27338,13 +27338,13 @@ export interface Page {
                                                       )
                                                     | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   backgroundColorCustom?: string | null;
                                                   textColor?:
                                                     ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                                   /**
-                                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                                    */
                                                   textColorCustom?: string | null;
                                                   backgroundImage?: (number | null) | Media;
@@ -27411,12 +27411,12 @@ export interface Page {
                                       )
                                     | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   backgroundColorCustom?: string | null;
                                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                                   /**
-                                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                                    */
                                   textColorCustom?: string | null;
                                   backgroundImage?: (number | null) | Media;
@@ -27459,12 +27459,12 @@ export interface Page {
                       )
                     | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   backgroundColorCustom?: string | null;
                   textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
                   /**
-                   * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
                    */
                   textColorCustom?: string | null;
                   backgroundImage?: (number | null) | Media;
@@ -27493,12 +27493,12 @@ export interface Page {
         backgroundColor?:
           ('white' | 'usfgreen' | 'evergreen' | 'apple' | 'gold' | 'sand' | 'dark' | 'slate' | 'transparent') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         backgroundColorCustom?: string | null;
         textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
         /**
-         * Optional custom hex (e.g. #652B7C). Overrides the preset above.
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         textColorCustom?: string | null;
         backgroundImage?: (number | null) | Media;
@@ -40575,31 +40575,24 @@ export interface SiteSetting {
     inTheNewsMoreUrl?: string | null;
   };
   /**
-   * Brand palette applied site-wide. Pick a palette color, or "Custom hex…", for each role.
+   * Site-wide color overrides. "Original" keeps the original USF colors; pick a palette color or "Custom hex…" to override a role.
    */
   theme?: {
-    font?: ('poppins' | 'default') | null;
+    font?: 'default' | null;
     primary?:
       | (
-          | 'purple'
-          | 'violet'
-          | 'indigo'
-          | 'blue'
-          | 'navy'
-          | 'navy-2'
-          | 'steel'
-          | 'footer-line'
+          | 'original'
+          | 'usfgreen'
+          | 'evergreen'
+          | 'gold'
+          | 'apple'
+          | 'teal'
+          | 'sky'
+          | 'sand'
+          | 'slate'
+          | 'grey'
           | 'white'
           | 'black'
-          | 'text-muted'
-          | 'lavender-grey'
-          | 'bg-soft'
-          | 'bg-pink'
-          | 'bg-pink-2'
-          | 'violet-16'
-          | 'violet-25'
-          | 'purple-10'
-          | 'purple-68'
           | 'custom'
         )
       | null;
@@ -40609,25 +40602,18 @@ export interface SiteSetting {
     primaryCustom?: string | null;
     secondary?:
       | (
-          | 'purple'
-          | 'violet'
-          | 'indigo'
-          | 'blue'
-          | 'navy'
-          | 'navy-2'
-          | 'steel'
-          | 'footer-line'
+          | 'original'
+          | 'usfgreen'
+          | 'evergreen'
+          | 'gold'
+          | 'apple'
+          | 'teal'
+          | 'sky'
+          | 'sand'
+          | 'slate'
+          | 'grey'
           | 'white'
           | 'black'
-          | 'text-muted'
-          | 'lavender-grey'
-          | 'bg-soft'
-          | 'bg-pink'
-          | 'bg-pink-2'
-          | 'violet-16'
-          | 'violet-25'
-          | 'purple-10'
-          | 'purple-68'
           | 'custom'
         )
       | null;
@@ -40637,25 +40623,18 @@ export interface SiteSetting {
     secondaryCustom?: string | null;
     accent?:
       | (
-          | 'purple'
-          | 'violet'
-          | 'indigo'
-          | 'blue'
-          | 'navy'
-          | 'navy-2'
-          | 'steel'
-          | 'footer-line'
+          | 'original'
+          | 'usfgreen'
+          | 'evergreen'
+          | 'gold'
+          | 'apple'
+          | 'teal'
+          | 'sky'
+          | 'sand'
+          | 'slate'
+          | 'grey'
           | 'white'
           | 'black'
-          | 'text-muted'
-          | 'lavender-grey'
-          | 'bg-soft'
-          | 'bg-pink'
-          | 'bg-pink-2'
-          | 'violet-16'
-          | 'violet-25'
-          | 'purple-10'
-          | 'purple-68'
           | 'custom'
         )
       | null;
@@ -40665,25 +40644,18 @@ export interface SiteSetting {
     accentCustom?: string | null;
     highlight?:
       | (
-          | 'purple'
-          | 'violet'
-          | 'indigo'
-          | 'blue'
-          | 'navy'
-          | 'navy-2'
-          | 'steel'
-          | 'footer-line'
+          | 'original'
+          | 'usfgreen'
+          | 'evergreen'
+          | 'gold'
+          | 'apple'
+          | 'teal'
+          | 'sky'
+          | 'sand'
+          | 'slate'
+          | 'grey'
           | 'white'
           | 'black'
-          | 'text-muted'
-          | 'lavender-grey'
-          | 'bg-soft'
-          | 'bg-pink'
-          | 'bg-pink-2'
-          | 'violet-16'
-          | 'violet-25'
-          | 'purple-10'
-          | 'purple-68'
           | 'custom'
         )
       | null;
@@ -40693,25 +40665,18 @@ export interface SiteSetting {
     highlightCustom?: string | null;
     accentAlt?:
       | (
-          | 'purple'
-          | 'violet'
-          | 'indigo'
-          | 'blue'
-          | 'navy'
-          | 'navy-2'
-          | 'steel'
-          | 'footer-line'
+          | 'original'
+          | 'usfgreen'
+          | 'evergreen'
+          | 'gold'
+          | 'apple'
+          | 'teal'
+          | 'sky'
+          | 'sand'
+          | 'slate'
+          | 'grey'
           | 'white'
           | 'black'
-          | 'text-muted'
-          | 'lavender-grey'
-          | 'bg-soft'
-          | 'bg-pink'
-          | 'bg-pink-2'
-          | 'violet-16'
-          | 'violet-25'
-          | 'purple-10'
-          | 'purple-68'
           | 'custom'
         )
       | null;
@@ -40721,25 +40686,18 @@ export interface SiteSetting {
     accentAltCustom?: string | null;
     surface?:
       | (
-          | 'purple'
-          | 'violet'
-          | 'indigo'
-          | 'blue'
-          | 'navy'
-          | 'navy-2'
-          | 'steel'
-          | 'footer-line'
+          | 'original'
+          | 'usfgreen'
+          | 'evergreen'
+          | 'gold'
+          | 'apple'
+          | 'teal'
+          | 'sky'
+          | 'sand'
+          | 'slate'
+          | 'grey'
           | 'white'
           | 'black'
-          | 'text-muted'
-          | 'lavender-grey'
-          | 'bg-soft'
-          | 'bg-pink'
-          | 'bg-pink-2'
-          | 'violet-16'
-          | 'violet-25'
-          | 'purple-10'
-          | 'purple-68'
           | 'custom'
         )
       | null;
@@ -40749,25 +40707,18 @@ export interface SiteSetting {
     surfaceCustom?: string | null;
     muted?:
       | (
-          | 'purple'
-          | 'violet'
-          | 'indigo'
-          | 'blue'
-          | 'navy'
-          | 'navy-2'
-          | 'steel'
-          | 'footer-line'
+          | 'original'
+          | 'usfgreen'
+          | 'evergreen'
+          | 'gold'
+          | 'apple'
+          | 'teal'
+          | 'sky'
+          | 'sand'
+          | 'slate'
+          | 'grey'
           | 'white'
           | 'black'
-          | 'text-muted'
-          | 'lavender-grey'
-          | 'bg-soft'
-          | 'bg-pink'
-          | 'bg-pink-2'
-          | 'violet-16'
-          | 'violet-25'
-          | 'purple-10'
-          | 'purple-68'
           | 'custom'
         )
       | null;
@@ -40777,25 +40728,18 @@ export interface SiteSetting {
     mutedCustom?: string | null;
     text?:
       | (
-          | 'purple'
-          | 'violet'
-          | 'indigo'
-          | 'blue'
-          | 'navy'
-          | 'navy-2'
-          | 'steel'
-          | 'footer-line'
+          | 'original'
+          | 'usfgreen'
+          | 'evergreen'
+          | 'gold'
+          | 'apple'
+          | 'teal'
+          | 'sky'
+          | 'sand'
+          | 'slate'
+          | 'grey'
           | 'white'
           | 'black'
-          | 'text-muted'
-          | 'lavender-grey'
-          | 'bg-soft'
-          | 'bg-pink'
-          | 'bg-pink-2'
-          | 'violet-16'
-          | 'violet-25'
-          | 'purple-10'
-          | 'purple-68'
           | 'custom'
         )
       | null;
@@ -40805,25 +40749,18 @@ export interface SiteSetting {
     textCustom?: string | null;
     textLight?:
       | (
-          | 'purple'
-          | 'violet'
-          | 'indigo'
-          | 'blue'
-          | 'navy'
-          | 'navy-2'
-          | 'steel'
-          | 'footer-line'
+          | 'original'
+          | 'usfgreen'
+          | 'evergreen'
+          | 'gold'
+          | 'apple'
+          | 'teal'
+          | 'sky'
+          | 'sand'
+          | 'slate'
+          | 'grey'
           | 'white'
           | 'black'
-          | 'text-muted'
-          | 'lavender-grey'
-          | 'bg-soft'
-          | 'bg-pink'
-          | 'bg-pink-2'
-          | 'violet-16'
-          | 'violet-25'
-          | 'purple-10'
-          | 'purple-68'
           | 'custom'
         )
       | null;
@@ -40833,25 +40770,18 @@ export interface SiteSetting {
     textLightCustom?: string | null;
     background?:
       | (
-          | 'purple'
-          | 'violet'
-          | 'indigo'
-          | 'blue'
-          | 'navy'
-          | 'navy-2'
-          | 'steel'
-          | 'footer-line'
+          | 'original'
+          | 'usfgreen'
+          | 'evergreen'
+          | 'gold'
+          | 'apple'
+          | 'teal'
+          | 'sky'
+          | 'sand'
+          | 'slate'
+          | 'grey'
           | 'white'
           | 'black'
-          | 'text-muted'
-          | 'lavender-grey'
-          | 'bg-soft'
-          | 'bg-pink'
-          | 'bg-pink-2'
-          | 'violet-16'
-          | 'violet-25'
-          | 'purple-10'
-          | 'purple-68'
           | 'custom'
         )
       | null;
@@ -40861,25 +40791,18 @@ export interface SiteSetting {
     backgroundCustom?: string | null;
     link?:
       | (
-          | 'purple'
-          | 'violet'
-          | 'indigo'
-          | 'blue'
-          | 'navy'
-          | 'navy-2'
-          | 'steel'
-          | 'footer-line'
+          | 'original'
+          | 'usfgreen'
+          | 'evergreen'
+          | 'gold'
+          | 'apple'
+          | 'teal'
+          | 'sky'
+          | 'sand'
+          | 'slate'
+          | 'grey'
           | 'white'
           | 'black'
-          | 'text-muted'
-          | 'lavender-grey'
-          | 'bg-soft'
-          | 'bg-pink'
-          | 'bg-pink-2'
-          | 'violet-16'
-          | 'violet-25'
-          | 'purple-10'
-          | 'purple-68'
           | 'custom'
         )
       | null;
@@ -40889,25 +40812,18 @@ export interface SiteSetting {
     linkCustom?: string | null;
     buttonBackground?:
       | (
-          | 'purple'
-          | 'violet'
-          | 'indigo'
-          | 'blue'
-          | 'navy'
-          | 'navy-2'
-          | 'steel'
-          | 'footer-line'
+          | 'original'
+          | 'usfgreen'
+          | 'evergreen'
+          | 'gold'
+          | 'apple'
+          | 'teal'
+          | 'sky'
+          | 'sand'
+          | 'slate'
+          | 'grey'
           | 'white'
           | 'black'
-          | 'text-muted'
-          | 'lavender-grey'
-          | 'bg-soft'
-          | 'bg-pink'
-          | 'bg-pink-2'
-          | 'violet-16'
-          | 'violet-25'
-          | 'purple-10'
-          | 'purple-68'
           | 'custom'
         )
       | null;
@@ -40917,25 +40833,18 @@ export interface SiteSetting {
     buttonBackgroundCustom?: string | null;
     buttonText?:
       | (
-          | 'purple'
-          | 'violet'
-          | 'indigo'
-          | 'blue'
-          | 'navy'
-          | 'navy-2'
-          | 'steel'
-          | 'footer-line'
+          | 'original'
+          | 'usfgreen'
+          | 'evergreen'
+          | 'gold'
+          | 'apple'
+          | 'teal'
+          | 'sky'
+          | 'sand'
+          | 'slate'
+          | 'grey'
           | 'white'
           | 'black'
-          | 'text-muted'
-          | 'lavender-grey'
-          | 'bg-soft'
-          | 'bg-pink'
-          | 'bg-pink-2'
-          | 'violet-16'
-          | 'violet-25'
-          | 'purple-10'
-          | 'purple-68'
           | 'custom'
         )
       | null;
