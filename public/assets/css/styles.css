@@ -1577,6 +1577,165 @@ Homepage Hero
 
 
 /*  ==========================================================================
+Homepage Hero: fixed heights & carousel
+(HeroMedia component: .hero--h-full|large|medium|compact, .hero--carousel)
+Fixed `height` so uploaded video/images of any aspect ratio fill the same box
+(object-fit: cover). Selectors use :is(.header--overlay + .page, .page) so they
+match the specificity of the `.header--overlay + .page .hero:not(...)` rule and,
+coming later, beat it and the 768/1024 padding rules above.
+==========================================================================  */
+:is(.header--overlay + .page, .page) .hero:is(.hero--h-full, .hero--h-large, .hero--h-medium, .hero--h-compact) {
+	align-items: center;
+	justify-content: center;
+	padding-top: 120px;    /* clears the absolutely-positioned overlay header */
+	padding-bottom: 96px;  /* room for the play button / dots */
+	background-color: #000;
+	/* The 420px floor lives in `height` (max()); min-height only lets the box grow to fit its
+	   content so text is never clipped on short screens. `0` is the fallback that cancels the
+	   base `.page .hero` min-height where fit-content is unsupported. */
+	min-height: 0;
+	min-height: fit-content;
+}
+:is(.header--overlay + .page, .page) .hero.hero--h-full {
+	height: max(calc(100vh - 100px), 420px);
+	height: max(calc(100svh - 100px), 420px);
+}
+.header--overlay + .page .hero.hero--h-full:not(:has(+ .audience-gateway)) {
+	height: max(100vh, 420px);
+	height: max(100svh, 420px);
+}
+:is(.header--overlay + .page, .page) .hero.hero--h-large {
+	height: max(80vh, 420px);
+	height: max(80svh, 420px);
+}
+:is(.header--overlay + .page, .page) .hero.hero--h-medium {
+	height: max(60vh, 420px);
+	height: max(60svh, 420px);
+}
+:is(.header--overlay + .page, .page) .hero.hero--h-compact {
+	height: 480px;
+}
+@media (min-width: 768px) {
+	:is(.header--overlay + .page, .page) .hero:is(.hero--h-full, .hero--h-large, .hero--h-medium, .hero--h-compact) {
+		padding-top: 140px;
+		padding-bottom: 104px;
+	}
+}
+@media (min-width: 1024px) {
+	:is(.header--overlay + .page, .page) .hero:is(.hero--h-full, .hero--h-large, .hero--h-medium, .hero--h-compact) {
+		padding-top: 160px;
+		padding-bottom: 112px;
+	}
+}
+
+/* Media layers: always fill the box, under the 55% overlay (.page .hero:before, z-index 1). */
+.page .hero .hero__video,
+.page .hero .hero__slide {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+	z-index: 0;
+}
+.page .hero .hero__slides {
+	position: absolute;
+	inset: 0;
+	z-index: 0; /* own stacking context: slide z-indexes stay below the overlay */
+}
+.page .hero .hero__slide-group {
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+	visibility: hidden;
+	z-index: 0;
+}
+.page .hero .hero__slide-group.is-active {
+	opacity: 1;
+	visibility: visible;
+	z-index: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+	/* True cross-fade: the incoming slide fades in on top; the outgoing one hides once it is covered. */
+	.page .hero .hero__slide-group {
+		transition: opacity 0s linear 0.8s, visibility 0s linear 0.8s;
+	}
+	.page .hero .hero__slide-group.is-active {
+		transition: opacity 0.8s ease-in-out, visibility 0s;
+	}
+}
+
+/* Content & controls above the overlay. */
+.page .hero .hero__content {
+	position: relative;
+	z-index: 2;
+}
+.page .hero .hero__controls {
+	z-index: 3;
+}
+
+/* Slide indicators: bottom-center, small white outlined circles (match .hero__play-pause). */
+.no-js .hero__dots {
+	display: none;
+}
+.hero__dots {
+	position: absolute;
+	bottom: var(--space-5);
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 3;
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+	min-height: 3rem; /* vertically aligned with the 3rem play/pause button */
+	max-width: calc(100% - 2 * (3rem + var(--space-5) + var(--space-3)));
+	flex-wrap: wrap;
+	justify-content: center;
+}
+.hero__dot {
+	position: relative;
+	width: 24px;  /* 24px hit target */
+	height: 24px;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: var(--color-text-light);
+	cursor: pointer;
+}
+.hero__dot:before {
+	position: absolute;
+	content: "";
+	top: 50%;
+	left: 50%;
+	width: 14px;
+	height: 14px;
+	margin: -7px 0 0 -7px;
+	border: 2px solid var(--color-text-light);
+	border-radius: 50%;
+	background-color: transparent;
+	box-sizing: border-box;
+}
+.hero__dot:hover:before,
+.hero__dot:focus-visible:before {
+	background-color: var(--color-primary-usfgreen);
+}
+.hero__dot.is-active:before {
+	background-color: var(--color-text-light);
+}
+.hero__dot:focus-visible {
+	outline: 2px solid var(--color-text-light);
+	outline-offset: 2px;
+	border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+	.hero__dot:before {
+		transition: background-color 0.3s;
+	}
+}
+
+
+/*  ==========================================================================
 Audience Gateway
 ==========================================================================  */
 .audience-gateway {

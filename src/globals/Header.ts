@@ -1,6 +1,13 @@
 import type { GlobalConfig } from 'payload'
 import { colorField, linkFields } from './fields'
 
+export const gradientDirections = [
+  { label: 'Top → bottom', value: 'down' },
+  { label: 'Left → right', value: 'right' },
+  { label: 'Right → left', value: 'left' },
+  { label: 'Diagonal ↘', value: 'diagonal' },
+]
+
 export const Header: GlobalConfig = {
   slug: 'header',
   label: 'Header & Navigation',
@@ -61,7 +68,100 @@ export const Header: GlobalConfig = {
         { name: 'subItems', type: 'array', label: 'Dropdown Links', fields: linkFields },
       ],
     },
-    colorField('backgroundColor', 'Top Bar Background Color'),
-    colorField('textColor', 'Nav / Utility Text Color'),
+    {
+      type: 'collapsible',
+      label: 'Header Colors — Home page (over the hero)',
+      admin: { initCollapsed: true },
+      fields: [
+        {
+          name: 'overlayStyle',
+          type: 'select',
+          label: 'Background style',
+          defaultValue: 'gradient',
+          options: [
+            { label: 'Gradient (default — fades into the hero)', value: 'gradient' },
+            { label: 'Solid color', value: 'solid' },
+            { label: 'None (fully transparent)', value: 'none' },
+          ],
+        },
+        {
+          type: 'row',
+          fields: [
+            colorField('overlayColor', 'Color (gradient start)', (_, s) => s?.overlayStyle !== 'none'),
+            colorField(
+              'overlayColorEnd',
+              'Gradient end color (empty = fade to transparent)',
+              (_, s) => (s?.overlayStyle || 'gradient') === 'gradient',
+            ),
+          ],
+        },
+        {
+          type: 'row',
+          fields: [
+            {
+              name: 'overlayOpacity',
+              type: 'number',
+              label: 'Opacity (%)',
+              defaultValue: 75,
+              min: 0,
+              max: 100,
+              admin: { condition: (_, s) => s?.overlayStyle !== 'none' },
+            },
+            {
+              name: 'overlayDirection',
+              type: 'select',
+              label: 'Gradient direction',
+              defaultValue: 'down',
+              options: gradientDirections,
+              admin: { condition: (_, s) => (s?.overlayStyle || 'gradient') === 'gradient' },
+            },
+          ],
+        },
+      ],
+    },
+    {
+      type: 'collapsible',
+      label: 'Header Colors — Other pages',
+      admin: { initCollapsed: true },
+      fields: [
+        {
+          name: 'pageHeaderStyle',
+          type: 'select',
+          label: 'Top bar style',
+          defaultValue: 'solid',
+          options: [
+            { label: 'Solid color (default)', value: 'solid' },
+            { label: 'Gradient', value: 'gradient' },
+          ],
+        },
+        {
+          type: 'row',
+          fields: [
+            colorField('backgroundColor', 'Top bar color (gradient start)'),
+            colorField(
+              'backgroundColorEnd',
+              'Gradient end color',
+              (_, s) => s?.pageHeaderStyle === 'gradient',
+            ),
+          ],
+        },
+        {
+          name: 'pageGradientDirection',
+          type: 'select',
+          label: 'Gradient direction',
+          defaultValue: 'right',
+          options: gradientDirections,
+          admin: { condition: (_, s) => s?.pageHeaderStyle === 'gradient' },
+        },
+        {
+          type: 'row',
+          fields: [
+            colorField('navBackgroundColor', 'Menu bar background (desktop row under the top bar)'),
+            colorField('navTextColor', 'Menu bar text color'),
+          ],
+        },
+      ],
+    },
+    colorField('textColor', 'Utility links text color (Info For, Quick Links, Give) + home menu text'),
   ],
 }

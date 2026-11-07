@@ -1,10 +1,15 @@
 import type { GlobalConfig } from 'payload'
+import { DEFAULT_MAX_IMAGE_MB, UPLOAD_HARD_LIMIT_MB, UPLOAD_SETTINGS_SLUG, clearUploadLimitsCache } from '../collections/Media'
 import { FONTS, THEME_ROLES, themeColorFields } from './palette'
 
 export const SiteSettings: GlobalConfig = {
-  slug: 'site-settings',
+  slug: UPLOAD_SETTINGS_SLUG,
   label: 'Site Settings & SEO',
   access: { read: () => true },
+  hooks: {
+    // The Media upload hook caches these limits for 30 s; drop the cache so a save applies immediately.
+    afterChange: [() => clearUploadLimitsCache()],
+  },
   fields: [
     { name: 'siteTitle', type: 'text', label: 'Default Site Title' },
     { name: 'metaDescription', type: 'textarea', label: 'Default Meta Description' },
@@ -61,6 +66,38 @@ export const SiteSettings: GlobalConfig = {
           options: Object.entries(FONTS).map(([value, f]) => ({ label: f.label, value })),
         },
         ...THEME_ROLES.flatMap((r) => themeColorFields(r.name, r.label)),
+      ],
+    },
+    {
+      // Unnamed collapsible: fields stay top-level on the global (siteSettings.maxVideoUploadMB).
+      type: 'collapsible',
+      label: 'Uploads',
+      admin: { initCollapsed: true },
+      fields: [
+        {
+          name: 'maxVideoUploadMB',
+          type: 'number',
+          label: 'Max video upload size (MB)',
+          defaultValue: 50,
+          min: 1,
+          max: UPLOAD_HARD_LIMIT_MB,
+          admin: {
+            step: 1,
+            description: `Applies to every video uploaded to the Media library (MP4/WebM only). Larger uploads are rejected. Hard ceiling: ${UPLOAD_HARD_LIMIT_MB} MB. The web server / reverse proxy in front of the CMS must also allow uploads of this size (see docs/UPLOADS.md).`,
+          },
+        },
+        {
+          name: 'maxImageUploadMB',
+          type: 'number',
+          label: 'Max image upload size (MB)',
+          defaultValue: DEFAULT_MAX_IMAGE_MB,
+          min: 1,
+          max: UPLOAD_HARD_LIMIT_MB,
+          admin: {
+            step: 1,
+            description: `Applies to every image uploaded to the Media library. Larger uploads are rejected. Hard ceiling: ${UPLOAD_HARD_LIMIT_MB} MB. The web server / reverse proxy must also allow this size (see docs/UPLOADS.md).`,
+          },
+        },
       ],
     },
   ],

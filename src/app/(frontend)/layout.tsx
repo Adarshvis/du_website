@@ -6,6 +6,7 @@ import { AlertBanner } from '@/components/AlertBanner'
 import { ScrollAnimator } from '@/components/ScrollAnimator'
 import { HEX_RE } from '@/globals/fields'
 import { FONTS, THEME_ROLES, resolveColor } from '@/globals/palette'
+import { buttonTextFor, contentLinkFor, themeContrastCss } from '@/components/blocks/util'
 import {
   getHeaderData,
   getFooterData,
@@ -30,6 +31,66 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 }
 
+const GRADIENT_DIR: Record<string, string> = { down: '180deg', right: '90deg', left: '270deg', diagonal: '135deg' }
+const dir = (v: unknown, fallback: string) => GRADIENT_DIR[typeof v === 'string' ? v : ''] || GRADIENT_DIR[fallback]
+
+/** Validated hex -> rgba() with the given alpha (0-1). */
+function rgba(v: string, a: number) {
+  let h = v.slice(1)
+  if (h.length === 3) h = h.replace(/./g, (c) => c + c)
+  const n = parseInt(h, 16)
+  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${Math.round(a * 100) / 100})`
+}
+
+type Rule = (sel: string, decls: [string, string | null][]) => void
+
+/** Header colors from the Header global. Nothing is emitted while everything is on its default. */
+function headerCss(h: any, rule: Rule) {
+  if (!h) return
+
+  // Home page: the overlay that sits over the hero (stylesheet default: rgba(0,103,71,.75) -> transparent, top->bottom).
+  const style = h.overlayStyle || 'gradient'
+  const start = hex(h.overlayColor)
+  const end = hex(h.overlayColorEnd)
+  const op = typeof h.overlayOpacity === 'number' ? Math.min(100, Math.max(0, h.overlayOpacity)) : 75
+  const custom = style !== 'gradient' || start || end || op !== 75 || (h.overlayDirection || 'down') !== 'down'
+  if (custom) {
+    const a = op / 100
+    // No colour picked -> follow the theme's Primary instead of a fixed green.
+    const s = start
+      ? rgba(start, a)
+      : `color-mix(in srgb,var(--color-primary-usfgreen) ${Math.round(a * 100)}%,transparent)`
+    const bg =
+      style === 'none'
+        ? 'none'
+        : style === 'solid'
+          ? s
+          : `linear-gradient(${dir(h.overlayDirection, 'down')},${s},${end ? rgba(end, a) : 'transparent'})`
+    rule('.js .header--overlay-inner:before', [
+      ['background', bg],
+      // the 120% height only exists so the gradient fades past the header; a solid block should end with it
+      ['height', style === 'gradient' ? null : '100%'],
+    ])
+  }
+
+  // Other pages: top bar (solid or gradient) and the desktop menu row.
+  const top = hex(h.backgroundColor)
+  const topEnd = hex(h.backgroundColorEnd)
+  if (h.pageHeaderStyle === 'gradient' && (top || topEnd)) {
+    rule('.header--dropdown-white .header__global', [
+      [
+        'background',
+        `linear-gradient(${dir(h.pageGradientDirection, 'right')},${top || 'var(--color-secondary-evergreen)'},${topEnd || 'var(--color-primary-usfgreen)'})`,
+      ],
+    ])
+  } else {
+    rule('.header__global', [['background-color', top]])
+  }
+  rule('.header--dropdown-white .header__nav', [['background-color', hex(h.navBackgroundColor)]])
+  rule('.header--dropdown-white .header__nav-link', [['color', hex(h.navTextColor)]])
+  rule('.header--overlay .header__nav-link,.header__utilities-link:not(.button)', [['color', hex(h.textColor)]])
+}
+
 // CSS overrides built from validated hex values only (empty = stylesheet default).
 function themeCss(settings: any, header: any, footer: any) {
   const t = settings?.theme || {}
@@ -51,19 +112,31 @@ function themeCss(settings: any, header: any, footer: any) {
     ['--font-family-secondary', family],
   ])
   rule('body', [['background-color', color.background], ['font-family', family]])
-  rule('#content a:not(.button)', [['color', color.link]])
+  // Content links. Same specificity as the stylesheet rules that give links their default colour (`a` on the
+  // homepage, `.content a` on interior pages), so every component that colours its own links keeps winning:
+  // dark sections, link lists/chevrons, cards, heroes, buttons and blocks with their own Appearance colours.
+  // (The old `#content a:not(.button)` beat all of them, e.g. it painted the chevron links of a purple
+  // section in the theme link colour.)
+  const plain = ':where(:not(.section--dark *,.u-contrast *,[class*="button"],[class*="btn"]))'
+  rule(
+    [
+      `:where(#content) a${plain}`,
+      `:where(#content) a${plain}:visited`,
+      `.content a${plain}`,
+      `.content a${plain}:is(:visited,:hover,:focus,:active)`,
+    ].join(','),
+    [['color', contentLinkFor(color)]],
+  )
   rule('.button--primary', [
     ['background-color', color.buttonBackground],
     ['border-color', color.buttonBackground],
-    ['color', color.buttonText],
+    ['color', buttonTextFor(color)],
   ])
-  rule('.header__global', [['background-color', hex(header?.backgroundColor)]])
-  rule('.header__nav-link,.header__utilities-link:not(.button)', [['color', hex(header?.textColor)]])
-  rule('.footer--map', [
-    ['background-color', hex(footer?.backgroundColor)],
-    ['color', hex(footer?.textColor)],
-  ])
-  rule('.footer--map a', [['color', hex(footer?.textColor)]])
+  // Readable text on theme-coloured surfaces (e.g. Primary set to a light colour) + fallbacks for contrast scopes.
+  const contrast = themeContrastCss(color)
+  if (contrast) rules.push(contrast)
+  headerCss(header, rule)
+  // Footer colors/map are set as CSS custom properties on <footer> (Footer.tsx + footer-theme.css).
   return rules.join('')
 }
 
@@ -99,6 +172,11 @@ export default async function FrontendLayout({
         <link rel="stylesheet" href="/assets/css/styles.css" />
         <link rel="stylesheet" href="/assets/css/legacy-global.css" />
         <link rel="stylesheet" href="/assets/css/legacy-secondary.css" />
+        <link rel="stylesheet" href="/assets/css/landing-hero.css" />
+        <link rel="stylesheet" href="/assets/css/theme-patterns.css" />
+        <link rel="stylesheet" href="/assets/css/theme-contrast.css" />
+        <link rel="stylesheet" href="/assets/css/footer-theme.css" />
+        <link rel="stylesheet" href="/assets/css/media-controls.css" />
         {css && <style dangerouslySetInnerHTML={{ __html: css }} />}
       </head>
       <body>

@@ -788,6 +788,7 @@ async function convertHome() {
     badge: txt(hero.find('.hero__heading')),
     subheadline: txt(hero.find('.hero__text')),
     video: await img(v.find('source').attr('src') || v.attr('src'), dir),
+    mediaType: 'video',
     poster: await img(v.attr('poster'), dir),
     videoDescription: txt(hero.find('span.u-hidden').first()),
     primaryButtonText: txt($(sec[0]).find('.arrow-link__text')) || txt($(sec[0])),

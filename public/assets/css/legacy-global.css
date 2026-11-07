@@ -396,7 +396,7 @@ Rotator
 .content .u-rotator_slide a:hover .u-rotator_image,
 .content .u-rotator_slide a:focus .u-rotator_image,
 .content .u-rotator_slide a:active .u-rotator_image {
-	border-color: #009374;
+	border-color: var(--color-accent-teal);
 }
 
 .content .u-rotator_navigation {
@@ -925,7 +925,7 @@ Zammo
 #zammoBotUIComponent #zammoBotUIComponent--chatIcon:hover,
 #zammoBotUIComponent #zammoBotUIComponent--chatIcon:focus,
 #zammoBotUIComponent #zammoBotUIComponent--chatIcon:active {
-	box-shadow: 0 0 0 5px #009374;
+	box-shadow: 0 0 0 5px var(--color-accent-teal);
 }
 
 #zammoBotUIComponent #zammoBotUIComponent--chatFrame--chat .msg-button-div {
@@ -1060,7 +1060,7 @@ Date Component
 .content .dateItem_link:hover .dateItem_block,
 .content .dateItem_link:focus .dateItem_block,
 .content .dateItem_link:active .dateItem_block {
-	background-color: #009374;
+	background-color: var(--color-accent-teal);
 }
 
 .content .dateItem_month abbr {
@@ -1138,7 +1138,7 @@ Widget - Calls to Action - Default
 	text-decoration: underline;
 }
 .content .cta_icon {
-	color: #9ccb3b;
+	color: var(--color-accent-apple);
 	position: absolute;
 	right: 0;
 	top: 50%;
@@ -2931,7 +2931,7 @@ CTA Banner
 }
 
 .content .ctaBanner_link .arrow-icon {
-	color: #9CCB3B;
+	color: var(--color-accent-apple);
 	display: inline-block;
 	margin-left: .25rem; 
 	width: 2rem;

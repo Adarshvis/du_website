@@ -3,6 +3,7 @@
 import React from 'react'
 import Link from 'next/link'
 import type { Footer as FooterType } from '@/payload-types'
+import { HEX_RE } from '@/globals/fields'
 
 export type FooterProps = {
   footerData?: FooterType | Partial<FooterType> | null
@@ -28,15 +29,96 @@ const FooterLink: React.FC<{ link: { label: string; url: string; newTab?: boolea
   )
 }
 
+const hex = (v: unknown): string | undefined => (typeof v === 'string' && HEX_RE.test(v) ? v : undefined)
+const GRADIENT_DIR: Record<string, string> = { down: '180deg', right: '90deg', left: '270deg', diagonal: '135deg' }
+const MAP_POS: Record<string, string> = { left: 'left center', center: 'center center' } // right = stylesheet default
+const MAP_SIZE: Record<string, string> = { contain: 'contain', cover: 'cover' } // default = stylesheet (contain)
+const mediaUrl = (m: unknown): string | null =>
+  m && typeof m === 'object' && typeof (m as any).url === 'string' && (m as any).url ? (m as any).url : null
+/**
+ * Make an uploaded file URL safe to drop into url("...") inside a CSS custom property.
+ * Relative paths are made root-relative so they can't resolve against the stylesheet's folder.
+ */
+const cssUrl = (u: string) => {
+  const clean = u.replace(/["'\\<>\r\n\t]/g, '')
+  return `url("${/^(https?:)?\/\//i.test(clean) || clean.startsWith('/') ? clean : `/${clean}`}")`
+}
+
+/**
+ * Appearance settings from the Footer global -> CSS custom properties (+ a few toggle classes)
+ * consumed by /assets/css/footer-theme.css. Only validated, non-default values are emitted, so
+ * an empty "Footer Appearance" group renders exactly the stylesheet's USF look.
+ */
+function footerTheme(a: any) {
+  const vars: Record<string, string> = {}
+  const classes = ['footer--map']
+  const set = (k: string, v: string | undefined) => {
+    if (v) vars[k] = v
+  }
+  if (!a) return { className: classes.join(' '), style: undefined }
+
+  const bg = hex(a.backgroundColor)
+  const text = hex(a.textColor)
+  const link = hex(a.linkColor) || text // text color used to color links too, keep that for saved data
+  const hover = hex(a.linkHoverColor) || link
+  const bottomText = hex(a.bottomBarTextColor)
+  const bottomBg = hex(a.bottomBarBackgroundColor)
+  const divider = hex(a.dividerColor)
+
+  set('--footer-bg', bg)
+  if (a.backgroundStyle === 'gradient') {
+    classes.push('footer--gradient')
+    set('--footer-bg-end', hex(a.backgroundColorEnd))
+    set('--footer-gradient-dir', GRADIENT_DIR[a.gradientDirection] || GRADIENT_DIR.down)
+  }
+  set('--footer-text', text)
+  set('--footer-link', link)
+  set('--footer-link-hover', hover)
+  set('--footer-heading', hex(a.headingColor))
+  set('--footer-icon', hex(a.iconColor))
+  set('--footer-divider', divider)
+  set('--footer-legal-divider', divider || bottomText)
+  set('--footer-bottom-text', bottomText)
+  set('--footer-bottom-link', bottomText || link)
+  set('--footer-bottom-link-hover', hex(a.linkHoverColor) || bottomText || link)
+  if (bottomBg) {
+    classes.push('footer--bottom-bg')
+    set('--footer-bottom-bg', bottomBg)
+  }
+
+  const mode = a.mapMode || 'default'
+  if (mode === 'none') {
+    classes.push('footer--map-none')
+  } else {
+    const img = mode === 'custom' ? mediaUrl(a.mapImage) : null
+    if (img) {
+      classes.push('footer--map-custom')
+      set('--footer-map-image', cssUrl(img))
+    }
+    if (typeof a.mapOpacity === 'number' && a.mapOpacity >= 0 && a.mapOpacity < 100) {
+      set('--footer-map-opacity', String(Math.round(a.mapOpacity) / 100))
+    }
+    set('--footer-map-position', MAP_POS[a.mapPosition])
+    set('--footer-map-size', MAP_SIZE[a.mapSize])
+  }
+
+  return {
+    className: classes.join(' '),
+    style: Object.keys(vars).length ? (vars as React.CSSProperties) : undefined,
+  }
+}
+
 export const Footer: React.FC<FooterProps> = ({ footerData, logo }) => {
   const d = footerData
   const socials = (d?.socialLinks || []).filter((s) => s.url && SOCIAL[s.platform])
   const navLinks = d?.navLinks || []
   const legalLinks = d?.legalLinks || []
   const addressLines = (d?.address || '').split('\n').filter(Boolean)
+  // New appearance fields aren't in the generated types yet -> loose access.
+  const theme = footerTheme(footerData as any)
 
   return (
-    <footer className="footer--map">
+    <footer className={theme.className} style={theme.style}>
       <div className="footer__inner container">
         <div className="footer__content">
           <Link className="footer__logo-link" href="/" aria-label={d?.universityName || undefined}>

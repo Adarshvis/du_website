@@ -1,6 +1,7 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
+import { Dialog } from './Dialog'
 import { miscIcons } from './icons'
 import { Svg, SmartLink } from './util'
 
@@ -49,8 +50,35 @@ export const Rotator: React.FC<{
   slideLabel?: string
 }> = ({ prefix, rootClass, slides, prevLabel, nextLabel, slideLabel }) => {
   const [i, setI] = useState(0)
-  if (!slides.length) return null
+  const rootRef = useRef<HTMLDivElement>(null)
+  // Arrow / dot offsets. The prototype's jQuery (slideHeight() in legacy-functions.js) computed these from
+  // the active image's height; the legacy CSS has no other vertical position for them.
+  const [pos, setPos] = useState<{ arrows?: number; dots?: number }>({})
   const n = slides.length
+
+  useEffect(() => {
+    const root = rootRef.current
+    if (!root || n < 2) return
+    const measure = () => {
+      const img = root.querySelector<HTMLElement>(`.flex-active-slide .${prefix}_image`)
+      if (!img || !img.offsetHeight) return
+      const h = img.offsetHeight
+      const arrow = root.querySelector<HTMLElement>(`.${prefix}_prev`)
+      const dots = root.querySelector<HTMLElement>(`.${prefix}_controls`)
+      const next = {
+        arrows: Math.round((h - (arrow?.offsetHeight || 55)) / 2),
+        dots: Math.round(h + (dots?.offsetHeight || 0) * 1.5),
+      }
+      setPos((p) => (p.arrows === next.arrows && p.dots === next.dots ? p : next))
+    }
+    measure()
+    // Fires when images load and on every resize (all slides are observed; only the active one is measured).
+    const ro = new ResizeObserver(measure)
+    root.querySelectorAll(`.${prefix}_image`).forEach((el) => ro.observe(el))
+    return () => ro.disconnect()
+  }, [i, n, prefix])
+
+  if (!n) return null
   const go = (d: number) => (e: React.MouseEvent) => {
     e.preventDefault()
     setI((i + d + n) % n)
@@ -67,21 +95,29 @@ export const Rotator: React.FC<{
       </div>
     )
   return (
-    <div className={rootClass}>
-      <div className={`${prefix}_navigation`}>
-        <a href="#" className={`${prefix}_prev flex-prev`} onClick={go(-1)}>
+    <div className={rootClass} ref={rootRef} aria-roledescription="carousel">
+      {n > 1 && (
+      <div className={`${prefix}_navigation`} style={{ display: 'block' }}>
+        <a
+          href="#"
+          role="button"
+          className={`${prefix}_prev flex-prev`}
+          onClick={go(-1)}
+          style={pos.arrows != null ? { top: pos.arrows } : undefined}
+        >
           <span className="hidden">{prevLabel}</span>
           <span className={`${prefix}_icon u-icon`}>
             <Svg html={miscIcons.rotatorPrev} />
           </span>
         </a>
-        <ol className={`${prefix}_controls u-list`}>
+        <ol className={`${prefix}_controls u-list`} style={pos.dots != null ? { top: pos.dots } : undefined}>
           {slides.map((_, k) => (
             <li key={k} className={`${prefix}_controlItem`}>
               <a
-                className={`${prefix}_controlLink`}
+                className={`${prefix}_controlLink${k === i ? ' flex-active' : ''}`}
                 href="#"
-                aria-current={k === i % n}
+                role="button"
+                aria-current={k === i}
                 onClick={(e) => {
                   e.preventDefault()
                   setI(k)
@@ -94,16 +130,30 @@ export const Rotator: React.FC<{
             </li>
           ))}
         </ol>
-        <a href="#" className={`${prefix}_next flex-next`} onClick={go(1)}>
+        <a
+          href="#"
+          role="button"
+          className={`${prefix}_next flex-next`}
+          onClick={go(1)}
+          style={pos.arrows != null ? { top: pos.arrows } : undefined}
+        >
           <span className="hidden">{nextLabel}</span>
           <span className={`${prefix}_icon u-icon`}>
             <Svg html={miscIcons.rotatorNext} />
           </span>
         </a>
       </div>
+      )}
       <ul className={`${prefix}_slides u-slides u-list`}>
         {slides.map((s, k) => (
-          <li key={k} className={`${prefix}_slide u-slide`} style={k !== i % n ? { display: 'none' } : undefined}>
+          // The legacy CSS hides every `.js .content ..._slide` until jQuery shows one, so the active slide
+          // must be shown explicitly.
+          <li
+            key={k}
+            className={`${prefix}_slide u-slide${k === i ? ' flex-active-slide' : ''}`}
+            style={{ display: k === i ? 'block' : 'none' }}
+            aria-hidden={k === i ? undefined : true}
+          >
             {s.url ? (
               <SmartLink href={s.url} newTab={s.newTab}>
                 {imgOf(s)}
@@ -175,6 +225,7 @@ export const VideoGrid: React.FC<{
   closeLabel?: string
 }> = ({ cards, closeLabel }) => {
   const [active, setActive] = useState<string | null>(null)
+  const anchorRef = useRef<HTMLSpanElement>(null)
   return (
     <>
       <div className="video-grid animate-group">
@@ -182,9 +233,8 @@ export const VideoGrid: React.FC<{
           <div key={k} className="video-grid__item animate animate--stagger animate--slide-in">
             <button
               type="button"
-              className="dialog-button"
+              className="dialog-button video-grid__button"
               onClick={() => c.videoUrl && setActive(c.videoUrl)}
-              style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', width: '100%', textAlign: 'left', display: 'block' }}
               aria-label={c.title}
             >
               {c.src && <img loading="lazy" src={c.src} alt={c.alt || c.title} />}
@@ -200,34 +250,150 @@ export const VideoGrid: React.FC<{
           </div>
         ))}
       </div>
-      {active && (
-        <div className="dialog" aria-modal="true" role="dialog" style={{ display: 'block' }}>
-          <div className="dialog__overlay" onClick={() => setActive(null)} />
-          <div className="dialog__container" role="document">
-            <button type="button" className="dialog-button-close" onClick={() => setActive(null)} aria-label={closeLabel}>
-              <span className="dialog-button-close-icon u-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" aria-hidden="true">
-                  <path
-                    fill="currentColor"
-                    d="M183.1 137.4C170.6 124.9 150.3 124.9 137.8 137.4C125.3 149.9 125.3 170.2 137.8 182.7L275.2 320L137.9 457.4C125.4 469.9 125.4 490.2 137.9 502.7C150.4 515.2 170.7 515.2 183.2 502.7L320.5 365.3L457.9 502.6C470.4 515.1 490.7 515.1 503.2 502.6C515.7 490.1 515.7 469.8 503.2 457.3L365.8 320L503.1 182.6C515.6 170.1 515.6 149.8 503.1 137.3C490.6 124.8 470.3 124.8 457.8 137.3L320.5 274.7L183.1 137.4z"
-                  />
-                </svg>
-              </span>
-            </button>
-            <div className="dialog__content">
-              <div className="dialog__embed--yt-shorts">
+      {/* Marker so focus can be returned to the opening card even when the browser
+          (e.g. Safari) doesn't focus buttons on click. Its previous sibling is .video-grid. */}
+      <span ref={anchorRef} hidden />
+      {(() => {
+        const card = active ? cards.find((c) => c.videoUrl === active) : undefined
+        const embed = active ? toVideoEmbed(active) : undefined
+        return (
+          <Dialog
+            open={!!active}
+            onClose={() => setActive(null)}
+            label={card?.title}
+            closeLabel={closeLabel}
+            getReturnFocus={() => {
+              const grid = anchorRef.current?.previousElementSibling
+              const k = card ? cards.indexOf(card) : -1
+              return k >= 0 ? (grid?.querySelectorAll<HTMLElement>('.dialog-button')[k] ?? null) : null
+            }}
+          >
+            {embed && (
+              <div className={embed.className}>
                 <iframe
-                  src={active}
-                  title={cards.find((c) => c.videoUrl === active)?.title}
+                  src={embed.src}
+                  title={card?.title}
                   frameBorder="0"
                   allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
                 />
               </div>
-            </div>
-          </div>
-        </div>
+            )}
+          </Dialog>
+        )
+      })()}
+    </>
+  )
+}
+
+/**
+ * Map a card's video URL to an embeddable iframe src + the prototype's embed class.
+ * YouTube Shorts/watch/youtu.be links become /embed/ URLs (the prototype iframes use
+ * youtube.com/embed/ID); Instagram reel/post links (which refuse to be framed directly)
+ * become their /embed/ URL. Anything else is used as-is.
+ */
+function toVideoEmbed(url: string): { src: string; className: string } {
+  const yt =
+    url.match(/youtube(?:-nocookie)?\.com\/(?:shorts|embed|live)\/([\w-]{6,})/i) ||
+    url.match(/youtube\.com\/watch\?(?:.*&)?v=([\w-]{6,})/i) ||
+    url.match(/youtu\.be\/([\w-]{6,})/i)
+  if (yt) {
+    const isShort = !/youtube\.com\/(?:watch|live\/)|youtu\.be\//i.test(url)
+    return {
+      src: /\/embed\//i.test(url) ? url : `https://www.youtube.com/embed/${yt[1]}`,
+      className: isShort ? 'dialog__embed--yt-shorts' : 'dialog__embed--yt',
+    }
+  }
+  const ig = url.match(/instagram\.com\/(reels?|p|tv)\/([\w-]+)/i)
+  if (ig) {
+    const kind = ig[1].toLowerCase() === 'reels' ? 'reel' : ig[1].toLowerCase()
+    return { src: `https://www.instagram.com/${kind}/${ig[2]}/embed/`, className: 'dialog__embed dialog__embed--yt-shorts' }
+  }
+  return { src: url, className: 'dialog__embed--yt-shorts' }
+}
+
+/** Adds enablejsapi=1 to YouTube embeds so the player accepts postMessage play/pause commands. */
+const withYouTubeApi = (src: string): { src: string; controllable: boolean } => {
+  try {
+    const u = new URL(src, 'https://www.youtube.com')
+    if (!/(^|\.)youtube(-nocookie)?\.com$/.test(u.hostname) || !u.pathname.startsWith('/embed/')) {
+      return { src, controllable: false }
+    }
+    u.searchParams.set('enablejsapi', '1')
+    return { src: u.toString(), controllable: true }
+  } catch {
+    return { src, controllable: false }
+  }
+}
+
+/**
+ * Landing hero background media (Landing Hero block) with a working pause/play control.
+ * Replaces the prototype's `<a id="hero_control" href="#">`, which relied on the YouTube IFrame API script
+ * from proto/admissions/index.html. Commands go straight to the player via postMessage instead.
+ */
+export const LandingHeroMedia: React.FC<{
+  kind: 'iframe' | 'video'
+  src: string
+  poster?: string
+  title?: string
+  pauseLabel?: string
+  playLabel?: string
+}> = ({ kind, src, poster, title, pauseLabel, playLabel }) => {
+  const [playing, setPlaying] = useState(true)
+  const iframeRef = useRef<HTMLIFrameElement>(null)
+  const videoRef = useRef<HTMLVideoElement>(null)
+  const embed = kind === 'iframe' ? withYouTubeApi(src) : { src, controllable: true }
+
+  // Uploaded video: start only when the visitor hasn't asked for reduced motion.
+  useEffect(() => {
+    if (kind !== 'video' || !videoRef.current) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      videoRef.current.pause()
+      setPlaying(false)
+    } else {
+      videoRef.current.play().catch(() => setPlaying(false))
+    }
+  }, [kind])
+
+  const toggle = () => {
+    const next = !playing
+    if (kind === 'iframe') {
+      iframeRef.current?.contentWindow?.postMessage(
+        JSON.stringify({ event: 'command', func: next ? 'playVideo' : 'pauseVideo', args: [] }),
+        '*',
+      )
+    } else if (videoRef.current) {
+      if (next) videoRef.current.play().catch(() => setPlaying(false))
+      else videoRef.current.pause()
+    }
+    setPlaying(next)
+  }
+
+  return (
+    <>
+      {embed.controllable && (
+        <button
+          type="button"
+          id="hero_control"
+          className={playing ? 'hero_pause' : 'hero_play'}
+          onClick={toggle}
+          aria-label={playing ? pauseLabel || 'Pause video' : playLabel || 'Play video'}
+        />
       )}
+      <div className="hero_video">
+        {kind === 'iframe' ? (
+          <iframe
+            ref={iframeRef}
+            id="hero_iframe"
+            src={embed.src}
+            tabIndex={-1}
+            title={title}
+            allow="autoplay; encrypted-media; picture-in-picture"
+          />
+        ) : (
+          <video ref={videoRef} src={src} poster={poster} muted loop playsInline aria-hidden="true" />
+        )}
+      </div>
     </>
   )
 }

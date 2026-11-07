@@ -78,6 +78,30 @@ const appearanceFields: Field[] = [
     ],
   },
   {
+    name: 'decoration',
+    type: 'select',
+    label: 'Decoration (lines, tints, gradients)',
+    defaultValue: 'auto',
+    admin: {
+      description:
+        "Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.",
+    },
+    options: [
+      { label: 'Automatic (match the background)', value: 'auto' },
+      { label: 'None (hide decorations)', value: 'none' },
+    ],
+  },
+  {
+    name: 'decorationColor',
+    type: 'text',
+    label: 'Decoration Color (custom hex)',
+    validate: validateHex,
+    admin: {
+      description: 'Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.',
+      condition: (_: any, s: any) => s?.decoration !== 'none',
+    },
+  },
+  {
     name: 'fontStyle',
     type: 'select',
     label: 'Heading Font',

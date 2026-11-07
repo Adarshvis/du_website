@@ -1,16 +1,128 @@
-import type { Block } from 'payload'
+import type { Block, Condition, Field } from 'payload'
+import { array } from 'payload/shared'
+import { MAX_HERO_VIDEO_MB } from '../collections/Media'
 import { appearance, media, newTab } from './shared'
+
+const isCarousel: Condition = (_, siblingData) => siblingData?.mediaType === 'carousel'
+const isVideo: Condition = (_, siblingData) => siblingData?.mediaType !== 'carousel'
 
 export const HeroBannerBlock: Block = {
   slug: 'heroBanner',
-  labels: { singular: 'Home Hero (Video)', plural: 'Home Hero (Video)' },
+  labels: { singular: 'Home Hero (Video / Carousel)', plural: 'Home Hero (Video / Carousel)' },
   fields: [
     { name: 'badge', type: 'text', label: 'Heading (H1 text, e.g. "70 Years of Bold")' },
     { name: 'headline', type: 'text', label: 'Alternate Headline (used if Heading is empty)' },
     { name: 'subheadline', type: 'textarea', label: 'Supporting Text' },
-    media('video', 'Background Video (mp4)'),
-    media('poster', 'Poster / Fallback Image'),
-    { name: 'videoDescription', type: 'text', label: 'Screen-reader description of the video' },
+    {
+      type: 'collapsible',
+      label: 'Background media (video or image carousel)',
+      admin: { initCollapsed: false },
+      fields: [
+        {
+          name: 'mediaType',
+          type: 'select',
+          label: 'Background media',
+          defaultValue: 'video',
+          options: [
+            { label: 'Video', value: 'video' },
+            { label: 'Image carousel', value: 'carousel' },
+          ],
+        },
+        {
+          name: 'heroHeight',
+          type: 'select',
+          label: 'Hero height (fixed size — media is cropped to fill, never stretched)',
+          defaultValue: 'full',
+          options: [
+            { label: 'Full screen (100vh)', value: 'full' },
+            { label: 'Large (80vh)', value: 'large' },
+            { label: 'Medium (60vh)', value: 'medium' },
+            { label: 'Compact (480px)', value: 'compact' },
+          ],
+        },
+        media('video', 'Background Video', {
+          filterOptions: { mimeType: { in: ['video/mp4', 'video/webm'] } },
+          admin: {
+            condition: isVideo,
+            // Static fallback; the component shows the live limit from Site Settings → Uploads.
+            description: `MP4 (H.264) or WebM. Max size is set in Site Settings → Uploads (default ${MAX_HERO_VIDEO_MB} MB). Recommended 1920×1080, ~5–8 Mbps, 10–30 s loop, no audio.`,
+            components: { Description: '/components/admin/UploadLimitDescription#HeroVideoFieldDescription' },
+          },
+        } as Partial<Field>),
+        {
+          name: 'mediaPosition',
+          type: 'select',
+          label: 'Video focus',
+          defaultValue: 'center',
+          options: [
+            { label: 'Center', value: 'center' },
+            { label: 'Top', value: 'top' },
+            { label: 'Bottom', value: 'bottom' },
+          ],
+          admin: { condition: isVideo },
+        },
+        media('poster', 'Poster / Fallback Image (shown before video loads, or if carousel is empty)'),
+        {
+          name: 'videoDescription',
+          type: 'text',
+          label: 'Screen-reader description of the video',
+          admin: { condition: isVideo },
+        },
+        {
+          name: 'slides',
+          type: 'array',
+          label: 'Carousel Slides',
+          labels: { singular: 'Slide', plural: 'Slides' },
+          maxRows: 10,
+          admin: { condition: isCarousel },
+          validate: (value, options) => {
+            if (options?.siblingData && (options.siblingData as { mediaType?: string }).mediaType === 'carousel') {
+              const count = Array.isArray(value) ? value.length : Number(value) || 0
+              if (count < 1) return 'Add at least one slide, or switch Background media to Video.'
+            }
+            return array(value, options)
+          },
+          fields: [
+            media('image', 'Slide Image (recommended 1920×1080 or larger)', {
+              required: true,
+              filterOptions: { mimeType: { contains: 'image' } },
+            } as Partial<Field>),
+            { name: 'alt', type: 'text', label: 'Alt text (overrides the media alt)' },
+            {
+              name: 'position',
+              type: 'select',
+              label: 'Image focus',
+              defaultValue: 'center',
+              options: [
+                { label: 'Center', value: 'center' },
+                { label: 'Top', value: 'top' },
+                { label: 'Bottom', value: 'bottom' },
+                { label: 'Left', value: 'left' },
+                { label: 'Right', value: 'right' },
+              ],
+            },
+            { name: 'heading', type: 'text', label: 'Slide heading (optional — overrides the hero heading)' },
+            { name: 'text', type: 'textarea', label: 'Slide text (optional — overrides the supporting text)' },
+            {
+              type: 'row',
+              fields: [
+                { name: 'linkLabel', type: 'text', label: 'Slide link label (optional)' },
+                { name: 'linkUrl', type: 'text', label: 'Slide link URL (overrides the primary link)' },
+              ],
+            },
+          ],
+        },
+        {
+          name: 'slideInterval',
+          type: 'number',
+          label: 'Seconds per slide',
+          defaultValue: 6,
+          min: 3,
+          max: 20,
+          admin: { condition: isCarousel },
+        },
+      ],
+    },
     { name: 'primaryButtonText', type: 'text', label: 'Link Label' },
     { name: 'primaryButtonUrl', type: 'text', label: 'Link URL' },
     { name: 'secondaryButtonText', type: 'text', label: 'Second Link Label (optional)' },

@@ -156,9 +156,28 @@ export interface Page {
         badge?: string | null;
         headline?: string | null;
         subheadline?: string | null;
+        mediaType?: ('video' | 'carousel') | null;
+        heroHeight?: ('full' | 'large' | 'medium' | 'compact') | null;
+        /**
+         * MP4 (H.264) or WebM. Max size is set in Site Settings → Uploads (default 50 MB). Recommended 1920×1080, ~5–8 Mbps, 10–30 s loop, no audio.
+         */
         video?: (number | null) | Media;
+        mediaPosition?: ('center' | 'top' | 'bottom') | null;
         poster?: (number | null) | Media;
         videoDescription?: string | null;
+        slides?:
+          | {
+              image: number | Media;
+              alt?: string | null;
+              position?: ('center' | 'top' | 'bottom' | 'left' | 'right') | null;
+              heading?: string | null;
+              text?: string | null;
+              linkLabel?: string | null;
+              linkUrl?: string | null;
+              id?: string | null;
+            }[]
+          | null;
+        slideInterval?: number | null;
         primaryButtonText?: string | null;
         primaryButtonUrl?: string | null;
         secondaryButtonText?: string | null;
@@ -179,6 +198,14 @@ export interface Page {
          * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         textColorCustom?: string | null;
+        /**
+         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+         */
+        decoration?: ('auto' | 'none') | null;
+        /**
+         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+         */
+        decorationColor?: string | null;
         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
         id?: string | null;
         blockName?: string | null;
@@ -207,6 +234,14 @@ export interface Page {
          * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         textColorCustom?: string | null;
+        /**
+         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+         */
+        decoration?: ('auto' | 'none') | null;
+        /**
+         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+         */
+        decorationColor?: string | null;
         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
         id?: string | null;
         blockName?: string | null;
@@ -246,6 +281,14 @@ export interface Page {
          * Optional custom hex (e.g. #006747). Overrides the preset above.
          */
         textColorCustom?: string | null;
+        /**
+         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+         */
+        decoration?: ('auto' | 'none') | null;
+        /**
+         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+         */
+        decorationColor?: string | null;
         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
         id?: string | null;
         blockName?: string | null;
@@ -319,6 +362,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -367,6 +418,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -444,6 +503,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -551,6 +618,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -614,6 +689,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -668,6 +751,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -768,6 +859,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -863,6 +962,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -980,6 +1087,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -1035,6 +1150,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -1088,6 +1211,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -1134,6 +1265,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -1195,6 +1334,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -1262,6 +1409,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -1351,6 +1506,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -1399,6 +1562,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -1476,6 +1647,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -1583,6 +1762,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -1646,6 +1833,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -1700,6 +1895,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -1800,6 +2003,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -1895,6 +2106,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -2012,6 +2231,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -2067,6 +2294,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -2120,6 +2355,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -2166,6 +2409,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -2227,6 +2478,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -2294,6 +2553,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -2365,6 +2632,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -2431,6 +2706,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -2479,6 +2762,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -2556,6 +2847,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -2663,6 +2962,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -2726,6 +3033,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -2780,6 +3095,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -2880,6 +3203,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -2975,6 +3306,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -3092,6 +3431,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -3147,6 +3494,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -3200,6 +3555,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -3246,6 +3609,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -3307,6 +3678,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -3374,6 +3753,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -3466,6 +3853,14 @@ export interface Page {
                                                         | 'borders'
                                                       )
                                                     | null;
+                                                  /**
+                                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                   */
+                                                  decoration?: ('auto' | 'none') | null;
+                                                  /**
+                                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                   */
+                                                  decorationColor?: string | null;
                                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                   id?: string | null;
                                                   blockName?: string | null;
@@ -3516,6 +3911,14 @@ export interface Page {
                                                         | 'borders'
                                                       )
                                                     | null;
+                                                  /**
+                                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                   */
+                                                  decoration?: ('auto' | 'none') | null;
+                                                  /**
+                                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                   */
+                                                  decorationColor?: string | null;
                                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                   id?: string | null;
                                                   blockName?: string | null;
@@ -3595,6 +3998,14 @@ export interface Page {
                                                         | 'borders'
                                                       )
                                                     | null;
+                                                  /**
+                                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                   */
+                                                  decoration?: ('auto' | 'none') | null;
+                                                  /**
+                                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                   */
+                                                  decorationColor?: string | null;
                                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                   id?: string | null;
                                                   blockName?: string | null;
@@ -3705,6 +4116,14 @@ export interface Page {
                                                         | 'borders'
                                                       )
                                                     | null;
+                                                  /**
+                                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                   */
+                                                  decoration?: ('auto' | 'none') | null;
+                                                  /**
+                                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                   */
+                                                  decorationColor?: string | null;
                                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                   id?: string | null;
                                                   blockName?: string | null;
@@ -3771,6 +4190,14 @@ export interface Page {
                                                         | 'borders'
                                                       )
                                                     | null;
+                                                  /**
+                                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                   */
+                                                  decoration?: ('auto' | 'none') | null;
+                                                  /**
+                                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                   */
+                                                  decorationColor?: string | null;
                                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                   id?: string | null;
                                                   blockName?: string | null;
@@ -3827,6 +4254,14 @@ export interface Page {
                                                         | 'borders'
                                                       )
                                                     | null;
+                                                  /**
+                                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                   */
+                                                  decoration?: ('auto' | 'none') | null;
+                                                  /**
+                                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                   */
+                                                  decorationColor?: string | null;
                                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                   id?: string | null;
                                                   blockName?: string | null;
@@ -3929,6 +4364,14 @@ export interface Page {
                                                         | 'borders'
                                                       )
                                                     | null;
+                                                  /**
+                                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                   */
+                                                  decoration?: ('auto' | 'none') | null;
+                                                  /**
+                                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                   */
+                                                  decorationColor?: string | null;
                                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                   id?: string | null;
                                                   blockName?: string | null;
@@ -4033,6 +4476,14 @@ export interface Page {
                                                         | 'borders'
                                                       )
                                                     | null;
+                                                  /**
+                                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                   */
+                                                  decoration?: ('auto' | 'none') | null;
+                                                  /**
+                                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                   */
+                                                  decorationColor?: string | null;
                                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                   id?: string | null;
                                                   blockName?: string | null;
@@ -4152,6 +4603,14 @@ export interface Page {
                                                         | 'borders'
                                                       )
                                                     | null;
+                                                  /**
+                                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                   */
+                                                  decoration?: ('auto' | 'none') | null;
+                                                  /**
+                                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                   */
+                                                  decorationColor?: string | null;
                                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                   id?: string | null;
                                                   blockName?: string | null;
@@ -4209,6 +4668,14 @@ export interface Page {
                                                         | 'borders'
                                                       )
                                                     | null;
+                                                  /**
+                                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                   */
+                                                  decoration?: ('auto' | 'none') | null;
+                                                  /**
+                                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                   */
+                                                  decorationColor?: string | null;
                                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                   id?: string | null;
                                                   blockName?: string | null;
@@ -4264,6 +4731,14 @@ export interface Page {
                                                         | 'borders'
                                                       )
                                                     | null;
+                                                  /**
+                                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                   */
+                                                  decoration?: ('auto' | 'none') | null;
+                                                  /**
+                                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                   */
+                                                  decorationColor?: string | null;
                                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                   id?: string | null;
                                                   blockName?: string | null;
@@ -4312,6 +4787,14 @@ export interface Page {
                                                         | 'borders'
                                                       )
                                                     | null;
+                                                  /**
+                                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                   */
+                                                  decoration?: ('auto' | 'none') | null;
+                                                  /**
+                                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                   */
+                                                  decorationColor?: string | null;
                                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                   id?: string | null;
                                                   blockName?: string | null;
@@ -4376,6 +4859,14 @@ export interface Page {
                                                         | 'borders'
                                                       )
                                                     | null;
+                                                  /**
+                                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                   */
+                                                  decoration?: ('auto' | 'none') | null;
+                                                  /**
+                                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                   */
+                                                  decorationColor?: string | null;
                                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                   id?: string | null;
                                                   blockName?: string | null;
@@ -4445,6 +4936,14 @@ export interface Page {
                                                         | 'borders'
                                                       )
                                                     | null;
+                                                  /**
+                                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                   */
+                                                  decoration?: ('auto' | 'none') | null;
+                                                  /**
+                                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                   */
+                                                  decorationColor?: string | null;
                                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                   id?: string | null;
                                                   blockName?: string | null;
@@ -4516,6 +5015,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -4564,6 +5071,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -4626,6 +5141,14 @@ export interface Page {
                                   | 'borders'
                                 )
                               | null;
+                            /**
+                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                             */
+                            decoration?: ('auto' | 'none') | null;
+                            /**
+                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                             */
+                            decorationColor?: string | null;
                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                             id?: string | null;
                             blockName?: string | null;
@@ -4674,6 +5197,14 @@ export interface Page {
                                   | 'borders'
                                 )
                               | null;
+                            /**
+                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                             */
+                            decoration?: ('auto' | 'none') | null;
+                            /**
+                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                             */
+                            decorationColor?: string | null;
                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                             id?: string | null;
                             blockName?: string | null;
@@ -4751,6 +5282,14 @@ export interface Page {
                                   | 'borders'
                                 )
                               | null;
+                            /**
+                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                             */
+                            decoration?: ('auto' | 'none') | null;
+                            /**
+                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                             */
+                            decorationColor?: string | null;
                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                             id?: string | null;
                             blockName?: string | null;
@@ -4858,6 +5397,14 @@ export interface Page {
                                   | 'borders'
                                 )
                               | null;
+                            /**
+                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                             */
+                            decoration?: ('auto' | 'none') | null;
+                            /**
+                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                             */
+                            decorationColor?: string | null;
                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                             id?: string | null;
                             blockName?: string | null;
@@ -4921,6 +5468,14 @@ export interface Page {
                                   | 'borders'
                                 )
                               | null;
+                            /**
+                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                             */
+                            decoration?: ('auto' | 'none') | null;
+                            /**
+                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                             */
+                            decorationColor?: string | null;
                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                             id?: string | null;
                             blockName?: string | null;
@@ -4975,6 +5530,14 @@ export interface Page {
                                   | 'borders'
                                 )
                               | null;
+                            /**
+                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                             */
+                            decoration?: ('auto' | 'none') | null;
+                            /**
+                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                             */
+                            decorationColor?: string | null;
                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                             id?: string | null;
                             blockName?: string | null;
@@ -5075,6 +5638,14 @@ export interface Page {
                                   | 'borders'
                                 )
                               | null;
+                            /**
+                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                             */
+                            decoration?: ('auto' | 'none') | null;
+                            /**
+                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                             */
+                            decorationColor?: string | null;
                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                             id?: string | null;
                             blockName?: string | null;
@@ -5170,6 +5741,14 @@ export interface Page {
                                   | 'borders'
                                 )
                               | null;
+                            /**
+                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                             */
+                            decoration?: ('auto' | 'none') | null;
+                            /**
+                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                             */
+                            decorationColor?: string | null;
                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                             id?: string | null;
                             blockName?: string | null;
@@ -5287,6 +5866,14 @@ export interface Page {
                                   | 'borders'
                                 )
                               | null;
+                            /**
+                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                             */
+                            decoration?: ('auto' | 'none') | null;
+                            /**
+                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                             */
+                            decorationColor?: string | null;
                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                             id?: string | null;
                             blockName?: string | null;
@@ -5342,6 +5929,14 @@ export interface Page {
                                   | 'borders'
                                 )
                               | null;
+                            /**
+                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                             */
+                            decoration?: ('auto' | 'none') | null;
+                            /**
+                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                             */
+                            decorationColor?: string | null;
                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                             id?: string | null;
                             blockName?: string | null;
@@ -5395,6 +5990,14 @@ export interface Page {
                                   | 'borders'
                                 )
                               | null;
+                            /**
+                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                             */
+                            decoration?: ('auto' | 'none') | null;
+                            /**
+                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                             */
+                            decorationColor?: string | null;
                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                             id?: string | null;
                             blockName?: string | null;
@@ -5441,6 +6044,14 @@ export interface Page {
                                   | 'borders'
                                 )
                               | null;
+                            /**
+                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                             */
+                            decoration?: ('auto' | 'none') | null;
+                            /**
+                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                             */
+                            decorationColor?: string | null;
                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                             id?: string | null;
                             blockName?: string | null;
@@ -5502,6 +6113,14 @@ export interface Page {
                                   | 'borders'
                                 )
                               | null;
+                            /**
+                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                             */
+                            decoration?: ('auto' | 'none') | null;
+                            /**
+                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                             */
+                            decorationColor?: string | null;
                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                             id?: string | null;
                             blockName?: string | null;
@@ -5569,6 +6188,14 @@ export interface Page {
                                   | 'borders'
                                 )
                               | null;
+                            /**
+                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                             */
+                            decoration?: ('auto' | 'none') | null;
+                            /**
+                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                             */
+                            decorationColor?: string | null;
                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                             id?: string | null;
                             blockName?: string | null;
@@ -5659,6 +6286,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -5708,6 +6343,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -5786,6 +6429,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -5894,6 +6545,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -5958,6 +6617,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -6013,6 +6680,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -6114,6 +6789,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -6211,6 +6894,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -6329,6 +7020,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -6385,6 +7084,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -6439,6 +7146,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -6486,6 +7201,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -6548,6 +7271,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -6616,6 +7347,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -6687,6 +7426,14 @@ export interface Page {
                                   | 'borders'
                                 )
                               | null;
+                            /**
+                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                             */
+                            decoration?: ('auto' | 'none') | null;
+                            /**
+                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                             */
+                            decorationColor?: string | null;
                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                             id?: string | null;
                             blockName?: string | null;
@@ -6754,6 +7501,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -6803,6 +7558,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -6881,6 +7644,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -6989,6 +7760,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -7053,6 +7832,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -7108,6 +7895,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -7209,6 +8004,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -7306,6 +8109,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -7424,6 +8235,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -7480,6 +8299,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -7534,6 +8361,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -7581,6 +8416,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -7643,6 +8486,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -7711,6 +8562,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -7811,6 +8670,14 @@ export interface Page {
                                                                   | 'borders'
                                                                 )
                                                               | null;
+                                                            /**
+                                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                             */
+                                                            decoration?: ('auto' | 'none') | null;
+                                                            /**
+                                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                             */
+                                                            decorationColor?: string | null;
                                                             fontStyle?:
                                                               ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                             id?: string | null;
@@ -7864,6 +8731,14 @@ export interface Page {
                                                                   | 'borders'
                                                                 )
                                                               | null;
+                                                            /**
+                                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                             */
+                                                            decoration?: ('auto' | 'none') | null;
+                                                            /**
+                                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                             */
+                                                            decorationColor?: string | null;
                                                             fontStyle?:
                                                               ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                             id?: string | null;
@@ -7946,6 +8821,14 @@ export interface Page {
                                                                   | 'borders'
                                                                 )
                                                               | null;
+                                                            /**
+                                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                             */
+                                                            decoration?: ('auto' | 'none') | null;
+                                                            /**
+                                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                             */
+                                                            decorationColor?: string | null;
                                                             fontStyle?:
                                                               ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                             id?: string | null;
@@ -8065,6 +8948,14 @@ export interface Page {
                                                                   | 'borders'
                                                                 )
                                                               | null;
+                                                            /**
+                                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                             */
+                                                            decoration?: ('auto' | 'none') | null;
+                                                            /**
+                                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                             */
+                                                            decorationColor?: string | null;
                                                             fontStyle?:
                                                               ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                             id?: string | null;
@@ -8140,6 +9031,14 @@ export interface Page {
                                                                   | 'borders'
                                                                 )
                                                               | null;
+                                                            /**
+                                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                             */
+                                                            decoration?: ('auto' | 'none') | null;
+                                                            /**
+                                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                             */
+                                                            decorationColor?: string | null;
                                                             fontStyle?:
                                                               ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                             id?: string | null;
@@ -8199,6 +9098,14 @@ export interface Page {
                                                                   | 'borders'
                                                                 )
                                                               | null;
+                                                            /**
+                                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                             */
+                                                            decoration?: ('auto' | 'none') | null;
+                                                            /**
+                                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                             */
+                                                            decorationColor?: string | null;
                                                             fontStyle?:
                                                               ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                             id?: string | null;
@@ -8305,6 +9212,14 @@ export interface Page {
                                                                   | 'borders'
                                                                 )
                                                               | null;
+                                                            /**
+                                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                             */
+                                                            decoration?: ('auto' | 'none') | null;
+                                                            /**
+                                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                             */
+                                                            decorationColor?: string | null;
                                                             fontStyle?:
                                                               ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                             id?: string | null;
@@ -8412,6 +9327,14 @@ export interface Page {
                                                                   | 'borders'
                                                                 )
                                                               | null;
+                                                            /**
+                                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                             */
+                                                            decoration?: ('auto' | 'none') | null;
+                                                            /**
+                                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                             */
+                                                            decorationColor?: string | null;
                                                             fontStyle?:
                                                               ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                             id?: string | null;
@@ -8534,6 +9457,14 @@ export interface Page {
                                                                   | 'borders'
                                                                 )
                                                               | null;
+                                                            /**
+                                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                             */
+                                                            decoration?: ('auto' | 'none') | null;
+                                                            /**
+                                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                             */
+                                                            decorationColor?: string | null;
                                                             fontStyle?:
                                                               ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                             id?: string | null;
@@ -8594,6 +9525,14 @@ export interface Page {
                                                                   | 'borders'
                                                                 )
                                                               | null;
+                                                            /**
+                                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                             */
+                                                            decoration?: ('auto' | 'none') | null;
+                                                            /**
+                                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                             */
+                                                            decorationColor?: string | null;
                                                             fontStyle?:
                                                               ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                             id?: string | null;
@@ -8652,6 +9591,14 @@ export interface Page {
                                                                   | 'borders'
                                                                 )
                                                               | null;
+                                                            /**
+                                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                             */
+                                                            decoration?: ('auto' | 'none') | null;
+                                                            /**
+                                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                             */
+                                                            decorationColor?: string | null;
                                                             fontStyle?:
                                                               ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                             id?: string | null;
@@ -8703,6 +9650,14 @@ export interface Page {
                                                                   | 'borders'
                                                                 )
                                                               | null;
+                                                            /**
+                                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                             */
+                                                            decoration?: ('auto' | 'none') | null;
+                                                            /**
+                                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                             */
+                                                            decorationColor?: string | null;
                                                             fontStyle?:
                                                               ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                             id?: string | null;
@@ -8776,6 +9731,14 @@ export interface Page {
                                                                   | 'borders'
                                                                 )
                                                               | null;
+                                                            /**
+                                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                             */
+                                                            decoration?: ('auto' | 'none') | null;
+                                                            /**
+                                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                             */
+                                                            decorationColor?: string | null;
                                                             fontStyle?:
                                                               ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                             id?: string | null;
@@ -8848,6 +9811,14 @@ export interface Page {
                                                                   | 'borders'
                                                                 )
                                                               | null;
+                                                            /**
+                                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                             */
+                                                            decoration?: ('auto' | 'none') | null;
+                                                            /**
+                                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                             */
+                                                            decorationColor?: string | null;
                                                             fontStyle?:
                                                               ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                             id?: string | null;
@@ -8921,6 +9892,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -8969,6 +9948,14 @@ export interface Page {
                                   | 'borders'
                                 )
                               | null;
+                            /**
+                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                             */
+                            decoration?: ('auto' | 'none') | null;
+                            /**
+                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                             */
+                            decorationColor?: string | null;
                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                             id?: string | null;
                             blockName?: string | null;
@@ -9014,6 +10001,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -9077,6 +10072,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -9125,6 +10128,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -9202,6 +10213,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -9309,6 +10328,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -9372,6 +10399,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -9426,6 +10461,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -9526,6 +10569,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -9621,6 +10672,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -9738,6 +10797,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -9793,6 +10860,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -9846,6 +10921,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -9892,6 +10975,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -9953,6 +11044,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -10020,6 +11119,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -10069,6 +11176,14 @@ export interface Page {
         backgroundPattern?:
           | ('none' | 'lines-left' | 'lines-right' | 'bull-watermark' | 'gradient-left' | 'gradient-right' | 'borders')
           | null;
+        /**
+         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+         */
+        decoration?: ('auto' | 'none') | null;
+        /**
+         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+         */
+        decorationColor?: string | null;
         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
         id?: string | null;
         blockName?: string | null;
@@ -10132,6 +11247,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -10180,6 +11303,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -10257,6 +11388,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -10364,6 +11503,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -10427,6 +11574,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -10481,6 +11636,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -10581,6 +11744,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -10676,6 +11847,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -10793,6 +11972,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -10848,6 +12035,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -10901,6 +12096,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -10947,6 +12150,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -11008,6 +12219,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -11075,6 +12294,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -11164,6 +12391,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -11212,6 +12447,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -11289,6 +12532,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -11396,6 +12647,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -11459,6 +12718,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -11513,6 +12780,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -11613,6 +12888,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -11708,6 +12991,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -11825,6 +13116,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -11880,6 +13179,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -11933,6 +13240,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -11979,6 +13294,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -12040,6 +13363,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -12107,6 +13438,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -12178,6 +13517,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -12244,6 +13591,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -12292,6 +13647,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -12369,6 +13732,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -12476,6 +13847,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -12539,6 +13918,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -12593,6 +13980,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -12693,6 +14088,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -12788,6 +14191,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -12905,6 +14316,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -12960,6 +14379,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -13013,6 +14440,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -13059,6 +14494,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -13120,6 +14563,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -13187,6 +14638,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -13279,6 +14738,14 @@ export interface Page {
                                                         | 'borders'
                                                       )
                                                     | null;
+                                                  /**
+                                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                   */
+                                                  decoration?: ('auto' | 'none') | null;
+                                                  /**
+                                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                   */
+                                                  decorationColor?: string | null;
                                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                   id?: string | null;
                                                   blockName?: string | null;
@@ -13329,6 +14796,14 @@ export interface Page {
                                                         | 'borders'
                                                       )
                                                     | null;
+                                                  /**
+                                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                   */
+                                                  decoration?: ('auto' | 'none') | null;
+                                                  /**
+                                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                   */
+                                                  decorationColor?: string | null;
                                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                   id?: string | null;
                                                   blockName?: string | null;
@@ -13408,6 +14883,14 @@ export interface Page {
                                                         | 'borders'
                                                       )
                                                     | null;
+                                                  /**
+                                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                   */
+                                                  decoration?: ('auto' | 'none') | null;
+                                                  /**
+                                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                   */
+                                                  decorationColor?: string | null;
                                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                   id?: string | null;
                                                   blockName?: string | null;
@@ -13518,6 +15001,14 @@ export interface Page {
                                                         | 'borders'
                                                       )
                                                     | null;
+                                                  /**
+                                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                   */
+                                                  decoration?: ('auto' | 'none') | null;
+                                                  /**
+                                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                   */
+                                                  decorationColor?: string | null;
                                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                   id?: string | null;
                                                   blockName?: string | null;
@@ -13584,6 +15075,14 @@ export interface Page {
                                                         | 'borders'
                                                       )
                                                     | null;
+                                                  /**
+                                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                   */
+                                                  decoration?: ('auto' | 'none') | null;
+                                                  /**
+                                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                   */
+                                                  decorationColor?: string | null;
                                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                   id?: string | null;
                                                   blockName?: string | null;
@@ -13640,6 +15139,14 @@ export interface Page {
                                                         | 'borders'
                                                       )
                                                     | null;
+                                                  /**
+                                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                   */
+                                                  decoration?: ('auto' | 'none') | null;
+                                                  /**
+                                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                   */
+                                                  decorationColor?: string | null;
                                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                   id?: string | null;
                                                   blockName?: string | null;
@@ -13742,6 +15249,14 @@ export interface Page {
                                                         | 'borders'
                                                       )
                                                     | null;
+                                                  /**
+                                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                   */
+                                                  decoration?: ('auto' | 'none') | null;
+                                                  /**
+                                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                   */
+                                                  decorationColor?: string | null;
                                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                   id?: string | null;
                                                   blockName?: string | null;
@@ -13846,6 +15361,14 @@ export interface Page {
                                                         | 'borders'
                                                       )
                                                     | null;
+                                                  /**
+                                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                   */
+                                                  decoration?: ('auto' | 'none') | null;
+                                                  /**
+                                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                   */
+                                                  decorationColor?: string | null;
                                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                   id?: string | null;
                                                   blockName?: string | null;
@@ -13965,6 +15488,14 @@ export interface Page {
                                                         | 'borders'
                                                       )
                                                     | null;
+                                                  /**
+                                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                   */
+                                                  decoration?: ('auto' | 'none') | null;
+                                                  /**
+                                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                   */
+                                                  decorationColor?: string | null;
                                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                   id?: string | null;
                                                   blockName?: string | null;
@@ -14022,6 +15553,14 @@ export interface Page {
                                                         | 'borders'
                                                       )
                                                     | null;
+                                                  /**
+                                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                   */
+                                                  decoration?: ('auto' | 'none') | null;
+                                                  /**
+                                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                   */
+                                                  decorationColor?: string | null;
                                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                   id?: string | null;
                                                   blockName?: string | null;
@@ -14077,6 +15616,14 @@ export interface Page {
                                                         | 'borders'
                                                       )
                                                     | null;
+                                                  /**
+                                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                   */
+                                                  decoration?: ('auto' | 'none') | null;
+                                                  /**
+                                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                   */
+                                                  decorationColor?: string | null;
                                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                   id?: string | null;
                                                   blockName?: string | null;
@@ -14125,6 +15672,14 @@ export interface Page {
                                                         | 'borders'
                                                       )
                                                     | null;
+                                                  /**
+                                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                   */
+                                                  decoration?: ('auto' | 'none') | null;
+                                                  /**
+                                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                   */
+                                                  decorationColor?: string | null;
                                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                   id?: string | null;
                                                   blockName?: string | null;
@@ -14189,6 +15744,14 @@ export interface Page {
                                                         | 'borders'
                                                       )
                                                     | null;
+                                                  /**
+                                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                   */
+                                                  decoration?: ('auto' | 'none') | null;
+                                                  /**
+                                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                   */
+                                                  decorationColor?: string | null;
                                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                   id?: string | null;
                                                   blockName?: string | null;
@@ -14258,6 +15821,14 @@ export interface Page {
                                                         | 'borders'
                                                       )
                                                     | null;
+                                                  /**
+                                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                   */
+                                                  decoration?: ('auto' | 'none') | null;
+                                                  /**
+                                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                   */
+                                                  decorationColor?: string | null;
                                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                   id?: string | null;
                                                   blockName?: string | null;
@@ -14329,6 +15900,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -14377,6 +15956,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -14439,6 +16026,14 @@ export interface Page {
                                   | 'borders'
                                 )
                               | null;
+                            /**
+                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                             */
+                            decoration?: ('auto' | 'none') | null;
+                            /**
+                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                             */
+                            decorationColor?: string | null;
                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                             id?: string | null;
                             blockName?: string | null;
@@ -14487,6 +16082,14 @@ export interface Page {
                                   | 'borders'
                                 )
                               | null;
+                            /**
+                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                             */
+                            decoration?: ('auto' | 'none') | null;
+                            /**
+                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                             */
+                            decorationColor?: string | null;
                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                             id?: string | null;
                             blockName?: string | null;
@@ -14564,6 +16167,14 @@ export interface Page {
                                   | 'borders'
                                 )
                               | null;
+                            /**
+                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                             */
+                            decoration?: ('auto' | 'none') | null;
+                            /**
+                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                             */
+                            decorationColor?: string | null;
                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                             id?: string | null;
                             blockName?: string | null;
@@ -14671,6 +16282,14 @@ export interface Page {
                                   | 'borders'
                                 )
                               | null;
+                            /**
+                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                             */
+                            decoration?: ('auto' | 'none') | null;
+                            /**
+                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                             */
+                            decorationColor?: string | null;
                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                             id?: string | null;
                             blockName?: string | null;
@@ -14734,6 +16353,14 @@ export interface Page {
                                   | 'borders'
                                 )
                               | null;
+                            /**
+                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                             */
+                            decoration?: ('auto' | 'none') | null;
+                            /**
+                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                             */
+                            decorationColor?: string | null;
                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                             id?: string | null;
                             blockName?: string | null;
@@ -14788,6 +16415,14 @@ export interface Page {
                                   | 'borders'
                                 )
                               | null;
+                            /**
+                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                             */
+                            decoration?: ('auto' | 'none') | null;
+                            /**
+                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                             */
+                            decorationColor?: string | null;
                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                             id?: string | null;
                             blockName?: string | null;
@@ -14888,6 +16523,14 @@ export interface Page {
                                   | 'borders'
                                 )
                               | null;
+                            /**
+                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                             */
+                            decoration?: ('auto' | 'none') | null;
+                            /**
+                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                             */
+                            decorationColor?: string | null;
                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                             id?: string | null;
                             blockName?: string | null;
@@ -14983,6 +16626,14 @@ export interface Page {
                                   | 'borders'
                                 )
                               | null;
+                            /**
+                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                             */
+                            decoration?: ('auto' | 'none') | null;
+                            /**
+                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                             */
+                            decorationColor?: string | null;
                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                             id?: string | null;
                             blockName?: string | null;
@@ -15100,6 +16751,14 @@ export interface Page {
                                   | 'borders'
                                 )
                               | null;
+                            /**
+                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                             */
+                            decoration?: ('auto' | 'none') | null;
+                            /**
+                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                             */
+                            decorationColor?: string | null;
                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                             id?: string | null;
                             blockName?: string | null;
@@ -15155,6 +16814,14 @@ export interface Page {
                                   | 'borders'
                                 )
                               | null;
+                            /**
+                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                             */
+                            decoration?: ('auto' | 'none') | null;
+                            /**
+                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                             */
+                            decorationColor?: string | null;
                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                             id?: string | null;
                             blockName?: string | null;
@@ -15208,6 +16875,14 @@ export interface Page {
                                   | 'borders'
                                 )
                               | null;
+                            /**
+                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                             */
+                            decoration?: ('auto' | 'none') | null;
+                            /**
+                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                             */
+                            decorationColor?: string | null;
                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                             id?: string | null;
                             blockName?: string | null;
@@ -15254,6 +16929,14 @@ export interface Page {
                                   | 'borders'
                                 )
                               | null;
+                            /**
+                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                             */
+                            decoration?: ('auto' | 'none') | null;
+                            /**
+                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                             */
+                            decorationColor?: string | null;
                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                             id?: string | null;
                             blockName?: string | null;
@@ -15315,6 +16998,14 @@ export interface Page {
                                   | 'borders'
                                 )
                               | null;
+                            /**
+                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                             */
+                            decoration?: ('auto' | 'none') | null;
+                            /**
+                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                             */
+                            decorationColor?: string | null;
                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                             id?: string | null;
                             blockName?: string | null;
@@ -15382,6 +17073,14 @@ export interface Page {
                                   | 'borders'
                                 )
                               | null;
+                            /**
+                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                             */
+                            decoration?: ('auto' | 'none') | null;
+                            /**
+                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                             */
+                            decorationColor?: string | null;
                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                             id?: string | null;
                             blockName?: string | null;
@@ -15472,6 +17171,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -15521,6 +17228,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -15599,6 +17314,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -15707,6 +17430,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -15771,6 +17502,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -15826,6 +17565,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -15927,6 +17674,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -16024,6 +17779,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -16142,6 +17905,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -16198,6 +17969,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -16252,6 +18031,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -16299,6 +18086,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -16361,6 +18156,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -16429,6 +18232,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -16500,6 +18311,14 @@ export interface Page {
                                   | 'borders'
                                 )
                               | null;
+                            /**
+                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                             */
+                            decoration?: ('auto' | 'none') | null;
+                            /**
+                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                             */
+                            decorationColor?: string | null;
                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                             id?: string | null;
                             blockName?: string | null;
@@ -16567,6 +18386,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -16616,6 +18443,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -16694,6 +18529,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -16802,6 +18645,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -16866,6 +18717,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -16921,6 +18780,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -17022,6 +18889,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -17119,6 +18994,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -17237,6 +19120,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -17293,6 +19184,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -17347,6 +19246,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -17394,6 +19301,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -17456,6 +19371,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -17524,6 +19447,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -17624,6 +19555,14 @@ export interface Page {
                                                                   | 'borders'
                                                                 )
                                                               | null;
+                                                            /**
+                                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                             */
+                                                            decoration?: ('auto' | 'none') | null;
+                                                            /**
+                                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                             */
+                                                            decorationColor?: string | null;
                                                             fontStyle?:
                                                               ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                             id?: string | null;
@@ -17677,6 +19616,14 @@ export interface Page {
                                                                   | 'borders'
                                                                 )
                                                               | null;
+                                                            /**
+                                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                             */
+                                                            decoration?: ('auto' | 'none') | null;
+                                                            /**
+                                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                             */
+                                                            decorationColor?: string | null;
                                                             fontStyle?:
                                                               ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                             id?: string | null;
@@ -17759,6 +19706,14 @@ export interface Page {
                                                                   | 'borders'
                                                                 )
                                                               | null;
+                                                            /**
+                                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                             */
+                                                            decoration?: ('auto' | 'none') | null;
+                                                            /**
+                                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                             */
+                                                            decorationColor?: string | null;
                                                             fontStyle?:
                                                               ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                             id?: string | null;
@@ -17878,6 +19833,14 @@ export interface Page {
                                                                   | 'borders'
                                                                 )
                                                               | null;
+                                                            /**
+                                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                             */
+                                                            decoration?: ('auto' | 'none') | null;
+                                                            /**
+                                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                             */
+                                                            decorationColor?: string | null;
                                                             fontStyle?:
                                                               ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                             id?: string | null;
@@ -17953,6 +19916,14 @@ export interface Page {
                                                                   | 'borders'
                                                                 )
                                                               | null;
+                                                            /**
+                                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                             */
+                                                            decoration?: ('auto' | 'none') | null;
+                                                            /**
+                                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                             */
+                                                            decorationColor?: string | null;
                                                             fontStyle?:
                                                               ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                             id?: string | null;
@@ -18012,6 +19983,14 @@ export interface Page {
                                                                   | 'borders'
                                                                 )
                                                               | null;
+                                                            /**
+                                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                             */
+                                                            decoration?: ('auto' | 'none') | null;
+                                                            /**
+                                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                             */
+                                                            decorationColor?: string | null;
                                                             fontStyle?:
                                                               ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                             id?: string | null;
@@ -18118,6 +20097,14 @@ export interface Page {
                                                                   | 'borders'
                                                                 )
                                                               | null;
+                                                            /**
+                                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                             */
+                                                            decoration?: ('auto' | 'none') | null;
+                                                            /**
+                                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                             */
+                                                            decorationColor?: string | null;
                                                             fontStyle?:
                                                               ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                             id?: string | null;
@@ -18225,6 +20212,14 @@ export interface Page {
                                                                   | 'borders'
                                                                 )
                                                               | null;
+                                                            /**
+                                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                             */
+                                                            decoration?: ('auto' | 'none') | null;
+                                                            /**
+                                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                             */
+                                                            decorationColor?: string | null;
                                                             fontStyle?:
                                                               ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                             id?: string | null;
@@ -18347,6 +20342,14 @@ export interface Page {
                                                                   | 'borders'
                                                                 )
                                                               | null;
+                                                            /**
+                                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                             */
+                                                            decoration?: ('auto' | 'none') | null;
+                                                            /**
+                                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                             */
+                                                            decorationColor?: string | null;
                                                             fontStyle?:
                                                               ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                             id?: string | null;
@@ -18407,6 +20410,14 @@ export interface Page {
                                                                   | 'borders'
                                                                 )
                                                               | null;
+                                                            /**
+                                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                             */
+                                                            decoration?: ('auto' | 'none') | null;
+                                                            /**
+                                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                             */
+                                                            decorationColor?: string | null;
                                                             fontStyle?:
                                                               ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                             id?: string | null;
@@ -18465,6 +20476,14 @@ export interface Page {
                                                                   | 'borders'
                                                                 )
                                                               | null;
+                                                            /**
+                                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                             */
+                                                            decoration?: ('auto' | 'none') | null;
+                                                            /**
+                                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                             */
+                                                            decorationColor?: string | null;
                                                             fontStyle?:
                                                               ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                             id?: string | null;
@@ -18516,6 +20535,14 @@ export interface Page {
                                                                   | 'borders'
                                                                 )
                                                               | null;
+                                                            /**
+                                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                             */
+                                                            decoration?: ('auto' | 'none') | null;
+                                                            /**
+                                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                             */
+                                                            decorationColor?: string | null;
                                                             fontStyle?:
                                                               ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                             id?: string | null;
@@ -18589,6 +20616,14 @@ export interface Page {
                                                                   | 'borders'
                                                                 )
                                                               | null;
+                                                            /**
+                                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                             */
+                                                            decoration?: ('auto' | 'none') | null;
+                                                            /**
+                                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                             */
+                                                            decorationColor?: string | null;
                                                             fontStyle?:
                                                               ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                             id?: string | null;
@@ -18661,6 +20696,14 @@ export interface Page {
                                                                   | 'borders'
                                                                 )
                                                               | null;
+                                                            /**
+                                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                             */
+                                                            decoration?: ('auto' | 'none') | null;
+                                                            /**
+                                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                             */
+                                                            decorationColor?: string | null;
                                                             fontStyle?:
                                                               ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                             id?: string | null;
@@ -18734,6 +20777,14 @@ export interface Page {
                                                   | 'borders'
                                                 )
                                               | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
                                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                             id?: string | null;
                                             blockName?: string | null;
@@ -18782,6 +20833,14 @@ export interface Page {
                                   | 'borders'
                                 )
                               | null;
+                            /**
+                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                             */
+                            decoration?: ('auto' | 'none') | null;
+                            /**
+                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                             */
+                            decorationColor?: string | null;
                             fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                             id?: string | null;
                             blockName?: string | null;
@@ -18827,6 +20886,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -18853,6 +20920,14 @@ export interface Page {
         backgroundPattern?:
           | ('none' | 'lines-left' | 'lines-right' | 'bull-watermark' | 'gradient-left' | 'gradient-right' | 'borders')
           | null;
+        /**
+         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+         */
+        decoration?: ('auto' | 'none') | null;
+        /**
+         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+         */
+        decorationColor?: string | null;
         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
         id?: string | null;
         blockName?: string | null;
@@ -18888,6 +20963,14 @@ export interface Page {
         backgroundPattern?:
           | ('none' | 'lines-left' | 'lines-right' | 'bull-watermark' | 'gradient-left' | 'gradient-right' | 'borders')
           | null;
+        /**
+         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+         */
+        decoration?: ('auto' | 'none') | null;
+        /**
+         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+         */
+        decorationColor?: string | null;
         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
         id?: string | null;
         blockName?: string | null;
@@ -18925,6 +21008,14 @@ export interface Page {
         backgroundPattern?:
           | ('none' | 'lines-left' | 'lines-right' | 'bull-watermark' | 'gradient-left' | 'gradient-right' | 'borders')
           | null;
+        /**
+         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+         */
+        decoration?: ('auto' | 'none') | null;
+        /**
+         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+         */
+        decorationColor?: string | null;
         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
         id?: string | null;
         blockName?: string | null;
@@ -18963,6 +21054,14 @@ export interface Page {
         backgroundPattern?:
           | ('none' | 'lines-left' | 'lines-right' | 'bull-watermark' | 'gradient-left' | 'gradient-right' | 'borders')
           | null;
+        /**
+         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+         */
+        decoration?: ('auto' | 'none') | null;
+        /**
+         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+         */
+        decorationColor?: string | null;
         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
         id?: string | null;
         blockName?: string | null;
@@ -18997,6 +21096,14 @@ export interface Page {
         backgroundPattern?:
           | ('none' | 'lines-left' | 'lines-right' | 'bull-watermark' | 'gradient-left' | 'gradient-right' | 'borders')
           | null;
+        /**
+         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+         */
+        decoration?: ('auto' | 'none') | null;
+        /**
+         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+         */
+        decorationColor?: string | null;
         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
         id?: string | null;
         blockName?: string | null;
@@ -19035,6 +21142,14 @@ export interface Page {
         backgroundPattern?:
           | ('none' | 'lines-left' | 'lines-right' | 'bull-watermark' | 'gradient-left' | 'gradient-right' | 'borders')
           | null;
+        /**
+         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+         */
+        decoration?: ('auto' | 'none') | null;
+        /**
+         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+         */
+        decorationColor?: string | null;
         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
         id?: string | null;
         blockName?: string | null;
@@ -19076,6 +21191,14 @@ export interface Page {
         backgroundPattern?:
           | ('none' | 'lines-left' | 'lines-right' | 'bull-watermark' | 'gradient-left' | 'gradient-right' | 'borders')
           | null;
+        /**
+         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+         */
+        decoration?: ('auto' | 'none') | null;
+        /**
+         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+         */
+        decorationColor?: string | null;
         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
         id?: string | null;
         blockName?: string | null;
@@ -19122,6 +21245,14 @@ export interface Page {
         backgroundPattern?:
           | ('none' | 'lines-left' | 'lines-right' | 'bull-watermark' | 'gradient-left' | 'gradient-right' | 'borders')
           | null;
+        /**
+         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+         */
+        decoration?: ('auto' | 'none') | null;
+        /**
+         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+         */
+        decorationColor?: string | null;
         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
         id?: string | null;
         blockName?: string | null;
@@ -19161,6 +21292,14 @@ export interface Page {
         backgroundPattern?:
           | ('none' | 'lines-left' | 'lines-right' | 'bull-watermark' | 'gradient-left' | 'gradient-right' | 'borders')
           | null;
+        /**
+         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+         */
+        decoration?: ('auto' | 'none') | null;
+        /**
+         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+         */
+        decorationColor?: string | null;
         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
         id?: string | null;
         blockName?: string | null;
@@ -19197,6 +21336,14 @@ export interface Page {
         backgroundPattern?:
           | ('none' | 'lines-left' | 'lines-right' | 'bull-watermark' | 'gradient-left' | 'gradient-right' | 'borders')
           | null;
+        /**
+         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+         */
+        decoration?: ('auto' | 'none') | null;
+        /**
+         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+         */
+        decorationColor?: string | null;
         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
         id?: string | null;
         blockName?: string | null;
@@ -19237,6 +21384,14 @@ export interface Page {
         backgroundPattern?:
           | ('none' | 'lines-left' | 'lines-right' | 'bull-watermark' | 'gradient-left' | 'gradient-right' | 'borders')
           | null;
+        /**
+         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+         */
+        decoration?: ('auto' | 'none') | null;
+        /**
+         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+         */
+        decorationColor?: string | null;
         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
         id?: string | null;
         blockName?: string | null;
@@ -19266,6 +21421,14 @@ export interface Page {
         backgroundPattern?:
           | ('none' | 'lines-left' | 'lines-right' | 'bull-watermark' | 'gradient-left' | 'gradient-right' | 'borders')
           | null;
+        /**
+         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+         */
+        decoration?: ('auto' | 'none') | null;
+        /**
+         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+         */
+        decorationColor?: string | null;
         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
         id?: string | null;
         blockName?: string | null;
@@ -19324,6 +21487,14 @@ export interface Page {
         backgroundPattern?:
           | ('none' | 'lines-left' | 'lines-right' | 'bull-watermark' | 'gradient-left' | 'gradient-right' | 'borders')
           | null;
+        /**
+         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+         */
+        decoration?: ('auto' | 'none') | null;
+        /**
+         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+         */
+        decorationColor?: string | null;
         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
         id?: string | null;
         blockName?: string | null;
@@ -19412,6 +21583,14 @@ export interface Page {
         backgroundPattern?:
           | ('none' | 'lines-left' | 'lines-right' | 'bull-watermark' | 'gradient-left' | 'gradient-right' | 'borders')
           | null;
+        /**
+         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+         */
+        decoration?: ('auto' | 'none') | null;
+        /**
+         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+         */
+        decorationColor?: string | null;
         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
         id?: string | null;
         blockName?: string | null;
@@ -19456,6 +21635,14 @@ export interface Page {
         backgroundPattern?:
           | ('none' | 'lines-left' | 'lines-right' | 'bull-watermark' | 'gradient-left' | 'gradient-right' | 'borders')
           | null;
+        /**
+         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+         */
+        decoration?: ('auto' | 'none') | null;
+        /**
+         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+         */
+        decorationColor?: string | null;
         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
         id?: string | null;
         blockName?: string | null;
@@ -19491,6 +21678,14 @@ export interface Page {
         backgroundPattern?:
           | ('none' | 'lines-left' | 'lines-right' | 'bull-watermark' | 'gradient-left' | 'gradient-right' | 'borders')
           | null;
+        /**
+         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+         */
+        decoration?: ('auto' | 'none') | null;
+        /**
+         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+         */
+        decorationColor?: string | null;
         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
         id?: string | null;
         blockName?: string | null;
@@ -19572,6 +21767,14 @@ export interface Page {
         backgroundPattern?:
           | ('none' | 'lines-left' | 'lines-right' | 'bull-watermark' | 'gradient-left' | 'gradient-right' | 'borders')
           | null;
+        /**
+         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+         */
+        decoration?: ('auto' | 'none') | null;
+        /**
+         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+         */
+        decorationColor?: string | null;
         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
         id?: string | null;
         blockName?: string | null;
@@ -19648,6 +21851,14 @@ export interface Page {
         backgroundPattern?:
           | ('none' | 'lines-left' | 'lines-right' | 'bull-watermark' | 'gradient-left' | 'gradient-right' | 'borders')
           | null;
+        /**
+         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+         */
+        decoration?: ('auto' | 'none') | null;
+        /**
+         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+         */
+        decorationColor?: string | null;
         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
         id?: string | null;
         blockName?: string | null;
@@ -19746,6 +21957,14 @@ export interface Page {
         backgroundPattern?:
           | ('none' | 'lines-left' | 'lines-right' | 'bull-watermark' | 'gradient-left' | 'gradient-right' | 'borders')
           | null;
+        /**
+         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+         */
+        decoration?: ('auto' | 'none') | null;
+        /**
+         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+         */
+        decorationColor?: string | null;
         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
         id?: string | null;
         blockName?: string | null;
@@ -19782,6 +22001,14 @@ export interface Page {
         backgroundPattern?:
           | ('none' | 'lines-left' | 'lines-right' | 'bull-watermark' | 'gradient-left' | 'gradient-right' | 'borders')
           | null;
+        /**
+         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+         */
+        decoration?: ('auto' | 'none') | null;
+        /**
+         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+         */
+        decorationColor?: string | null;
         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
         id?: string | null;
         blockName?: string | null;
@@ -19816,6 +22043,14 @@ export interface Page {
         backgroundPattern?:
           | ('none' | 'lines-left' | 'lines-right' | 'bull-watermark' | 'gradient-left' | 'gradient-right' | 'borders')
           | null;
+        /**
+         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+         */
+        decoration?: ('auto' | 'none') | null;
+        /**
+         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+         */
+        decorationColor?: string | null;
         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
         id?: string | null;
         blockName?: string | null;
@@ -19843,6 +22078,14 @@ export interface Page {
         backgroundPattern?:
           | ('none' | 'lines-left' | 'lines-right' | 'bull-watermark' | 'gradient-left' | 'gradient-right' | 'borders')
           | null;
+        /**
+         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+         */
+        decoration?: ('auto' | 'none') | null;
+        /**
+         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+         */
+        decorationColor?: string | null;
         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
         id?: string | null;
         blockName?: string | null;
@@ -19885,6 +22128,14 @@ export interface Page {
         backgroundPattern?:
           | ('none' | 'lines-left' | 'lines-right' | 'bull-watermark' | 'gradient-left' | 'gradient-right' | 'borders')
           | null;
+        /**
+         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+         */
+        decoration?: ('auto' | 'none') | null;
+        /**
+         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+         */
+        decorationColor?: string | null;
         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
         id?: string | null;
         blockName?: string | null;
@@ -19933,6 +22184,14 @@ export interface Page {
         backgroundPattern?:
           | ('none' | 'lines-left' | 'lines-right' | 'bull-watermark' | 'gradient-left' | 'gradient-right' | 'borders')
           | null;
+        /**
+         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+         */
+        decoration?: ('auto' | 'none') | null;
+        /**
+         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+         */
+        decorationColor?: string | null;
         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
         id?: string | null;
         blockName?: string | null;
@@ -20022,6 +22281,14 @@ export interface Page {
                               | 'borders'
                             )
                           | null;
+                        /**
+                         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                         */
+                        decoration?: ('auto' | 'none') | null;
+                        /**
+                         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                         */
+                        decorationColor?: string | null;
                         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                         id?: string | null;
                         blockName?: string | null;
@@ -20070,6 +22337,14 @@ export interface Page {
                               | 'borders'
                             )
                           | null;
+                        /**
+                         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                         */
+                        decoration?: ('auto' | 'none') | null;
+                        /**
+                         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                         */
+                        decorationColor?: string | null;
                         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                         id?: string | null;
                         blockName?: string | null;
@@ -20147,6 +22422,14 @@ export interface Page {
                               | 'borders'
                             )
                           | null;
+                        /**
+                         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                         */
+                        decoration?: ('auto' | 'none') | null;
+                        /**
+                         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                         */
+                        decorationColor?: string | null;
                         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                         id?: string | null;
                         blockName?: string | null;
@@ -20254,6 +22537,14 @@ export interface Page {
                               | 'borders'
                             )
                           | null;
+                        /**
+                         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                         */
+                        decoration?: ('auto' | 'none') | null;
+                        /**
+                         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                         */
+                        decorationColor?: string | null;
                         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                         id?: string | null;
                         blockName?: string | null;
@@ -20317,6 +22608,14 @@ export interface Page {
                               | 'borders'
                             )
                           | null;
+                        /**
+                         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                         */
+                        decoration?: ('auto' | 'none') | null;
+                        /**
+                         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                         */
+                        decorationColor?: string | null;
                         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                         id?: string | null;
                         blockName?: string | null;
@@ -20371,6 +22670,14 @@ export interface Page {
                               | 'borders'
                             )
                           | null;
+                        /**
+                         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                         */
+                        decoration?: ('auto' | 'none') | null;
+                        /**
+                         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                         */
+                        decorationColor?: string | null;
                         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                         id?: string | null;
                         blockName?: string | null;
@@ -20471,6 +22778,14 @@ export interface Page {
                               | 'borders'
                             )
                           | null;
+                        /**
+                         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                         */
+                        decoration?: ('auto' | 'none') | null;
+                        /**
+                         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                         */
+                        decorationColor?: string | null;
                         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                         id?: string | null;
                         blockName?: string | null;
@@ -20566,6 +22881,14 @@ export interface Page {
                               | 'borders'
                             )
                           | null;
+                        /**
+                         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                         */
+                        decoration?: ('auto' | 'none') | null;
+                        /**
+                         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                         */
+                        decorationColor?: string | null;
                         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                         id?: string | null;
                         blockName?: string | null;
@@ -20683,6 +23006,14 @@ export interface Page {
                               | 'borders'
                             )
                           | null;
+                        /**
+                         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                         */
+                        decoration?: ('auto' | 'none') | null;
+                        /**
+                         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                         */
+                        decorationColor?: string | null;
                         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                         id?: string | null;
                         blockName?: string | null;
@@ -20738,6 +23069,14 @@ export interface Page {
                               | 'borders'
                             )
                           | null;
+                        /**
+                         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                         */
+                        decoration?: ('auto' | 'none') | null;
+                        /**
+                         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                         */
+                        decorationColor?: string | null;
                         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                         id?: string | null;
                         blockName?: string | null;
@@ -20791,6 +23130,14 @@ export interface Page {
                               | 'borders'
                             )
                           | null;
+                        /**
+                         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                         */
+                        decoration?: ('auto' | 'none') | null;
+                        /**
+                         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                         */
+                        decorationColor?: string | null;
                         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                         id?: string | null;
                         blockName?: string | null;
@@ -20837,6 +23184,14 @@ export interface Page {
                               | 'borders'
                             )
                           | null;
+                        /**
+                         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                         */
+                        decoration?: ('auto' | 'none') | null;
+                        /**
+                         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                         */
+                        decorationColor?: string | null;
                         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                         id?: string | null;
                         blockName?: string | null;
@@ -20898,6 +23253,14 @@ export interface Page {
                               | 'borders'
                             )
                           | null;
+                        /**
+                         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                         */
+                        decoration?: ('auto' | 'none') | null;
+                        /**
+                         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                         */
+                        decorationColor?: string | null;
                         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                         id?: string | null;
                         blockName?: string | null;
@@ -20965,6 +23328,14 @@ export interface Page {
                               | 'borders'
                             )
                           | null;
+                        /**
+                         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                         */
+                        decoration?: ('auto' | 'none') | null;
+                        /**
+                         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                         */
+                        decorationColor?: string | null;
                         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                         id?: string | null;
                         blockName?: string | null;
@@ -21017,6 +23388,14 @@ export interface Page {
         backgroundPattern?:
           | ('none' | 'lines-left' | 'lines-right' | 'bull-watermark' | 'gradient-left' | 'gradient-right' | 'borders')
           | null;
+        /**
+         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+         */
+        decoration?: ('auto' | 'none') | null;
+        /**
+         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+         */
+        decorationColor?: string | null;
         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
         id?: string | null;
         blockName?: string | null;
@@ -21083,6 +23462,14 @@ export interface Page {
                               | 'borders'
                             )
                           | null;
+                        /**
+                         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                         */
+                        decoration?: ('auto' | 'none') | null;
+                        /**
+                         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                         */
+                        decorationColor?: string | null;
                         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                         id?: string | null;
                         blockName?: string | null;
@@ -21131,6 +23518,14 @@ export interface Page {
                               | 'borders'
                             )
                           | null;
+                        /**
+                         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                         */
+                        decoration?: ('auto' | 'none') | null;
+                        /**
+                         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                         */
+                        decorationColor?: string | null;
                         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                         id?: string | null;
                         blockName?: string | null;
@@ -21208,6 +23603,14 @@ export interface Page {
                               | 'borders'
                             )
                           | null;
+                        /**
+                         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                         */
+                        decoration?: ('auto' | 'none') | null;
+                        /**
+                         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                         */
+                        decorationColor?: string | null;
                         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                         id?: string | null;
                         blockName?: string | null;
@@ -21315,6 +23718,14 @@ export interface Page {
                               | 'borders'
                             )
                           | null;
+                        /**
+                         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                         */
+                        decoration?: ('auto' | 'none') | null;
+                        /**
+                         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                         */
+                        decorationColor?: string | null;
                         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                         id?: string | null;
                         blockName?: string | null;
@@ -21378,6 +23789,14 @@ export interface Page {
                               | 'borders'
                             )
                           | null;
+                        /**
+                         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                         */
+                        decoration?: ('auto' | 'none') | null;
+                        /**
+                         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                         */
+                        decorationColor?: string | null;
                         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                         id?: string | null;
                         blockName?: string | null;
@@ -21432,6 +23851,14 @@ export interface Page {
                               | 'borders'
                             )
                           | null;
+                        /**
+                         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                         */
+                        decoration?: ('auto' | 'none') | null;
+                        /**
+                         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                         */
+                        decorationColor?: string | null;
                         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                         id?: string | null;
                         blockName?: string | null;
@@ -21532,6 +23959,14 @@ export interface Page {
                               | 'borders'
                             )
                           | null;
+                        /**
+                         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                         */
+                        decoration?: ('auto' | 'none') | null;
+                        /**
+                         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                         */
+                        decorationColor?: string | null;
                         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                         id?: string | null;
                         blockName?: string | null;
@@ -21627,6 +24062,14 @@ export interface Page {
                               | 'borders'
                             )
                           | null;
+                        /**
+                         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                         */
+                        decoration?: ('auto' | 'none') | null;
+                        /**
+                         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                         */
+                        decorationColor?: string | null;
                         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                         id?: string | null;
                         blockName?: string | null;
@@ -21744,6 +24187,14 @@ export interface Page {
                               | 'borders'
                             )
                           | null;
+                        /**
+                         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                         */
+                        decoration?: ('auto' | 'none') | null;
+                        /**
+                         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                         */
+                        decorationColor?: string | null;
                         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                         id?: string | null;
                         blockName?: string | null;
@@ -21799,6 +24250,14 @@ export interface Page {
                               | 'borders'
                             )
                           | null;
+                        /**
+                         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                         */
+                        decoration?: ('auto' | 'none') | null;
+                        /**
+                         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                         */
+                        decorationColor?: string | null;
                         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                         id?: string | null;
                         blockName?: string | null;
@@ -21852,6 +24311,14 @@ export interface Page {
                               | 'borders'
                             )
                           | null;
+                        /**
+                         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                         */
+                        decoration?: ('auto' | 'none') | null;
+                        /**
+                         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                         */
+                        decorationColor?: string | null;
                         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                         id?: string | null;
                         blockName?: string | null;
@@ -21898,6 +24365,14 @@ export interface Page {
                               | 'borders'
                             )
                           | null;
+                        /**
+                         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                         */
+                        decoration?: ('auto' | 'none') | null;
+                        /**
+                         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                         */
+                        decorationColor?: string | null;
                         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                         id?: string | null;
                         blockName?: string | null;
@@ -21959,6 +24434,14 @@ export interface Page {
                               | 'borders'
                             )
                           | null;
+                        /**
+                         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                         */
+                        decoration?: ('auto' | 'none') | null;
+                        /**
+                         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                         */
+                        decorationColor?: string | null;
                         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                         id?: string | null;
                         blockName?: string | null;
@@ -22026,6 +24509,14 @@ export interface Page {
                               | 'borders'
                             )
                           | null;
+                        /**
+                         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                         */
+                        decoration?: ('auto' | 'none') | null;
+                        /**
+                         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                         */
+                        decorationColor?: string | null;
                         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                         id?: string | null;
                         blockName?: string | null;
@@ -22116,6 +24607,14 @@ export interface Page {
                                               | 'borders'
                                             )
                                           | null;
+                                        /**
+                                         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                         */
+                                        decoration?: ('auto' | 'none') | null;
+                                        /**
+                                         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                         */
+                                        decorationColor?: string | null;
                                         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                         id?: string | null;
                                         blockName?: string | null;
@@ -22165,6 +24664,14 @@ export interface Page {
                                               | 'borders'
                                             )
                                           | null;
+                                        /**
+                                         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                         */
+                                        decoration?: ('auto' | 'none') | null;
+                                        /**
+                                         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                         */
+                                        decorationColor?: string | null;
                                         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                         id?: string | null;
                                         blockName?: string | null;
@@ -22243,6 +24750,14 @@ export interface Page {
                                               | 'borders'
                                             )
                                           | null;
+                                        /**
+                                         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                         */
+                                        decoration?: ('auto' | 'none') | null;
+                                        /**
+                                         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                         */
+                                        decorationColor?: string | null;
                                         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                         id?: string | null;
                                         blockName?: string | null;
@@ -22351,6 +24866,14 @@ export interface Page {
                                               | 'borders'
                                             )
                                           | null;
+                                        /**
+                                         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                         */
+                                        decoration?: ('auto' | 'none') | null;
+                                        /**
+                                         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                         */
+                                        decorationColor?: string | null;
                                         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                         id?: string | null;
                                         blockName?: string | null;
@@ -22415,6 +24938,14 @@ export interface Page {
                                               | 'borders'
                                             )
                                           | null;
+                                        /**
+                                         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                         */
+                                        decoration?: ('auto' | 'none') | null;
+                                        /**
+                                         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                         */
+                                        decorationColor?: string | null;
                                         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                         id?: string | null;
                                         blockName?: string | null;
@@ -22470,6 +25001,14 @@ export interface Page {
                                               | 'borders'
                                             )
                                           | null;
+                                        /**
+                                         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                         */
+                                        decoration?: ('auto' | 'none') | null;
+                                        /**
+                                         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                         */
+                                        decorationColor?: string | null;
                                         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                         id?: string | null;
                                         blockName?: string | null;
@@ -22571,6 +25110,14 @@ export interface Page {
                                               | 'borders'
                                             )
                                           | null;
+                                        /**
+                                         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                         */
+                                        decoration?: ('auto' | 'none') | null;
+                                        /**
+                                         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                         */
+                                        decorationColor?: string | null;
                                         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                         id?: string | null;
                                         blockName?: string | null;
@@ -22668,6 +25215,14 @@ export interface Page {
                                               | 'borders'
                                             )
                                           | null;
+                                        /**
+                                         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                         */
+                                        decoration?: ('auto' | 'none') | null;
+                                        /**
+                                         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                         */
+                                        decorationColor?: string | null;
                                         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                         id?: string | null;
                                         blockName?: string | null;
@@ -22786,6 +25341,14 @@ export interface Page {
                                               | 'borders'
                                             )
                                           | null;
+                                        /**
+                                         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                         */
+                                        decoration?: ('auto' | 'none') | null;
+                                        /**
+                                         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                         */
+                                        decorationColor?: string | null;
                                         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                         id?: string | null;
                                         blockName?: string | null;
@@ -22842,6 +25405,14 @@ export interface Page {
                                               | 'borders'
                                             )
                                           | null;
+                                        /**
+                                         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                         */
+                                        decoration?: ('auto' | 'none') | null;
+                                        /**
+                                         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                         */
+                                        decorationColor?: string | null;
                                         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                         id?: string | null;
                                         blockName?: string | null;
@@ -22896,6 +25467,14 @@ export interface Page {
                                               | 'borders'
                                             )
                                           | null;
+                                        /**
+                                         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                         */
+                                        decoration?: ('auto' | 'none') | null;
+                                        /**
+                                         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                         */
+                                        decorationColor?: string | null;
                                         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                         id?: string | null;
                                         blockName?: string | null;
@@ -22943,6 +25522,14 @@ export interface Page {
                                               | 'borders'
                                             )
                                           | null;
+                                        /**
+                                         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                         */
+                                        decoration?: ('auto' | 'none') | null;
+                                        /**
+                                         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                         */
+                                        decorationColor?: string | null;
                                         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                         id?: string | null;
                                         blockName?: string | null;
@@ -23005,6 +25592,14 @@ export interface Page {
                                               | 'borders'
                                             )
                                           | null;
+                                        /**
+                                         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                         */
+                                        decoration?: ('auto' | 'none') | null;
+                                        /**
+                                         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                         */
+                                        decorationColor?: string | null;
                                         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                         id?: string | null;
                                         blockName?: string | null;
@@ -23073,6 +25668,14 @@ export interface Page {
                                               | 'borders'
                                             )
                                           | null;
+                                        /**
+                                         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                         */
+                                        decoration?: ('auto' | 'none') | null;
+                                        /**
+                                         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                         */
+                                        decorationColor?: string | null;
                                         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                         id?: string | null;
                                         blockName?: string | null;
@@ -23144,6 +25747,14 @@ export interface Page {
                               | 'borders'
                             )
                           | null;
+                        /**
+                         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                         */
+                        decoration?: ('auto' | 'none') | null;
+                        /**
+                         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                         */
+                        decorationColor?: string | null;
                         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                         id?: string | null;
                         blockName?: string | null;
@@ -23173,6 +25784,14 @@ export interface Page {
         backgroundPattern?:
           | ('none' | 'lines-left' | 'lines-right' | 'bull-watermark' | 'gradient-left' | 'gradient-right' | 'borders')
           | null;
+        /**
+         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+         */
+        decoration?: ('auto' | 'none') | null;
+        /**
+         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+         */
+        decorationColor?: string | null;
         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
         id?: string | null;
         blockName?: string | null;
@@ -23235,6 +25854,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -23283,6 +25910,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -23360,6 +25995,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -23467,6 +26110,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -23530,6 +26181,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -23584,6 +26243,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -23684,6 +26351,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -23779,6 +26454,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -23896,6 +26579,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -23951,6 +26642,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -24004,6 +26703,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -24050,6 +26757,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -24111,6 +26826,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -24178,6 +26901,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -24267,6 +26998,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -24315,6 +27054,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -24392,6 +27139,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -24499,6 +27254,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -24562,6 +27325,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -24616,6 +27387,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -24716,6 +27495,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -24811,6 +27598,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -24928,6 +27723,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -24983,6 +27786,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -25036,6 +27847,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -25082,6 +27901,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -25143,6 +27970,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -25210,6 +28045,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -25281,6 +28124,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -25347,6 +28198,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -25395,6 +28254,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -25472,6 +28339,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -25579,6 +28454,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -25642,6 +28525,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -25696,6 +28587,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -25796,6 +28695,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -25891,6 +28798,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -26008,6 +28923,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -26063,6 +28986,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -26116,6 +29047,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -26162,6 +29101,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -26223,6 +29170,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -26290,6 +29245,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -26382,6 +29345,14 @@ export interface Page {
                                                         | 'borders'
                                                       )
                                                     | null;
+                                                  /**
+                                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                   */
+                                                  decoration?: ('auto' | 'none') | null;
+                                                  /**
+                                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                   */
+                                                  decorationColor?: string | null;
                                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                   id?: string | null;
                                                   blockName?: string | null;
@@ -26432,6 +29403,14 @@ export interface Page {
                                                         | 'borders'
                                                       )
                                                     | null;
+                                                  /**
+                                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                   */
+                                                  decoration?: ('auto' | 'none') | null;
+                                                  /**
+                                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                   */
+                                                  decorationColor?: string | null;
                                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                   id?: string | null;
                                                   blockName?: string | null;
@@ -26511,6 +29490,14 @@ export interface Page {
                                                         | 'borders'
                                                       )
                                                     | null;
+                                                  /**
+                                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                   */
+                                                  decoration?: ('auto' | 'none') | null;
+                                                  /**
+                                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                   */
+                                                  decorationColor?: string | null;
                                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                   id?: string | null;
                                                   blockName?: string | null;
@@ -26621,6 +29608,14 @@ export interface Page {
                                                         | 'borders'
                                                       )
                                                     | null;
+                                                  /**
+                                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                   */
+                                                  decoration?: ('auto' | 'none') | null;
+                                                  /**
+                                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                   */
+                                                  decorationColor?: string | null;
                                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                   id?: string | null;
                                                   blockName?: string | null;
@@ -26687,6 +29682,14 @@ export interface Page {
                                                         | 'borders'
                                                       )
                                                     | null;
+                                                  /**
+                                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                   */
+                                                  decoration?: ('auto' | 'none') | null;
+                                                  /**
+                                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                   */
+                                                  decorationColor?: string | null;
                                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                   id?: string | null;
                                                   blockName?: string | null;
@@ -26743,6 +29746,14 @@ export interface Page {
                                                         | 'borders'
                                                       )
                                                     | null;
+                                                  /**
+                                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                   */
+                                                  decoration?: ('auto' | 'none') | null;
+                                                  /**
+                                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                   */
+                                                  decorationColor?: string | null;
                                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                   id?: string | null;
                                                   blockName?: string | null;
@@ -26845,6 +29856,14 @@ export interface Page {
                                                         | 'borders'
                                                       )
                                                     | null;
+                                                  /**
+                                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                   */
+                                                  decoration?: ('auto' | 'none') | null;
+                                                  /**
+                                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                   */
+                                                  decorationColor?: string | null;
                                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                   id?: string | null;
                                                   blockName?: string | null;
@@ -26949,6 +29968,14 @@ export interface Page {
                                                         | 'borders'
                                                       )
                                                     | null;
+                                                  /**
+                                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                   */
+                                                  decoration?: ('auto' | 'none') | null;
+                                                  /**
+                                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                   */
+                                                  decorationColor?: string | null;
                                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                   id?: string | null;
                                                   blockName?: string | null;
@@ -27068,6 +30095,14 @@ export interface Page {
                                                         | 'borders'
                                                       )
                                                     | null;
+                                                  /**
+                                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                   */
+                                                  decoration?: ('auto' | 'none') | null;
+                                                  /**
+                                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                   */
+                                                  decorationColor?: string | null;
                                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                   id?: string | null;
                                                   blockName?: string | null;
@@ -27125,6 +30160,14 @@ export interface Page {
                                                         | 'borders'
                                                       )
                                                     | null;
+                                                  /**
+                                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                   */
+                                                  decoration?: ('auto' | 'none') | null;
+                                                  /**
+                                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                   */
+                                                  decorationColor?: string | null;
                                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                   id?: string | null;
                                                   blockName?: string | null;
@@ -27180,6 +30223,14 @@ export interface Page {
                                                         | 'borders'
                                                       )
                                                     | null;
+                                                  /**
+                                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                   */
+                                                  decoration?: ('auto' | 'none') | null;
+                                                  /**
+                                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                   */
+                                                  decorationColor?: string | null;
                                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                   id?: string | null;
                                                   blockName?: string | null;
@@ -27228,6 +30279,14 @@ export interface Page {
                                                         | 'borders'
                                                       )
                                                     | null;
+                                                  /**
+                                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                   */
+                                                  decoration?: ('auto' | 'none') | null;
+                                                  /**
+                                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                   */
+                                                  decorationColor?: string | null;
                                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                   id?: string | null;
                                                   blockName?: string | null;
@@ -27292,6 +30351,14 @@ export interface Page {
                                                         | 'borders'
                                                       )
                                                     | null;
+                                                  /**
+                                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                   */
+                                                  decoration?: ('auto' | 'none') | null;
+                                                  /**
+                                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                   */
+                                                  decorationColor?: string | null;
                                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                   id?: string | null;
                                                   blockName?: string | null;
@@ -27361,6 +30428,14 @@ export interface Page {
                                                         | 'borders'
                                                       )
                                                     | null;
+                                                  /**
+                                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                   */
+                                                  decoration?: ('auto' | 'none') | null;
+                                                  /**
+                                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                   */
+                                                  decorationColor?: string | null;
                                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                                   id?: string | null;
                                                   blockName?: string | null;
@@ -27432,6 +30507,14 @@ export interface Page {
                                         | 'borders'
                                       )
                                     | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
                                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                                   id?: string | null;
                                   blockName?: string | null;
@@ -27480,6 +30563,14 @@ export interface Page {
                         | 'borders'
                       )
                     | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
                   fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
                   id?: string | null;
                   blockName?: string | null;
@@ -27506,6 +30597,14 @@ export interface Page {
         backgroundPattern?:
           | ('none' | 'lines-left' | 'lines-right' | 'bull-watermark' | 'gradient-left' | 'gradient-right' | 'borders')
           | null;
+        /**
+         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+         */
+        decoration?: ('auto' | 'none') | null;
+        /**
+         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+         */
+        decorationColor?: string | null;
         fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
         id?: string | null;
         blockName?: string | null;
@@ -27516,6 +30615,8 @@ export interface Page {
   createdAt: string;
 }
 /**
+ * Images, documents and videos. Videos must be MP4 (H.264) or WebM. Max upload sizes are set in Site Settings → Uploads (defaults: video 50 MB, image 20 MB).
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
  */
@@ -27775,9 +30876,25 @@ export interface PagesSelect<T extends boolean = true> {
               badge?: T;
               headline?: T;
               subheadline?: T;
+              mediaType?: T;
+              heroHeight?: T;
               video?: T;
+              mediaPosition?: T;
               poster?: T;
               videoDescription?: T;
+              slides?:
+                | T
+                | {
+                    image?: T;
+                    alt?: T;
+                    position?: T;
+                    heading?: T;
+                    text?: T;
+                    linkLabel?: T;
+                    linkUrl?: T;
+                    id?: T;
+                  };
+              slideInterval?: T;
               primaryButtonText?: T;
               primaryButtonUrl?: T;
               secondaryButtonText?: T;
@@ -27788,6 +30905,8 @@ export interface PagesSelect<T extends boolean = true> {
               backgroundColorCustom?: T;
               textColor?: T;
               textColorCustom?: T;
+              decoration?: T;
+              decorationColor?: T;
               fontStyle?: T;
               id?: T;
               blockName?: T;
@@ -27807,6 +30926,8 @@ export interface PagesSelect<T extends boolean = true> {
               backgroundColorCustom?: T;
               textColor?: T;
               textColorCustom?: T;
+              decoration?: T;
+              decorationColor?: T;
               fontStyle?: T;
               id?: T;
               blockName?: T;
@@ -27837,6 +30958,8 @@ export interface PagesSelect<T extends boolean = true> {
               backgroundColorCustom?: T;
               textColor?: T;
               textColorCustom?: T;
+              decoration?: T;
+              decorationColor?: T;
               fontStyle?: T;
               id?: T;
               blockName?: T;
@@ -27869,6 +30992,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -27887,6 +31012,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -27936,6 +31063,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -28002,6 +31131,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -28021,6 +31152,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -28045,6 +31178,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -28075,6 +31210,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -28126,6 +31263,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -28173,6 +31312,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -28198,6 +31339,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -28221,6 +31364,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -28237,6 +31382,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -28254,6 +31401,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -28291,6 +31440,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -28342,6 +31493,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -28360,6 +31513,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -28409,6 +31564,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -28475,6 +31632,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -28494,6 +31653,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -28518,6 +31679,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -28548,6 +31711,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -28599,6 +31764,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -28646,6 +31813,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -28671,6 +31840,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -28694,6 +31865,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -28710,6 +31883,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -28727,6 +31902,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -28764,6 +31941,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -28803,6 +31982,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -28829,6 +32010,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -28847,6 +32030,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -28896,6 +32081,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -28962,6 +32149,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -28981,6 +32170,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -29005,6 +32196,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -29035,6 +32228,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -29086,6 +32281,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -29133,6 +32330,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -29158,6 +32357,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -29181,6 +32382,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -29197,6 +32400,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -29214,6 +32419,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -29251,6 +32458,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -29302,6 +32511,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                               backgroundImage?: T;
                                                               backgroundOverlay?: T;
                                                               backgroundPattern?: T;
+                                                              decoration?: T;
+                                                              decorationColor?: T;
                                                               fontStyle?: T;
                                                               id?: T;
                                                               blockName?: T;
@@ -29320,6 +32531,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                               backgroundImage?: T;
                                                               backgroundOverlay?: T;
                                                               backgroundPattern?: T;
+                                                              decoration?: T;
+                                                              decorationColor?: T;
                                                               fontStyle?: T;
                                                               id?: T;
                                                               blockName?: T;
@@ -29369,6 +32582,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                               backgroundImage?: T;
                                                               backgroundOverlay?: T;
                                                               backgroundPattern?: T;
+                                                              decoration?: T;
+                                                              decorationColor?: T;
                                                               fontStyle?: T;
                                                               id?: T;
                                                               blockName?: T;
@@ -29435,6 +32650,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                               backgroundImage?: T;
                                                               backgroundOverlay?: T;
                                                               backgroundPattern?: T;
+                                                              decoration?: T;
+                                                              decorationColor?: T;
                                                               fontStyle?: T;
                                                               id?: T;
                                                               blockName?: T;
@@ -29454,6 +32671,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                               backgroundImage?: T;
                                                               backgroundOverlay?: T;
                                                               backgroundPattern?: T;
+                                                              decoration?: T;
+                                                              decorationColor?: T;
                                                               fontStyle?: T;
                                                               id?: T;
                                                               blockName?: T;
@@ -29478,6 +32697,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                               backgroundImage?: T;
                                                               backgroundOverlay?: T;
                                                               backgroundPattern?: T;
+                                                              decoration?: T;
+                                                              decorationColor?: T;
                                                               fontStyle?: T;
                                                               id?: T;
                                                               blockName?: T;
@@ -29508,6 +32729,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                               backgroundImage?: T;
                                                               backgroundOverlay?: T;
                                                               backgroundPattern?: T;
+                                                              decoration?: T;
+                                                              decorationColor?: T;
                                                               fontStyle?: T;
                                                               id?: T;
                                                               blockName?: T;
@@ -29559,6 +32782,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                               backgroundImage?: T;
                                                               backgroundOverlay?: T;
                                                               backgroundPattern?: T;
+                                                              decoration?: T;
+                                                              decorationColor?: T;
                                                               fontStyle?: T;
                                                               id?: T;
                                                               blockName?: T;
@@ -29606,6 +32831,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                               backgroundImage?: T;
                                                               backgroundOverlay?: T;
                                                               backgroundPattern?: T;
+                                                              decoration?: T;
+                                                              decorationColor?: T;
                                                               fontStyle?: T;
                                                               id?: T;
                                                               blockName?: T;
@@ -29631,6 +32858,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                               backgroundImage?: T;
                                                               backgroundOverlay?: T;
                                                               backgroundPattern?: T;
+                                                              decoration?: T;
+                                                              decorationColor?: T;
                                                               fontStyle?: T;
                                                               id?: T;
                                                               blockName?: T;
@@ -29654,6 +32883,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                               backgroundImage?: T;
                                                               backgroundOverlay?: T;
                                                               backgroundPattern?: T;
+                                                              decoration?: T;
+                                                              decorationColor?: T;
                                                               fontStyle?: T;
                                                               id?: T;
                                                               blockName?: T;
@@ -29670,6 +32901,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                               backgroundImage?: T;
                                                               backgroundOverlay?: T;
                                                               backgroundPattern?: T;
+                                                              decoration?: T;
+                                                              decorationColor?: T;
                                                               fontStyle?: T;
                                                               id?: T;
                                                               blockName?: T;
@@ -29687,6 +32920,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                               backgroundImage?: T;
                                                               backgroundOverlay?: T;
                                                               backgroundPattern?: T;
+                                                              decoration?: T;
+                                                              decorationColor?: T;
                                                               fontStyle?: T;
                                                               id?: T;
                                                               blockName?: T;
@@ -29724,6 +32959,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                               backgroundImage?: T;
                                                               backgroundOverlay?: T;
                                                               backgroundPattern?: T;
+                                                              decoration?: T;
+                                                              decorationColor?: T;
                                                               fontStyle?: T;
                                                               id?: T;
                                                               blockName?: T;
@@ -29763,6 +33000,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -29777,6 +33016,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -29798,6 +33039,8 @@ export interface PagesSelect<T extends boolean = true> {
                                       backgroundImage?: T;
                                       backgroundOverlay?: T;
                                       backgroundPattern?: T;
+                                      decoration?: T;
+                                      decorationColor?: T;
                                       fontStyle?: T;
                                       id?: T;
                                       blockName?: T;
@@ -29816,6 +33059,8 @@ export interface PagesSelect<T extends boolean = true> {
                                       backgroundImage?: T;
                                       backgroundOverlay?: T;
                                       backgroundPattern?: T;
+                                      decoration?: T;
+                                      decorationColor?: T;
                                       fontStyle?: T;
                                       id?: T;
                                       blockName?: T;
@@ -29865,6 +33110,8 @@ export interface PagesSelect<T extends boolean = true> {
                                       backgroundImage?: T;
                                       backgroundOverlay?: T;
                                       backgroundPattern?: T;
+                                      decoration?: T;
+                                      decorationColor?: T;
                                       fontStyle?: T;
                                       id?: T;
                                       blockName?: T;
@@ -29931,6 +33178,8 @@ export interface PagesSelect<T extends boolean = true> {
                                       backgroundImage?: T;
                                       backgroundOverlay?: T;
                                       backgroundPattern?: T;
+                                      decoration?: T;
+                                      decorationColor?: T;
                                       fontStyle?: T;
                                       id?: T;
                                       blockName?: T;
@@ -29950,6 +33199,8 @@ export interface PagesSelect<T extends boolean = true> {
                                       backgroundImage?: T;
                                       backgroundOverlay?: T;
                                       backgroundPattern?: T;
+                                      decoration?: T;
+                                      decorationColor?: T;
                                       fontStyle?: T;
                                       id?: T;
                                       blockName?: T;
@@ -29974,6 +33225,8 @@ export interface PagesSelect<T extends boolean = true> {
                                       backgroundImage?: T;
                                       backgroundOverlay?: T;
                                       backgroundPattern?: T;
+                                      decoration?: T;
+                                      decorationColor?: T;
                                       fontStyle?: T;
                                       id?: T;
                                       blockName?: T;
@@ -30004,6 +33257,8 @@ export interface PagesSelect<T extends boolean = true> {
                                       backgroundImage?: T;
                                       backgroundOverlay?: T;
                                       backgroundPattern?: T;
+                                      decoration?: T;
+                                      decorationColor?: T;
                                       fontStyle?: T;
                                       id?: T;
                                       blockName?: T;
@@ -30055,6 +33310,8 @@ export interface PagesSelect<T extends boolean = true> {
                                       backgroundImage?: T;
                                       backgroundOverlay?: T;
                                       backgroundPattern?: T;
+                                      decoration?: T;
+                                      decorationColor?: T;
                                       fontStyle?: T;
                                       id?: T;
                                       blockName?: T;
@@ -30102,6 +33359,8 @@ export interface PagesSelect<T extends boolean = true> {
                                       backgroundImage?: T;
                                       backgroundOverlay?: T;
                                       backgroundPattern?: T;
+                                      decoration?: T;
+                                      decorationColor?: T;
                                       fontStyle?: T;
                                       id?: T;
                                       blockName?: T;
@@ -30127,6 +33386,8 @@ export interface PagesSelect<T extends boolean = true> {
                                       backgroundImage?: T;
                                       backgroundOverlay?: T;
                                       backgroundPattern?: T;
+                                      decoration?: T;
+                                      decorationColor?: T;
                                       fontStyle?: T;
                                       id?: T;
                                       blockName?: T;
@@ -30150,6 +33411,8 @@ export interface PagesSelect<T extends boolean = true> {
                                       backgroundImage?: T;
                                       backgroundOverlay?: T;
                                       backgroundPattern?: T;
+                                      decoration?: T;
+                                      decorationColor?: T;
                                       fontStyle?: T;
                                       id?: T;
                                       blockName?: T;
@@ -30166,6 +33429,8 @@ export interface PagesSelect<T extends boolean = true> {
                                       backgroundImage?: T;
                                       backgroundOverlay?: T;
                                       backgroundPattern?: T;
+                                      decoration?: T;
+                                      decorationColor?: T;
                                       fontStyle?: T;
                                       id?: T;
                                       blockName?: T;
@@ -30183,6 +33448,8 @@ export interface PagesSelect<T extends boolean = true> {
                                       backgroundImage?: T;
                                       backgroundOverlay?: T;
                                       backgroundPattern?: T;
+                                      decoration?: T;
+                                      decorationColor?: T;
                                       fontStyle?: T;
                                       id?: T;
                                       blockName?: T;
@@ -30220,6 +33487,8 @@ export interface PagesSelect<T extends boolean = true> {
                                       backgroundImage?: T;
                                       backgroundOverlay?: T;
                                       backgroundPattern?: T;
+                                      decoration?: T;
+                                      decorationColor?: T;
                                       fontStyle?: T;
                                       id?: T;
                                       blockName?: T;
@@ -30271,6 +33540,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -30289,6 +33560,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -30338,6 +33611,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -30404,6 +33679,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -30423,6 +33700,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -30447,6 +33726,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -30477,6 +33758,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -30528,6 +33811,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -30575,6 +33860,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -30600,6 +33887,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -30623,6 +33912,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -30639,6 +33930,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -30656,6 +33949,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -30693,6 +33988,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -30732,6 +34029,8 @@ export interface PagesSelect<T extends boolean = true> {
                                       backgroundImage?: T;
                                       backgroundOverlay?: T;
                                       backgroundPattern?: T;
+                                      decoration?: T;
+                                      decorationColor?: T;
                                       fontStyle?: T;
                                       id?: T;
                                       blockName?: T;
@@ -30758,6 +34057,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -30776,6 +34077,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -30825,6 +34128,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -30891,6 +34196,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -30910,6 +34217,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -30934,6 +34243,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -30964,6 +34275,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -31015,6 +34328,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -31062,6 +34377,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -31087,6 +34404,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -31110,6 +34429,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -31126,6 +34447,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -31143,6 +34466,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -31180,6 +34505,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -31231,6 +34558,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                                           backgroundImage?: T;
                                                                           backgroundOverlay?: T;
                                                                           backgroundPattern?: T;
+                                                                          decoration?: T;
+                                                                          decorationColor?: T;
                                                                           fontStyle?: T;
                                                                           id?: T;
                                                                           blockName?: T;
@@ -31249,6 +34578,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                                           backgroundImage?: T;
                                                                           backgroundOverlay?: T;
                                                                           backgroundPattern?: T;
+                                                                          decoration?: T;
+                                                                          decorationColor?: T;
                                                                           fontStyle?: T;
                                                                           id?: T;
                                                                           blockName?: T;
@@ -31298,6 +34629,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                                           backgroundImage?: T;
                                                                           backgroundOverlay?: T;
                                                                           backgroundPattern?: T;
+                                                                          decoration?: T;
+                                                                          decorationColor?: T;
                                                                           fontStyle?: T;
                                                                           id?: T;
                                                                           blockName?: T;
@@ -31364,6 +34697,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                                           backgroundImage?: T;
                                                                           backgroundOverlay?: T;
                                                                           backgroundPattern?: T;
+                                                                          decoration?: T;
+                                                                          decorationColor?: T;
                                                                           fontStyle?: T;
                                                                           id?: T;
                                                                           blockName?: T;
@@ -31383,6 +34718,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                                           backgroundImage?: T;
                                                                           backgroundOverlay?: T;
                                                                           backgroundPattern?: T;
+                                                                          decoration?: T;
+                                                                          decorationColor?: T;
                                                                           fontStyle?: T;
                                                                           id?: T;
                                                                           blockName?: T;
@@ -31407,6 +34744,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                                           backgroundImage?: T;
                                                                           backgroundOverlay?: T;
                                                                           backgroundPattern?: T;
+                                                                          decoration?: T;
+                                                                          decorationColor?: T;
                                                                           fontStyle?: T;
                                                                           id?: T;
                                                                           blockName?: T;
@@ -31437,6 +34776,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                                           backgroundImage?: T;
                                                                           backgroundOverlay?: T;
                                                                           backgroundPattern?: T;
+                                                                          decoration?: T;
+                                                                          decorationColor?: T;
                                                                           fontStyle?: T;
                                                                           id?: T;
                                                                           blockName?: T;
@@ -31488,6 +34829,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                                           backgroundImage?: T;
                                                                           backgroundOverlay?: T;
                                                                           backgroundPattern?: T;
+                                                                          decoration?: T;
+                                                                          decorationColor?: T;
                                                                           fontStyle?: T;
                                                                           id?: T;
                                                                           blockName?: T;
@@ -31535,6 +34878,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                                           backgroundImage?: T;
                                                                           backgroundOverlay?: T;
                                                                           backgroundPattern?: T;
+                                                                          decoration?: T;
+                                                                          decorationColor?: T;
                                                                           fontStyle?: T;
                                                                           id?: T;
                                                                           blockName?: T;
@@ -31560,6 +34905,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                                           backgroundImage?: T;
                                                                           backgroundOverlay?: T;
                                                                           backgroundPattern?: T;
+                                                                          decoration?: T;
+                                                                          decorationColor?: T;
                                                                           fontStyle?: T;
                                                                           id?: T;
                                                                           blockName?: T;
@@ -31583,6 +34930,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                                           backgroundImage?: T;
                                                                           backgroundOverlay?: T;
                                                                           backgroundPattern?: T;
+                                                                          decoration?: T;
+                                                                          decorationColor?: T;
                                                                           fontStyle?: T;
                                                                           id?: T;
                                                                           blockName?: T;
@@ -31599,6 +34948,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                                           backgroundImage?: T;
                                                                           backgroundOverlay?: T;
                                                                           backgroundPattern?: T;
+                                                                          decoration?: T;
+                                                                          decorationColor?: T;
                                                                           fontStyle?: T;
                                                                           id?: T;
                                                                           blockName?: T;
@@ -31616,6 +34967,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                                           backgroundImage?: T;
                                                                           backgroundOverlay?: T;
                                                                           backgroundPattern?: T;
+                                                                          decoration?: T;
+                                                                          decorationColor?: T;
                                                                           fontStyle?: T;
                                                                           id?: T;
                                                                           blockName?: T;
@@ -31653,6 +35006,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                                           backgroundImage?: T;
                                                                           backgroundOverlay?: T;
                                                                           backgroundPattern?: T;
+                                                                          decoration?: T;
+                                                                          decorationColor?: T;
                                                                           fontStyle?: T;
                                                                           id?: T;
                                                                           blockName?: T;
@@ -31692,6 +35047,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -31706,6 +35063,8 @@ export interface PagesSelect<T extends boolean = true> {
                                       backgroundImage?: T;
                                       backgroundOverlay?: T;
                                       backgroundPattern?: T;
+                                      decoration?: T;
+                                      decorationColor?: T;
                                       fontStyle?: T;
                                       id?: T;
                                       blockName?: T;
@@ -31718,6 +35077,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -31737,6 +35098,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -31755,6 +35118,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -31804,6 +35169,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -31870,6 +35237,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -31889,6 +35258,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -31913,6 +35284,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -31943,6 +35316,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -31994,6 +35369,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -32041,6 +35418,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -32066,6 +35445,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -32089,6 +35470,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -32105,6 +35488,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -32122,6 +35507,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -32159,6 +35546,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -32196,6 +35585,8 @@ export interface PagesSelect<T extends boolean = true> {
               backgroundImage?: T;
               backgroundOverlay?: T;
               backgroundPattern?: T;
+              decoration?: T;
+              decorationColor?: T;
               fontStyle?: T;
               id?: T;
               blockName?: T;
@@ -32218,6 +35609,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -32236,6 +35629,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -32285,6 +35680,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -32351,6 +35748,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -32370,6 +35769,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -32394,6 +35795,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -32424,6 +35827,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -32475,6 +35880,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -32522,6 +35929,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -32547,6 +35956,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -32570,6 +35981,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -32586,6 +35999,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -32603,6 +36018,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -32640,6 +36057,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -32691,6 +36110,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -32709,6 +36130,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -32758,6 +36181,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -32824,6 +36249,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -32843,6 +36270,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -32867,6 +36296,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -32897,6 +36328,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -32948,6 +36381,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -32995,6 +36430,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -33020,6 +36457,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -33043,6 +36482,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -33059,6 +36500,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -33076,6 +36519,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -33113,6 +36558,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -33152,6 +36599,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -33178,6 +36627,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -33196,6 +36647,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -33245,6 +36698,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -33311,6 +36766,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -33330,6 +36787,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -33354,6 +36813,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -33384,6 +36845,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -33435,6 +36898,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -33482,6 +36947,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -33507,6 +36974,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -33530,6 +36999,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -33546,6 +37017,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -33563,6 +37036,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -33600,6 +37075,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -33651,6 +37128,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                               backgroundImage?: T;
                                                               backgroundOverlay?: T;
                                                               backgroundPattern?: T;
+                                                              decoration?: T;
+                                                              decorationColor?: T;
                                                               fontStyle?: T;
                                                               id?: T;
                                                               blockName?: T;
@@ -33669,6 +37148,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                               backgroundImage?: T;
                                                               backgroundOverlay?: T;
                                                               backgroundPattern?: T;
+                                                              decoration?: T;
+                                                              decorationColor?: T;
                                                               fontStyle?: T;
                                                               id?: T;
                                                               blockName?: T;
@@ -33718,6 +37199,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                               backgroundImage?: T;
                                                               backgroundOverlay?: T;
                                                               backgroundPattern?: T;
+                                                              decoration?: T;
+                                                              decorationColor?: T;
                                                               fontStyle?: T;
                                                               id?: T;
                                                               blockName?: T;
@@ -33784,6 +37267,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                               backgroundImage?: T;
                                                               backgroundOverlay?: T;
                                                               backgroundPattern?: T;
+                                                              decoration?: T;
+                                                              decorationColor?: T;
                                                               fontStyle?: T;
                                                               id?: T;
                                                               blockName?: T;
@@ -33803,6 +37288,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                               backgroundImage?: T;
                                                               backgroundOverlay?: T;
                                                               backgroundPattern?: T;
+                                                              decoration?: T;
+                                                              decorationColor?: T;
                                                               fontStyle?: T;
                                                               id?: T;
                                                               blockName?: T;
@@ -33827,6 +37314,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                               backgroundImage?: T;
                                                               backgroundOverlay?: T;
                                                               backgroundPattern?: T;
+                                                              decoration?: T;
+                                                              decorationColor?: T;
                                                               fontStyle?: T;
                                                               id?: T;
                                                               blockName?: T;
@@ -33857,6 +37346,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                               backgroundImage?: T;
                                                               backgroundOverlay?: T;
                                                               backgroundPattern?: T;
+                                                              decoration?: T;
+                                                              decorationColor?: T;
                                                               fontStyle?: T;
                                                               id?: T;
                                                               blockName?: T;
@@ -33908,6 +37399,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                               backgroundImage?: T;
                                                               backgroundOverlay?: T;
                                                               backgroundPattern?: T;
+                                                              decoration?: T;
+                                                              decorationColor?: T;
                                                               fontStyle?: T;
                                                               id?: T;
                                                               blockName?: T;
@@ -33955,6 +37448,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                               backgroundImage?: T;
                                                               backgroundOverlay?: T;
                                                               backgroundPattern?: T;
+                                                              decoration?: T;
+                                                              decorationColor?: T;
                                                               fontStyle?: T;
                                                               id?: T;
                                                               blockName?: T;
@@ -33980,6 +37475,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                               backgroundImage?: T;
                                                               backgroundOverlay?: T;
                                                               backgroundPattern?: T;
+                                                              decoration?: T;
+                                                              decorationColor?: T;
                                                               fontStyle?: T;
                                                               id?: T;
                                                               blockName?: T;
@@ -34003,6 +37500,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                               backgroundImage?: T;
                                                               backgroundOverlay?: T;
                                                               backgroundPattern?: T;
+                                                              decoration?: T;
+                                                              decorationColor?: T;
                                                               fontStyle?: T;
                                                               id?: T;
                                                               blockName?: T;
@@ -34019,6 +37518,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                               backgroundImage?: T;
                                                               backgroundOverlay?: T;
                                                               backgroundPattern?: T;
+                                                              decoration?: T;
+                                                              decorationColor?: T;
                                                               fontStyle?: T;
                                                               id?: T;
                                                               blockName?: T;
@@ -34036,6 +37537,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                               backgroundImage?: T;
                                                               backgroundOverlay?: T;
                                                               backgroundPattern?: T;
+                                                              decoration?: T;
+                                                              decorationColor?: T;
                                                               fontStyle?: T;
                                                               id?: T;
                                                               blockName?: T;
@@ -34073,6 +37576,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                               backgroundImage?: T;
                                                               backgroundOverlay?: T;
                                                               backgroundPattern?: T;
+                                                              decoration?: T;
+                                                              decorationColor?: T;
                                                               fontStyle?: T;
                                                               id?: T;
                                                               blockName?: T;
@@ -34112,6 +37617,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -34126,6 +37633,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -34147,6 +37656,8 @@ export interface PagesSelect<T extends boolean = true> {
                                       backgroundImage?: T;
                                       backgroundOverlay?: T;
                                       backgroundPattern?: T;
+                                      decoration?: T;
+                                      decorationColor?: T;
                                       fontStyle?: T;
                                       id?: T;
                                       blockName?: T;
@@ -34165,6 +37676,8 @@ export interface PagesSelect<T extends boolean = true> {
                                       backgroundImage?: T;
                                       backgroundOverlay?: T;
                                       backgroundPattern?: T;
+                                      decoration?: T;
+                                      decorationColor?: T;
                                       fontStyle?: T;
                                       id?: T;
                                       blockName?: T;
@@ -34214,6 +37727,8 @@ export interface PagesSelect<T extends boolean = true> {
                                       backgroundImage?: T;
                                       backgroundOverlay?: T;
                                       backgroundPattern?: T;
+                                      decoration?: T;
+                                      decorationColor?: T;
                                       fontStyle?: T;
                                       id?: T;
                                       blockName?: T;
@@ -34280,6 +37795,8 @@ export interface PagesSelect<T extends boolean = true> {
                                       backgroundImage?: T;
                                       backgroundOverlay?: T;
                                       backgroundPattern?: T;
+                                      decoration?: T;
+                                      decorationColor?: T;
                                       fontStyle?: T;
                                       id?: T;
                                       blockName?: T;
@@ -34299,6 +37816,8 @@ export interface PagesSelect<T extends boolean = true> {
                                       backgroundImage?: T;
                                       backgroundOverlay?: T;
                                       backgroundPattern?: T;
+                                      decoration?: T;
+                                      decorationColor?: T;
                                       fontStyle?: T;
                                       id?: T;
                                       blockName?: T;
@@ -34323,6 +37842,8 @@ export interface PagesSelect<T extends boolean = true> {
                                       backgroundImage?: T;
                                       backgroundOverlay?: T;
                                       backgroundPattern?: T;
+                                      decoration?: T;
+                                      decorationColor?: T;
                                       fontStyle?: T;
                                       id?: T;
                                       blockName?: T;
@@ -34353,6 +37874,8 @@ export interface PagesSelect<T extends boolean = true> {
                                       backgroundImage?: T;
                                       backgroundOverlay?: T;
                                       backgroundPattern?: T;
+                                      decoration?: T;
+                                      decorationColor?: T;
                                       fontStyle?: T;
                                       id?: T;
                                       blockName?: T;
@@ -34404,6 +37927,8 @@ export interface PagesSelect<T extends boolean = true> {
                                       backgroundImage?: T;
                                       backgroundOverlay?: T;
                                       backgroundPattern?: T;
+                                      decoration?: T;
+                                      decorationColor?: T;
                                       fontStyle?: T;
                                       id?: T;
                                       blockName?: T;
@@ -34451,6 +37976,8 @@ export interface PagesSelect<T extends boolean = true> {
                                       backgroundImage?: T;
                                       backgroundOverlay?: T;
                                       backgroundPattern?: T;
+                                      decoration?: T;
+                                      decorationColor?: T;
                                       fontStyle?: T;
                                       id?: T;
                                       blockName?: T;
@@ -34476,6 +38003,8 @@ export interface PagesSelect<T extends boolean = true> {
                                       backgroundImage?: T;
                                       backgroundOverlay?: T;
                                       backgroundPattern?: T;
+                                      decoration?: T;
+                                      decorationColor?: T;
                                       fontStyle?: T;
                                       id?: T;
                                       blockName?: T;
@@ -34499,6 +38028,8 @@ export interface PagesSelect<T extends boolean = true> {
                                       backgroundImage?: T;
                                       backgroundOverlay?: T;
                                       backgroundPattern?: T;
+                                      decoration?: T;
+                                      decorationColor?: T;
                                       fontStyle?: T;
                                       id?: T;
                                       blockName?: T;
@@ -34515,6 +38046,8 @@ export interface PagesSelect<T extends boolean = true> {
                                       backgroundImage?: T;
                                       backgroundOverlay?: T;
                                       backgroundPattern?: T;
+                                      decoration?: T;
+                                      decorationColor?: T;
                                       fontStyle?: T;
                                       id?: T;
                                       blockName?: T;
@@ -34532,6 +38065,8 @@ export interface PagesSelect<T extends boolean = true> {
                                       backgroundImage?: T;
                                       backgroundOverlay?: T;
                                       backgroundPattern?: T;
+                                      decoration?: T;
+                                      decorationColor?: T;
                                       fontStyle?: T;
                                       id?: T;
                                       blockName?: T;
@@ -34569,6 +38104,8 @@ export interface PagesSelect<T extends boolean = true> {
                                       backgroundImage?: T;
                                       backgroundOverlay?: T;
                                       backgroundPattern?: T;
+                                      decoration?: T;
+                                      decorationColor?: T;
                                       fontStyle?: T;
                                       id?: T;
                                       blockName?: T;
@@ -34620,6 +38157,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -34638,6 +38177,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -34687,6 +38228,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -34753,6 +38296,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -34772,6 +38317,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -34796,6 +38343,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -34826,6 +38375,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -34877,6 +38428,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -34924,6 +38477,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -34949,6 +38504,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -34972,6 +38529,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -34988,6 +38547,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -35005,6 +38566,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -35042,6 +38605,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -35081,6 +38646,8 @@ export interface PagesSelect<T extends boolean = true> {
                                       backgroundImage?: T;
                                       backgroundOverlay?: T;
                                       backgroundPattern?: T;
+                                      decoration?: T;
+                                      decorationColor?: T;
                                       fontStyle?: T;
                                       id?: T;
                                       blockName?: T;
@@ -35107,6 +38674,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -35125,6 +38694,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -35174,6 +38745,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -35240,6 +38813,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -35259,6 +38834,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -35283,6 +38860,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -35313,6 +38892,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -35364,6 +38945,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -35411,6 +38994,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -35436,6 +39021,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -35459,6 +39046,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -35475,6 +39064,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -35492,6 +39083,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -35529,6 +39122,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -35580,6 +39175,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                                           backgroundImage?: T;
                                                                           backgroundOverlay?: T;
                                                                           backgroundPattern?: T;
+                                                                          decoration?: T;
+                                                                          decorationColor?: T;
                                                                           fontStyle?: T;
                                                                           id?: T;
                                                                           blockName?: T;
@@ -35598,6 +39195,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                                           backgroundImage?: T;
                                                                           backgroundOverlay?: T;
                                                                           backgroundPattern?: T;
+                                                                          decoration?: T;
+                                                                          decorationColor?: T;
                                                                           fontStyle?: T;
                                                                           id?: T;
                                                                           blockName?: T;
@@ -35647,6 +39246,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                                           backgroundImage?: T;
                                                                           backgroundOverlay?: T;
                                                                           backgroundPattern?: T;
+                                                                          decoration?: T;
+                                                                          decorationColor?: T;
                                                                           fontStyle?: T;
                                                                           id?: T;
                                                                           blockName?: T;
@@ -35713,6 +39314,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                                           backgroundImage?: T;
                                                                           backgroundOverlay?: T;
                                                                           backgroundPattern?: T;
+                                                                          decoration?: T;
+                                                                          decorationColor?: T;
                                                                           fontStyle?: T;
                                                                           id?: T;
                                                                           blockName?: T;
@@ -35732,6 +39335,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                                           backgroundImage?: T;
                                                                           backgroundOverlay?: T;
                                                                           backgroundPattern?: T;
+                                                                          decoration?: T;
+                                                                          decorationColor?: T;
                                                                           fontStyle?: T;
                                                                           id?: T;
                                                                           blockName?: T;
@@ -35756,6 +39361,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                                           backgroundImage?: T;
                                                                           backgroundOverlay?: T;
                                                                           backgroundPattern?: T;
+                                                                          decoration?: T;
+                                                                          decorationColor?: T;
                                                                           fontStyle?: T;
                                                                           id?: T;
                                                                           blockName?: T;
@@ -35786,6 +39393,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                                           backgroundImage?: T;
                                                                           backgroundOverlay?: T;
                                                                           backgroundPattern?: T;
+                                                                          decoration?: T;
+                                                                          decorationColor?: T;
                                                                           fontStyle?: T;
                                                                           id?: T;
                                                                           blockName?: T;
@@ -35837,6 +39446,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                                           backgroundImage?: T;
                                                                           backgroundOverlay?: T;
                                                                           backgroundPattern?: T;
+                                                                          decoration?: T;
+                                                                          decorationColor?: T;
                                                                           fontStyle?: T;
                                                                           id?: T;
                                                                           blockName?: T;
@@ -35884,6 +39495,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                                           backgroundImage?: T;
                                                                           backgroundOverlay?: T;
                                                                           backgroundPattern?: T;
+                                                                          decoration?: T;
+                                                                          decorationColor?: T;
                                                                           fontStyle?: T;
                                                                           id?: T;
                                                                           blockName?: T;
@@ -35909,6 +39522,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                                           backgroundImage?: T;
                                                                           backgroundOverlay?: T;
                                                                           backgroundPattern?: T;
+                                                                          decoration?: T;
+                                                                          decorationColor?: T;
                                                                           fontStyle?: T;
                                                                           id?: T;
                                                                           blockName?: T;
@@ -35932,6 +39547,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                                           backgroundImage?: T;
                                                                           backgroundOverlay?: T;
                                                                           backgroundPattern?: T;
+                                                                          decoration?: T;
+                                                                          decorationColor?: T;
                                                                           fontStyle?: T;
                                                                           id?: T;
                                                                           blockName?: T;
@@ -35948,6 +39565,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                                           backgroundImage?: T;
                                                                           backgroundOverlay?: T;
                                                                           backgroundPattern?: T;
+                                                                          decoration?: T;
+                                                                          decorationColor?: T;
                                                                           fontStyle?: T;
                                                                           id?: T;
                                                                           blockName?: T;
@@ -35965,6 +39584,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                                           backgroundImage?: T;
                                                                           backgroundOverlay?: T;
                                                                           backgroundPattern?: T;
+                                                                          decoration?: T;
+                                                                          decorationColor?: T;
                                                                           fontStyle?: T;
                                                                           id?: T;
                                                                           blockName?: T;
@@ -36002,6 +39623,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                                           backgroundImage?: T;
                                                                           backgroundOverlay?: T;
                                                                           backgroundPattern?: T;
+                                                                          decoration?: T;
+                                                                          decorationColor?: T;
                                                                           fontStyle?: T;
                                                                           id?: T;
                                                                           blockName?: T;
@@ -36041,6 +39664,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                         backgroundImage?: T;
                                                         backgroundOverlay?: T;
                                                         backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
                                                         fontStyle?: T;
                                                         id?: T;
                                                         blockName?: T;
@@ -36055,6 +39680,8 @@ export interface PagesSelect<T extends boolean = true> {
                                       backgroundImage?: T;
                                       backgroundOverlay?: T;
                                       backgroundPattern?: T;
+                                      decoration?: T;
+                                      decorationColor?: T;
                                       fontStyle?: T;
                                       id?: T;
                                       blockName?: T;
@@ -36067,6 +39694,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -36079,6 +39708,8 @@ export interface PagesSelect<T extends boolean = true> {
               backgroundImage?: T;
               backgroundOverlay?: T;
               backgroundPattern?: T;
+              decoration?: T;
+              decorationColor?: T;
               fontStyle?: T;
               id?: T;
               blockName?: T;
@@ -36103,6 +39734,8 @@ export interface PagesSelect<T extends boolean = true> {
               backgroundImage?: T;
               backgroundOverlay?: T;
               backgroundPattern?: T;
+              decoration?: T;
+              decorationColor?: T;
               fontStyle?: T;
               id?: T;
               blockName?: T;
@@ -36129,6 +39762,8 @@ export interface PagesSelect<T extends boolean = true> {
               backgroundImage?: T;
               backgroundOverlay?: T;
               backgroundPattern?: T;
+              decoration?: T;
+              decorationColor?: T;
               fontStyle?: T;
               id?: T;
               blockName?: T;
@@ -36156,6 +39791,8 @@ export interface PagesSelect<T extends boolean = true> {
               backgroundImage?: T;
               backgroundOverlay?: T;
               backgroundPattern?: T;
+              decoration?: T;
+              decorationColor?: T;
               fontStyle?: T;
               id?: T;
               blockName?: T;
@@ -36179,6 +39816,8 @@ export interface PagesSelect<T extends boolean = true> {
               backgroundImage?: T;
               backgroundOverlay?: T;
               backgroundPattern?: T;
+              decoration?: T;
+              decorationColor?: T;
               fontStyle?: T;
               id?: T;
               blockName?: T;
@@ -36206,6 +39845,8 @@ export interface PagesSelect<T extends boolean = true> {
               backgroundImage?: T;
               backgroundOverlay?: T;
               backgroundPattern?: T;
+              decoration?: T;
+              decorationColor?: T;
               fontStyle?: T;
               id?: T;
               blockName?: T;
@@ -36236,6 +39877,8 @@ export interface PagesSelect<T extends boolean = true> {
               backgroundImage?: T;
               backgroundOverlay?: T;
               backgroundPattern?: T;
+              decoration?: T;
+              decorationColor?: T;
               fontStyle?: T;
               id?: T;
               blockName?: T;
@@ -36271,6 +39914,8 @@ export interface PagesSelect<T extends boolean = true> {
               backgroundImage?: T;
               backgroundOverlay?: T;
               backgroundPattern?: T;
+              decoration?: T;
+              decorationColor?: T;
               fontStyle?: T;
               id?: T;
               blockName?: T;
@@ -36299,6 +39944,8 @@ export interface PagesSelect<T extends boolean = true> {
               backgroundImage?: T;
               backgroundOverlay?: T;
               backgroundPattern?: T;
+              decoration?: T;
+              decorationColor?: T;
               fontStyle?: T;
               id?: T;
               blockName?: T;
@@ -36324,6 +39971,8 @@ export interface PagesSelect<T extends boolean = true> {
               backgroundImage?: T;
               backgroundOverlay?: T;
               backgroundPattern?: T;
+              decoration?: T;
+              decorationColor?: T;
               fontStyle?: T;
               id?: T;
               blockName?: T;
@@ -36339,6 +39988,8 @@ export interface PagesSelect<T extends boolean = true> {
               backgroundImage?: T;
               backgroundOverlay?: T;
               backgroundPattern?: T;
+              decoration?: T;
+              decorationColor?: T;
               fontStyle?: T;
               id?: T;
               blockName?: T;
@@ -36357,6 +40008,8 @@ export interface PagesSelect<T extends boolean = true> {
               backgroundImage?: T;
               backgroundOverlay?: T;
               backgroundPattern?: T;
+              decoration?: T;
+              decorationColor?: T;
               fontStyle?: T;
               id?: T;
               blockName?: T;
@@ -36406,6 +40059,8 @@ export interface PagesSelect<T extends boolean = true> {
               backgroundImage?: T;
               backgroundOverlay?: T;
               backgroundPattern?: T;
+              decoration?: T;
+              decorationColor?: T;
               fontStyle?: T;
               id?: T;
               blockName?: T;
@@ -36472,6 +40127,8 @@ export interface PagesSelect<T extends boolean = true> {
               backgroundImage?: T;
               backgroundOverlay?: T;
               backgroundPattern?: T;
+              decoration?: T;
+              decorationColor?: T;
               fontStyle?: T;
               id?: T;
               blockName?: T;
@@ -36491,6 +40148,8 @@ export interface PagesSelect<T extends boolean = true> {
               backgroundImage?: T;
               backgroundOverlay?: T;
               backgroundPattern?: T;
+              decoration?: T;
+              decorationColor?: T;
               fontStyle?: T;
               id?: T;
               blockName?: T;
@@ -36515,6 +40174,8 @@ export interface PagesSelect<T extends boolean = true> {
               backgroundImage?: T;
               backgroundOverlay?: T;
               backgroundPattern?: T;
+              decoration?: T;
+              decorationColor?: T;
               fontStyle?: T;
               id?: T;
               blockName?: T;
@@ -36545,6 +40206,8 @@ export interface PagesSelect<T extends boolean = true> {
               backgroundImage?: T;
               backgroundOverlay?: T;
               backgroundPattern?: T;
+              decoration?: T;
+              decorationColor?: T;
               fontStyle?: T;
               id?: T;
               blockName?: T;
@@ -36596,6 +40259,8 @@ export interface PagesSelect<T extends boolean = true> {
               backgroundImage?: T;
               backgroundOverlay?: T;
               backgroundPattern?: T;
+              decoration?: T;
+              decorationColor?: T;
               fontStyle?: T;
               id?: T;
               blockName?: T;
@@ -36643,6 +40308,8 @@ export interface PagesSelect<T extends boolean = true> {
               backgroundImage?: T;
               backgroundOverlay?: T;
               backgroundPattern?: T;
+              decoration?: T;
+              decorationColor?: T;
               fontStyle?: T;
               id?: T;
               blockName?: T;
@@ -36668,6 +40335,8 @@ export interface PagesSelect<T extends boolean = true> {
               backgroundImage?: T;
               backgroundOverlay?: T;
               backgroundPattern?: T;
+              decoration?: T;
+              decorationColor?: T;
               fontStyle?: T;
               id?: T;
               blockName?: T;
@@ -36691,6 +40360,8 @@ export interface PagesSelect<T extends boolean = true> {
               backgroundImage?: T;
               backgroundOverlay?: T;
               backgroundPattern?: T;
+              decoration?: T;
+              decorationColor?: T;
               fontStyle?: T;
               id?: T;
               blockName?: T;
@@ -36707,6 +40378,8 @@ export interface PagesSelect<T extends boolean = true> {
               backgroundImage?: T;
               backgroundOverlay?: T;
               backgroundPattern?: T;
+              decoration?: T;
+              decorationColor?: T;
               fontStyle?: T;
               id?: T;
               blockName?: T;
@@ -36724,6 +40397,8 @@ export interface PagesSelect<T extends boolean = true> {
               backgroundImage?: T;
               backgroundOverlay?: T;
               backgroundPattern?: T;
+              decoration?: T;
+              decorationColor?: T;
               fontStyle?: T;
               id?: T;
               blockName?: T;
@@ -36761,6 +40436,8 @@ export interface PagesSelect<T extends boolean = true> {
               backgroundImage?: T;
               backgroundOverlay?: T;
               backgroundPattern?: T;
+              decoration?: T;
+              decorationColor?: T;
               fontStyle?: T;
               id?: T;
               blockName?: T;
@@ -36812,6 +40489,8 @@ export interface PagesSelect<T extends boolean = true> {
                                 backgroundImage?: T;
                                 backgroundOverlay?: T;
                                 backgroundPattern?: T;
+                                decoration?: T;
+                                decorationColor?: T;
                                 fontStyle?: T;
                                 id?: T;
                                 blockName?: T;
@@ -36830,6 +40509,8 @@ export interface PagesSelect<T extends boolean = true> {
                                 backgroundImage?: T;
                                 backgroundOverlay?: T;
                                 backgroundPattern?: T;
+                                decoration?: T;
+                                decorationColor?: T;
                                 fontStyle?: T;
                                 id?: T;
                                 blockName?: T;
@@ -36879,6 +40560,8 @@ export interface PagesSelect<T extends boolean = true> {
                                 backgroundImage?: T;
                                 backgroundOverlay?: T;
                                 backgroundPattern?: T;
+                                decoration?: T;
+                                decorationColor?: T;
                                 fontStyle?: T;
                                 id?: T;
                                 blockName?: T;
@@ -36945,6 +40628,8 @@ export interface PagesSelect<T extends boolean = true> {
                                 backgroundImage?: T;
                                 backgroundOverlay?: T;
                                 backgroundPattern?: T;
+                                decoration?: T;
+                                decorationColor?: T;
                                 fontStyle?: T;
                                 id?: T;
                                 blockName?: T;
@@ -36964,6 +40649,8 @@ export interface PagesSelect<T extends boolean = true> {
                                 backgroundImage?: T;
                                 backgroundOverlay?: T;
                                 backgroundPattern?: T;
+                                decoration?: T;
+                                decorationColor?: T;
                                 fontStyle?: T;
                                 id?: T;
                                 blockName?: T;
@@ -36988,6 +40675,8 @@ export interface PagesSelect<T extends boolean = true> {
                                 backgroundImage?: T;
                                 backgroundOverlay?: T;
                                 backgroundPattern?: T;
+                                decoration?: T;
+                                decorationColor?: T;
                                 fontStyle?: T;
                                 id?: T;
                                 blockName?: T;
@@ -37018,6 +40707,8 @@ export interface PagesSelect<T extends boolean = true> {
                                 backgroundImage?: T;
                                 backgroundOverlay?: T;
                                 backgroundPattern?: T;
+                                decoration?: T;
+                                decorationColor?: T;
                                 fontStyle?: T;
                                 id?: T;
                                 blockName?: T;
@@ -37069,6 +40760,8 @@ export interface PagesSelect<T extends boolean = true> {
                                 backgroundImage?: T;
                                 backgroundOverlay?: T;
                                 backgroundPattern?: T;
+                                decoration?: T;
+                                decorationColor?: T;
                                 fontStyle?: T;
                                 id?: T;
                                 blockName?: T;
@@ -37116,6 +40809,8 @@ export interface PagesSelect<T extends boolean = true> {
                                 backgroundImage?: T;
                                 backgroundOverlay?: T;
                                 backgroundPattern?: T;
+                                decoration?: T;
+                                decorationColor?: T;
                                 fontStyle?: T;
                                 id?: T;
                                 blockName?: T;
@@ -37141,6 +40836,8 @@ export interface PagesSelect<T extends boolean = true> {
                                 backgroundImage?: T;
                                 backgroundOverlay?: T;
                                 backgroundPattern?: T;
+                                decoration?: T;
+                                decorationColor?: T;
                                 fontStyle?: T;
                                 id?: T;
                                 blockName?: T;
@@ -37164,6 +40861,8 @@ export interface PagesSelect<T extends boolean = true> {
                                 backgroundImage?: T;
                                 backgroundOverlay?: T;
                                 backgroundPattern?: T;
+                                decoration?: T;
+                                decorationColor?: T;
                                 fontStyle?: T;
                                 id?: T;
                                 blockName?: T;
@@ -37180,6 +40879,8 @@ export interface PagesSelect<T extends boolean = true> {
                                 backgroundImage?: T;
                                 backgroundOverlay?: T;
                                 backgroundPattern?: T;
+                                decoration?: T;
+                                decorationColor?: T;
                                 fontStyle?: T;
                                 id?: T;
                                 blockName?: T;
@@ -37197,6 +40898,8 @@ export interface PagesSelect<T extends boolean = true> {
                                 backgroundImage?: T;
                                 backgroundOverlay?: T;
                                 backgroundPattern?: T;
+                                decoration?: T;
+                                decorationColor?: T;
                                 fontStyle?: T;
                                 id?: T;
                                 blockName?: T;
@@ -37234,6 +40937,8 @@ export interface PagesSelect<T extends boolean = true> {
                                 backgroundImage?: T;
                                 backgroundOverlay?: T;
                                 backgroundPattern?: T;
+                                decoration?: T;
+                                decorationColor?: T;
                                 fontStyle?: T;
                                 id?: T;
                                 blockName?: T;
@@ -37273,6 +40978,8 @@ export interface PagesSelect<T extends boolean = true> {
               backgroundImage?: T;
               backgroundOverlay?: T;
               backgroundPattern?: T;
+              decoration?: T;
+              decorationColor?: T;
               fontStyle?: T;
               id?: T;
               blockName?: T;
@@ -37299,6 +41006,8 @@ export interface PagesSelect<T extends boolean = true> {
                                 backgroundImage?: T;
                                 backgroundOverlay?: T;
                                 backgroundPattern?: T;
+                                decoration?: T;
+                                decorationColor?: T;
                                 fontStyle?: T;
                                 id?: T;
                                 blockName?: T;
@@ -37317,6 +41026,8 @@ export interface PagesSelect<T extends boolean = true> {
                                 backgroundImage?: T;
                                 backgroundOverlay?: T;
                                 backgroundPattern?: T;
+                                decoration?: T;
+                                decorationColor?: T;
                                 fontStyle?: T;
                                 id?: T;
                                 blockName?: T;
@@ -37366,6 +41077,8 @@ export interface PagesSelect<T extends boolean = true> {
                                 backgroundImage?: T;
                                 backgroundOverlay?: T;
                                 backgroundPattern?: T;
+                                decoration?: T;
+                                decorationColor?: T;
                                 fontStyle?: T;
                                 id?: T;
                                 blockName?: T;
@@ -37432,6 +41145,8 @@ export interface PagesSelect<T extends boolean = true> {
                                 backgroundImage?: T;
                                 backgroundOverlay?: T;
                                 backgroundPattern?: T;
+                                decoration?: T;
+                                decorationColor?: T;
                                 fontStyle?: T;
                                 id?: T;
                                 blockName?: T;
@@ -37451,6 +41166,8 @@ export interface PagesSelect<T extends boolean = true> {
                                 backgroundImage?: T;
                                 backgroundOverlay?: T;
                                 backgroundPattern?: T;
+                                decoration?: T;
+                                decorationColor?: T;
                                 fontStyle?: T;
                                 id?: T;
                                 blockName?: T;
@@ -37475,6 +41192,8 @@ export interface PagesSelect<T extends boolean = true> {
                                 backgroundImage?: T;
                                 backgroundOverlay?: T;
                                 backgroundPattern?: T;
+                                decoration?: T;
+                                decorationColor?: T;
                                 fontStyle?: T;
                                 id?: T;
                                 blockName?: T;
@@ -37505,6 +41224,8 @@ export interface PagesSelect<T extends boolean = true> {
                                 backgroundImage?: T;
                                 backgroundOverlay?: T;
                                 backgroundPattern?: T;
+                                decoration?: T;
+                                decorationColor?: T;
                                 fontStyle?: T;
                                 id?: T;
                                 blockName?: T;
@@ -37556,6 +41277,8 @@ export interface PagesSelect<T extends boolean = true> {
                                 backgroundImage?: T;
                                 backgroundOverlay?: T;
                                 backgroundPattern?: T;
+                                decoration?: T;
+                                decorationColor?: T;
                                 fontStyle?: T;
                                 id?: T;
                                 blockName?: T;
@@ -37603,6 +41326,8 @@ export interface PagesSelect<T extends boolean = true> {
                                 backgroundImage?: T;
                                 backgroundOverlay?: T;
                                 backgroundPattern?: T;
+                                decoration?: T;
+                                decorationColor?: T;
                                 fontStyle?: T;
                                 id?: T;
                                 blockName?: T;
@@ -37628,6 +41353,8 @@ export interface PagesSelect<T extends boolean = true> {
                                 backgroundImage?: T;
                                 backgroundOverlay?: T;
                                 backgroundPattern?: T;
+                                decoration?: T;
+                                decorationColor?: T;
                                 fontStyle?: T;
                                 id?: T;
                                 blockName?: T;
@@ -37651,6 +41378,8 @@ export interface PagesSelect<T extends boolean = true> {
                                 backgroundImage?: T;
                                 backgroundOverlay?: T;
                                 backgroundPattern?: T;
+                                decoration?: T;
+                                decorationColor?: T;
                                 fontStyle?: T;
                                 id?: T;
                                 blockName?: T;
@@ -37667,6 +41396,8 @@ export interface PagesSelect<T extends boolean = true> {
                                 backgroundImage?: T;
                                 backgroundOverlay?: T;
                                 backgroundPattern?: T;
+                                decoration?: T;
+                                decorationColor?: T;
                                 fontStyle?: T;
                                 id?: T;
                                 blockName?: T;
@@ -37684,6 +41415,8 @@ export interface PagesSelect<T extends boolean = true> {
                                 backgroundImage?: T;
                                 backgroundOverlay?: T;
                                 backgroundPattern?: T;
+                                decoration?: T;
+                                decorationColor?: T;
                                 fontStyle?: T;
                                 id?: T;
                                 blockName?: T;
@@ -37721,6 +41454,8 @@ export interface PagesSelect<T extends boolean = true> {
                                 backgroundImage?: T;
                                 backgroundOverlay?: T;
                                 backgroundPattern?: T;
+                                decoration?: T;
+                                decorationColor?: T;
                                 fontStyle?: T;
                                 id?: T;
                                 blockName?: T;
@@ -37772,6 +41507,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                   backgroundImage?: T;
                                                   backgroundOverlay?: T;
                                                   backgroundPattern?: T;
+                                                  decoration?: T;
+                                                  decorationColor?: T;
                                                   fontStyle?: T;
                                                   id?: T;
                                                   blockName?: T;
@@ -37790,6 +41527,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                   backgroundImage?: T;
                                                   backgroundOverlay?: T;
                                                   backgroundPattern?: T;
+                                                  decoration?: T;
+                                                  decorationColor?: T;
                                                   fontStyle?: T;
                                                   id?: T;
                                                   blockName?: T;
@@ -37839,6 +41578,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                   backgroundImage?: T;
                                                   backgroundOverlay?: T;
                                                   backgroundPattern?: T;
+                                                  decoration?: T;
+                                                  decorationColor?: T;
                                                   fontStyle?: T;
                                                   id?: T;
                                                   blockName?: T;
@@ -37905,6 +41646,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                   backgroundImage?: T;
                                                   backgroundOverlay?: T;
                                                   backgroundPattern?: T;
+                                                  decoration?: T;
+                                                  decorationColor?: T;
                                                   fontStyle?: T;
                                                   id?: T;
                                                   blockName?: T;
@@ -37924,6 +41667,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                   backgroundImage?: T;
                                                   backgroundOverlay?: T;
                                                   backgroundPattern?: T;
+                                                  decoration?: T;
+                                                  decorationColor?: T;
                                                   fontStyle?: T;
                                                   id?: T;
                                                   blockName?: T;
@@ -37948,6 +41693,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                   backgroundImage?: T;
                                                   backgroundOverlay?: T;
                                                   backgroundPattern?: T;
+                                                  decoration?: T;
+                                                  decorationColor?: T;
                                                   fontStyle?: T;
                                                   id?: T;
                                                   blockName?: T;
@@ -37978,6 +41725,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                   backgroundImage?: T;
                                                   backgroundOverlay?: T;
                                                   backgroundPattern?: T;
+                                                  decoration?: T;
+                                                  decorationColor?: T;
                                                   fontStyle?: T;
                                                   id?: T;
                                                   blockName?: T;
@@ -38029,6 +41778,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                   backgroundImage?: T;
                                                   backgroundOverlay?: T;
                                                   backgroundPattern?: T;
+                                                  decoration?: T;
+                                                  decorationColor?: T;
                                                   fontStyle?: T;
                                                   id?: T;
                                                   blockName?: T;
@@ -38076,6 +41827,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                   backgroundImage?: T;
                                                   backgroundOverlay?: T;
                                                   backgroundPattern?: T;
+                                                  decoration?: T;
+                                                  decorationColor?: T;
                                                   fontStyle?: T;
                                                   id?: T;
                                                   blockName?: T;
@@ -38101,6 +41854,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                   backgroundImage?: T;
                                                   backgroundOverlay?: T;
                                                   backgroundPattern?: T;
+                                                  decoration?: T;
+                                                  decorationColor?: T;
                                                   fontStyle?: T;
                                                   id?: T;
                                                   blockName?: T;
@@ -38124,6 +41879,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                   backgroundImage?: T;
                                                   backgroundOverlay?: T;
                                                   backgroundPattern?: T;
+                                                  decoration?: T;
+                                                  decorationColor?: T;
                                                   fontStyle?: T;
                                                   id?: T;
                                                   blockName?: T;
@@ -38140,6 +41897,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                   backgroundImage?: T;
                                                   backgroundOverlay?: T;
                                                   backgroundPattern?: T;
+                                                  decoration?: T;
+                                                  decorationColor?: T;
                                                   fontStyle?: T;
                                                   id?: T;
                                                   blockName?: T;
@@ -38157,6 +41916,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                   backgroundImage?: T;
                                                   backgroundOverlay?: T;
                                                   backgroundPattern?: T;
+                                                  decoration?: T;
+                                                  decorationColor?: T;
                                                   fontStyle?: T;
                                                   id?: T;
                                                   blockName?: T;
@@ -38194,6 +41955,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                   backgroundImage?: T;
                                                   backgroundOverlay?: T;
                                                   backgroundPattern?: T;
+                                                  decoration?: T;
+                                                  decorationColor?: T;
                                                   fontStyle?: T;
                                                   id?: T;
                                                   blockName?: T;
@@ -38233,6 +41996,8 @@ export interface PagesSelect<T extends boolean = true> {
                                 backgroundImage?: T;
                                 backgroundOverlay?: T;
                                 backgroundPattern?: T;
+                                decoration?: T;
+                                decorationColor?: T;
                                 fontStyle?: T;
                                 id?: T;
                                 blockName?: T;
@@ -38247,6 +42012,8 @@ export interface PagesSelect<T extends boolean = true> {
               backgroundImage?: T;
               backgroundOverlay?: T;
               backgroundPattern?: T;
+              decoration?: T;
+              decorationColor?: T;
               fontStyle?: T;
               id?: T;
               blockName?: T;
@@ -38268,6 +42035,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -38286,6 +42055,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -38335,6 +42106,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -38401,6 +42174,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -38420,6 +42195,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -38444,6 +42221,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -38474,6 +42253,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -38525,6 +42306,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -38572,6 +42355,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -38597,6 +42382,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -38620,6 +42407,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -38636,6 +42425,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -38653,6 +42444,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -38690,6 +42483,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -38741,6 +42536,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -38759,6 +42556,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -38808,6 +42607,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -38874,6 +42675,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -38893,6 +42696,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -38917,6 +42722,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -38947,6 +42754,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -38998,6 +42807,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -39045,6 +42856,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -39070,6 +42883,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -39093,6 +42908,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -39109,6 +42926,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -39126,6 +42945,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -39163,6 +42984,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -39202,6 +43025,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -39228,6 +43053,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -39246,6 +43073,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -39295,6 +43124,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -39361,6 +43192,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -39380,6 +43213,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -39404,6 +43239,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -39434,6 +43271,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -39485,6 +43324,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -39532,6 +43373,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -39557,6 +43400,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -39580,6 +43425,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -39596,6 +43443,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -39613,6 +43462,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -39650,6 +43501,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -39701,6 +43554,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                               backgroundImage?: T;
                                                               backgroundOverlay?: T;
                                                               backgroundPattern?: T;
+                                                              decoration?: T;
+                                                              decorationColor?: T;
                                                               fontStyle?: T;
                                                               id?: T;
                                                               blockName?: T;
@@ -39719,6 +43574,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                               backgroundImage?: T;
                                                               backgroundOverlay?: T;
                                                               backgroundPattern?: T;
+                                                              decoration?: T;
+                                                              decorationColor?: T;
                                                               fontStyle?: T;
                                                               id?: T;
                                                               blockName?: T;
@@ -39768,6 +43625,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                               backgroundImage?: T;
                                                               backgroundOverlay?: T;
                                                               backgroundPattern?: T;
+                                                              decoration?: T;
+                                                              decorationColor?: T;
                                                               fontStyle?: T;
                                                               id?: T;
                                                               blockName?: T;
@@ -39834,6 +43693,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                               backgroundImage?: T;
                                                               backgroundOverlay?: T;
                                                               backgroundPattern?: T;
+                                                              decoration?: T;
+                                                              decorationColor?: T;
                                                               fontStyle?: T;
                                                               id?: T;
                                                               blockName?: T;
@@ -39853,6 +43714,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                               backgroundImage?: T;
                                                               backgroundOverlay?: T;
                                                               backgroundPattern?: T;
+                                                              decoration?: T;
+                                                              decorationColor?: T;
                                                               fontStyle?: T;
                                                               id?: T;
                                                               blockName?: T;
@@ -39877,6 +43740,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                               backgroundImage?: T;
                                                               backgroundOverlay?: T;
                                                               backgroundPattern?: T;
+                                                              decoration?: T;
+                                                              decorationColor?: T;
                                                               fontStyle?: T;
                                                               id?: T;
                                                               blockName?: T;
@@ -39907,6 +43772,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                               backgroundImage?: T;
                                                               backgroundOverlay?: T;
                                                               backgroundPattern?: T;
+                                                              decoration?: T;
+                                                              decorationColor?: T;
                                                               fontStyle?: T;
                                                               id?: T;
                                                               blockName?: T;
@@ -39958,6 +43825,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                               backgroundImage?: T;
                                                               backgroundOverlay?: T;
                                                               backgroundPattern?: T;
+                                                              decoration?: T;
+                                                              decorationColor?: T;
                                                               fontStyle?: T;
                                                               id?: T;
                                                               blockName?: T;
@@ -40005,6 +43874,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                               backgroundImage?: T;
                                                               backgroundOverlay?: T;
                                                               backgroundPattern?: T;
+                                                              decoration?: T;
+                                                              decorationColor?: T;
                                                               fontStyle?: T;
                                                               id?: T;
                                                               blockName?: T;
@@ -40030,6 +43901,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                               backgroundImage?: T;
                                                               backgroundOverlay?: T;
                                                               backgroundPattern?: T;
+                                                              decoration?: T;
+                                                              decorationColor?: T;
                                                               fontStyle?: T;
                                                               id?: T;
                                                               blockName?: T;
@@ -40053,6 +43926,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                               backgroundImage?: T;
                                                               backgroundOverlay?: T;
                                                               backgroundPattern?: T;
+                                                              decoration?: T;
+                                                              decorationColor?: T;
                                                               fontStyle?: T;
                                                               id?: T;
                                                               blockName?: T;
@@ -40069,6 +43944,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                               backgroundImage?: T;
                                                               backgroundOverlay?: T;
                                                               backgroundPattern?: T;
+                                                              decoration?: T;
+                                                              decorationColor?: T;
                                                               fontStyle?: T;
                                                               id?: T;
                                                               blockName?: T;
@@ -40086,6 +43963,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                               backgroundImage?: T;
                                                               backgroundOverlay?: T;
                                                               backgroundPattern?: T;
+                                                              decoration?: T;
+                                                              decorationColor?: T;
                                                               fontStyle?: T;
                                                               id?: T;
                                                               blockName?: T;
@@ -40123,6 +44002,8 @@ export interface PagesSelect<T extends boolean = true> {
                                                               backgroundImage?: T;
                                                               backgroundOverlay?: T;
                                                               backgroundPattern?: T;
+                                                              decoration?: T;
+                                                              decorationColor?: T;
                                                               fontStyle?: T;
                                                               id?: T;
                                                               blockName?: T;
@@ -40162,6 +44043,8 @@ export interface PagesSelect<T extends boolean = true> {
                                             backgroundImage?: T;
                                             backgroundOverlay?: T;
                                             backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
                                             fontStyle?: T;
                                             id?: T;
                                             blockName?: T;
@@ -40176,6 +44059,8 @@ export interface PagesSelect<T extends boolean = true> {
                           backgroundImage?: T;
                           backgroundOverlay?: T;
                           backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
                           fontStyle?: T;
                           id?: T;
                           blockName?: T;
@@ -40188,6 +44073,8 @@ export interface PagesSelect<T extends boolean = true> {
               backgroundImage?: T;
               backgroundOverlay?: T;
               backgroundPattern?: T;
+              decoration?: T;
+              decorationColor?: T;
               fontStyle?: T;
               id?: T;
               blockName?: T;
@@ -40476,10 +44363,35 @@ export interface Header {
         id?: string | null;
       }[]
     | null;
+  overlayStyle?: ('gradient' | 'solid' | 'none') | null;
+  /**
+   * Hex color, e.g. #006747. Leave empty to keep the default.
+   */
+  overlayColor?: string | null;
+  /**
+   * Hex color, e.g. #006747. Leave empty to keep the default.
+   */
+  overlayColorEnd?: string | null;
+  overlayOpacity?: number | null;
+  overlayDirection?: ('down' | 'right' | 'left' | 'diagonal') | null;
+  pageHeaderStyle?: ('solid' | 'gradient') | null;
   /**
    * Hex color, e.g. #006747. Leave empty to keep the default.
    */
   backgroundColor?: string | null;
+  /**
+   * Hex color, e.g. #006747. Leave empty to keep the default.
+   */
+  backgroundColorEnd?: string | null;
+  pageGradientDirection?: ('down' | 'right' | 'left' | 'diagonal') | null;
+  /**
+   * Hex color, e.g. #006747. Leave empty to keep the default.
+   */
+  navBackgroundColor?: string | null;
+  /**
+   * Hex color, e.g. #006747. Leave empty to keep the default.
+   */
+  navTextColor?: string | null;
   /**
    * Hex color, e.g. #006747. Leave empty to keep the default.
    */
@@ -40525,6 +44437,7 @@ export interface Footer {
         id?: string | null;
       }[]
     | null;
+  backgroundStyle?: ('solid' | 'gradient') | null;
   /**
    * Hex color, e.g. #006747. Leave empty to keep the default.
    */
@@ -40532,7 +44445,48 @@ export interface Footer {
   /**
    * Hex color, e.g. #006747. Leave empty to keep the default.
    */
+  backgroundColorEnd?: string | null;
+  gradientDirection?: ('down' | 'right' | 'left' | 'diagonal') | null;
+  /**
+   * Hex color, e.g. #006747. Leave empty to keep the default.
+   */
   textColor?: string | null;
+  /**
+   * Hex color, e.g. #006747. Leave empty to keep the default.
+   */
+  linkColor?: string | null;
+  /**
+   * Hex color, e.g. #006747. Leave empty to keep the default.
+   */
+  linkHoverColor?: string | null;
+  /**
+   * Hex color, e.g. #006747. Leave empty to keep the default.
+   */
+  headingColor?: string | null;
+  /**
+   * Hex color, e.g. #006747. Leave empty to keep the default.
+   */
+  iconColor?: string | null;
+  /**
+   * Hex color, e.g. #006747. Leave empty to keep the default.
+   */
+  dividerColor?: string | null;
+  /**
+   * Hex color, e.g. #006747. Leave empty to keep the default.
+   */
+  bottomBarBackgroundColor?: string | null;
+  /**
+   * Hex color, e.g. #006747. Leave empty to keep the default.
+   */
+  bottomBarTextColor?: string | null;
+  mapMode?: ('default' | 'custom' | 'none') | null;
+  /**
+   * Transparent PNG/SVG works best. Leave empty to keep the default map.
+   */
+  mapImage?: (number | null) | Media;
+  mapOpacity?: number | null;
+  mapPosition?: ('right' | 'left' | 'center') | null;
+  mapSize?: ('default' | 'contain' | 'cover') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -40853,6 +44807,14 @@ export interface SiteSetting {
      */
     buttonTextCustom?: string | null;
   };
+  /**
+   * Applies to every video uploaded to the Media library (MP4/WebM only). Larger uploads are rejected. Hard ceiling: 500 MB. The web server / reverse proxy in front of the CMS must also allow uploads of this size (see docs/UPLOADS.md).
+   */
+  maxVideoUploadMB?: number | null;
+  /**
+   * Applies to every image uploaded to the Media library. Larger uploads are rejected. Hard ceiling: 500 MB. The web server / reverse proxy must also allow this size (see docs/UPLOADS.md).
+   */
+  maxImageUploadMB?: number | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -40936,7 +44898,17 @@ export interface HeaderSelect<T extends boolean = true> {
             };
         id?: T;
       };
+  overlayStyle?: T;
+  overlayColor?: T;
+  overlayColorEnd?: T;
+  overlayOpacity?: T;
+  overlayDirection?: T;
+  pageHeaderStyle?: T;
   backgroundColor?: T;
+  backgroundColorEnd?: T;
+  pageGradientDirection?: T;
+  navBackgroundColor?: T;
+  navTextColor?: T;
   textColor?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -40979,8 +44951,23 @@ export interface FooterSelect<T extends boolean = true> {
         newTab?: T;
         id?: T;
       };
+  backgroundStyle?: T;
   backgroundColor?: T;
+  backgroundColorEnd?: T;
+  gradientDirection?: T;
   textColor?: T;
+  linkColor?: T;
+  linkHoverColor?: T;
+  headingColor?: T;
+  iconColor?: T;
+  dividerColor?: T;
+  bottomBarBackgroundColor?: T;
+  bottomBarTextColor?: T;
+  mapMode?: T;
+  mapImage?: T;
+  mapOpacity?: T;
+  mapPosition?: T;
+  mapSize?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -41055,6 +45042,8 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         buttonText?: T;
         buttonTextCustom?: T;
       };
+  maxVideoUploadMB?: T;
+  maxImageUploadMB?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

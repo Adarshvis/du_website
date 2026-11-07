@@ -1,6 +1,6 @@
 import React from 'react'
 import { ctaIcons, miscIcons } from './icons'
-import { Rotator, SectionNav, Toggle } from './Interactive'
+import { LandingHeroMedia, Rotator, SectionNav, Toggle } from './Interactive'
 import {
   Ctx,
   Lines,
@@ -13,7 +13,7 @@ import {
   mediaAlt,
   mediaUrl,
 } from './util'
-import { HeroVideo } from '../HeroVideo'
+import { HeroMedia, type HeroSlide } from '../HeroMedia'
 
 /** Wraps children in a div only when the Appearance fields produced something. */
 const Styled: React.FC<{ block: any; opts?: Parameters<typeof blockStyle>[1]; children: React.ReactNode }> = ({
@@ -78,13 +78,28 @@ export function renderContentBlock(block: any, uid: string, ctx: Ctx): React.Rea
   switch (block.blockType) {
     /* ------------------------------------------------ heroes */
     case 'heroBanner': {
-      const { className, style } = blockStyle(block, { section: false })
+      // text sits over the hero's own video/slides: only an explicit text colour applies
+      const { className, style } = blockStyle(block, { section: false, contrast: 'off' })
+      const slides: HeroSlide[] = (Array.isArray(block.slides) ? block.slides : [])
+        .map((s: any) => ({
+          // Prefer the `hero` image size; slide images may be unpopulated IDs, so always go through mediaUrl.
+          src: mediaUrl(s?.image?.sizes?.hero) || mediaUrl(s?.image) || '',
+          alt: s?.alt || mediaAlt(s?.image),
+          position: s?.position,
+          heading: s?.heading,
+          text: s?.text,
+          linkLabel: s?.linkLabel,
+          linkUrl: s?.linkUrl,
+        }))
+        .filter((s: HeroSlide) => s.src)
       return (
-        <HeroVideo
+        <HeroMedia
+          mediaType={block.mediaType === 'carousel' ? 'carousel' : 'video'}
           heading={block.badge || block.headline}
           subheadline={block.subheadline}
           videoSrc={mediaUrl(block.video)}
           posterSrc={mediaUrl(block.poster)}
+          posterAlt={mediaAlt(block.poster)}
           description={block.videoDescription}
           primaryButtonText={block.primaryButtonText}
           primaryButtonUrl={block.primaryButtonUrl}
@@ -92,6 +107,10 @@ export function renderContentBlock(block: any, uid: string, ctx: Ctx): React.Rea
           secondaryButtonUrl={block.secondaryButtonUrl}
           playLabel={block.playLabel}
           pauseLabel={block.pauseLabel}
+          slides={slides}
+          slideInterval={block.slideInterval}
+          heroHeight={block.heroHeight}
+          mediaPosition={block.mediaPosition}
           className={className}
           style={style}
         />
@@ -100,9 +119,10 @@ export function renderContentBlock(block: any, uid: string, ctx: Ctx): React.Rea
 
     case 'interiorHero': {
       const v = block.variant === 'brandHero' ? 'brandHero' : 'sectionHero'
-      const { className, style } = blockStyle(block)
       const img = mediaUrl(block.image)
       const mob = mediaUrl(block.mobileImage)
+      // hero text is styled for a dark photo: over the photo leave it, on a plain colour make it readable
+      const { className, style } = blockStyle(block, { contrast: img ? 'off' : 'always' })
       const cls = `u-hero-${uid}`
       const rootStyle: React.CSSProperties = { ...style }
       if (img) {
@@ -148,8 +168,10 @@ export function renderContentBlock(block: any, uid: string, ctx: Ctx): React.Rea
     }
 
     case 'mediaHero': {
-      const { className, style } = blockStyle(block)
       const img = mediaUrl(block.image)
+      const hasMedia =
+        block.mediaKind === 'image' ? !!img : block.mediaKind === 'iframe' ? !!block.embedUrl : !!mediaUrl(block.video)
+      const { className, style } = blockStyle(block, { contrast: hasMedia ? 'off' : 'always' })
       const rootStyle: React.CSSProperties = { ...style }
       if (img && block.mediaKind === 'image') {
         rootStyle.backgroundImage = cssUrl(img)
@@ -169,20 +191,21 @@ export function renderContentBlock(block: any, uid: string, ctx: Ctx): React.Rea
                 <p className="hidden">{block.heading}</p>
               </SmartLink>
             )}
-            {kind === 'iframe' && (
-              <>
-                <a id="hero_control" className="hero_pause" href="#">
-                  <p className="hidden">{block.pauseLabel}</p>
-                </a>
-                <div className="hero_video">
-                  <iframe id="hero_iframe" src={block.embedUrl} tabIndex={-1} title={block.heading || block.hiddenTitle} />
-                </div>
-              </>
+            {kind === 'iframe' && block.embedUrl && (
+              <LandingHeroMedia
+                kind="iframe"
+                src={block.embedUrl}
+                title={block.heading || block.hiddenTitle}
+                pauseLabel={block.pauseLabel}
+              />
             )}
             {kind === 'video' && mediaUrl(block.video) && (
-              <div className="hero_video">
-                <video src={mediaUrl(block.video)} poster={img} autoPlay muted loop playsInline />
-              </div>
+              <LandingHeroMedia
+                kind="video"
+                src={mediaUrl(block.video)!}
+                poster={img}
+                pauseLabel={block.pauseLabel}
+              />
             )}
             <div className="hero_content u-jumbotron_content">
               {block.heading && (

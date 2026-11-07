@@ -219,7 +219,7 @@ Secondary Content
 .content .secondaryContent a:hover img,
 .content .secondaryContent a:focus img,
 .content .secondaryContent a:active img {
-	box-shadow: inset 0 0 0 8px #009374;
+	box-shadow: inset 0 0 0 8px var(--color-accent-teal);
 }
 
 .content .secondaryContent_heading {
@@ -723,7 +723,7 @@ Component - Stylized Header
 	padding: 0.25em 1em 0.25em 0;
 	text-transform: uppercase;
 	display: inline-block;
-	border-right: 1px solid #9ccb3b;
+	border-right: 1px solid var(--color-accent-apple);
 	-ms-transform: skewX(-30.25deg);
 	-moz-transform: skewX(-30.25deg);
 	-webkit-transform: skewX(-30.25deg);
@@ -745,7 +745,7 @@ Component - Stylized Header
 }
 
 .content .stylized-header:after {
-	border-top: 1px solid #9ccb3b;
+	border-top: 1px solid var(--color-accent-apple);
 	content: "";
 	position: absolute;
 	top: 50%;
@@ -761,12 +761,12 @@ Component - Stylized Header
 }
 
 .content .stylized-header-container--centered .stylized-header{
-	border-left: 1px solid #9ccb3b;
+	border-left: 1px solid var(--color-accent-apple);
 	padding: 0.25em 1em;
 }	
 
 .content .stylized-header-container--centered .stylized-header:before{
-	border-top: 1px solid #9ccb3b;
+	border-top: 1px solid var(--color-accent-apple);
 	content: "";
 	position: absolute;
 	top: 50%;
@@ -799,7 +799,7 @@ Component - Blockquote
 }
 .content .c-blockquote_icon {
 	background-color: #fff;
-	color: #9CCB3B;
+	color: var(--color-accent-apple);
 	position: absolute;
 	width: 45px;
 	height: 39px;
@@ -1123,7 +1123,7 @@ Snippet - Timeline
 	width: 1px;
 	margin: 0 auto;
 	height: 100%;
-	background-color: #9ccb3b;
+	background-color: var(--color-accent-apple);
 }
 
 .content .timeline-period:last-child .timeline-event:last-child .timeline-separator::after {
@@ -1149,7 +1149,7 @@ Snippet - Timeline
 
 /* PERIOD HEADER STYLING */
 .content .timeline .timeline-period-heading {
-	border-right: 1px solid #9ccb3b;
+	border-right: 1px solid var(--color-accent-apple);
 	color: var(--color-primary-usfgreen);
 	display: inline-block;
 	font: 600 2em/1em "Barlow Condensed", sans-serif;
@@ -1172,7 +1172,7 @@ Snippet - Timeline
 
 
 .content .timeline-period-heading:after {
-	border-top: 1px solid #9ccb3b;
+	border-top: 1px solid var(--color-accent-apple);
 	content: "";
 	position: absolute;
 	top: 50%;
@@ -1221,13 +1221,13 @@ Snippet - Timeline
 		text-align: center;
 	}
 	.content .timeline--centered .timeline-period-heading {
-		border-left: 1px solid #9ccb3b;
+		border-left: 1px solid var(--color-accent-apple);
 		padding: 0.25em 1em;
 		font: 2.75em/1em;
 	}	
 
 	.content .timeline--centered .timeline-period-heading:before {
-		border-top: 1px solid #9ccb3b;
+		border-top: 1px solid var(--color-accent-apple);
 		content: "";
 		position: absolute;
 		top: 50%;
@@ -1381,7 +1381,7 @@ Component - Widget - News Block
 .content .snippetWidget .widget_newsThumbnailLink:hover img,
 .content .snippetWidget .widget_newsThumbnailLink:focus img,
 .content .snippetWidget .widget_newsThumbnailLink:active img {
-	box-shadow: inset 0 0 0 4px #009374;
+	box-shadow: inset 0 0 0 4px var(--color-accent-teal);
 }
 
 

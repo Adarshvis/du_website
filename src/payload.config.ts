@@ -20,6 +20,17 @@ import { SiteSettings } from './globals/SiteSettings'
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
+/**
+ * Hard ceiling for any single upload, in MB (env UPLOAD_HARD_LIMIT_MB, default 500).
+ * Payload's own defaults are 20 MB per file and 50 MB per multipart request, which is what made
+ * e.g. a 27 MB hero video fail with 413 "File size limit has been reached". The editor-facing
+ * limits live in Site Settings and are enforced by the Media beforeOperation hook; this only
+ * stops the multipart parser from buffering arbitrarily large bodies. Any reverse proxy in front
+ * of the app must allow at least this much (see docs/UPLOADS.md).
+ */
+const UPLOAD_HARD_LIMIT_MB = Number(process.env.UPLOAD_HARD_LIMIT_MB) > 0 ? Number(process.env.UPLOAD_HARD_LIMIT_MB) : 500
+const UPLOAD_HARD_LIMIT_BYTES = Math.floor(UPLOAD_HARD_LIMIT_MB * 1024 * 1024)
+
 export default buildConfig({
   admin: {
     user: Users.slug,
@@ -42,5 +53,14 @@ export default buildConfig({
     },
   }),
   sharp,
+  upload: {
+    limits: { fileSize: UPLOAD_HARD_LIMIT_BYTES },
+    // Whole multipart body = file + _payload JSON + boundaries; 1 MB of slack for the non-file parts
+    // so the per-file limit (and its clearer message) is what trips first.
+    requestSizeLimit: UPLOAD_HARD_LIMIT_BYTES + 1024 * 1024,
+    // Over-limit requests are aborted early with a 413 JSON error that the admin shows as a toast.
+    abortOnLimit: true,
+    responseOnLimit: `File is larger than the server's maximum upload size of ${UPLOAD_HARD_LIMIT_MB} MB.`,
+  },
 })
 
