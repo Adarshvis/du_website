@@ -37,6 +37,9 @@ tsconfig.tsbuildinfo
 *.sqlite
 *.sqlite-journal
 
+# Template 2 (Oxford-style) media: explicitly tracked in git so media travels with the repo
+!public/media-ox/**
+
 # =========================================================================
 # Logs & Process Artifacts
 # =========================================================================
@@ -79,3 +82,4 @@ Thumbs.db
 coverage/
 .nyc_output/
 .turbo/
+_review-ox/

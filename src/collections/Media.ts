@@ -74,7 +74,7 @@ const tooLarge = (kind: 'Video' | 'Image', sizeMB: number, maxMB: number, hint: 
  * Videos must be MP4/WebM and within the video limit; images within the image limit;
  * PDFs and other files pass through untouched.
  */
-const limitUploads: CollectionBeforeOperationHook = async ({ operation, req }) => {
+export const limitUploads: CollectionBeforeOperationHook = async ({ operation, req }) => {
   if (operation !== 'create' && operation !== 'update') return
   const file = req.file
   if (!file?.mimetype) return

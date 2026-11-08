@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en-GB">
+<head>
+<!-- @include components/shared/head.html -->
+<title>Component styleguide – University Name</title>
+<style>
+  /* styleguide-only chrome */
+  .sg-label { font-family: var(--font-body); font-size: var(--fs-xs); font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--text); margin-bottom: var(--sp-sm); }
+  .sg-label code { text-transform: none; letter-spacing: 0; background: var(--c-white); padding: 2px 6px; border-radius: 4px; color: var(--c-royal-800); }
+  .sg-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: var(--sp-sm); }
+  .sg-swatch { border-radius: var(--radius-md); overflow: hidden; background: #fff; font-size: var(--fs-xs); line-height: 1.3; }
+  .sg-swatch span { display: block; height: 4rem; }
+  .sg-swatch p { padding: .5rem; margin: 0; color: var(--c-navy-950); }
+</style>
+</head>
+<body>
+<!-- @include components/shared/header.html -->
+<nav class="c-breadcrumb" data-theme="dark" aria-label="Breadcrumb">
+  <div class="l-container">
+    <ol class="c-breadcrumb__list">
+      <li class="c-breadcrumb__item"><a class="c-breadcrumb__link u-ul" href="{{root}}index.html">Home</a><svg class="c-icon c-breadcrumb__sep" aria-hidden="true"><use href="#i-chevron-right"></use></svg></li>
+      <li class="c-breadcrumb__item" aria-current="page">Styleguide</li>
+    </ol>
+  </div>
+</nav>
+<main id="main-content" tabindex="-1">
+  <div class="c-page-hero c-page-hero--stacked c-page-hero--no-image" data-theme="dark">
+    <div class="c-page-hero__head">
+      <div class="l-container"><div class="l-grid">
+        <div class="c-page-hero__title-col"><h1 class="c-page-hero__title">Component styleguide</h1></div>
+        <div class="c-page-hero__intro-col"><p class="c-page-hero__intro">Every component from DESIGN.md rendered with the live CSS and JS. Source partials live in <code>components/ui/</code>.</p></div>
+      </div></div>
+    </div>
+  </div>
+
+  <section class="l-section"><div class="l-container">
+    <p class="sg-label">Colour roles (light / dark)</p>
+    <div class="sg-swatches">
+      <div class="sg-swatch"><span style="background:var(--c-navy-950)"></span><p>navy-950 #002147<br>dark surface</p></div>
+      <div class="sg-swatch"><span style="background:var(--c-sky-100)"></span><p>sky-100 #e0edf9<br>light surface</p></div>
+      <div class="sg-swatch"><span style="background:var(--c-offwhite-100)"></span><p>offwhite-100 #f2f0f0<br>page</p></div>
+      <div class="sg-swatch"><span style="background:var(--c-royal-800)"></span><p>royal-800 #1d42a6<br>accent / button</p></div>
+      <div class="sg-swatch"><span style="background:var(--c-royal-900)"></span><p>royal-900 #1e3e8a<br>headings</p></div>
+      <div class="sg-swatch"><span style="background:var(--c-cyan-400)"></span><p>cyan-400 #26d2ff<br>dark button</p></div>
+      <div class="sg-swatch"><span style="background:var(--c-azure-600)"></span><p>azure-600 #0083ff<br>dark hover</p></div>
+      <div class="sg-swatch"><span style="background:var(--c-sky-200)"></span><p>sky-200 #b9d6f2<br>border</p></div>
+      <div class="sg-swatch"><span style="background:var(--c-yellow-300)"></span><p>yellow-300 #f2d25e<br>badge</p></div>
+      <div class="sg-swatch"><span style="background:var(--c-teal-800)"></span><p>teal-800 #15616d<br>badge text</p></div>
+      <div class="sg-swatch"><span style="background:var(--c-ash-600)"></span><p>ash-600 #61615f<br>body text</p></div>
+      <div class="sg-swatch"><span style="background:var(--c-error)"></span><p>error #9b2d11</p></div>
+    </div>
+    <p class="sg-label u-mt-lg">Type scale</p>
+    <p class="h1 u-heading">h1 / fs-4xl</p><p class="h2 u-heading">h2 / fs-3xl</p><p class="h3 u-heading">h3 / fs-2xl</p>
+    <p class="h4 u-heading">h4 / fs-xl</p><p class="h5 u-heading">h5 / fs-lg</p><p class="h6 u-heading">h6 / fs-base</p>
+    <p>Body / fs-base, DM Sans 400, line-height 1.6. <span class="u-fs-sm">Small / fs-sm.</span> <span class="u-fs-xs">Extra small / fs-xs.</span></p>
+  </div></section>
+
+  <section class="l-section s-surface"><div class="l-container">
+    <p class="sg-label"><code>.c-btn</code> buttons — light theme</p>
+<!-- @include components/ui/buttons.html -->
+  </div></section>
+  <section class="l-section s-surface" data-theme="dark"><div class="l-container">
+    <p class="sg-label" style="color:var(--text)"><code>.c-btn</code> buttons — dark theme</p>
+<!-- @include components/ui/buttons.html -->
+  </div></section>
+
+  <section class="l-section"><div class="l-container">
+    <p class="sg-label"><code>.c-badge</code> <code>.c-tag</code> <code>.c-chip</code> <code>.c-meta</code></p>
+<!-- @include components/ui/badges.html -->
+  </div></section>
+
+  <section class="l-section u-pt-0"><p class="sg-label l-container"><code>.c-page-hero</code> (title + intro, image straddling)</p>
+<!-- @include components/ui/page-hero.html -->
+  </section>
+  <section class="l-section u-pt-0"><p class="sg-label l-container"><code>.c-page-hero--stacked</code> (intro + meta below title)</p>
+<!-- @include components/ui/page-hero-stacked.html -->
+  </section>
+
+  <section class="l-section"><div class="l-container">
+    <p class="sg-label"><code>.c-link-grid</code> “Pages in this section”</p>
+<!-- @include components/ui/link-grid.html -->
+  </div></section>
+
+  <section class="l-section s-surface"><div class="l-container">
+    <p class="sg-label"><code>.c-section-head</code> + <code>.c-card</code> variants in <code>.c-card-grid--3</code></p>
+    <div class="c-section-head"><h2 class="c-section-head__title">Section heading</h2><a class="c-btn c-btn--secondary" href="#">View all <svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></div>
+<!-- @include components/ui/card.html -->
+  </div></section>
+
+  <section class="l-section" data-theme="dark" style="background:var(--surface)"><div class="l-container">
+    <p class="sg-label" style="color:var(--text)"><code>.c-tiles</code> image tiles</p>
+<!-- @include components/ui/tiles.html -->
+  </div></section>
+
+  <section class="l-section"><div class="l-container">
+    <p class="sg-label"><code>.c-feature</code></p>
+<!-- @include components/ui/feature.html -->
+    <p class="sg-label u-mt-lg"><code>.c-cta-band</code></p>
+<!-- @include components/ui/cta-band.html -->
+  </div></section>
+
+  <section class="l-section"><div class="l-container">
+    <p class="sg-label"><code>.c-text-split</code> + <code>.c-prose</code></p>
+<!-- @include components/ui/prose.html -->
+  </div></section>
+
+  <section class="l-section"><div class="l-container">
+    <p class="sg-label"><code>.c-accordion-block</code> + <code>.c-accordion</code> + <code>.c-toggle</code></p>
+<!-- @include components/ui/accordion.html -->
+  </div></section>
+
+  <section class="l-section"><div class="l-container">
+    <div class="l-grid l-grid--gap-lg">
+      <div class="col-12 lg-col-6"><p class="sg-label"><code>.c-tabs</code></p>
+<!-- @include components/ui/tabs.html -->
+      </div>
+      <div class="col-12 lg-col-6"><p class="sg-label"><code>.c-table</code></p>
+<!-- @include components/ui/table.html -->
+      </div>
+    </div>
+  </div></section>
+
+  <section class="l-section"><div class="l-container">
+    <p class="sg-label"><code>.c-quote</code> <code>.c-stats</code></p>
+<!-- @include components/ui/quote-stats.html -->
+  </div></section>
+
+  <section class="l-section"><div class="l-container">
+    <p class="sg-label"><code>.c-notice</code> <code>.c-video</code> <code>.c-figure-caption</code></p>
+<!-- @include components/ui/notice-video.html -->
+  </div></section>
+
+  <section class="l-section"><div class="l-container">
+    <div class="l-sidebar">
+      <aside><p class="sg-label"><code>.c-sidenav</code> <code>.c-toc</code></p>
+<!-- @include components/ui/sidenav.html -->
+      </aside>
+      <div><p class="sg-label"><code>.c-filters</code> <code>.c-dropdown</code></p>
+<!-- @include components/ui/filters.html -->
+        <p class="sg-label u-mt-lg"><code>.c-news-list</code></p>
+<!-- @include components/ui/news-list.html -->
+<!-- @include components/ui/pagination.html -->
+      </div>
+    </div>
+  </div></section>
+
+  <section class="l-section"><div class="l-container">
+    <p class="sg-label"><code>.c-event-list</code> <code>.c-event</code></p>
+<!-- @include components/ui/event-list.html -->
+  </div></section>
+
+  <section class="l-section"><div class="l-container">
+    <div class="l-grid l-grid--gap-lg">
+      <div class="col-12 lg-col-6"><p class="sg-label"><code>.c-search-result</code></p>
+<!-- @include components/ui/search-results.html -->
+      </div>
+      <div class="col-12 lg-col-6"><p class="sg-label"><code>.c-link-list--rules</code></p>
+<!-- @include components/ui/link-list.html -->
+      </div>
+    </div>
+  </div></section>
+
+  <section class="l-section"><div class="l-container">
+    <p class="sg-label"><code>.c-profile</code></p>
+<!-- @include components/ui/profile.html -->
+  </div></section>
+
+  <section class="l-section"><div class="l-container">
+    <p class="sg-label"><code>.c-az</code></p>
+<!-- @include components/ui/az.html -->
+  </div></section>
+
+  <section class="l-section"><div class="l-container">
+    <p class="sg-label"><code>.c-gallery</code> (click for lightbox)</p>
+<!-- @include components/ui/gallery.html -->
+  </div></section>
+
+  <section class="l-section"><div class="l-container">
+    <div class="l-grid"><div class="col-12 lg-col-8">
+      <p class="sg-label"><code>.c-form</code> <code>.c-field</code> <code>.c-input</code> <code>.c-select</code> <code>.c-radio</code> <code>.c-check</code></p>
+<!-- @include components/ui/form.html -->
+    </div></div>
+  </div></section>
+
+  <div data-theme="light"><p class="sg-label l-container"><code>course-search.html</code> (light)</p>
+<!-- @include components/shared/course-search.html -->
+  </div>
+</main>
+<!-- @include components/shared/feedback.html -->
+<!-- @include components/shared/footer.html -->
+<!-- @include components/shared/scripts.html -->
+</body>
+</html>

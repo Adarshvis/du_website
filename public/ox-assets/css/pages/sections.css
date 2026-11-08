@@ -1,0 +1,18 @@
+/* ==========================================================================
+   sections.css — page-level additions for section/landing and content pages
+   (about, research, staff, content-page, department). Linked right after the
+   head include on those layouts only. Uses tokens only — no hard-coded colours.
+   ========================================================================== */
+
+/* Content page: keep "On this page" in view while reading long prose (>=1024px,
+   where .l-sidebar is two columns; the <aside> stretches to the row height). */
+@media (min-width: 1024px) {
+  .l-sidebar > aside .c-toc { position: sticky; top: var(--sp-lg); }
+}
+
+/* WORKAROUND (shared base.css bug, reported): below 1024px .l-sidebar has no explicit
+   column template, so its implicit `auto` column grows to the min-content width of wide
+   children (tables, long URLs) and the page overflows horizontally on phones. */
+@media (max-width: 1023px) {
+  .l-sidebar { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en-GB">
+<head>
+<!-- @include components/shared/head.html -->
+<link rel="stylesheet" href="{{root}}assets/css/pages/utility.css">
+<title>Search results for “climate” – University Name</title>
+</head>
+<body>
+<!-- @include components/shared/header.html -->
+<nav class="c-breadcrumb" data-theme="dark" aria-label="Breadcrumb">
+  <div class="l-container">
+    <ol class="c-breadcrumb__list">
+      <li class="c-breadcrumb__item"><a class="c-breadcrumb__link u-ul" href="{{root}}index.html">Home</a><svg class="c-icon c-breadcrumb__sep" aria-hidden="true"><use href="#i-chevron-right"></use></svg></li>
+      <li class="c-breadcrumb__item" aria-current="page">Search</li>
+    </ol>
+  </div>
+</nav>
+<main id="main-content" tabindex="-1">
+
+  <div class="c-page-hero c-page-hero--stacked c-page-hero--no-image" data-theme="dark">
+    <div class="c-page-hero__head">
+      <div class="l-container">
+        <div class="l-grid">
+          <div class="c-page-hero__title-col"><h1 class="c-page-hero__title">Search results</h1></div>
+          <div class="c-page-hero__intro-col">
+            <p class="c-page-hero__intro">Search news, people, courses and pages across the University Name website.</p>
+          </div>
+        </div>
+        <form class="c-search-panel__form p-search-form" action="{{root}}search/index.html" role="search" aria-label="Site search">
+          <label class="u-sr-only" for="search-page-q">Search the website</label>
+          <input class="c-input" data-theme="light" type="search" id="search-page-q" name="q" value="climate" placeholder="Search">
+          <button class="c-btn c-btn--primary" type="submit">Search <svg class="c-icon" aria-hidden="true"><use href="#i-search"></use></svg></button>
+        </form>
+      </div>
+    </div>
+  </div>
+<!-- @include components/shared/watermark.html -->
+
+  <section class="l-section" aria-label="Search results">
+    <div class="l-container">
+      <div class="l-grid l-grid--gap-lg l-grid--row-gap-xl">
+        <div class="lg-col-8">
+          <div class="c-tabs" data-tabs>
+            <div class="c-tabs__list" role="tablist" aria-label="Result type">
+              <button class="c-tabs__tab" role="tab" type="button" id="tab-all" aria-selected="true" aria-controls="panel-all">All<span class="p-tab-count">(1,240)</span></button>
+              <button class="c-tabs__tab" role="tab" type="button" id="tab-news" aria-selected="false" aria-controls="panel-news" tabindex="-1">News<span class="p-tab-count">(312)</span></button>
+              <button class="c-tabs__tab" role="tab" type="button" id="tab-people" aria-selected="false" aria-controls="panel-people" tabindex="-1">People<span class="p-tab-count">(48)</span></button>
+              <button class="c-tabs__tab" role="tab" type="button" id="tab-courses" aria-selected="false" aria-controls="panel-courses" tabindex="-1">Courses<span class="p-tab-count">(26)</span></button>
+            </div>
+
+            <!-- All -->
+            <div class="c-tabs__panel" role="tabpanel" id="panel-all" aria-labelledby="tab-all" tabindex="0">
+              <div class="c-filters__active u-mb-sm">
+                <p class="c-results-summary u-mb-0" role="status">About 1,240 results for <strong>“climate”</strong></p>
+                <span class="c-chip">Last 12 months <button type="button" aria-label="Remove filter: Last 12 months"><svg class="c-icon" aria-hidden="true"><use href="#i-close"></use></svg></button></span>
+                <a class="c-filters__clear u-ul--on u-ul" href="{{root}}search/index.html">Clear all</a>
+              </div>
+              <ol class="c-search-results">
+                <li class="c-search-result">
+                  <span class="c-tag p-result-type">Page</span>
+                  <p class="c-search-result__url">university-name.example/research/climate</p>
+                  <h2 class="c-search-result__title"><a href="#"><span class="u-ul">Climate research at University Name</span></a></h2>
+                  <p class="c-search-result__text">Our <mark>climate</mark> research spans every division, from atmospheric physics to economics. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                </li>
+                <li class="c-search-result">
+                  <span class="c-tag p-result-type">News</span>
+                  <p class="c-search-result__url">university-name.example/news/2026-11-06-climate-health</p>
+                  <h2 class="c-search-result__title"><a href="#"><span class="u-ul">Expert comment: health impacts of a warming <mark>climate</mark></span></a></h2>
+                  <p class="c-search-result__text"><time datetime="2026-11-06">06 November 2026</time> — Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus.</p>
+                </li>
+                <li class="c-search-result">
+                  <span class="c-tag p-result-type">Course</span>
+                  <p class="c-search-result__url">university-name.example/courses/msc-environmental-change</p>
+                  <h2 class="c-search-result__title"><a href="{{root}}courses/course/index.html"><span class="u-ul">MSc Environmental Change and Management</span></a></h2>
+                  <p class="c-search-result__text">A one-year taught course exploring <mark>climate</mark> science, policy and practice. Vestibulum id ligula porta felis euismod semper.</p>
+                </li>
+                <li class="c-search-result">
+                  <span class="c-tag p-result-type">Person</span>
+                  <p class="c-search-result__url">university-name.example/people/a-example</p>
+                  <h2 class="c-search-result__title"><a href="{{root}}people/profile/index.html"><span class="u-ul">Professor A. Example — Professor of <mark>Climate</mark> Policy</span></a></h2>
+                  <p class="c-search-result__text">Research interests include <mark>climate</mark> adaptation, public policy and data ethics. Cras mattis consectetur purus sit amet fermentum.</p>
+                </li>
+                <li class="c-search-result">
+                  <span class="c-tag p-result-type">Event</span>
+                  <p class="c-search-result__url">university-name.example/events/climate-lecture-2026</p>
+                  <h2 class="c-search-result__title"><a href="#"><span class="u-ul">Public lecture: cities in a changing <mark>climate</mark></span></a></h2>
+                  <p class="c-search-result__text">Thursday 12 November 2026, 18:00 — Main Lecture Theatre. Donec ullamcorper nulla non metus auctor fringilla.</p>
+                </li>
+                <li class="c-search-result">
+                  <span class="c-tag p-result-type">Document</span>
+                  <p class="c-search-result__url">university-name.example/sites/default/files/climate-strategy-2026.pdf</p>
+                  <h2 class="c-search-result__title"><a href="#"><span class="u-ul"><mark>Climate</mark> and sustainability strategy 2026–2035 (PDF, 1.8MB)</span></a></h2>
+                  <p class="c-search-result__text">Our plan to reach net zero carbon and biodiversity net gain. Maecenas sed diam eget risus varius blandit sit amet non magna.</p>
+                </li>
+              </ol>
+              <nav class="c-pagination" aria-label="Search results pages">
+                <ul class="c-pagination__list">
+                  <li><a class="c-pagination__link" href="#" aria-disabled="true"><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg><span>Previous</span></a></li>
+                  <li class="c-pagination__item--num is-near"><a class="c-pagination__link" href="#" aria-current="page" aria-label="Page 1">1</a></li>
+                  <li class="c-pagination__item--num is-near"><a class="c-pagination__link" href="#" aria-label="Page 2">2</a></li>
+                  <li class="c-pagination__item--num"><a class="c-pagination__link" href="#" aria-label="Page 3">3</a></li>
+                  <li><span class="c-pagination__ellipsis" aria-hidden="true">…</span></li>
+                  <li class="c-pagination__item--num"><a class="c-pagination__link" href="#" aria-label="Page 124">124</a></li>
+                  <li><a class="c-pagination__link" href="#"><span>Next</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
+                </ul>
+                <p class="c-pagination__summary">Showing 1–10 of about 1,240 results</p>
+              </nav>
+            </div>
+
+            <!-- News -->
+            <div class="c-tabs__panel" role="tabpanel" id="panel-news" aria-labelledby="tab-news" tabindex="0">
+              <p class="c-results-summary">312 news results for <strong>“climate”</strong></p>
+              <div class="c-news-list">
+                <article class="c-news-item">
+                  <img class="c-news-item__img" src="{{root}}assets/images/ph-3x2-3.svg" alt="">
+                  <div class="c-news-item__body">
+                    <dl class="c-badge"><div><dt>Published</dt><dd><time datetime="2026-11-06">06 November 2026</time></dd></div><div><dt>Reading time</dt><dd>4 minutes</dd></div></dl>
+                    <h2 class="c-news-item__title"><a href="#"><span class="u-ul">Expert comment: health impacts of a warming climate</span></a></h2>
+                    <p class="c-news-item__text">Standfirst summarising the story. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.</p>
+                  </div>
+                </article>
+                <article class="c-news-item">
+                  <img class="c-news-item__img" src="{{root}}assets/images/ph-3x2-6.svg" alt="">
+                  <div class="c-news-item__body">
+                    <dl class="c-badge"><div><dt>Published</dt><dd><time datetime="2026-10-28">28 October 2026</time></dd></div><div><dt>Reading time</dt><dd>3 minutes</dd></div></dl>
+                    <h2 class="c-news-item__title"><a href="#"><span class="u-ul">New climate model sharpens regional rainfall forecasts</span></a></h2>
+                    <p class="c-news-item__text">Standfirst summarising the story. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                  </div>
+                </article>
+                <article class="c-news-item">
+                  <img class="c-news-item__img" src="{{root}}assets/images/ph-3x2-1.svg" alt="">
+                  <div class="c-news-item__body">
+                    <dl class="c-badge"><div><dt>Published</dt><dd><time datetime="2026-10-15">15 October 2026</time></dd></div><div><dt>Reading time</dt><dd>5 minutes</dd></div></dl>
+                    <h2 class="c-news-item__title"><a href="#"><span class="u-ul">Students launch campus climate action plan</span></a></h2>
+                    <p class="c-news-item__text">Standfirst summarising the story. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                  </div>
+                </article>
+              </div>
+              <nav class="c-pagination" aria-label="News results pages">
+                <ul class="c-pagination__list">
+                  <li><a class="c-pagination__link" href="#" aria-disabled="true"><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg><span>Previous</span></a></li>
+                  <li class="c-pagination__item--num is-near"><a class="c-pagination__link" href="#" aria-current="page" aria-label="Page 1">1</a></li>
+                  <li class="c-pagination__item--num is-near"><a class="c-pagination__link" href="#" aria-label="Page 2">2</a></li>
+                  <li><span class="c-pagination__ellipsis" aria-hidden="true">…</span></li>
+                  <li class="c-pagination__item--num"><a class="c-pagination__link" href="#" aria-label="Page 32">32</a></li>
+                  <li><a class="c-pagination__link" href="#"><span>Next</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
+                </ul>
+              </nav>
+            </div>
+
+            <!-- People -->
+            <div class="c-tabs__panel" role="tabpanel" id="panel-people" aria-labelledby="tab-people" tabindex="0">
+              <p class="c-results-summary">48 people matching <strong>“climate”</strong></p>
+              <div class="c-card-grid c-card-grid--3">
+                <article class="c-card c-card--person"><div class="c-card__inner">
+                  <div class="c-card__media"><img class="c-card__img" src="{{root}}assets/images/ph-1x1-2.svg" alt=""></div>
+                  <div class="c-card__body">
+                    <h2 class="c-card__title"><a class="c-card__link" href="{{root}}people/profile/index.html"><span class="u-ul">Professor A. Example</span></a></h2>
+                    <p class="c-card__role">Professor of Climate Policy, Example Institute</p>
+                  </div>
+                </div></article>
+                <article class="c-card c-card--person"><div class="c-card__inner">
+                  <div class="c-card__media"><img class="c-card__img" src="{{root}}assets/images/ph-1x1-5.svg" alt=""></div>
+                  <div class="c-card__body">
+                    <h2 class="c-card__title"><a class="c-card__link" href="{{root}}people/profile/index.html"><span class="u-ul">Dr B. Example</span></a></h2>
+                    <p class="c-card__role">Associate Professor of Atmospheric Physics</p>
+                  </div>
+                </div></article>
+                <article class="c-card c-card--person"><div class="c-card__inner">
+                  <div class="c-card__media"><img class="c-card__img" src="{{root}}assets/images/ph-1x1-3.svg" alt=""></div>
+                  <div class="c-card__body">
+                    <h2 class="c-card__title"><a class="c-card__link" href="{{root}}people/profile/index.html"><span class="u-ul">Dr C. Example</span></a></h2>
+                    <p class="c-card__role">Research Fellow, School of Geography</p>
+                  </div>
+                </div></article>
+              </div>
+            </div>
+
+            <!-- Courses -->
+            <div class="c-tabs__panel" role="tabpanel" id="panel-courses" aria-labelledby="tab-courses" tabindex="0">
+              <p class="c-results-summary">26 courses matching <strong>“climate”</strong></p>
+              <ol class="c-search-results">
+                <li class="c-search-result">
+                  <p class="c-search-result__url">Graduate · MSc · 12 months full time</p>
+                  <h2 class="c-search-result__title"><a href="{{root}}courses/course/index.html"><span class="u-ul">MSc Environmental Change and Management</span></a></h2>
+                  <p class="c-search-result__text">Explore the science and governance of environmental change. Lorem ipsum dolor sit amet.</p>
+                </li>
+                <li class="c-search-result">
+                  <p class="c-search-result__url">Undergraduate · BA (Hons) · 3 years full time</p>
+                  <h2 class="c-search-result__title"><a href="{{root}}courses/course/index.html"><span class="u-ul">Geography</span></a></h2>
+                  <p class="c-search-result__text">Human and physical geography, including <mark>climate</mark> systems. Lorem ipsum dolor sit amet.</p>
+                </li>
+                <li class="c-search-result">
+                  <p class="c-search-result__url">Graduate · DPhil · 3–4 years full time</p>
+                  <h2 class="c-search-result__title"><a href="{{root}}courses/course/index.html"><span class="u-ul">DPhil in Atmospheric, Oceanic and Planetary Physics</span></a></h2>
+                  <p class="c-search-result__text">Doctoral research in <mark>climate</mark> dynamics and modelling. Lorem ipsum dolor sit amet.</p>
+                </li>
+              </ol>
+              <p class="u-mt-lg"><a class="c-btn c-btn--secondary" href="{{root}}courses/index.html">Open the course finder <svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="lg-col-4 l-stack l-stack--lg" aria-label="Refine your search">
+          <nav class="c-sidenav" aria-labelledby="refine-title">
+            <button class="c-sidenav__toggle" type="button" data-disclosure aria-controls="refine-panel" aria-expanded="false">Refine by section <svg class="c-icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg></button>
+            <div class="c-sidenav__panel" id="refine-panel">
+              <h2 class="c-sidenav__title" id="refine-title">Refine by section</h2>
+              <ul class="c-sidenav__list">
+                <li><a class="c-sidenav__link" href="#" aria-current="page">Whole website (1,240)</a></li>
+                <li><a class="c-sidenav__link" href="#">Research (418)</a></li>
+                <li><a class="c-sidenav__link" href="#">News and events (356)</a></li>
+                <li><a class="c-sidenav__link" href="#">Admissions (122)</a></li>
+                <li><a class="c-sidenav__link" href="#">Students (97)</a></li>
+                <li><a class="c-sidenav__link" href="#">Staff (64)</a></li>
+              </ul>
+            </div>
+          </nav>
+          <div class="p-panel">
+            <h2 class="p-panel__title">Can't find what you need?</h2>
+            <ul class="c-link-list c-link-list--rules">
+              <li><a href="{{root}}a-z/index.html"><span class="u-ul">A–Z of departments and services</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
+              <li><a href="{{root}}courses/index.html"><span class="u-ul">Course finder</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
+              <li><a href="{{root}}contact/index.html"><span class="u-ul">Contact us</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Template variant: no results (shown here for reference) -->
+  <div class="s-surface">
+    <section class="l-section" aria-labelledby="no-results-title">
+      <div class="l-container">
+        <dl class="c-badge c-badge--accent u-mb-sm"><div><dt>Template</dt><dd>Variant: no results</dd></div></dl>
+        <div class="p-panel p-no-results">
+          <h2 class="u-heading" id="no-results-title">No results for “quantum basket weaving”</h2>
+          <p class="c-results-summary" role="status">Your search did not match any pages.</p>
+          <div class="c-notice u-mb-lg" role="note"><svg class="c-icon" aria-hidden="true"><use href="#i-info"></use></svg><p>Check your spelling, try fewer or more general words, or remove filters.</p></div>
+          <div class="c-prose">
+            <p>Suggestions:</p>
+            <ul>
+              <li>Search for a department or service in the <a href="{{root}}a-z/index.html">A–Z index</a></li>
+              <li>Browse undergraduate and graduate courses in the <a href="{{root}}courses/index.html">course finder</a></li>
+              <li><a href="{{root}}contact/index.html">Contact us</a> and we will point you in the right direction</li>
+            </ul>
+          </div>
+          <h3 class="h5 u-heading">Popular searches</h3>
+          <ul class="c-tags">
+            <li><a class="c-tag" href="#">Term dates</a></li>
+            <li><a class="c-tag" href="#">Open days</a></li>
+            <li><a class="c-tag" href="#">Fees and funding</a></li>
+            <li><a class="c-tag" href="#">Jobs</a></li>
+            <li><a class="c-tag" href="#">Maps</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+</main>
+<!-- @include components/shared/feedback.html -->
+<!-- @include components/shared/footer.html -->
+<!-- @include components/shared/scripts.html -->
+<script src="{{root}}assets/js/pages/utility.js" defer></script>
+</body>
+</html>

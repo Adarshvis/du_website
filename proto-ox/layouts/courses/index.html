@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en-GB">
+<head>
+<!-- @include components/shared/head.html -->
+<link rel="stylesheet" href="{{root}}assets/css/pages/utility.css">
+<title>Course finder – University Name</title>
+</head>
+<body>
+<!-- @include components/shared/header.html -->
+<nav class="c-breadcrumb" data-theme="dark" aria-label="Breadcrumb">
+  <div class="l-container">
+    <ol class="c-breadcrumb__list">
+      <li class="c-breadcrumb__item"><a class="c-breadcrumb__link u-ul" href="{{root}}index.html">Home</a><svg class="c-icon c-breadcrumb__sep" aria-hidden="true"><use href="#i-chevron-right"></use></svg></li>
+      <li class="c-breadcrumb__item"><a class="c-breadcrumb__link u-ul" href="#">Admissions</a><svg class="c-icon c-breadcrumb__sep" aria-hidden="true"><use href="#i-chevron-right"></use></svg></li>
+      <li class="c-breadcrumb__item" aria-current="page">Course finder</li>
+    </ol>
+  </div>
+</nav>
+<main id="main-content" tabindex="-1">
+
+  <div class="c-page-hero c-page-hero--stacked" data-theme="dark">
+    <div class="c-page-hero__head">
+      <div class="l-container">
+        <div class="l-grid">
+          <div class="c-page-hero__title-col"><h1 class="c-page-hero__title">Course finder</h1></div>
+          <div class="c-page-hero__intro-col">
+            <p class="c-page-hero__intro">Search more than 350 undergraduate, graduate and lifelong learning courses. Filter by level, subject and mode of study to find the right course for you.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="c-page-hero__media">
+      <div class="l-container">
+        <figure class="c-page-hero__figure"><img src="{{root}}assets/images/ph-wide-5.svg" alt="Placeholder: students in a seminar room"></figure>
+      </div>
+    </div>
+  </div>
+<!-- @include components/shared/watermark.html -->
+
+  <section class="l-section" aria-labelledby="course-results-title">
+    <div class="l-container">
+      <h2 class="u-sr-only" id="course-results-title">Find a course</h2>
+      <form class="c-filters" action="{{root}}courses/index.html" role="search" aria-label="Filter courses">
+        <div class="c-filters__bar">
+          <div class="c-filters__search">
+            <label class="u-sr-only" for="course-q">Search courses by keyword</label>
+            <input class="c-input" type="search" id="course-q" name="q" placeholder="Search by course name or keyword">
+            <button class="c-btn c-btn--primary" type="submit">Search <svg class="c-icon" aria-hidden="true"><use href="#i-search"></use></svg></button>
+          </div>
+          <div class="c-dropdown" data-dropdown>
+            <button class="c-dropdown__trigger" type="button" aria-controls="dd-level">Level <span class="c-dropdown__count"></span><svg class="c-icon c-dropdown__chevron" aria-hidden="true"><use href="#i-chevron-down"></use></svg></button>
+            <div class="c-dropdown__panel" id="dd-level">
+              <fieldset><legend class="u-sr-only">Level of study</legend>
+                <label class="c-dropdown__option"><input type="checkbox" id="lvl-ug" name="level" value="ug" checked> Undergraduate</label>
+                <label class="c-dropdown__option"><input type="checkbox" id="lvl-pgt" name="level" value="pgt" checked> Graduate taught</label>
+                <label class="c-dropdown__option"><input type="checkbox" id="lvl-pgr" name="level" value="pgr"> Graduate research</label>
+                <label class="c-dropdown__option"><input type="checkbox" id="lvl-ll" name="level" value="ll"> Lifelong learning</label>
+              </fieldset>
+            </div>
+          </div>
+          <div class="c-dropdown" data-dropdown>
+            <button class="c-dropdown__trigger" type="button" aria-controls="dd-subject">Subject <span class="c-dropdown__count"></span><svg class="c-icon c-dropdown__chevron" aria-hidden="true"><use href="#i-chevron-down"></use></svg></button>
+            <div class="c-dropdown__panel" id="dd-subject">
+              <fieldset><legend class="u-sr-only">Subject area</legend>
+                <label class="c-dropdown__option"><input type="checkbox" id="sub-hum" name="subject" value="humanities"> Humanities</label>
+                <label class="c-dropdown__option"><input type="checkbox" id="sub-mps" name="subject" value="mps"> Sciences and engineering</label>
+                <label class="c-dropdown__option"><input type="checkbox" id="sub-med" name="subject" value="medical"> Medical sciences</label>
+                <label class="c-dropdown__option"><input type="checkbox" id="sub-soc" name="subject" value="social"> Social sciences</label>
+              </fieldset>
+            </div>
+          </div>
+          <div class="c-dropdown" data-dropdown>
+            <button class="c-dropdown__trigger" type="button" aria-controls="dd-mode">Mode of study <span class="c-dropdown__count"></span><svg class="c-icon c-dropdown__chevron" aria-hidden="true"><use href="#i-chevron-down"></use></svg></button>
+            <div class="c-dropdown__panel" id="dd-mode">
+              <fieldset><legend class="u-sr-only">Mode of study</legend>
+                <label class="c-dropdown__option"><input type="checkbox" id="mode-ft" name="mode" value="ft"> Full time</label>
+                <label class="c-dropdown__option"><input type="checkbox" id="mode-pt" name="mode" value="pt"> Part time</label>
+                <label class="c-dropdown__option"><input type="checkbox" id="mode-online" name="mode" value="online"> Online</label>
+              </fieldset>
+            </div>
+          </div>
+          <div class="c-field">
+            <label class="u-sr-only" for="course-sort">Sort by</label>
+            <select class="c-select" id="course-sort" name="sort"><option>A–Z</option><option>Z–A</option><option>Application deadline</option></select>
+          </div>
+        </div>
+        <div class="c-filters__active">
+          <span class="c-filters__count" role="status">148 courses</span>
+          <span class="c-chip" data-for="lvl-ug">Undergraduate <button type="button" aria-label="Remove filter: Undergraduate"><svg class="c-icon" aria-hidden="true"><use href="#i-close"></use></svg></button></span>
+          <span class="c-chip" data-for="lvl-pgt">Graduate taught <button type="button" aria-label="Remove filter: Graduate taught"><svg class="c-icon" aria-hidden="true"><use href="#i-close"></use></svg></button></span>
+          <a class="c-filters__clear u-ul--on u-ul" href="{{root}}courses/index.html">Clear all</a>
+        </div>
+      </form>
+
+      <div class="p-az-filter">
+        <p class="p-az-filter__label" id="az-filter-label">Browse courses A–Z</p>
+        <nav class="c-az__nav" aria-labelledby="az-filter-label">
+          <a class="c-az__letter" href="?letter=a" aria-current="true">A</a><a class="c-az__letter" href="?letter=b">B</a><a class="c-az__letter" href="?letter=c">C</a><a class="c-az__letter" href="?letter=d">D</a><a class="c-az__letter" href="?letter=e">E</a><a class="c-az__letter" href="?letter=f">F</a><a class="c-az__letter" href="?letter=g">G</a><a class="c-az__letter" href="?letter=h">H</a><span class="c-az__letter is-empty" aria-hidden="true">I</span><a class="c-az__letter" href="?letter=j">J</a><span class="c-az__letter is-empty" aria-hidden="true">K</span><a class="c-az__letter" href="?letter=l">L</a><a class="c-az__letter" href="?letter=m">M</a><span class="c-az__letter is-empty" aria-hidden="true">N</span><a class="c-az__letter" href="?letter=o">O</a><a class="c-az__letter" href="?letter=p">P</a><span class="c-az__letter is-empty" aria-hidden="true">Q</span><a class="c-az__letter" href="?letter=r">R</a><a class="c-az__letter" href="?letter=s">S</a><a class="c-az__letter" href="?letter=t">T</a><span class="c-az__letter is-empty" aria-hidden="true">U</span><span class="c-az__letter is-empty" aria-hidden="true">V</span><span class="c-az__letter is-empty" aria-hidden="true">W</span><span class="c-az__letter is-empty" aria-hidden="true">X</span><span class="c-az__letter is-empty" aria-hidden="true">Y</span><span class="c-az__letter is-empty" aria-hidden="true">Z</span>
+        </nav>
+      </div>
+
+      <div class="c-card-grid c-card-grid--3" data-reveal-stagger>
+          <article class="c-card"><div class="c-card__inner">
+            <div class="c-card__media"><img class="c-card__img" src="{{root}}assets/images/ph-3x2-1.svg" alt=""></div>
+            <div class="c-card__body">
+              <p class="c-card__meta">BA (Hons) · Undergraduate</p>
+              <h3 class="c-card__title"><a class="c-card__link" href="{{root}}courses/course/index.html"><span class="u-ul">Ancient and Modern History</span></a></h3>
+              <ul class="c-meta">
+                <li><svg class="c-icon" aria-hidden="true"><use href="#i-clock"></use></svg><span><span class="u-sr-only">Duration: </span>3 years</span></li>
+                <li><svg class="c-icon" aria-hidden="true"><use href="#i-user"></use></svg><span><span class="u-sr-only">Mode of study: </span>Full time</span></li>
+                <li><svg class="c-icon" aria-hidden="true"><use href="#i-calendar"></use></svg><span><span class="u-sr-only">Start date: </span>Starts October 2027</span></li>
+              </ul>
+            </div>
+          </div></article>
+          <article class="c-card"><div class="c-card__inner">
+            <div class="c-card__media"><img class="c-card__img" src="{{root}}assets/images/ph-3x2-2.svg" alt=""></div>
+            <div class="c-card__body">
+              <p class="c-card__meta">BA (Hons) · Undergraduate</p>
+              <h3 class="c-card__title"><a class="c-card__link" href="{{root}}courses/course/index.html"><span class="u-ul">Archaeology and Anthropology</span></a></h3>
+              <ul class="c-meta">
+                <li><svg class="c-icon" aria-hidden="true"><use href="#i-clock"></use></svg><span><span class="u-sr-only">Duration: </span>3 years</span></li>
+                <li><svg class="c-icon" aria-hidden="true"><use href="#i-user"></use></svg><span><span class="u-sr-only">Mode of study: </span>Full time</span></li>
+                <li><svg class="c-icon" aria-hidden="true"><use href="#i-calendar"></use></svg><span><span class="u-sr-only">Start date: </span>Starts October 2027</span></li>
+              </ul>
+            </div>
+          </div></article>
+          <article class="c-card"><div class="c-card__inner">
+            <div class="c-card__media"><img class="c-card__img" src="{{root}}assets/images/ph-3x2-3.svg" alt=""></div>
+            <div class="c-card__body">
+              <p class="c-card__meta">BA (Hons) · Undergraduate</p>
+              <h3 class="c-card__title"><a class="c-card__link" href="{{root}}courses/course/index.html"><span class="u-ul">Biomedical Sciences</span></a></h3>
+              <ul class="c-meta">
+                <li><svg class="c-icon" aria-hidden="true"><use href="#i-clock"></use></svg><span><span class="u-sr-only">Duration: </span>3 years</span></li>
+                <li><svg class="c-icon" aria-hidden="true"><use href="#i-user"></use></svg><span><span class="u-sr-only">Mode of study: </span>Full time</span></li>
+                <li><svg class="c-icon" aria-hidden="true"><use href="#i-calendar"></use></svg><span><span class="u-sr-only">Start date: </span>Starts October 2027</span></li>
+              </ul>
+            </div>
+          </div></article>
+          <article class="c-card"><div class="c-card__inner">
+            <div class="c-card__media"><img class="c-card__img" src="{{root}}assets/images/ph-3x2-4.svg" alt=""></div>
+            <div class="c-card__body">
+              <p class="c-card__meta">BA / MCompSci · Undergraduate</p>
+              <h3 class="c-card__title"><a class="c-card__link" href="{{root}}courses/course/index.html"><span class="u-ul">Computer Science</span></a></h3>
+              <ul class="c-meta">
+                <li><svg class="c-icon" aria-hidden="true"><use href="#i-clock"></use></svg><span><span class="u-sr-only">Duration: </span>3 or 4 years</span></li>
+                <li><svg class="c-icon" aria-hidden="true"><use href="#i-user"></use></svg><span><span class="u-sr-only">Mode of study: </span>Full time</span></li>
+                <li><svg class="c-icon" aria-hidden="true"><use href="#i-calendar"></use></svg><span><span class="u-sr-only">Start date: </span>Starts October 2027</span></li>
+              </ul>
+            </div>
+          </div></article>
+          <article class="c-card"><div class="c-card__inner">
+            <div class="c-card__media"><img class="c-card__img" src="{{root}}assets/images/ph-3x2-5.svg" alt=""></div>
+            <div class="c-card__body">
+              <p class="c-card__meta">MSc · Graduate taught</p>
+              <h3 class="c-card__title"><a class="c-card__link" href="{{root}}courses/course/index.html"><span class="u-ul">Data Science and Society</span></a></h3>
+              <ul class="c-meta">
+                <li><svg class="c-icon" aria-hidden="true"><use href="#i-clock"></use></svg><span><span class="u-sr-only">Duration: </span>12 months</span></li>
+                <li><svg class="c-icon" aria-hidden="true"><use href="#i-user"></use></svg><span><span class="u-sr-only">Mode of study: </span>Full time or part time</span></li>
+                <li><svg class="c-icon" aria-hidden="true"><use href="#i-calendar"></use></svg><span><span class="u-sr-only">Start date: </span>Starts October 2027</span></li>
+              </ul>
+            </div>
+          </div></article>
+          <article class="c-card"><div class="c-card__inner">
+            <div class="c-card__media"><img class="c-card__img" src="{{root}}assets/images/ph-3x2-6.svg" alt=""></div>
+            <div class="c-card__body">
+              <p class="c-card__meta">MSc · Graduate taught</p>
+              <h3 class="c-card__title"><a class="c-card__link" href="{{root}}courses/course/index.html"><span class="u-ul">Environmental Change and Management</span></a></h3>
+              <ul class="c-meta">
+                <li><svg class="c-icon" aria-hidden="true"><use href="#i-clock"></use></svg><span><span class="u-sr-only">Duration: </span>12 months</span></li>
+                <li><svg class="c-icon" aria-hidden="true"><use href="#i-user"></use></svg><span><span class="u-sr-only">Mode of study: </span>Full time</span></li>
+                <li><svg class="c-icon" aria-hidden="true"><use href="#i-calendar"></use></svg><span><span class="u-sr-only">Start date: </span>Starts October 2027</span></li>
+              </ul>
+            </div>
+          </div></article>
+          <article class="c-card"><div class="c-card__inner">
+            <div class="c-card__media"><img class="c-card__img" src="{{root}}assets/images/ph-3x2-1.svg" alt=""></div>
+            <div class="c-card__body">
+              <p class="c-card__meta">MPhil · Graduate taught</p>
+              <h3 class="c-card__title"><a class="c-card__link" href="{{root}}courses/course/index.html"><span class="u-ul">Global Health Policy</span></a></h3>
+              <ul class="c-meta">
+                <li><svg class="c-icon" aria-hidden="true"><use href="#i-clock"></use></svg><span><span class="u-sr-only">Duration: </span>21 months</span></li>
+                <li><svg class="c-icon" aria-hidden="true"><use href="#i-user"></use></svg><span><span class="u-sr-only">Mode of study: </span>Full time</span></li>
+                <li><svg class="c-icon" aria-hidden="true"><use href="#i-calendar"></use></svg><span><span class="u-sr-only">Start date: </span>Starts October 2027</span></li>
+              </ul>
+            </div>
+          </div></article>
+          <article class="c-card"><div class="c-card__inner">
+            <div class="c-card__media"><img class="c-card__img" src="{{root}}assets/images/ph-3x2-3.svg" alt=""></div>
+            <div class="c-card__body">
+              <p class="c-card__meta">DPhil · Graduate research</p>
+              <h3 class="c-card__title"><a class="c-card__link" href="{{root}}courses/course/index.html"><span class="u-ul">Molecular and Cellular Medicine</span></a></h3>
+              <ul class="c-meta">
+                <li><svg class="c-icon" aria-hidden="true"><use href="#i-clock"></use></svg><span><span class="u-sr-only">Duration: </span>3–4 years</span></li>
+                <li><svg class="c-icon" aria-hidden="true"><use href="#i-user"></use></svg><span><span class="u-sr-only">Mode of study: </span>Full time</span></li>
+                <li><svg class="c-icon" aria-hidden="true"><use href="#i-calendar"></use></svg><span><span class="u-sr-only">Start date: </span>Starts October 2027</span></li>
+              </ul>
+            </div>
+          </div></article>
+          <article class="c-card"><div class="c-card__inner">
+            <div class="c-card__media"><img class="c-card__img" src="{{root}}assets/images/ph-3x2-2.svg" alt=""></div>
+            <div class="c-card__body">
+              <p class="c-card__meta">Undergraduate Certificate · Lifelong learning</p>
+              <h3 class="c-card__title"><a class="c-card__link" href="{{root}}courses/course/index.html"><span class="u-ul">Creative Writing</span></a></h3>
+              <ul class="c-meta">
+                <li><svg class="c-icon" aria-hidden="true"><use href="#i-clock"></use></svg><span><span class="u-sr-only">Duration: </span>1 year</span></li>
+                <li><svg class="c-icon" aria-hidden="true"><use href="#i-user"></use></svg><span><span class="u-sr-only">Mode of study: </span>Part time, online</span></li>
+                <li><svg class="c-icon" aria-hidden="true"><use href="#i-calendar"></use></svg><span><span class="u-sr-only">Start date: </span>Starts January 2027</span></li>
+              </ul>
+            </div>
+          </div></article>
+      </div>
+
+      <nav class="c-pagination" aria-label="Course results pages">
+        <ul class="c-pagination__list">
+          <li><a class="c-pagination__link" href="#" aria-disabled="true"><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg><span>Previous</span></a></li>
+          <li class="c-pagination__item--num is-near"><a class="c-pagination__link" href="#" aria-current="page" aria-label="Page 1">1</a></li>
+          <li class="c-pagination__item--num is-near"><a class="c-pagination__link" href="#" aria-label="Page 2">2</a></li>
+          <li class="c-pagination__item--num"><a class="c-pagination__link" href="#" aria-label="Page 3">3</a></li>
+          <li><span class="c-pagination__ellipsis" aria-hidden="true">…</span></li>
+          <li class="c-pagination__item--num"><a class="c-pagination__link" href="#" aria-label="Page 17">17</a></li>
+          <li><a class="c-pagination__link" href="#"><span>Next</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
+        </ul>
+        <p class="c-pagination__summary">Showing 1–9 of 148 courses</p>
+      </nav>
+    </div>
+  </section>
+
+  <!-- Help choosing -->
+  <div class="s-surface">
+    <section class="l-section" aria-labelledby="course-help">
+      <div class="l-container">
+        <nav class="c-link-grid" aria-labelledby="course-help">
+          <h2 class="c-link-grid__title" id="course-help">Help choosing a course</h2>
+          <ul class="c-link-grid__list">
+            <li><a class="c-link-grid__link" href="#"><span class="u-ul">Undergraduate admissions</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-circle-right"></use></svg></a></li>
+            <li><a class="c-link-grid__link" href="#"><span class="u-ul">Graduate admissions</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-circle-right"></use></svg></a></li>
+            <li><a class="c-link-grid__link" href="#"><span class="u-ul">Lifelong learning</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-circle-right"></use></svg></a></li>
+            <li><a class="c-link-grid__link" href="#"><span class="u-ul">Fees and funding</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-circle-right"></use></svg></a></li>
+            <li><a class="c-link-grid__link" href="#"><span class="u-ul">Entry requirements explained</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-circle-right"></use></svg></a></li>
+            <li><a class="c-link-grid__link" href="{{root}}contact/index.html"><span class="u-ul">Contact admissions</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-circle-right"></use></svg></a></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+  </div>
+
+  <section class="l-section" aria-labelledby="course-open-days">
+    <div class="l-container">
+      <div class="c-cta-band" data-theme="dark" data-reveal>
+        <h2 class="c-cta-band__title" id="course-open-days">Come to an open day</h2>
+        <div class="c-cta-band__body">
+          <p>Meet students and tutors, tour departments and colleges, and get your questions answered. Lorem ipsum dolor sit amet.</p>
+          <a class="c-btn c-btn--primary" href="#">Book an open day <svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<!-- @include components/shared/feedback.html -->
+<!-- @include components/shared/footer.html -->
+<!-- @include components/shared/scripts.html -->
+<script src="{{root}}assets/js/pages/utility.js" defer></script>
+</body>
+</html>

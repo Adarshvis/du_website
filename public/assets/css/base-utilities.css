@@ -72,6 +72,9 @@ p a:focus {
 	Accessibility
 ==========================================================================  */
 .u-hidden,
+.hidden,
+[hidden],
+.skipLink,
 .skip-link {
 	position: absolute;
 	width: 1px;
@@ -80,6 +83,8 @@ p a:focus {
 	top: auto;
 	overflow: hidden;
 }
+.skipLink:focus,
+.skipLink:active,
 .skip-link:focus,
 .skip-link:active {
 	position: static;

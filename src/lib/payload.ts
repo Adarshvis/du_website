@@ -1,5 +1,6 @@
 import { getPayload } from 'payload'
 import configPromise from '@payload-config'
+import { cache } from 'react'
 
 export async function getSafePayload() {
   try {
@@ -67,36 +68,42 @@ export async function getPageBySlug(slug: string) {
   }
 }
 
+/** Template 1 listings skip Template-2-only demo items (`ox.t2Only`, see CONTRACT changelog). */
+const notT2Only = { or: [{ 'ox.t2Only': { equals: false } }, { 'ox.t2Only': { exists: false } }] } as const
+
 export async function getLatestNews(limit = 4) {
   const payload = await getSafePayload()
   if (!payload) return []
-  try {
-    const res = await payload.find({
+  const run = (extra?: object) =>
+    payload.find({
       collection: 'news',
-      where: {
-        status: { equals: 'published' },
-      },
+      where: { and: [{ status: { equals: 'published' } }, ...(extra ? [extra] : [])] } as any,
       sort: '-publishedAt',
       limit,
     })
-    return res.docs
+  try {
+    return (await run(notT2Only)).docs
   } catch (e) {
-    return []
+    try {
+      return (await run()).docs
+    } catch {
+      return []
+    }
   }
 }
 
 export async function getUpcomingEvents(limit = 4) {
   const payload = await getSafePayload()
   if (!payload) return []
+  const run = (where?: object) => payload.find({ collection: 'events', sort: 'startDate', limit, ...(where ? { where: where as any } : {}) })
   try {
-    const res = await payload.find({
-      collection: 'events',
-      sort: 'startDate',
-      limit,
-    })
-    return res.docs
+    return (await run(notT2Only)).docs
   } catch (e) {
-    return []
+    try {
+      return (await run()).docs
+    } catch {
+      return []
+    }
   }
 }
 
@@ -115,6 +122,128 @@ export async function getNewsBySlug(slug: string) {
     return null
   }
 }
+
+/* ===========================================================================
+ * Template 2 (ox) getters — cached per request (React cache) so the layout, the
+ * page and nested blocks can share them without extra queries.
+ * ========================================================================= */
+const findOxGlobal = cache(async (slug: 'ox-theme-settings' | 'ox-header' | 'ox-footer') => {
+  const payload = await getSafePayload()
+  if (!payload) return null
+  try {
+    return await payload.findGlobal({ slug, depth: 2 })
+  } catch (e) {
+    return null
+  }
+})
+
+export const getOxThemeSettings = () => findOxGlobal('ox-theme-settings')
+export const getOxHeaderData = () => findOxGlobal('ox-header')
+export const getOxFooterData = () => findOxGlobal('ox-footer')
+
+export const getOxPageBySlug = cache(async (slug: string) => {
+  const payload = await getSafePayload()
+  if (!payload) return null
+  try {
+    const res = await payload.find({
+      collection: 'ox-pages',
+      where: { slug: { equals: slug } },
+      limit: 1,
+      depth: 2,
+    })
+    return res.docs[0] || null
+  } catch (e) {
+    return null
+  }
+})
+
+/** Published news, newest first (Template 2 listings). */
+export const getOxNews = cache(async (limit = 100) => {
+  const payload = await getSafePayload()
+  if (!payload) return []
+  try {
+    const res = await payload.find({
+      collection: 'news',
+      where: { status: { equals: 'published' } },
+      sort: '-publishedAt',
+      limit,
+      depth: 1,
+    })
+    return res.docs
+  } catch (e) {
+    return []
+  }
+})
+
+/** Events: upcoming (soonest first, from today) or past (newest first). */
+export const getOxEvents = cache(async (mode: 'upcoming' | 'past' = 'upcoming', limit = 100) => {
+  const payload = await getSafePayload()
+  if (!payload) return []
+  const today = new Date()
+  today.setUTCHours(0, 0, 0, 0)
+  try {
+    const res = await payload.find({
+      collection: 'events',
+      where:
+        mode === 'upcoming'
+          ? { or: [{ startDate: { greater_than_equal: today.toISOString() } }, { endDate: { greater_than_equal: today.toISOString() } }] }
+          : { startDate: { less_than: today.toISOString() } },
+      sort: mode === 'upcoming' ? 'startDate' : '-startDate',
+      limit,
+      depth: 1,
+    })
+    return res.docs
+  } catch (e) {
+    return []
+  }
+})
+
+export const getEventBySlug = cache(async (slug: string) => {
+  const payload = await getSafePayload()
+  if (!payload) return null
+  try {
+    const res = await payload.find({ collection: 'events', where: { slug: { equals: slug } }, limit: 1, depth: 1 })
+    return res.docs[0] || null
+  } catch (e) {
+    return null
+  }
+})
+
+/** Site search for Template 2: ox-pages, news and events whose text matches `q`. */
+export const oxSearch = cache(async (q: string) => {
+  const payload = await getSafePayload()
+  const empty = { pages: [] as any[], news: [] as any[], events: [] as any[] }
+  if (!payload || !q.trim()) return empty
+  const term = q.trim()
+  try {
+    const [pages, news, events] = await Promise.all([
+      payload.find({
+        collection: 'ox-pages',
+        where: { or: [{ title: { like: term } }, { metaDescription: { like: term } }] },
+        limit: 200,
+        depth: 0,
+        select: { title: true, slug: true, metaDescription: true },
+      } as any),
+      payload.find({
+        collection: 'news',
+        where: { and: [{ status: { equals: 'published' } }, { or: [{ title: { like: term } }, { excerpt: { like: term } }, { category: { like: term } }] }] },
+        sort: '-publishedAt',
+        limit: 200,
+        depth: 1,
+      }),
+      payload.find({
+        collection: 'events',
+        where: { or: [{ title: { like: term } }, { description: { like: term } }, { location: { like: term } }] },
+        sort: 'startDate',
+        limit: 200,
+        depth: 0,
+      }),
+    ])
+    return { pages: pages.docs, news: news.docs, events: events.docs }
+  } catch (e) {
+    return empty
+  }
+})
 
 /** Returns the populated media doc, or null when unset / unpopulated (id only). */
 export function mediaOf(m: unknown): { url?: string | null; alt?: string | null } | null {

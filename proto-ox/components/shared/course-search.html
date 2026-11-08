@@ -1,0 +1,22 @@
+<!-- Course search band. Theme comes from the nearest ancestor [data-theme] (dark on the home hero, light on interior pages). One per page (fixed ids). -->
+<div class="l-container">
+  <div class="c-search-band">
+    <div class="c-search-band__inner">
+      <div><h2 class="h4 c-search-band__title">Start your journey here: search our courses now.</h2></div>
+      <div>
+        <form action="{{root}}courses/index.html" role="search" aria-label="Course search">
+          <fieldset class="c-radios">
+            <legend class="u-sr-only">Course type</legend>
+            <div class="c-radio"><input class="c-radio__input" type="radio" id="course-type-ug" name="type" value="ug" checked><label class="c-radio__label" for="course-type-ug">Undergraduate</label></div>
+            <div class="c-radio"><input class="c-radio__input" type="radio" id="course-type-pg" name="type" value="pg"><label class="c-radio__label" for="course-type-pg">Graduate</label></div>
+          </fieldset>
+          <div class="c-search-band__row">
+            <label class="u-sr-only" for="course-search-q">Search for a course</label>
+            <input class="c-input" data-theme="light" type="search" id="course-search-q" name="q" placeholder="Search">
+            <button class="c-btn c-btn--primary" type="submit">Search <svg class="c-icon" aria-hidden="true"><use href="#i-search"></use></svg></button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

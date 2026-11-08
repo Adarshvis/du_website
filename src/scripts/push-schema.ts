@@ -11,6 +11,14 @@ const payload = await getPayload({ config })
 const db = payload.db as any
 const run = (raw: string) => db.execute({ drizzle: db.drizzle, raw })
 
+// Drop any orphaned draft tables from previous rename attempts
+await run('drop table if exists "sub2" cascade;')
+await run('drop table if exists "sub3" cascade;')
+const oxTables = await run("select tablename from pg_tables where schemaname = 'public' and tablename like 'pages%ox%'")
+for (const { tablename } of oxTables.rows) {
+  await run(`drop table if exists "${tablename}" cascade;`)
+}
+
 if (process.argv.includes('--fresh')) {
   const keep = ['users', 'users_sessions', 'payload_kv', 'payload_migrations']
   const t = await run("select tablename from pg_tables where schemaname = 'public'")

@@ -4,6 +4,11 @@ import { HeaderNav } from '@/components/HeaderNav'
 import { Footer } from '@/components/Footer'
 import { AlertBanner } from '@/components/AlertBanner'
 import { ScrollAnimator } from '@/components/ScrollAnimator'
+import { Suspense } from 'react'
+import { OxHeader } from '@/components/ox/OxHeader'
+import { OxFooter } from '@/components/ox/OxFooter'
+import { OxRuntime } from '@/components/ox/OxRuntime'
+import { oxFontLinks, oxThemeCss } from '@/components/ox/theme'
 import { HEX_RE } from '@/globals/fields'
 import { FONTS, THEME_ROLES, resolveColor } from '@/globals/palette'
 import { buttonTextFor, contentLinkFor, themeContrastCss } from '@/components/blocks/util'
@@ -12,6 +17,9 @@ import {
   getFooterData,
   getAlertsData,
   getSiteSettingsData,
+  getOxHeaderData,
+  getOxFooterData,
+  getOxThemeSettings,
   mediaOf,
 } from '@/lib/payload'
 
@@ -20,6 +28,18 @@ const fontKey = (v: unknown): keyof typeof FONTS => (typeof v === 'string' && v 
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettingsData()
+  if (settings?.siteTemplate === 'ox') {
+    const oxHeader: any = await getOxHeaderData()
+    const og = mediaOf(settings?.ogImage)
+    const favicon = mediaOf(settings?.favicon)
+    const name = oxHeader?.branding?.siteName || 'University Name'
+    return {
+      title: { default: name, template: `%s – ${name}` },
+      description: settings?.metaDescription || undefined,
+      icons: { icon: favicon?.url || '/ox-assets/images/logo.svg' },
+      openGraph: og?.url ? { images: [og.url] } : undefined,
+    }
+  }
   const favicon = mediaOf(settings?.favicon)
   const og = mediaOf(settings?.ogImage)
   return {
@@ -48,7 +68,6 @@ type Rule = (sel: string, decls: [string, string | null][]) => void
 function headerCss(h: any, rule: Rule) {
   if (!h) return
 
-  // Home page: the overlay that sits over the hero (stylesheet default: rgba(0,103,71,.75) -> transparent, top->bottom).
   const style = h.overlayStyle || 'gradient'
   const start = hex(h.overlayColor)
   const end = hex(h.overlayColorEnd)
@@ -56,7 +75,6 @@ function headerCss(h: any, rule: Rule) {
   const custom = style !== 'gradient' || start || end || op !== 75 || (h.overlayDirection || 'down') !== 'down'
   if (custom) {
     const a = op / 100
-    // No colour picked -> follow the theme's Primary instead of a fixed green.
     const s = start
       ? rgba(start, a)
       : `color-mix(in srgb,var(--color-primary-usfgreen) ${Math.round(a * 100)}%,transparent)`
@@ -68,12 +86,10 @@ function headerCss(h: any, rule: Rule) {
           : `linear-gradient(${dir(h.overlayDirection, 'down')},${s},${end ? rgba(end, a) : 'transparent'})`
     rule('.js .header--overlay-inner:before', [
       ['background', bg],
-      // the 120% height only exists so the gradient fades past the header; a solid block should end with it
       ['height', style === 'gradient' ? null : '100%'],
     ])
   }
 
-  // Other pages: top bar (solid or gradient) and the desktop menu row.
   const top = hex(h.backgroundColor)
   const topEnd = hex(h.backgroundColorEnd)
   if (h.pageHeaderStyle === 'gradient' && (top || topEnd)) {
@@ -91,7 +107,6 @@ function headerCss(h: any, rule: Rule) {
   rule('.header--overlay .header__nav-link,.header__utilities-link:not(.button)', [['color', hex(h.textColor)]])
 }
 
-// CSS overrides built from validated hex values only (empty = stylesheet default).
 function themeCss(settings: any, header: any, footer: any) {
   const t = settings?.theme || {}
   const rules: string[] = []
@@ -102,9 +117,7 @@ function themeCss(settings: any, header: any, footer: any) {
       .join(';')
     if (d) rules.push(`${sel}{${d}}`)
   }
-  // Palette values are trusted constants; custom values pass HEX_RE in resolveColor.
-  // A role left on "Original" resolves to null and is dropped, so the stylesheet's own colors apply.
-  const family = FONTS[fontKey(t.font)].family // null = keep stylesheet fonts (rule() drops nulls)
+  const family = FONTS[fontKey(t.font)].family
   const color = Object.fromEntries(THEME_ROLES.map((r) => [r.name, resolveColor(t, r.name)]))
   rule(':root', [
     ...THEME_ROLES.flatMap((r) => r.vars.map((v) => [v, color[r.name]] as [string, string | null])),
@@ -112,11 +125,6 @@ function themeCss(settings: any, header: any, footer: any) {
     ['--font-family-secondary', family],
   ])
   rule('body', [['background-color', color.background], ['font-family', family]])
-  // Content links. Same specificity as the stylesheet rules that give links their default colour (`a` on the
-  // homepage, `.content a` on interior pages), so every component that colours its own links keeps winning:
-  // dark sections, link lists/chevrons, cards, heroes, buttons and blocks with their own Appearance colours.
-  // (The old `#content a:not(.button)` beat all of them, e.g. it painted the chevron links of a purple
-  // section in the theme link colour.)
   const plain = ':where(:not(.section--dark *,.u-contrast *,[class*="button"],[class*="btn"]))'
   rule(
     [
@@ -132,11 +140,9 @@ function themeCss(settings: any, header: any, footer: any) {
     ['border-color', color.buttonBackground],
     ['color', buttonTextFor(color)],
   ])
-  // Readable text on theme-coloured surfaces (e.g. Primary set to a light colour) + fallbacks for contrast scopes.
   const contrast = themeContrastCss(color)
   if (contrast) rules.push(contrast)
   headerCss(header, rule)
-  // Footer colors/map are set as CSS custom properties on <footer> (Footer.tsx + footer-theme.css).
   return rules.join('')
 }
 
@@ -145,11 +151,64 @@ export default async function FrontendLayout({
 }: {
   children: React.ReactNode
 }) {
-  const [headerData, footerData, alertsData, settings] = await Promise.all([
+  const settings = await getSiteSettingsData()
+  const isOxford = settings?.siteTemplate === 'ox'
+
+  // =========================================================================
+  // Template 2 — Oxford-Style (proto-ox)
+  // =========================================================================
+  if (isOxford) {
+    const [oxHeaderData, oxFooterData, oxThemeSettings] = await Promise.all([
+      getOxHeaderData(),
+      getOxFooterData(),
+      getOxThemeSettings(),
+    ])
+    const oxCss = oxThemeCss(oxThemeSettings, oxHeaderData, oxFooterData)
+
+    return (
+      <html lang="en-GB" className="no-js" data-template="ox" suppressHydrationWarning>
+        <head>
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `document.documentElement.className = document.documentElement.className.replace('no-js', 'js');`,
+            }}
+          />
+          <link rel="preconnect" href="https://fonts.googleapis.com" />
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+          <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400;1,9..40,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..500;1,8..60,300..500&display=swap"
+          />
+          {oxFontLinks(oxThemeSettings).map((href) => (
+            <link key={href} rel="stylesheet" href={href} />
+          ))}
+          <link rel="stylesheet" href="/ox-assets/css/tokens.css" />
+          <link rel="stylesheet" href="/ox-assets/css/base.css" />
+          <link rel="stylesheet" href="/ox-assets/css/components.css" />
+          <link rel="stylesheet" href="/ox-assets/css/pages/sections.css" />
+          <link rel="stylesheet" href="/ox-assets/css/pages/news-events.css" />
+          <link rel="stylesheet" href="/ox-assets/css/pages/utility.css" />
+          {oxCss && <style dangerouslySetInnerHTML={{ __html: oxCss }} />}
+        </head>
+        <body>
+          <OxHeader data={oxHeaderData} />
+          {children}
+          <OxFooter data={oxFooterData} />
+          <Suspense fallback={null}>
+            <OxRuntime />
+          </Suspense>
+        </body>
+      </html>
+    )
+  }
+
+  // =========================================================================
+  // Template 1 — USF (Default)
+  // =========================================================================
+  const [headerData, footerData, alertsData] = await Promise.all([
     getHeaderData(),
     getFooterData(),
     getAlertsData(),
-    getSiteSettingsData(),
   ])
   const css = themeCss(settings, headerData, footerData)
   const fontHref = FONTS[fontKey(settings?.theme?.font)].href

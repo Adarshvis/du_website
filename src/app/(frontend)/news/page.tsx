@@ -1,20 +1,35 @@
 import React from 'react'
 import Link from 'next/link'
 import type { Metadata } from 'next'
-import { getLatestNews, getSiteSettingsData, mediaOf } from '@/lib/payload'
+import { notFound } from 'next/navigation'
+import { getLatestNews, getOxPageBySlug, getSiteSettingsData, mediaOf } from '@/lib/payload'
+import { OxPage } from '@/components/ox/OxPage'
+
+type ListingProps = { searchParams: Promise<Record<string, string | string[] | undefined>> }
 
 export const dynamic = 'force-dynamic'
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSiteSettingsData()
+  if (s?.siteTemplate === 'ox') {
+    const oxPage = await getOxPageBySlug('news')
+    return oxPage ? { title: oxPage.title, description: oxPage.metaDescription || undefined } : { title: 'Page not found' }
+  }
   return {
     title: s?.newsListing?.heading || undefined,
     description: s?.newsListing?.metaDescription || undefined,
   }
 }
 
-export default async function NewsListingPage() {
-  const [settings, articles] = await Promise.all([getSiteSettingsData(), getLatestNews(50)])
+export default async function NewsListingPage({ searchParams }: ListingProps) {
+  const siteSettings = await getSiteSettingsData()
+  if (siteSettings?.siteTemplate === 'ox') {
+    // Template 2: the news landing is the ox-pages "news" doc (feature hero, lists, filters…).
+    const oxPage = await getOxPageBySlug('news')
+    if (!oxPage) notFound()
+    return <OxPage page={oxPage} searchParams={await searchParams} path="/news" />
+  }
+  const [settings, articles] = await Promise.all([Promise.resolve(siteSettings), getLatestNews(50)])
   const cfg = settings?.newsListing
 
   return (

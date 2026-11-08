@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<!-- saved from url=(0022)https://maps.ox.ac.uk/ -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University of Oxford Map</title>
+    <link rel="icon" type="image/x-icon" href="https://www.ox.ac.uk/sites/default/themes/custom/oxweb/favicon.ico">
+    <style>
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        #mazemap-app-iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    </style>
+    <script src="./jquery-3.7.1.slim.min.js.download"></script>
+  </head>
+
+  <body>
+    <iframe id="mazemap-app-iframe" allow="geolocation; fullscreen" src="./saved_resource(1).html" style="border: 1px solid grey"></iframe>
+
+    <script>
+      const MAZEMAP_IFRAME_URL = 'https://use.mazemap.com/?config=oxford';
+      const MAZEMAP_URL = new URL(MAZEMAP_IFRAME_URL).origin + "/";
+
+      $.setMazeMapIframeUrl = function (url) {
+        const iframe = document.getElementById("mazemap-app-iframe");
+        if (url && url.href) {
+          iframe.src = url.href;
+        }
+      };
+
+      $(document).ready(function () {
+        let usp = new URLSearchParams(window.location.search);
+        if (usp.has('mazemap_share_url')) {
+          let url;
+          try {
+            url = new URL(usp.get('mazemap_share_url'));
+            let params = url.search + '&' + url.hash.slice(1);
+            url = new URL(MAZEMAP_URL + '?' + new URLSearchParams(params).toString());
+            $.setMazeMapIframeUrl(url);
+            window.history && window.history.replaceState({}, document.title, location.pathname);
+          } catch (e) {
+            console.error("Error validating url", e);
+          }
+        }
+      });
+    </script>
+  
+
+</body></html>

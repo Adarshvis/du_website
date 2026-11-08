@@ -1,0 +1,183 @@
+<a class="c-skip-link" href="#main-content">Skip to main content</a>
+<!-- @include components/shared/icons.html -->
+<header class="c-header" data-theme="dark">
+  <div class="c-header__dim" aria-hidden="true"></div>
+  <div class="c-header__bar">
+    <div class="l-container c-header__inner">
+      <a class="c-header__logo" href="{{root}}index.html">
+        <img src="{{root}}assets/images/logo-reverse.svg" alt="University Name — home" width="88" height="88">
+      </a>
+      <nav class="c-header__utility" aria-label="Quick links">
+        <ul class="c-header__pill">
+          <li><a class="u-ul" href="{{root}}courses/index.html">Admissions</a></li>
+          <li><a class="u-ul" href="{{root}}news/index.html">News</a></li>
+          <li><a class="u-ul" href="{{root}}research/index.html">Research</a></li>
+        </ul>
+      </nav>
+      <div class="c-header__pill c-header__actions">
+        <button class="c-header__toggle" type="button" data-panel-toggle aria-controls="site-search" aria-expanded="false">
+          <span class="u-ul">Search</span>
+          <svg class="c-icon c-header__icon-open" aria-hidden="true"><use href="#i-search"></use></svg>
+          <svg class="c-icon c-header__icon-close" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+        <button class="c-header__toggle" type="button" data-panel-toggle aria-controls="site-menu" aria-expanded="false">
+          <span class="u-ul">Menu</span>
+          <svg class="c-icon c-header__icon-open" aria-hidden="true"><use href="#i-menu"></use></svg>
+          <svg class="c-icon c-header__icon-close" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Search panel ===== -->
+  <div class="c-panel" id="site-search" role="region" aria-label="Site search">
+    <div class="c-panel__shade" aria-hidden="true"></div>
+    <div class="c-watermark" aria-hidden="true"><img src="{{root}}assets/images/watermark.svg" alt=""></div>
+    <div class="c-panel__scroll">
+      <div class="l-container">
+        <div class="c-search-panel__body">
+          <h2 class="h1">Search University Name</h2>
+          <p>Search the whole website, or go straight to our undergraduate and graduate course listings.</p>
+          <form class="c-search-panel__form" action="{{root}}search/index.html" role="search">
+            <label class="u-sr-only" for="site-search-q">Search the website</label>
+            <input class="c-input" data-theme="light" type="search" id="site-search-q" name="q" placeholder="Search" data-autofocus>
+            <button class="c-btn c-btn--primary" type="submit">Search <svg class="c-icon" aria-hidden="true"><use href="#i-search"></use></svg></button>
+          </form>
+          <div class="c-search-panel__quick">
+            <a class="c-btn c-btn--secondary" href="{{root}}courses/index.html">Undergraduate courses</a>
+            <a class="c-btn c-btn--secondary" href="{{root}}courses/index.html">Graduate courses</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Mega menu panel ===== -->
+  <div class="c-panel" id="site-menu" role="region" aria-label="Site menu">
+    <div class="c-panel__shade" aria-hidden="true"></div>
+    <div class="c-watermark" aria-hidden="true"><img src="{{root}}assets/images/watermark.svg" alt=""></div>
+    <div class="c-panel__scroll">
+      <div class="l-container c-megamenu">
+        <div class="l-grid">
+          <nav class="c-megamenu__nav" data-megamenu aria-label="Main">
+            <!-- Level 1 -->
+            <div class="c-megamenu__level c-megamenu__level--root">
+              <ul>
+                <li><button class="c-megamenu__top" type="button" data-mm-open="mm-study"><span class="u-ul">Study</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button></li>
+                <li><button class="c-megamenu__top" type="button" data-mm-open="mm-research"><span class="u-ul">Research</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button></li>
+                <li><button class="c-megamenu__top" type="button" data-mm-open="mm-news"><span class="u-ul">News and events</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button></li>
+                <li><button class="c-megamenu__top" type="button" data-mm-open="mm-about"><span class="u-ul">About the University</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button></li>
+                <li><button class="c-megamenu__top" type="button" data-mm-open="mm-students"><span class="u-ul">Current students</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button></li>
+                <li><button class="c-megamenu__top" type="button" data-mm-open="mm-staff"><span class="u-ul">Staff</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button></li>
+                <li><a class="c-megamenu__top" href="{{root}}careers/index.html"><span class="u-ul">Jobs and careers</span></a></li>
+              </ul>
+              <ul class="c-megamenu__utility u-mt-md" aria-label="Quick links">
+                <li><a class="c-btn c-btn--secondary" href="{{root}}courses/index.html">Admissions</a></li>
+                <li><a class="c-btn c-btn--secondary" href="{{root}}news/index.html">News</a></li>
+                <li><a class="c-btn c-btn--secondary" href="{{root}}research/index.html">Research</a></li>
+              </ul>
+            </div>
+
+            <!-- Level 2: Study -->
+            <div class="c-megamenu__level" id="mm-study">
+              <button class="c-megamenu__back" type="button" data-mm-back><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg><span class="u-ul">Go back</span></button>
+              <a class="c-megamenu__parent" href="{{root}}courses/index.html"><span class="u-ul">Study</span></a>
+              <ul class="c-megamenu__links">
+                <li><button class="c-megamenu__link" type="button" data-mm-open="mm-study-ug"><span class="u-ul">Undergraduate study</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button></li>
+                <li><a class="c-megamenu__link" href="{{root}}courses/index.html"><span class="u-ul">Graduate study</span></a></li>
+                <li><a class="c-megamenu__link" href="{{root}}courses/index.html"><span class="u-ul">Short and online courses</span></a></li>
+                <li><a class="c-megamenu__link" href="{{root}}content-page/index.html"><span class="u-ul">Fees and funding</span></a></li>
+                <li><a class="c-megamenu__link" href="{{root}}events/index.html"><span class="u-ul">Open days and visits</span></a></li>
+                <li><a class="c-megamenu__link" href="{{root}}content-page/index.html"><span class="u-ul">International applicants</span></a></li>
+              </ul>
+            </div>
+            <!-- Level 3: Study › Undergraduate -->
+            <div class="c-megamenu__level" id="mm-study-ug">
+              <button class="c-megamenu__back" type="button" data-mm-back><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg><span class="u-ul">Go back</span></button>
+              <a class="c-megamenu__parent" href="{{root}}courses/index.html"><span class="u-ul">Undergraduate study</span></a>
+              <ul class="c-megamenu__links">
+                <li><a class="c-megamenu__link" href="{{root}}courses/index.html"><span class="u-ul">Course finder</span></a></li>
+                <li><a class="c-megamenu__link" href="{{root}}courses/course/index.html"><span class="u-ul">How to apply</span></a></li>
+                <li><a class="c-megamenu__link" href="{{root}}content-page/index.html"><span class="u-ul">Colleges and halls</span></a></li>
+                <li><a class="c-megamenu__link" href="{{root}}content-page/index.html"><span class="u-ul">Student life</span></a></li>
+                <li><a class="c-megamenu__link" href="{{root}}content-page/index.html"><span class="u-ul">Access and outreach</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Level 2: Research -->
+            <div class="c-megamenu__level" id="mm-research">
+              <button class="c-megamenu__back" type="button" data-mm-back><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg><span class="u-ul">Go back</span></button>
+              <a class="c-megamenu__parent" href="{{root}}research/index.html"><span class="u-ul">Research</span></a>
+              <ul class="c-megamenu__links">
+                <li><a class="c-megamenu__link" href="{{root}}research/index.html"><span class="u-ul">Research themes</span></a></li>
+                <li><a class="c-megamenu__link" href="{{root}}department/index.html"><span class="u-ul">Divisions and departments</span></a></li>
+                <li><a class="c-megamenu__link" href="{{root}}people/profile/index.html"><span class="u-ul">Find an expert</span></a></li>
+                <li><a class="c-megamenu__link" href="{{root}}content-page/index.html"><span class="u-ul">Working with industry</span></a></li>
+                <li><a class="c-megamenu__link" href="{{root}}content-page/index.html"><span class="u-ul">Public engagement</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Level 2: News and events -->
+            <div class="c-megamenu__level" id="mm-news">
+              <button class="c-megamenu__back" type="button" data-mm-back><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg><span class="u-ul">Go back</span></button>
+              <a class="c-megamenu__parent" href="{{root}}news/index.html"><span class="u-ul">News and events</span></a>
+              <ul class="c-megamenu__links">
+                <li><a class="c-megamenu__link" href="{{root}}news/index.html"><span class="u-ul">Latest news</span></a></li>
+                <li><a class="c-megamenu__link" href="{{root}}news/article/index.html"><span class="u-ul">Expert comment</span></a></li>
+                <li><a class="c-megamenu__link" href="{{root}}events/index.html"><span class="u-ul">Events</span></a></li>
+                <li><a class="c-megamenu__link" href="{{root}}gallery/index.html"><span class="u-ul">Image gallery</span></a></li>
+                <li><a class="c-megamenu__link" href="{{root}}contact/index.html"><span class="u-ul">Media contacts</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Level 2: About -->
+            <div class="c-megamenu__level" id="mm-about">
+              <button class="c-megamenu__back" type="button" data-mm-back><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg><span class="u-ul">Go back</span></button>
+              <a class="c-megamenu__parent" href="{{root}}about/index.html"><span class="u-ul">About the University</span></a>
+              <ul class="c-megamenu__links">
+                <li><a class="c-megamenu__link" href="{{root}}content-page/index.html"><span class="u-ul">History</span></a></li>
+                <li><a class="c-megamenu__link" href="{{root}}content-page/index.html"><span class="u-ul">Facts and figures</span></a></li>
+                <li><a class="c-megamenu__link" href="{{root}}content-page/index.html"><span class="u-ul">Governance</span></a></li>
+                <li><a class="c-megamenu__link" href="{{root}}a-z/index.html"><span class="u-ul">A–Z of the University</span></a></li>
+                <li><a class="c-megamenu__link" href="{{root}}contact/index.html"><span class="u-ul">Visit and contact us</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Level 2: Students -->
+            <div class="c-megamenu__level" id="mm-students">
+              <button class="c-megamenu__back" type="button" data-mm-back><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg><span class="u-ul">Go back</span></button>
+              <a class="c-megamenu__parent" href="{{root}}content-page/index.html"><span class="u-ul">Current students</span></a>
+              <ul class="c-megamenu__links">
+                <li><a class="c-megamenu__link" href="{{root}}content-page/index.html"><span class="u-ul">Term dates</span></a></li>
+                <li><a class="c-megamenu__link" href="{{root}}content-page/index.html"><span class="u-ul">Wellbeing and support</span></a></li>
+                <li><a class="c-megamenu__link" href="{{root}}content-page/index.html"><span class="u-ul">Exams and assessment</span></a></li>
+                <li><a class="c-megamenu__link" href="{{root}}content-page/index.html"><span class="u-ul">Careers service</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Level 2: Staff -->
+            <div class="c-megamenu__level" id="mm-staff">
+              <button class="c-megamenu__back" type="button" data-mm-back><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg><span class="u-ul">Go back</span></button>
+              <a class="c-megamenu__parent" href="{{root}}staff/index.html"><span class="u-ul">Staff</span></a>
+              <ul class="c-megamenu__links">
+                <li><a class="c-megamenu__link" href="{{root}}staff/index.html"><span class="u-ul">Staff intranet</span></a></li>
+                <li><a class="c-megamenu__link" href="{{root}}staff/index.html"><span class="u-ul">IT services</span></a></li>
+                <li><a class="c-megamenu__link" href="{{root}}staff/index.html"><span class="u-ul">Emergency contacts</span></a></li>
+                <li><a class="c-megamenu__link" href="{{root}}careers/index.html"><span class="u-ul">Working here</span></a></li>
+              </ul>
+            </div>
+          </nav>
+
+          <aside class="c-megamenu__promo" aria-label="Featured">
+            <img src="{{root}}assets/images/ph-1x1-5.svg" alt="">
+            <div class="c-megamenu__promo-body">
+              <h2 class="h4">Campaign headline</h2>
+              <p>Together we can turn today's biggest questions into tomorrow's breakthroughs. Lorem ipsum dolor sit amet.</p>
+              <a class="c-btn c-btn--primary c-btn--block c-btn--split" href="{{root}}content-page/index.html">Explore the campaign <svg class="c-icon c-icon--xs" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="University Name — design reference prototype (placeholder content).">
+<meta name="robots" content="noindex">
+<script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
+<link rel="icon" href="../assets/images/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400;1,9..40,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..500;1,8..60,300..500&display=swap">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<title>Department of Example Studies – University Name</title>
+<meta name="description" content="The Department of Example Studies at University Name: people, research, news, events and contact details.">
+</head>
+<body>
+<a class="c-skip-link" href="#main-content">Skip to main content</a>
+<!-- Inline SVG icon sprite (original simple glyphs). Use: <svg class="c-icon" aria-hidden="true"><use href="#i-NAME"></use></svg> -->
+<svg class="c-icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron-up" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron-circle-right" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 8l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron-circle-down" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 10.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-document" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z M14 3v4h4 M9 12h6M9 16h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24"><path d="M4 17.5c0-4.5 1.5-8 5.5-10l1 1.5C8.3 10.4 7.4 12 7.3 13.5H10V19H4zm9.5 0c0-4.5 1.5-8 5.5-10l1 1.5c-2.2 1.4-3.1 3-3.2 4.5h2.7V19h-6z" fill="currentColor"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5.5M12 7.6v.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.2v.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z" fill="currentColor"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 4.5l14 15M19 4.5l-14 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M14 8h3V4.5h-3c-2.5 0-4 1.7-4 4.2V11H7.5v3.5H10V21h3.5v-6.5h3l.5-3.5h-3.5V9c0-.6.4-1 1-1z" fill="currentColor"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M4.5 9h3v11h-3zM6 3.5A1.75 1.75 0 1 1 6 7a1.75 1.75 0 0 1 0-3.5zM10 9h2.9v1.6c.5-.9 1.7-1.9 3.4-1.9 3.2 0 3.7 2 3.7 4.7V20h-3v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V20h-3z" fill="currentColor"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M14 3.5v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3.5c.6 2.6 2.4 4.4 5 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-rss" viewBox="0 0 24 24"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="6" cy="18" r="1.8" fill="currentColor"/></symbol>
+    <symbol id="i-podcast" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+<header class="c-header" data-theme="dark">
+  <div class="c-header__dim" aria-hidden="true"></div>
+  <div class="c-header__bar">
+    <div class="l-container c-header__inner">
+      <a class="c-header__logo" href="../index.html">
+        <img src="../assets/images/logo-reverse.svg" alt="University Name — home" width="88" height="88">
+      </a>
+      <nav class="c-header__utility" aria-label="Quick links">
+        <ul class="c-header__pill">
+          <li><a class="u-ul" href="../courses/index.html">Admissions</a></li>
+          <li><a class="u-ul" href="../news/index.html">News</a></li>
+          <li><a class="u-ul" href="../research/index.html">Research</a></li>
+        </ul>
+      </nav>
+      <div class="c-header__pill c-header__actions">
+        <button class="c-header__toggle" type="button" data-panel-toggle aria-controls="site-search" aria-expanded="false">
+          <span class="u-ul">Search</span>
+          <svg class="c-icon c-header__icon-open" aria-hidden="true"><use href="#i-search"></use></svg>
+          <svg class="c-icon c-header__icon-close" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+        <button class="c-header__toggle" type="button" data-panel-toggle aria-controls="site-menu" aria-expanded="false">
+          <span class="u-ul">Menu</span>
+          <svg class="c-icon c-header__icon-open" aria-hidden="true"><use href="#i-menu"></use></svg>
+          <svg class="c-icon c-header__icon-close" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Search panel ===== -->
+  <div class="c-panel" id="site-search" role="region" aria-label="Site search">
+    <div class="c-panel__shade" aria-hidden="true"></div>
+    <div class="c-watermark" aria-hidden="true"><img src="../assets/images/watermark.svg" alt=""></div>
+    <div class="c-panel__scroll">
+      <div class="l-container">
+        <div class="c-search-panel__body">
+          <h2 class="h1">Search University Name</h2>
+          <p>Search the whole website, or go straight to our undergraduate and graduate course listings.</p>
+          <form class="c-search-panel__form" action="../search/index.html" role="search">
+            <label class="u-sr-only" for="site-search-q">Search the website</label>
+            <input class="c-input" data-theme="light" type="search" id="site-search-q" name="q" placeholder="Search" data-autofocus>
+            <button class="c-btn c-btn--primary" type="submit">Search <svg class="c-icon" aria-hidden="true"><use href="#i-search"></use></svg></button>
+          </form>
+          <div class="c-search-panel__quick">
+            <a class="c-btn c-btn--secondary" href="../courses/index.html">Undergraduate courses</a>
+            <a class="c-btn c-btn--secondary" href="../courses/index.html">Graduate courses</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Mega menu panel ===== -->
+  <div class="c-panel" id="site-menu" role="region" aria-label="Site menu">
+    <div class="c-panel__shade" aria-hidden="true"></div>
+    <div class="c-watermark" aria-hidden="true"><img src="../assets/images/watermark.svg" alt=""></div>
+    <div class="c-panel__scroll">
+      <div class="l-container c-megamenu">
+        <div class="l-grid">
+          <nav class="c-megamenu__nav" data-megamenu aria-label="Main">
+            <!-- Level 1 -->
+            <div class="c-megamenu__level c-megamenu__level--root">
+              <ul>
+                <li><button class="c-megamenu__top" type="button" data-mm-open="mm-study"><span class="u-ul">Study</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button></li>
+                <li><button class="c-megamenu__top" type="button" data-mm-open="mm-research"><span class="u-ul">Research</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button></li>
+                <li><button class="c-megamenu__top" type="button" data-mm-open="mm-news"><span class="u-ul">News and events</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button></li>
+                <li><button class="c-megamenu__top" type="button" data-mm-open="mm-about"><span class="u-ul">About the University</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button></li>
+                <li><button class="c-megamenu__top" type="button" data-mm-open="mm-students"><span class="u-ul">Current students</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button></li>
+                <li><button class="c-megamenu__top" type="button" data-mm-open="mm-staff"><span class="u-ul">Staff</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button></li>
+                <li><a class="c-megamenu__top" href="../careers/index.html"><span class="u-ul">Jobs and careers</span></a></li>
+              </ul>
+              <ul class="c-megamenu__utility u-mt-md" aria-label="Quick links">
+                <li><a class="c-btn c-btn--secondary" href="../courses/index.html">Admissions</a></li>
+                <li><a class="c-btn c-btn--secondary" href="../news/index.html">News</a></li>
+                <li><a class="c-btn c-btn--secondary" href="../research/index.html">Research</a></li>
+              </ul>
+            </div>
+
+            <!-- Level 2: Study -->
+            <div class="c-megamenu__level" id="mm-study">
+              <button class="c-megamenu__back" type="button" data-mm-back><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg><span class="u-ul">Go back</span></button>
+              <a class="c-megamenu__parent" href="../courses/index.html"><span class="u-ul">Study</span></a>
+              <ul class="c-megamenu__links">
+                <li><button class="c-megamenu__link" type="button" data-mm-open="mm-study-ug"><span class="u-ul">Undergraduate study</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button></li>
+                <li><a class="c-megamenu__link" href="../courses/index.html"><span class="u-ul">Graduate study</span></a></li>
+                <li><a class="c-megamenu__link" href="../courses/index.html"><span class="u-ul">Short and online courses</span></a></li>
+                <li><a class="c-megamenu__link" href="../content-page/index.html"><span class="u-ul">Fees and funding</span></a></li>
+                <li><a class="c-megamenu__link" href="../events/index.html"><span class="u-ul">Open days and visits</span></a></li>
+                <li><a class="c-megamenu__link" href="../content-page/index.html"><span class="u-ul">International applicants</span></a></li>
+              </ul>
+            </div>
+            <!-- Level 3: Study › Undergraduate -->
+            <div class="c-megamenu__level" id="mm-study-ug">
+              <button class="c-megamenu__back" type="button" data-mm-back><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg><span class="u-ul">Go back</span></button>
+              <a class="c-megamenu__parent" href="../courses/index.html"><span class="u-ul">Undergraduate study</span></a>
+              <ul class="c-megamenu__links">
+                <li><a class="c-megamenu__link" href="../courses/index.html"><span class="u-ul">Course finder</span></a></li>
+                <li><a class="c-megamenu__link" href="../courses/course/index.html"><span class="u-ul">How to apply</span></a></li>
+                <li><a class="c-megamenu__link" href="../content-page/index.html"><span class="u-ul">Colleges and halls</span></a></li>
+                <li><a class="c-megamenu__link" href="../content-page/index.html"><span class="u-ul">Student life</span></a></li>
+                <li><a class="c-megamenu__link" href="../content-page/index.html"><span class="u-ul">Access and outreach</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Level 2: Research -->
+            <div class="c-megamenu__level" id="mm-research">
+              <button class="c-megamenu__back" type="button" data-mm-back><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg><span class="u-ul">Go back</span></button>
+              <a class="c-megamenu__parent" href="../research/index.html"><span class="u-ul">Research</span></a>
+              <ul class="c-megamenu__links">
+                <li><a class="c-megamenu__link" href="../research/index.html"><span class="u-ul">Research themes</span></a></li>
+                <li><a class="c-megamenu__link" href="../department/index.html"><span class="u-ul">Divisions and departments</span></a></li>
+                <li><a class="c-megamenu__link" href="../people/profile/index.html"><span class="u-ul">Find an expert</span></a></li>
+                <li><a class="c-megamenu__link" href="../content-page/index.html"><span class="u-ul">Working with industry</span></a></li>
+                <li><a class="c-megamenu__link" href="../content-page/index.html"><span class="u-ul">Public engagement</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Level 2: News and events -->
+            <div class="c-megamenu__level" id="mm-news">
+              <button class="c-megamenu__back" type="button" data-mm-back><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg><span class="u-ul">Go back</span></button>
+              <a class="c-megamenu__parent" href="../news/index.html"><span class="u-ul">News and events</span></a>
+              <ul class="c-megamenu__links">
+                <li><a class="c-megamenu__link" href="../news/index.html"><span class="u-ul">Latest news</span></a></li>
+                <li><a class="c-megamenu__link" href="../news/article/index.html"><span class="u-ul">Expert comment</span></a></li>
+                <li><a class="c-megamenu__link" href="../events/index.html"><span class="u-ul">Events</span></a></li>
+                <li><a class="c-megamenu__link" href="../gallery/index.html"><span class="u-ul">Image gallery</span></a></li>
+                <li><a class="c-megamenu__link" href="../contact/index.html"><span class="u-ul">Media contacts</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Level 2: About -->
+            <div class="c-megamenu__level" id="mm-about">
+              <button class="c-megamenu__back" type="button" data-mm-back><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg><span class="u-ul">Go back</span></button>
+              <a class="c-megamenu__parent" href="../about/index.html"><span class="u-ul">About the University</span></a>
+              <ul class="c-megamenu__links">
+                <li><a class="c-megamenu__link" href="../content-page/index.html"><span class="u-ul">History</span></a></li>
+                <li><a class="c-megamenu__link" href="../content-page/index.html"><span class="u-ul">Facts and figures</span></a></li>
+                <li><a class="c-megamenu__link" href="../content-page/index.html"><span class="u-ul">Governance</span></a></li>
+                <li><a class="c-megamenu__link" href="../a-z/index.html"><span class="u-ul">A–Z of the University</span></a></li>
+                <li><a class="c-megamenu__link" href="../contact/index.html"><span class="u-ul">Visit and contact us</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Level 2: Students -->
+            <div class="c-megamenu__level" id="mm-students">
+              <button class="c-megamenu__back" type="button" data-mm-back><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg><span class="u-ul">Go back</span></button>
+              <a class="c-megamenu__parent" href="../content-page/index.html"><span class="u-ul">Current students</span></a>
+              <ul class="c-megamenu__links">
+                <li><a class="c-megamenu__link" href="../content-page/index.html"><span class="u-ul">Term dates</span></a></li>
+                <li><a class="c-megamenu__link" href="../content-page/index.html"><span class="u-ul">Wellbeing and support</span></a></li>
+                <li><a class="c-megamenu__link" href="../content-page/index.html"><span class="u-ul">Exams and assessment</span></a></li>
+                <li><a class="c-megamenu__link" href="../content-page/index.html"><span class="u-ul">Careers service</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Level 2: Staff -->
+            <div class="c-megamenu__level" id="mm-staff">
+              <button class="c-megamenu__back" type="button" data-mm-back><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg><span class="u-ul">Go back</span></button>
+              <a class="c-megamenu__parent" href="../staff/index.html"><span class="u-ul">Staff</span></a>
+              <ul class="c-megamenu__links">
+                <li><a class="c-megamenu__link" href="../staff/index.html"><span class="u-ul">Staff intranet</span></a></li>
+                <li><a class="c-megamenu__link" href="../staff/index.html"><span class="u-ul">IT services</span></a></li>
+                <li><a class="c-megamenu__link" href="../staff/index.html"><span class="u-ul">Emergency contacts</span></a></li>
+                <li><a class="c-megamenu__link" href="../careers/index.html"><span class="u-ul">Working here</span></a></li>
+              </ul>
+            </div>
+          </nav>
+
+          <aside class="c-megamenu__promo" aria-label="Featured">
+            <img src="../assets/images/ph-1x1-5.svg" alt="">
+            <div class="c-megamenu__promo-body">
+              <h2 class="h4">Campaign headline</h2>
+              <p>Together we can turn today's biggest questions into tomorrow's breakthroughs. Lorem ipsum dolor sit amet.</p>
+              <a class="c-btn c-btn--primary c-btn--block c-btn--split" href="../content-page/index.html">Explore the campaign <svg class="c-icon c-icon--xs" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<nav class="c-breadcrumb" data-theme="dark" aria-label="Breadcrumb">
+  <div class="l-container">
+    <ol class="c-breadcrumb__list">
+      <li class="c-breadcrumb__item"><a class="c-breadcrumb__link u-ul" href="../index.html">Home</a><svg class="c-icon c-breadcrumb__sep" aria-hidden="true"><use href="#i-chevron-right"></use></svg></li>
+      <li class="c-breadcrumb__item"><a class="c-breadcrumb__link u-ul" href="../research/index.html">Research</a><svg class="c-icon c-breadcrumb__sep" aria-hidden="true"><use href="#i-chevron-right"></use></svg></li>
+      <li class="c-breadcrumb__item"><a class="c-breadcrumb__link u-ul" href="../content-page/index.html">Divisions and departments</a><svg class="c-icon c-breadcrumb__sep" aria-hidden="true"><use href="#i-chevron-right"></use></svg></li>
+      <li class="c-breadcrumb__item" aria-current="page">Department of Example Studies</li>
+    </ol>
+  </div>
+</nav>
+<main id="main-content" tabindex="-1">
+  <!-- 1. Page hero -->
+  <div class="c-page-hero" data-theme="dark">
+    <div class="c-page-hero__head">
+      <div class="l-container">
+        <div class="l-grid">
+          <div class="c-page-hero__title-col"><h1 class="c-page-hero__title">Department of Example Studies</h1></div>
+          <div class="c-page-hero__intro-col"><p class="c-page-hero__intro">Part of the Division of Social Sciences. We bring together researchers, students and partners to tackle questions that matter. Lorem ipsum dolor sit amet.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="c-page-hero__media">
+      <div class="l-container">
+        <figure class="c-page-hero__figure"><img src="../assets/images/ph-wide-2.svg" alt="Placeholder: the department building seen from the street"></figure>
+      </div>
+    </div>
+  </div>
+<!-- Fixed decorative crest behind page content (shows through on the grey page background). Place once, right after the hero. -->
+<div class="c-watermark c-watermark--page" aria-hidden="true"><img src="../assets/images/watermark.svg" alt=""></div>
+
+  <!-- 2. Grey: intro split (h2 4fr + prose 8fr) -->
+  <section class="l-section" aria-labelledby="dept-intro">
+    <div class="l-container">
+      <div class="c-text-split" data-reveal>
+        <h2 class="c-text-split__title" id="dept-intro">Welcome to the department</h2>
+        <div class="c-prose">
+          <p class="lead">The Department of Example Studies is a leading centre for teaching and research. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p>
+          <p>Founded in 1965, the department is home to more than 80 academic staff and 400 students. Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Read more about <a href="../content-page/index.html">our history and mission</a>.</p>
+          <div class="c-btn-group">
+            <a class="c-btn c-btn--primary" href="../courses/index.html">Our courses <svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a>
+            <a class="c-btn c-btn--secondary" href="../research/index.html">Our research <svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Sky band: key facts -->
+  <div class="s-surface">
+    <section class="l-section" aria-labelledby="dept-facts">
+      <div class="l-container">
+        <div class="c-section-head" data-reveal>
+          <h2 class="c-section-head__title" id="dept-facts">Key facts</h2>
+        </div>
+        <div class="c-stats" data-reveal-stagger>
+          <div class="c-stat"><span class="c-stat__value">80+</span><span class="c-stat__label">academic and research staff</span></div>
+          <div class="c-stat"><span class="c-stat__value">400</span><span class="c-stat__label">undergraduate and graduate students</span></div>
+          <div class="c-stat"><span class="c-stat__value">£24m</span><span class="c-stat__label">annual research income (placeholder)</span></div>
+          <div class="c-stat"><span class="c-stat__value">1st</span><span class="c-stat__label">placeholder national ranking for research quality</span></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 4. Grey: pages in this section -->
+  <section class="l-section" aria-labelledby="dept-pages">
+    <div class="l-container">
+      <nav class="c-link-grid" aria-labelledby="dept-pages" data-reveal>
+        <h2 class="c-link-grid__title" id="dept-pages">Study and research with us</h2>
+        <ul class="c-link-grid__list">
+          <li><a class="c-link-grid__link" href="../courses/index.html"><span class="u-ul">Undergraduate study</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-circle-right"></use></svg></a></li>
+          <li><a class="c-link-grid__link" href="../courses/index.html"><span class="u-ul">Graduate study</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-circle-right"></use></svg></a></li>
+          <li><a class="c-link-grid__link" href="../research/index.html"><span class="u-ul">Research groups</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-circle-right"></use></svg></a></li>
+          <li><a class="c-link-grid__link" href="../content-page/index.html"><span class="u-ul">Funding and scholarships</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-circle-right"></use></svg></a></li>
+          <li><a class="c-link-grid__link" href="../careers/index.html"><span class="u-ul">Vacancies</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-circle-right"></use></svg></a></li>
+          <li><a class="c-link-grid__link" href="../content-page/index.html"><span class="u-ul">Equality and diversity</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-circle-right"></use></svg></a></li>
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <!-- 5. Sky band: people -->
+  <div class="s-surface">
+    <section class="l-section" aria-labelledby="dept-people">
+      <div class="l-container">
+        <div class="c-section-head" data-reveal>
+          <h2 class="c-section-head__title" id="dept-people">Our people</h2>
+          <a class="c-btn c-btn--secondary" href="../a-z/index.html">View all people <svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a>
+        </div>
+        <div class="c-card-grid" data-reveal-stagger>
+          <article class="c-card c-card--person"><div class="c-card__inner">
+            <div class="c-card__media"><img class="c-card__img" src="../assets/images/ph-1x1-1.svg" alt="Placeholder portrait of Professor A. Example"></div>
+            <div class="c-card__body">
+              <h3 class="c-card__title"><a class="c-card__link" href="../people/profile/index.html"><span class="u-ul">Professor A. Example</span></a></h3>
+              <p class="c-card__role">Head of Department; Professor of Example Studies</p>
+            </div>
+          </div></article>
+          <hr class="c-card-grid__rule">
+          <article class="c-card c-card--person"><div class="c-card__inner">
+            <div class="c-card__media"><img class="c-card__img" src="../assets/images/ph-1x1-3.svg" alt="Placeholder portrait of Dr B. Example"></div>
+            <div class="c-card__body">
+              <h3 class="c-card__title"><a class="c-card__link" href="../people/profile/index.html"><span class="u-ul">Dr B. Example</span></a></h3>
+              <p class="c-card__role">Associate Professor of Data and Society</p>
+            </div>
+          </div></article>
+          <hr class="c-card-grid__rule">
+          <article class="c-card c-card--person"><div class="c-card__inner">
+            <div class="c-card__media"><img class="c-card__img" src="../assets/images/ph-1x1-5.svg" alt="Placeholder portrait of Professor C. Example"></div>
+            <div class="c-card__body">
+              <h3 class="c-card__title"><a class="c-card__link" href="../people/profile/index.html"><span class="u-ul">Professor C. Example</span></a></h3>
+              <p class="c-card__role">Director of Graduate Studies</p>
+            </div>
+          </div></article>
+          <hr class="c-card-grid__rule">
+          <article class="c-card c-card--person"><div class="c-card__inner">
+            <div class="c-card__media"><img class="c-card__img" src="../assets/images/ph-1x1-6.svg" alt="Placeholder portrait of Dr D. Example"></div>
+            <div class="c-card__body">
+              <h3 class="c-card__title"><a class="c-card__link" href="../people/profile/index.html"><span class="u-ul">Dr D. Example</span></a></h3>
+              <p class="c-card__role">Departmental Lecturer in Quantitative Methods</p>
+            </div>
+          </div></article>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 6. Grey: latest news -->
+  <section class="l-section" aria-labelledby="dept-news">
+    <div class="l-container">
+      <div class="c-section-head c-section-head--stretch" data-reveal>
+        <h2 class="c-section-head__title" id="dept-news">Department news</h2>
+        <a class="c-btn c-btn--secondary" href="../news/index.html">View all news <svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a>
+      </div>
+      <div class="c-card-grid c-card-grid--tight" data-reveal-stagger>
+        <article class="c-card"><div class="c-card__inner">
+          <div class="c-card__media">
+            <img class="c-card__img" src="../assets/images/ph-3x2-1.svg" alt="Placeholder: researchers presenting findings">
+            <div class="c-card__badge"><dl class="c-badge"><div><dt>Published</dt><dd><time datetime="2026-11-05">05 November 2026</time></dd></div><div><dt>Reading time</dt><dd>3 minutes</dd></div></dl></div>
+          </div>
+          <div class="c-card__body">
+            <h3 class="c-card__title"><a class="c-card__link" href="../news/article/index.html"><span class="u-ul">New study maps how communities adapt to rapid change</span></a></h3>
+            <ul class="c-tags"><li><span class="c-tag">Research</span></li><li><span class="c-tag">Social sciences</span></li></ul>
+          </div>
+        </div></article>
+        <article class="c-card"><div class="c-card__inner">
+          <div class="c-card__media">
+            <img class="c-card__img" src="../assets/images/ph-3x2-4.svg" alt="Placeholder: award ceremony">
+            <div class="c-card__badge"><dl class="c-badge"><div><dt>Published</dt><dd><time datetime="2026-10-28">28 October 2026</time></dd></div><div><dt>Reading time</dt><dd>2 minutes</dd></div></dl></div>
+          </div>
+          <div class="c-card__body">
+            <h3 class="c-card__title"><a class="c-card__link" href="../news/article/index.html"><span class="u-ul">Department academic receives national teaching award</span></a></h3>
+            <ul class="c-tags"><li><span class="c-tag">Awards</span></li><li><span class="c-tag">Teaching</span></li></ul>
+          </div>
+        </div></article>
+        <article class="c-card"><div class="c-card__inner">
+          <div class="c-card__media">
+            <img class="c-card__img" src="../assets/images/ph-3x2-5.svg" alt="Placeholder: students in a seminar room">
+            <div class="c-card__badge"><dl class="c-badge"><div><dt>Published</dt><dd><time datetime="2026-10-20">20 October 2026</time></dd></div><div><dt>Reading time</dt><dd>4 minutes</dd></div></dl></div>
+          </div>
+          <div class="c-card__body">
+            <h3 class="c-card__title"><a class="c-card__link" href="../news/article/index.html"><span class="u-ul">Applications open for graduate scholarships</span></a></h3>
+            <ul class="c-tags"><li><span class="c-tag">Admissions</span></li><li><span class="c-tag">Funding</span></li></ul>
+          </div>
+        </div></article>
+        <article class="c-card"><div class="c-card__inner">
+          <div class="c-card__media">
+            <img class="c-card__img" src="../assets/images/ph-3x2-3.svg" alt="Placeholder: fieldwork in a coastal town">
+            <div class="c-card__badge"><dl class="c-badge"><div><dt>Published</dt><dd><time datetime="2026-10-14">14 October 2026</time></dd></div><div><dt>Reading time</dt><dd>5 minutes</dd></div></dl></div>
+          </div>
+          <div class="c-card__body">
+            <h3 class="c-card__title"><a class="c-card__link" href="../news/article/index.html"><span class="u-ul">Expert comment: what the latest census tells us about our towns</span></a></h3>
+            <ul class="c-tags"><li><span class="c-tag">Expert opinion</span></li><li><span class="c-tag">Politics and society</span></li></ul>
+          </div>
+        </div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Sky band: upcoming events -->
+  <div class="s-surface">
+    <section class="l-section" aria-labelledby="dept-events">
+      <div class="l-container">
+        <div class="c-section-head" data-reveal>
+          <h2 class="c-section-head__title" id="dept-events">Upcoming events</h2>
+          <a class="c-btn c-btn--secondary" href="../events/index.html">All events <svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a>
+        </div>
+        <div class="c-event-list" data-reveal-stagger>
+          <article class="c-event c-event--media">
+            <div class="c-event__date" aria-hidden="true"><span class="c-event__day">18</span><span class="c-event__month">Nov</span></div>
+            <div class="c-event__body">
+              <h3 class="c-event__title"><a href="../events/event/index.html"><span class="u-ul">Annual department lecture: rethinking public trust</span></a></h3>
+              <ul class="c-meta">
+                <li><svg class="c-icon" aria-hidden="true"><use href="#i-calendar"></use></svg><time datetime="2026-11-18T17:30">Wednesday 18 November 2026, 17:30–19:00</time></li>
+                <li><svg class="c-icon" aria-hidden="true"><use href="#i-map-pin"></use></svg>Lecture Theatre 1, Example Building</li>
+              </ul>
+              <p class="c-event__text">Our annual public lecture, followed by a drinks reception. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+              <ul class="c-tags"><li><span class="c-tag">Lecture</span></li><li><span class="c-tag">Free</span></li></ul>
+            </div>
+            <div class="c-event__media"><img src="../assets/images/ph-3x2-6.svg" alt=""></div>
+          </article>
+          <article class="c-event">
+            <div class="c-event__date" aria-hidden="true"><span class="c-event__day">02</span><span class="c-event__month">Dec</span></div>
+            <div class="c-event__body">
+              <h3 class="c-event__title"><a href="../events/event/index.html"><span class="u-ul">Graduate open afternoon</span></a></h3>
+              <ul class="c-meta c-meta--inline">
+                <li><svg class="c-icon" aria-hidden="true"><use href="#i-clock"></use></svg>14:00–16:30</li>
+                <li><svg class="c-icon" aria-hidden="true"><use href="#i-map-pin"></use></svg>Department common room</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 8. Grey: contact block (dark feature with map placeholder) -->
+  <section class="l-section" aria-labelledby="dept-contact">
+    <div class="l-container">
+      <div class="c-feature c-feature--reverse" data-theme="dark" data-reveal>
+        <div class="c-feature__media"><img src="../assets/images/ph-16x9-4.svg" alt="Placeholder: map showing the location of the Example Building"></div>
+        <div class="c-feature__body">
+          <h2 class="c-feature__title" id="dept-contact">Contact the department</h2>
+          <div class="c-prose"><p>Our reception is open Monday to Friday, 09:00–17:00. Lorem ipsum dolor sit amet.</p></div>
+          <ul class="c-profile__contact">
+            <li><svg class="c-icon" aria-hidden="true"><use href="#i-map-pin"></use></svg>Example Building, 1 Example Road, Example City, EX1 2PL</li>
+            <li><svg class="c-icon" aria-hidden="true"><use href="#i-mail"></use></svg><a class="u-ul--on u-ul" href="mailto:enquiries@example-studies.university-name.example">enquiries@example-studies.university-name.example</a></li>
+            <li><svg class="c-icon" aria-hidden="true"><use href="#i-phone"></use></svg>+44 (0)1234 567890</li>
+          </ul>
+          <a class="c-btn c-btn--primary c-feature__cta" href="../contact/index.html">Get directions <svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<!-- "Was this page helpful?" band — place directly before the footer on interior pages. -->
+<section class="l-section c-feedback-section" aria-labelledby="feedback-title" data-feedback>
+  <div class="l-container">
+    <div class="c-feedback__row">
+      <h2 class="c-feedback__title" id="feedback-title">Was this page helpful?</h2>
+      <ul class="c-feedback__actions">
+        <li><button class="c-btn c-btn--primary c-btn--block c-btn--split" type="button" data-feedback-answer="yes">Yes, it was <svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button></li>
+        <li><button class="c-btn c-btn--primary c-btn--block c-btn--split" type="button" data-feedback-answer="no">No, it wasn't <svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button></li>
+      </ul>
+    </div>
+    <p class="c-feedback__thanks" tabindex="-1" hidden>Thank you — your feedback helps us improve this website.</p>
+  </div>
+</section>
+<footer class="c-footer" data-theme="light">
+  <div class="c-footer__main">
+    <div class="l-container">
+      <div class="l-grid">
+        <div class="col-12 lg-col-3">
+          <a class="c-footer__logo" href="../index.html"><img src="../assets/images/logo.svg" alt="University Name — home" width="132" height="132"></a>
+        </div>
+        <nav class="col-12 md-col-6 lg-col-3" aria-labelledby="footer-about">
+          <h2 class="h4 c-footer__heading" id="footer-about">Information about</h2>
+          <ul class="c-footer__links">
+            <li><a class="u-ul" href="../about/index.html">The University</a></li>
+            <li><a class="u-ul" href="../content-page/index.html">Strategic plan</a></li>
+            <li><a class="u-ul" href="../research/index.html">Our research</a></li>
+            <li><a class="u-ul" href="../content-page/index.html">Fees and funding</a></li>
+            <li><a class="u-ul" href="../content-page/index.html">Libraries</a></li>
+            <li><a class="u-ul" href="../gallery/index.html">Museums and collections</a></li>
+            <li><a class="u-ul" href="../events/index.html">Open days</a></li>
+            <li><a class="u-ul" href="../a-z/index.html">Glossary and A–Z</a></li>
+            <li><a class="u-ul" href="../content-page/index.html">Equality policy</a></li>
+            <li><a class="u-ul" href="../content-page/index.html">Freedom of speech statement</a></li>
+            <li><a class="u-ul" href="../content-page/index.html">Data protection</a></li>
+          </ul>
+        </nav>
+        <nav class="col-12 md-col-6 lg-col-3" aria-labelledby="footer-for">
+          <h2 class="h4 c-footer__heading" id="footer-for">Information for</h2>
+          <ul class="c-footer__links">
+            <li><a class="u-ul" href="../courses/index.html">Prospective undergraduates</a></li>
+            <li><a class="u-ul" href="../courses/index.html">Prospective graduate students</a></li>
+            <li><a class="u-ul" href="../courses/index.html">Short course learners</a></li>
+            <li><a class="u-ul" href="../content-page/index.html">Current students</a></li>
+            <li><a class="u-ul" href="../staff/index.html">Current staff</a></li>
+            <li><a class="u-ul" href="../contact/index.html">Visitors</a></li>
+            <li><a class="u-ul" href="../news/index.html">Media</a></li>
+            <li><a class="u-ul" href="../content-page/index.html">Alumni</a></li>
+            <li><a class="u-ul" href="../content-page/index.html">Teachers</a></li>
+            <li><a class="u-ul" href="../department/index.html">Business and partners</a></li>
+          </ul>
+        </nav>
+        <nav class="col-12 md-col-6 lg-col-3" aria-labelledby="footer-quick">
+          <h2 class="h4 c-footer__heading" id="footer-quick">Quick links</h2>
+          <ul class="c-footer__links">
+            <li><a class="u-ul" href="../contact/index.html">Any questions?</a></li>
+            <li><a class="u-ul" href="../careers/index.html">Jobs and vacancies</a></li>
+            <li><a class="u-ul" href="../content-page/index.html">Term dates</a></li>
+            <li><a class="u-ul" href="../contact/index.html">Map</a></li>
+            <li><a class="u-ul" href="../content-page/index.html">Access guide</a></li>
+            <li><a class="u-ul" href="../content-page/index.html">Staff email</a></li>
+            <li><a class="u-ul" href="../content-page/index.html">Giving</a></li>
+            <li><a class="u-ul" href="../contact/index.html">Contact us</a></li>
+            <li><a class="u-ul" href="../content-page/index.html">Legal</a></li>
+            <li><a class="u-ul" href="../content-page/index.html">Privacy policy</a></li>
+            <li><a class="u-ul" href="../content-page/index.html">Accessibility statement</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <div class="c-footer__social">
+    <div class="l-container">
+      <div class="l-grid">
+        <div class="col-12 lg-col-3"><h2 class="h4 c-footer__social-title">Connect with us</h2></div>
+        <nav class="col-12 lg-col-9" aria-label="Social media">
+          <ul class="c-footer__social-list">
+            <li><a class="c-btn c-btn--social" href="#" aria-label="YouTube"><svg class="c-icon" aria-hidden="true"><use href="#i-youtube"></use></svg></a></li>
+            <li><a class="c-btn c-btn--social" href="#" aria-label="X"><svg class="c-icon" aria-hidden="true"><use href="#i-x"></use></svg></a></li>
+            <li><a class="c-btn c-btn--social" href="#" aria-label="Facebook"><svg class="c-icon" aria-hidden="true"><use href="#i-facebook"></use></svg></a></li>
+            <li><a class="c-btn c-btn--social" href="#" aria-label="TikTok"><svg class="c-icon" aria-hidden="true"><use href="#i-tiktok"></use></svg></a></li>
+            <li><a class="c-btn c-btn--social" href="#" aria-label="LinkedIn"><svg class="c-icon" aria-hidden="true"><use href="#i-linkedin"></use></svg></a></li>
+            <li><a class="c-btn c-btn--social" href="#" aria-label="Instagram"><svg class="c-icon" aria-hidden="true"><use href="#i-instagram"></use></svg></a></li>
+            <li><a class="c-btn c-btn--social" href="#" aria-label="Podcasts"><svg class="c-icon" aria-hidden="true"><use href="#i-podcast"></use></svg></a></li>
+            <li><a class="c-btn c-btn--social" href="#" aria-label="RSS news feed"><svg class="c-icon" aria-hidden="true"><use href="#i-rss"></use></svg></a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <div class="c-footer__bar">
+    <div class="l-container c-footer__bar-inner">
+      <p>&copy; <span data-year>2026</span> University Name</p>
+      <ul class="c-footer__legal">
+        <li><a class="u-ul" href="../templates.html">Template index</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/main.js" defer></script>
+</body>
+</html>

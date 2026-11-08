@@ -11,6 +11,20 @@ export const SiteSettings: GlobalConfig = {
     afterChange: [() => clearUploadLimitsCache()],
   },
   fields: [
+    {
+      name: 'siteTemplate',
+      type: 'select',
+      label: 'Site template',
+      required: true,
+      defaultValue: 'usf',
+      options: [
+        { label: 'Template 1 — USF (default)', value: 'usf' },
+        { label: 'Template 2 — Oxford-style (proto-ox)', value: 'ox' },
+      ],
+      admin: {
+        description: 'Switches the active website design template. Template 1 uses USF styling and layout blocks; Template 2 uses Oxford-style (proto-ox) blocks and settings. Both maintain independent content in each page.',
+      },
+    },
     { name: 'siteTitle', type: 'text', label: 'Default Site Title' },
     { name: 'metaDescription', type: 'textarea', label: 'Default Meta Description' },
     { name: 'keywords', type: 'text', label: 'Meta Keywords' },

@@ -9,6 +9,7 @@
     "start": "node src/scripts/next.mjs start",
     "db:push": "tsx --env-file=.env src/scripts/push-schema.ts",
     "import:proto": "tsx --env-file=.env src/scripts/import-proto.ts",
+    "import:proto-ox": "tsx --env-file=.env src/scripts/import-proto-ox.ts",
     "verify:proto": "node --env-file-if-exists=.env src/scripts/verify-proto.mjs",
     "lint": "next lint",
     "generate:importmap": "payload generate:importmap",

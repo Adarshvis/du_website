@@ -1,0 +1,54 @@
+<!-- Home hero: full-bleed feature story under the overlay header, then the course search band and three image tiles
+     sitting on the dark gradient that fades out of the hero. -->
+<div class="c-hero" data-theme="dark">
+  <div class="c-hero__fade" aria-hidden="true"></div>
+  <div class="c-hero__stage">
+    <div class="c-hero__media"><img src="{{root}}assets/images/ph-16x9-1.svg" alt="Placeholder: students in a lecture theatre"></div>
+    <div class="c-hero__body">
+      <div class="l-container">
+        <div class="l-grid c-hero__grid">
+          <div class="c-hero__content" data-reveal>
+            <h1 class="u-sr-only">University Name</h1>
+            <dl class="c-badge u-mb-xs">
+              <div><dt>Published</dt><dd><time datetime="2026-11-04">04 November 2026</time></dd></div>
+              <div><dt>Reading time</dt><dd>6 minutes</dd></div>
+            </dl>
+            <h2 class="c-hero__title">Expert comment: what this year's findings mean for our cities</h2>
+            <p class="c-hero__text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus, a pellentesque ornare sem lacinia quam venenatis vestibulum.</p>
+            <a class="c-btn c-btn--primary" href="{{root}}news/article/index.html">Read the full news story <svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="c-hero__after">
+<!-- @include components/shared/course-search.html -->
+    <div class="l-container">
+      <div class="c-tiles" data-reveal-stagger>
+        <article class="c-tile">
+          <a class="c-tile__link" href="{{root}}courses/index.html">
+            <div class="c-tile__media"><img src="{{root}}assets/images/ph-4x5-2.svg" alt="Placeholder: students walking through an archway"></div>
+            <div class="c-tile__shade" aria-hidden="true"></div>
+            <div class="c-tile__body"><h3 class="c-tile__title"><span class="u-ul">Undergraduate admissions and outreach</span></h3></div>
+          </a>
+        </article>
+        <article class="c-tile">
+          <a class="c-tile__link" href="{{root}}courses/index.html">
+            <div class="c-tile__media"><img src="{{root}}assets/images/ph-4x5-5.svg" alt="Placeholder: city skyline at dusk"></div>
+            <div class="c-tile__shade" aria-hidden="true"></div>
+            <div class="c-tile__body"><h3 class="c-tile__title"><span class="u-ul">Graduate admissions</span></h3></div>
+          </a>
+        </article>
+        <article class="c-tile">
+          <a class="c-tile__link" href="{{root}}courses/index.html">
+            <div class="c-tile__media"><img src="{{root}}assets/images/ph-4x5-3.svg" alt="Placeholder: adult learners in a seminar"></div>
+            <div class="c-tile__shade" aria-hidden="true"></div>
+            <div class="c-tile__body"><h3 class="c-tile__title"><span class="u-ul">Lifelong learning</span></h3></div>
+          </a>
+        </article>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- @include components/shared/watermark.html -->

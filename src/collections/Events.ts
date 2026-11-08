@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { oxEventFields } from './OxNewsEventsFields'
 
 export const Events: CollectionConfig = {
   slug: 'events',
@@ -68,6 +69,7 @@ export const Events: CollectionConfig = {
       type: 'textarea',
       label: 'Short Description',
     },
+    oxEventFields,
   ],
 }
 

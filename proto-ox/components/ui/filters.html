@@ -1,0 +1,39 @@
+<form class="c-filters" role="search" aria-label="Filter results">
+  <div class="c-filters__bar">
+    <div class="c-filters__search">
+      <label class="u-sr-only" for="filter-q">Search by keyword</label>
+      <input class="c-input" type="search" id="filter-q" name="q" placeholder="Search by keyword">
+      <button class="c-btn c-btn--primary" type="submit">Search <svg class="c-icon" aria-hidden="true"><use href="#i-search"></use></svg></button>
+    </div>
+    <div class="c-dropdown" data-dropdown>
+      <button class="c-dropdown__trigger" type="button" aria-controls="dd-topic">Topic <span class="c-dropdown__count"></span><svg class="c-icon c-dropdown__chevron" aria-hidden="true"><use href="#i-chevron-down"></use></svg></button>
+      <div class="c-dropdown__panel" id="dd-topic">
+        <fieldset><legend class="u-sr-only">Topic</legend>
+          <label class="c-dropdown__option"><input type="checkbox" name="topic" value="health" checked> Health and medicine</label>
+          <label class="c-dropdown__option"><input type="checkbox" name="topic" value="climate"> Climate and environment</label>
+          <label class="c-dropdown__option"><input type="checkbox" name="topic" value="humanities"> Humanities</label>
+          <label class="c-dropdown__option"><input type="checkbox" name="topic" value="tech"> Technology</label>
+        </fieldset>
+      </div>
+    </div>
+    <div class="c-dropdown" data-dropdown>
+      <button class="c-dropdown__trigger" type="button" aria-controls="dd-type">Type <span class="c-dropdown__count"></span><svg class="c-icon c-dropdown__chevron" aria-hidden="true"><use href="#i-chevron-down"></use></svg></button>
+      <div class="c-dropdown__panel" id="dd-type">
+        <fieldset><legend class="u-sr-only">Type</legend>
+          <label class="c-dropdown__option"><input type="checkbox" name="type" value="news"> News</label>
+          <label class="c-dropdown__option"><input type="checkbox" name="type" value="comment"> Expert comment</label>
+          <label class="c-dropdown__option"><input type="checkbox" name="type" value="feature"> Feature</label>
+        </fieldset>
+      </div>
+    </div>
+    <div class="c-field">
+      <label class="u-sr-only" for="filter-sort">Sort by</label>
+      <select class="c-select" id="filter-sort" name="sort"><option>Most recent</option><option>Oldest first</option><option>A–Z</option></select>
+    </div>
+  </div>
+  <div class="c-filters__active">
+    <span class="c-filters__count">48 results</span>
+    <span class="c-chip">Health and medicine <button type="button" aria-label="Remove filter: Health and medicine"><svg class="c-icon" aria-hidden="true"><use href="#i-close"></use></svg></button></span>
+    <a class="c-filters__clear u-ul--on u-ul" href="#">Clear all</a>
+  </div>
+</form>

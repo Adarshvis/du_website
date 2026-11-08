@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en-GB">
+<head>
+<!-- @include components/shared/head.html -->
+<link rel="stylesheet" href="{{root}}assets/css/pages/utility.css">
+<title>Contact us – University Name</title>
+</head>
+<body>
+<!-- @include components/shared/header.html -->
+<nav class="c-breadcrumb" data-theme="dark" aria-label="Breadcrumb">
+  <div class="l-container">
+    <ol class="c-breadcrumb__list">
+      <li class="c-breadcrumb__item"><a class="c-breadcrumb__link u-ul" href="{{root}}index.html">Home</a><svg class="c-icon c-breadcrumb__sep" aria-hidden="true"><use href="#i-chevron-right"></use></svg></li>
+      <li class="c-breadcrumb__item" aria-current="page">Contact us</li>
+    </ol>
+  </div>
+</nav>
+<main id="main-content" tabindex="-1">
+
+  <div class="c-page-hero" data-theme="dark">
+    <div class="c-page-hero__head">
+      <div class="l-container">
+        <div class="l-grid">
+          <div class="c-page-hero__title-col"><h1 class="c-page-hero__title">Contact us</h1></div>
+          <div class="c-page-hero__intro-col"><p class="c-page-hero__intro">Get in touch with the right team at University Name. Most enquiries receive a reply within two working days. Lorem ipsum dolor sit amet.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="c-page-hero__media">
+      <div class="l-container">
+        <figure class="c-page-hero__figure"><img src="{{root}}assets/images/ph-wide-2.svg" alt="Placeholder: visitors at the main reception desk"></figure>
+      </div>
+    </div>
+  </div>
+<!-- @include components/shared/watermark.html -->
+
+  <!-- Contact cards -->
+  <section class="l-section" aria-labelledby="contact-ways">
+    <div class="l-container">
+      <div class="c-section-head" data-reveal>
+        <h2 class="c-section-head__title" id="contact-ways">Ways to get in touch</h2>
+      </div>
+      <div class="p-grid-3" data-reveal-stagger>
+        <div class="p-panel p-contact-card">
+          <span class="p-icon-badge"><svg class="c-icon" aria-hidden="true"><use href="#i-phone"></use></svg></span>
+          <h3 class="p-contact-card__title">Phone</h3>
+          <p class="p-contact-card__value"><a class="u-ul" href="tel:+441234567890">+44 (0)1234 567890</a></p>
+          <p class="p-contact-card__text">Switchboard, Monday to Friday, 08:00–18:00. Calls may be recorded for training purposes.</p>
+        </div>
+        <div class="p-panel p-contact-card">
+          <span class="p-icon-badge"><svg class="c-icon" aria-hidden="true"><use href="#i-mail"></use></svg></span>
+          <h3 class="p-contact-card__title">Email</h3>
+          <p class="p-contact-card__value"><a class="u-ul" href="mailto:enquiries@university-name.example">enquiries@university-name.example</a></p>
+          <p class="p-contact-card__text">General enquiries. For admissions questions use the form below and choose “Admissions”.</p>
+        </div>
+        <div class="p-panel p-contact-card">
+          <span class="p-icon-badge"><svg class="c-icon" aria-hidden="true"><use href="#i-map-pin"></use></svg></span>
+          <h3 class="p-contact-card__title">Address</h3>
+          <address class="p-contact-card__value">University Name<br>Example Road<br>Example City EX1 2MP</address>
+          <p class="p-contact-card__text">Reception is open to visitors Monday to Friday, 09:00–17:00.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Enquiry form + map -->
+  <div class="s-surface">
+    <section class="l-section" aria-labelledby="contact-form-title">
+      <div class="l-container">
+        <div class="l-grid l-grid--gap-lg l-grid--row-gap-xl">
+          <div class="lg-col-7">
+            <div class="p-panel">
+              <h2 class="p-panel__title" id="contact-form-title">Send us an enquiry</h2>
+              <p class="p-form-note u-mb-lg">Fields marked <span aria-hidden="true">*</span><span class="u-sr-only">with an asterisk</span> are required.</p>
+
+              <div class="c-notice c-notice--error p-error-summary u-mb-lg" id="contact-errors" role="alert" aria-labelledby="contact-errors-title" tabindex="-1" data-error-summary hidden>
+                <h3 class="p-error-summary__title" id="contact-errors-title"><svg class="c-icon" aria-hidden="true"><use href="#i-alert"></use></svg>There is a problem</h3>
+                <ul></ul>
+              </div>
+
+              <form class="c-form" id="contact-form" action="#" novalidate data-demo-form data-error-summary="#contact-errors" data-form-success="#contact-success">
+                <div class="c-form__row c-form__row--2">
+                  <div class="c-field is-required">
+                    <label class="c-label" for="cf-first">First name</label>
+                    <input class="c-input" id="cf-first" name="first" autocomplete="given-name" required data-error="Enter your first name">
+                    <p class="c-field__error" id="cf-first-err" hidden><svg class="c-icon c-icon--xs" aria-hidden="true"><use href="#i-alert"></use></svg>Enter your first name</p>
+                  </div>
+                  <div class="c-field is-required">
+                    <label class="c-label" for="cf-last">Last name</label>
+                    <input class="c-input" id="cf-last" name="last" autocomplete="family-name" required data-error="Enter your last name">
+                    <p class="c-field__error" id="cf-last-err" hidden><svg class="c-icon c-icon--xs" aria-hidden="true"><use href="#i-alert"></use></svg>Enter your last name</p>
+                  </div>
+                </div>
+                <div class="c-form__row c-form__row--2">
+                  <div class="c-field is-required">
+                    <label class="c-label" for="cf-email">Email address</label>
+                    <p class="c-hint" id="cf-email-hint">We will only use this to reply to your enquiry.</p>
+                    <input class="c-input" type="email" id="cf-email" name="email" autocomplete="email" spellcheck="false" required aria-describedby="cf-email-hint" data-error="Enter an email address in the correct format, like name@example.com">
+                    <p class="c-field__error" id="cf-email-err" hidden><svg class="c-icon c-icon--xs" aria-hidden="true"><use href="#i-alert"></use></svg>Enter an email address in the correct format, like name@example.com</p>
+                  </div>
+                  <div class="c-field">
+                    <label class="c-label" for="cf-phone">Phone number (optional)</label>
+                    <p class="c-hint" id="cf-phone-hint">Include the country code if you are outside the UK.</p>
+                    <input class="c-input" type="tel" id="cf-phone" name="phone" autocomplete="tel" aria-describedby="cf-phone-hint">
+                  </div>
+                </div>
+                <div class="c-field is-required">
+                  <label class="c-label" for="cf-topic">What is your enquiry about?</label>
+                  <select class="c-select" id="cf-topic" name="topic" required data-error="Select what your enquiry is about">
+                    <option value="">Please select</option>
+                    <option>General enquiry</option>
+                    <option>Undergraduate admissions</option>
+                    <option>Graduate admissions</option>
+                    <option>Media and press</option>
+                    <option>Events and visits</option>
+                    <option>Jobs and careers</option>
+                  </select>
+                  <p class="c-field__error" id="cf-topic-err" hidden><svg class="c-icon c-icon--xs" aria-hidden="true"><use href="#i-alert"></use></svg>Select what your enquiry is about</p>
+                </div>
+                <fieldset class="c-field is-required">
+                  <legend class="c-label">Which best describes you?</legend>
+                  <div class="c-radios">
+                    <div class="c-radio"><input class="c-radio__input" type="radio" id="cf-who-1" name="who" value="prospective" required data-error="Select which best describes you"><label class="c-radio__label" for="cf-who-1">Prospective student</label></div>
+                    <div class="c-radio"><input class="c-radio__input" type="radio" id="cf-who-2" name="who" value="current"><label class="c-radio__label" for="cf-who-2">Current student</label></div>
+                    <div class="c-radio"><input class="c-radio__input" type="radio" id="cf-who-3" name="who" value="staff"><label class="c-radio__label" for="cf-who-3">Staff</label></div>
+                    <div class="c-radio"><input class="c-radio__input" type="radio" id="cf-who-4" name="who" value="other"><label class="c-radio__label" for="cf-who-4">Other</label></div>
+                  </div>
+                  <p class="c-field__error" id="cf-who-1-err" hidden><svg class="c-icon c-icon--xs" aria-hidden="true"><use href="#i-alert"></use></svg>Select which best describes you</p>
+                </fieldset>
+                <div class="c-field is-required">
+                  <label class="c-label" for="cf-msg">Your message</label>
+                  <p class="c-hint" id="cf-msg-hint">Please do not include sensitive personal information. Maximum 1,000 characters.</p>
+                  <textarea class="c-textarea" id="cf-msg" name="message" rows="6" maxlength="1000" required aria-describedby="cf-msg-hint" data-error="Enter your message"></textarea>
+                  <p class="c-field__error" id="cf-msg-err" hidden><svg class="c-icon c-icon--xs" aria-hidden="true"><use href="#i-alert"></use></svg>Enter your message</p>
+                </div>
+                <div class="c-field p-file">
+                  <label class="c-label" for="cf-file">Attach a file (optional)</label>
+                  <p class="c-hint" id="cf-file-hint">PDF, Word or image files up to 5MB.</p>
+                  <input class="c-input" type="file" id="cf-file" name="file" accept=".pdf,.doc,.docx,.png,.jpg" aria-describedby="cf-file-hint">
+                </div>
+                <fieldset class="c-field">
+                  <legend class="c-label">How would you like us to reply? (optional)</legend>
+                  <div class="p-checks">
+                    <div class="c-check"><input class="c-check__input" type="checkbox" id="cf-reply-email" name="reply" value="email" checked><label class="c-check__label" for="cf-reply-email">By email</label></div>
+                    <div class="c-check"><input class="c-check__input" type="checkbox" id="cf-reply-phone" name="reply" value="phone"><label class="c-check__label" for="cf-reply-phone">By phone</label></div>
+                  </div>
+                </fieldset>
+                <div class="c-field">
+                  <div class="c-check"><input class="c-check__input" type="checkbox" id="cf-consent" name="consent" required data-error="Confirm that you have read the privacy notice"><label class="c-check__label" for="cf-consent">I have read the <a class="u-ul u-ul--on" href="#">privacy notice</a><span class="u-sr-only"> (required)</span></label></div>
+                  <p class="c-field__error" id="cf-consent-err" hidden><svg class="c-icon c-icon--xs" aria-hidden="true"><use href="#i-alert"></use></svg>Confirm that you have read the privacy notice</p>
+                </div>
+                <div class="c-form__actions">
+                  <button class="c-btn c-btn--primary" type="submit">Send enquiry <svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button>
+                  <button class="c-btn c-btn--secondary" type="reset">Clear form</button>
+                </div>
+              </form>
+
+              <div class="c-notice p-form-success" id="contact-success" role="status" tabindex="-1" data-form-success hidden>
+                <h3 class="p-form-success__title"><svg class="c-icon c-icon--md" aria-hidden="true"><use href="#i-check"></use></svg>Thank you — your enquiry has been sent</h3>
+                <p>We have emailed you a copy of your message. Reference number <strong>ENQ-204517</strong>. We aim to reply within two working days.</p>
+                <p><button class="c-text-link" type="button" data-form-restart><span class="u-ul">Send another enquiry</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-circle-right"></use></svg></button></p>
+              </div>
+            </div>
+          </div>
+
+          <aside class="lg-col-5 l-stack l-stack--lg" aria-labelledby="contact-visit">
+            <figure>
+              <div class="p-map">
+                <img src="{{root}}assets/images/ph-4x3-2.svg" alt="Placeholder: map showing the main University Name site">
+                <span class="p-map__pin" aria-hidden="true"><svg class="c-icon" aria-hidden="true"><use href="#i-map-pin"></use></svg></span>
+              </div>
+              <figcaption class="c-figure-caption"><svg class="c-icon" aria-hidden="true"><use href="#i-info"></use></svg>Map placeholder — an interactive map would load here.</figcaption>
+            </figure>
+            <div class="p-panel">
+              <h2 class="p-panel__title" id="contact-visit">Visiting us</h2>
+              <ul class="c-meta">
+                <li><svg class="c-icon" aria-hidden="true"><use href="#i-map-pin"></use></svg>Main Reception, Example Building, Example Road, Example City EX1 2MP</li>
+                <li><svg class="c-icon" aria-hidden="true"><use href="#i-clock"></use></svg>Monday to Friday, 09:00–17:00 (closed on public holidays)</li>
+                <li><svg class="c-icon" aria-hidden="true"><use href="#i-info"></use></svg>Step-free access via the east entrance</li>
+              </ul>
+              <a class="c-btn c-btn--secondary" href="#">Maps and directions <svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a>
+            </div>
+            <div class="p-panel">
+              <h2 class="p-panel__title">Other contacts</h2>
+              <ul class="c-link-list c-link-list--rules">
+                <li><a href="#"><span class="u-ul">Media and press office</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
+                <li><a href="#"><span class="u-ul">Admissions enquiries</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
+                <li><a href="{{root}}a-z/index.html"><span class="u-ul">A–Z of departments</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- FAQs -->
+  <section class="l-section" aria-labelledby="contact-faq">
+    <div class="l-container">
+      <div class="c-accordion-block" data-reveal>
+        <div class="c-accordion-block__intro">
+          <h2 id="contact-faq">Frequently asked questions</h2>
+          <label class="c-toggle"><span class="c-toggle__text">Expand all</span><span class="c-toggle__switch"><input class="c-toggle__checkbox" type="checkbox" data-accordion-expand-all="faq"></span></label>
+          <div class="c-prose"><p>Answers to the questions we are asked most often. Lorem ipsum dolor sit amet.</p></div>
+        </div>
+        <div class="c-accordion-block__items">
+          <div class="c-accordion" id="faq" data-accordion>
+            <div class="c-accordion__item">
+              <h3 class="c-accordion__heading"><button class="c-accordion__trigger" type="button" id="faq-t1" aria-expanded="false" aria-controls="faq-p1"><span class="u-ul">How quickly will I get a reply?</span><svg class="c-icon c-accordion__icon" aria-hidden="true"><use href="#i-chevron-circle-down"></use></svg></button></h3>
+              <div class="c-accordion__panel" id="faq-p1" role="region" aria-labelledby="faq-t1"><div class="c-accordion__content c-prose c-prose--small"><p>We aim to reply to all enquiries within two working days. During busy periods such as results day it may take a little longer. Lorem ipsum dolor sit amet.</p></div></div>
+            </div>
+            <div class="c-accordion__item">
+              <h3 class="c-accordion__heading"><button class="c-accordion__trigger" type="button" id="faq-t2" aria-expanded="false" aria-controls="faq-p2"><span class="u-ul">Can I visit without an appointment?</span><svg class="c-icon c-accordion__icon" aria-hidden="true"><use href="#i-chevron-circle-down"></use></svg></button></h3>
+              <div class="c-accordion__panel" id="faq-p2" role="region" aria-labelledby="faq-t2"><div class="c-accordion__content c-prose c-prose--small"><p>Public areas, museums and gardens are open without booking. Departments and colleges may require an appointment. Integer posuere erat a ante venenatis dapibus.</p></div></div>
+            </div>
+            <div class="c-accordion__item">
+              <h3 class="c-accordion__heading"><button class="c-accordion__trigger" type="button" id="faq-t3" aria-expanded="false" aria-controls="faq-p3"><span class="u-ul">How do I contact a member of staff?</span><svg class="c-icon c-accordion__icon" aria-hidden="true"><use href="#i-chevron-circle-down"></use></svg></button></h3>
+              <div class="c-accordion__panel" id="faq-p3" role="region" aria-labelledby="faq-t3"><div class="c-accordion__content c-prose c-prose--small"><p>Use the <a href="{{root}}search/index.html">site search</a> to find a person's profile and contact details, or contact their department via the <a href="{{root}}a-z/index.html">A–Z index</a>.</p></div></div>
+            </div>
+            <div class="c-accordion__item">
+              <h3 class="c-accordion__heading"><button class="c-accordion__trigger" type="button" id="faq-t4" aria-expanded="false" aria-controls="faq-p4"><span class="u-ul">Who do I contact about a complaint?</span><svg class="c-icon c-accordion__icon" aria-hidden="true"><use href="#i-chevron-circle-down"></use></svg></button></h3>
+              <div class="c-accordion__panel" id="faq-p4" role="region" aria-labelledby="faq-t4"><div class="c-accordion__content c-prose c-prose--small"><ul><li><a href="#">Student complaints procedure</a></li><li><a href="#">Public complaints procedure</a></li><li><a href="#">Freedom of information requests</a></li></ul></div></div>
+            </div>
+            <div class="c-accordion__item">
+              <h3 class="c-accordion__heading"><button class="c-accordion__trigger" type="button" id="faq-t5" aria-expanded="false" aria-controls="faq-p5"><span class="u-ul">How do I report a data protection concern?</span><svg class="c-icon c-accordion__icon" aria-hidden="true"><use href="#i-chevron-circle-down"></use></svg></button></h3>
+              <div class="c-accordion__panel" id="faq-p5" role="region" aria-labelledby="faq-t5"><div class="c-accordion__content c-prose c-prose--small"><p>Email <a href="mailto:data.protection@university-name.example">data.protection@university-name.example</a>. Cras mattis consectetur purus sit amet fermentum.</p></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<!-- @include components/shared/feedback.html -->
+<!-- @include components/shared/footer.html -->
+<!-- @include components/shared/scripts.html -->
+<script src="{{root}}assets/js/pages/utility.js" defer></script>
+</body>
+</html>

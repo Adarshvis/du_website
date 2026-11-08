@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="University Name — design reference prototype (placeholder content).">
+<meta name="robots" content="noindex">
+<script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
+<link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400;1,9..40,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..500;1,8..60,300..500&display=swap">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<title>Component styleguide – University Name</title>
+<style>
+  /* styleguide-only chrome */
+  .sg-label { font-family: var(--font-body); font-size: var(--fs-xs); font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--text); margin-bottom: var(--sp-sm); }
+  .sg-label code { text-transform: none; letter-spacing: 0; background: var(--c-white); padding: 2px 6px; border-radius: 4px; color: var(--c-royal-800); }
+  .sg-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: var(--sp-sm); }
+  .sg-swatch { border-radius: var(--radius-md); overflow: hidden; background: #fff; font-size: var(--fs-xs); line-height: 1.3; }
+  .sg-swatch span { display: block; height: 4rem; }
+  .sg-swatch p { padding: .5rem; margin: 0; color: var(--c-navy-950); }
+</style>
+</head>
+<body>
+<a class="c-skip-link" href="#main-content">Skip to main content</a>
+<!-- Inline SVG icon sprite (original simple glyphs). Use: <svg class="c-icon" aria-hidden="true"><use href="#i-NAME"></use></svg> -->
+<svg class="c-icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron-up" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron-circle-right" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 8l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron-circle-down" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 10.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-document" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z M14 3v4h4 M9 12h6M9 16h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24"><path d="M4 17.5c0-4.5 1.5-8 5.5-10l1 1.5C8.3 10.4 7.4 12 7.3 13.5H10V19H4zm9.5 0c0-4.5 1.5-8 5.5-10l1 1.5c-2.2 1.4-3.1 3-3.2 4.5h2.7V19h-6z" fill="currentColor"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5.5M12 7.6v.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.2v.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z" fill="currentColor"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 4.5l14 15M19 4.5l-14 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M14 8h3V4.5h-3c-2.5 0-4 1.7-4 4.2V11H7.5v3.5H10V21h3.5v-6.5h3l.5-3.5h-3.5V9c0-.6.4-1 1-1z" fill="currentColor"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M4.5 9h3v11h-3zM6 3.5A1.75 1.75 0 1 1 6 7a1.75 1.75 0 0 1 0-3.5zM10 9h2.9v1.6c.5-.9 1.7-1.9 3.4-1.9 3.2 0 3.7 2 3.7 4.7V20h-3v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V20h-3z" fill="currentColor"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M14 3.5v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3.5c.6 2.6 2.4 4.4 5 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-rss" viewBox="0 0 24 24"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="6" cy="18" r="1.8" fill="currentColor"/></symbol>
+    <symbol id="i-podcast" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+<header class="c-header" data-theme="dark">
+  <div class="c-header__dim" aria-hidden="true"></div>
+  <div class="c-header__bar">
+    <div class="l-container c-header__inner">
+      <a class="c-header__logo" href="index.html">
+        <img src="assets/images/logo-reverse.svg" alt="University Name — home" width="88" height="88">
+      </a>
+      <nav class="c-header__utility" aria-label="Quick links">
+        <ul class="c-header__pill">
+          <li><a class="u-ul" href="courses/index.html">Admissions</a></li>
+          <li><a class="u-ul" href="news/index.html">News</a></li>
+          <li><a class="u-ul" href="research/index.html">Research</a></li>
+        </ul>
+      </nav>
+      <div class="c-header__pill c-header__actions">
+        <button class="c-header__toggle" type="button" data-panel-toggle aria-controls="site-search" aria-expanded="false">
+          <span class="u-ul">Search</span>
+          <svg class="c-icon c-header__icon-open" aria-hidden="true"><use href="#i-search"></use></svg>
+          <svg class="c-icon c-header__icon-close" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+        <button class="c-header__toggle" type="button" data-panel-toggle aria-controls="site-menu" aria-expanded="false">
+          <span class="u-ul">Menu</span>
+          <svg class="c-icon c-header__icon-open" aria-hidden="true"><use href="#i-menu"></use></svg>
+          <svg class="c-icon c-header__icon-close" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Search panel ===== -->
+  <div class="c-panel" id="site-search" role="region" aria-label="Site search">
+    <div class="c-panel__shade" aria-hidden="true"></div>
+    <div class="c-watermark" aria-hidden="true"><img src="assets/images/watermark.svg" alt=""></div>
+    <div class="c-panel__scroll">
+      <div class="l-container">
+        <div class="c-search-panel__body">
+          <h2 class="h1">Search University Name</h2>
+          <p>Search the whole website, or go straight to our undergraduate and graduate course listings.</p>
+          <form class="c-search-panel__form" action="search/index.html" role="search">
+            <label class="u-sr-only" for="site-search-q">Search the website</label>
+            <input class="c-input" data-theme="light" type="search" id="site-search-q" name="q" placeholder="Search" data-autofocus>
+            <button class="c-btn c-btn--primary" type="submit">Search <svg class="c-icon" aria-hidden="true"><use href="#i-search"></use></svg></button>
+          </form>
+          <div class="c-search-panel__quick">
+            <a class="c-btn c-btn--secondary" href="courses/index.html">Undergraduate courses</a>
+            <a class="c-btn c-btn--secondary" href="courses/index.html">Graduate courses</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Mega menu panel ===== -->
+  <div class="c-panel" id="site-menu" role="region" aria-label="Site menu">
+    <div class="c-panel__shade" aria-hidden="true"></div>
+    <div class="c-watermark" aria-hidden="true"><img src="assets/images/watermark.svg" alt=""></div>
+    <div class="c-panel__scroll">
+      <div class="l-container c-megamenu">
+        <div class="l-grid">
+          <nav class="c-megamenu__nav" data-megamenu aria-label="Main">
+            <!-- Level 1 -->
+            <div class="c-megamenu__level c-megamenu__level--root">
+              <ul>
+                <li><button class="c-megamenu__top" type="button" data-mm-open="mm-study"><span class="u-ul">Study</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button></li>
+                <li><button class="c-megamenu__top" type="button" data-mm-open="mm-research"><span class="u-ul">Research</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button></li>
+                <li><button class="c-megamenu__top" type="button" data-mm-open="mm-news"><span class="u-ul">News and events</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button></li>
+                <li><button class="c-megamenu__top" type="button" data-mm-open="mm-about"><span class="u-ul">About the University</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button></li>
+                <li><button class="c-megamenu__top" type="button" data-mm-open="mm-students"><span class="u-ul">Current students</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button></li>
+                <li><button class="c-megamenu__top" type="button" data-mm-open="mm-staff"><span class="u-ul">Staff</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button></li>
+                <li><a class="c-megamenu__top" href="careers/index.html"><span class="u-ul">Jobs and careers</span></a></li>
+              </ul>
+              <ul class="c-megamenu__utility u-mt-md" aria-label="Quick links">
+                <li><a class="c-btn c-btn--secondary" href="courses/index.html">Admissions</a></li>
+                <li><a class="c-btn c-btn--secondary" href="news/index.html">News</a></li>
+                <li><a class="c-btn c-btn--secondary" href="research/index.html">Research</a></li>
+              </ul>
+            </div>
+
+            <!-- Level 2: Study -->
+            <div class="c-megamenu__level" id="mm-study">
+              <button class="c-megamenu__back" type="button" data-mm-back><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg><span class="u-ul">Go back</span></button>
+              <a class="c-megamenu__parent" href="courses/index.html"><span class="u-ul">Study</span></a>
+              <ul class="c-megamenu__links">
+                <li><button class="c-megamenu__link" type="button" data-mm-open="mm-study-ug"><span class="u-ul">Undergraduate study</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button></li>
+                <li><a class="c-megamenu__link" href="courses/index.html"><span class="u-ul">Graduate study</span></a></li>
+                <li><a class="c-megamenu__link" href="courses/index.html"><span class="u-ul">Short and online courses</span></a></li>
+                <li><a class="c-megamenu__link" href="content-page/index.html"><span class="u-ul">Fees and funding</span></a></li>
+                <li><a class="c-megamenu__link" href="events/index.html"><span class="u-ul">Open days and visits</span></a></li>
+                <li><a class="c-megamenu__link" href="content-page/index.html"><span class="u-ul">International applicants</span></a></li>
+              </ul>
+            </div>
+            <!-- Level 3: Study › Undergraduate -->
+            <div class="c-megamenu__level" id="mm-study-ug">
+              <button class="c-megamenu__back" type="button" data-mm-back><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg><span class="u-ul">Go back</span></button>
+              <a class="c-megamenu__parent" href="courses/index.html"><span class="u-ul">Undergraduate study</span></a>
+              <ul class="c-megamenu__links">
+                <li><a class="c-megamenu__link" href="courses/index.html"><span class="u-ul">Course finder</span></a></li>
+                <li><a class="c-megamenu__link" href="courses/course/index.html"><span class="u-ul">How to apply</span></a></li>
+                <li><a class="c-megamenu__link" href="content-page/index.html"><span class="u-ul">Colleges and halls</span></a></li>
+                <li><a class="c-megamenu__link" href="content-page/index.html"><span class="u-ul">Student life</span></a></li>
+                <li><a class="c-megamenu__link" href="content-page/index.html"><span class="u-ul">Access and outreach</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Level 2: Research -->
+            <div class="c-megamenu__level" id="mm-research">
+              <button class="c-megamenu__back" type="button" data-mm-back><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg><span class="u-ul">Go back</span></button>
+              <a class="c-megamenu__parent" href="research/index.html"><span class="u-ul">Research</span></a>
+              <ul class="c-megamenu__links">
+                <li><a class="c-megamenu__link" href="research/index.html"><span class="u-ul">Research themes</span></a></li>
+                <li><a class="c-megamenu__link" href="department/index.html"><span class="u-ul">Divisions and departments</span></a></li>
+                <li><a class="c-megamenu__link" href="people/profile/index.html"><span class="u-ul">Find an expert</span></a></li>
+                <li><a class="c-megamenu__link" href="content-page/index.html"><span class="u-ul">Working with industry</span></a></li>
+                <li><a class="c-megamenu__link" href="content-page/index.html"><span class="u-ul">Public engagement</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Level 2: News and events -->
+            <div class="c-megamenu__level" id="mm-news">
+              <button class="c-megamenu__back" type="button" data-mm-back><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg><span class="u-ul">Go back</span></button>
+              <a class="c-megamenu__parent" href="news/index.html"><span class="u-ul">News and events</span></a>
+              <ul class="c-megamenu__links">
+                <li><a class="c-megamenu__link" href="news/index.html"><span class="u-ul">Latest news</span></a></li>
+                <li><a class="c-megamenu__link" href="news/article/index.html"><span class="u-ul">Expert comment</span></a></li>
+                <li><a class="c-megamenu__link" href="events/index.html"><span class="u-ul">Events</span></a></li>
+                <li><a class="c-megamenu__link" href="gallery/index.html"><span class="u-ul">Image gallery</span></a></li>
+                <li><a class="c-megamenu__link" href="contact/index.html"><span class="u-ul">Media contacts</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Level 2: About -->
+            <div class="c-megamenu__level" id="mm-about">
+              <button class="c-megamenu__back" type="button" data-mm-back><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg><span class="u-ul">Go back</span></button>
+              <a class="c-megamenu__parent" href="about/index.html"><span class="u-ul">About the University</span></a>
+              <ul class="c-megamenu__links">
+                <li><a class="c-megamenu__link" href="content-page/index.html"><span class="u-ul">History</span></a></li>
+                <li><a class="c-megamenu__link" href="content-page/index.html"><span class="u-ul">Facts and figures</span></a></li>
+                <li><a class="c-megamenu__link" href="content-page/index.html"><span class="u-ul">Governance</span></a></li>
+                <li><a class="c-megamenu__link" href="a-z/index.html"><span class="u-ul">A–Z of the University</span></a></li>
+                <li><a class="c-megamenu__link" href="contact/index.html"><span class="u-ul">Visit and contact us</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Level 2: Students -->
+            <div class="c-megamenu__level" id="mm-students">
+              <button class="c-megamenu__back" type="button" data-mm-back><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg><span class="u-ul">Go back</span></button>
+              <a class="c-megamenu__parent" href="content-page/index.html"><span class="u-ul">Current students</span></a>
+              <ul class="c-megamenu__links">
+                <li><a class="c-megamenu__link" href="content-page/index.html"><span class="u-ul">Term dates</span></a></li>
+                <li><a class="c-megamenu__link" href="content-page/index.html"><span class="u-ul">Wellbeing and support</span></a></li>
+                <li><a class="c-megamenu__link" href="content-page/index.html"><span class="u-ul">Exams and assessment</span></a></li>
+                <li><a class="c-megamenu__link" href="content-page/index.html"><span class="u-ul">Careers service</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Level 2: Staff -->
+            <div class="c-megamenu__level" id="mm-staff">
+              <button class="c-megamenu__back" type="button" data-mm-back><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg><span class="u-ul">Go back</span></button>
+              <a class="c-megamenu__parent" href="staff/index.html"><span class="u-ul">Staff</span></a>
+              <ul class="c-megamenu__links">
+                <li><a class="c-megamenu__link" href="staff/index.html"><span class="u-ul">Staff intranet</span></a></li>
+                <li><a class="c-megamenu__link" href="staff/index.html"><span class="u-ul">IT services</span></a></li>
+                <li><a class="c-megamenu__link" href="staff/index.html"><span class="u-ul">Emergency contacts</span></a></li>
+                <li><a class="c-megamenu__link" href="careers/index.html"><span class="u-ul">Working here</span></a></li>
+              </ul>
+            </div>
+          </nav>
+
+          <aside class="c-megamenu__promo" aria-label="Featured">
+            <img src="assets/images/ph-1x1-5.svg" alt="">
+            <div class="c-megamenu__promo-body">
+              <h2 class="h4">Campaign headline</h2>
+              <p>Together we can turn today's biggest questions into tomorrow's breakthroughs. Lorem ipsum dolor sit amet.</p>
+              <a class="c-btn c-btn--primary c-btn--block c-btn--split" href="content-page/index.html">Explore the campaign <svg class="c-icon c-icon--xs" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<nav class="c-breadcrumb" data-theme="dark" aria-label="Breadcrumb">
+  <div class="l-container">
+    <ol class="c-breadcrumb__list">
+      <li class="c-breadcrumb__item"><a class="c-breadcrumb__link u-ul" href="index.html">Home</a><svg class="c-icon c-breadcrumb__sep" aria-hidden="true"><use href="#i-chevron-right"></use></svg></li>
+      <li class="c-breadcrumb__item" aria-current="page">Styleguide</li>
+    </ol>
+  </div>
+</nav>
+<main id="main-content" tabindex="-1">
+  <div class="c-page-hero c-page-hero--stacked c-page-hero--no-image" data-theme="dark">
+    <div class="c-page-hero__head">
+      <div class="l-container"><div class="l-grid">
+        <div class="c-page-hero__title-col"><h1 class="c-page-hero__title">Component styleguide</h1></div>
+        <div class="c-page-hero__intro-col"><p class="c-page-hero__intro">Every component from DESIGN.md rendered with the live CSS and JS. Source partials live in <code>components/ui/</code>.</p></div>
+      </div></div>
+    </div>
+  </div>
+
+  <section class="l-section"><div class="l-container">
+    <p class="sg-label">Colour roles (light / dark)</p>
+    <div class="sg-swatches">
+      <div class="sg-swatch"><span style="background:var(--c-navy-950)"></span><p>navy-950 #002147<br>dark surface</p></div>
+      <div class="sg-swatch"><span style="background:var(--c-sky-100)"></span><p>sky-100 #e0edf9<br>light surface</p></div>
+      <div class="sg-swatch"><span style="background:var(--c-offwhite-100)"></span><p>offwhite-100 #f2f0f0<br>page</p></div>
+      <div class="sg-swatch"><span style="background:var(--c-royal-800)"></span><p>royal-800 #1d42a6<br>accent / button</p></div>
+      <div class="sg-swatch"><span style="background:var(--c-royal-900)"></span><p>royal-900 #1e3e8a<br>headings</p></div>
+      <div class="sg-swatch"><span style="background:var(--c-cyan-400)"></span><p>cyan-400 #26d2ff<br>dark button</p></div>
+      <div class="sg-swatch"><span style="background:var(--c-azure-600)"></span><p>azure-600 #0083ff<br>dark hover</p></div>
+      <div class="sg-swatch"><span style="background:var(--c-sky-200)"></span><p>sky-200 #b9d6f2<br>border</p></div>
+      <div class="sg-swatch"><span style="background:var(--c-yellow-300)"></span><p>yellow-300 #f2d25e<br>badge</p></div>
+      <div class="sg-swatch"><span style="background:var(--c-teal-800)"></span><p>teal-800 #15616d<br>badge text</p></div>
+      <div class="sg-swatch"><span style="background:var(--c-ash-600)"></span><p>ash-600 #61615f<br>body text</p></div>
+      <div class="sg-swatch"><span style="background:var(--c-error)"></span><p>error #9b2d11</p></div>
+    </div>
+    <p class="sg-label u-mt-lg">Type scale</p>
+    <p class="h1 u-heading">h1 / fs-4xl</p><p class="h2 u-heading">h2 / fs-3xl</p><p class="h3 u-heading">h3 / fs-2xl</p>
+    <p class="h4 u-heading">h4 / fs-xl</p><p class="h5 u-heading">h5 / fs-lg</p><p class="h6 u-heading">h6 / fs-base</p>
+    <p>Body / fs-base, DM Sans 400, line-height 1.6. <span class="u-fs-sm">Small / fs-sm.</span> <span class="u-fs-xs">Extra small / fs-xs.</span></p>
+  </div></section>
+
+  <section class="l-section s-surface"><div class="l-container">
+    <p class="sg-label"><code>.c-btn</code> buttons — light theme</p>
+<div class="c-btn-group">
+  <a class="c-btn c-btn--primary" href="#">Primary button <svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a>
+  <a class="c-btn c-btn--secondary" href="#">Secondary button <svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a>
+  <button class="c-btn c-btn--primary" type="button" disabled>Disabled</button>
+  <button class="c-btn c-btn--primary c-btn--round" type="button" aria-label="Next"><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button>
+  <a class="c-btn c-btn--social" href="#" aria-label="YouTube"><svg class="c-icon" aria-hidden="true"><use href="#i-youtube"></use></svg></a>
+</div>
+<div class="u-mt-sm" style="max-width:24rem">
+  <a class="c-btn c-btn--primary c-btn--block c-btn--split" href="#">Full-width split button <svg class="c-icon c-icon--xs" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a>
+</div>
+<p class="u-mt-sm"><a class="c-text-link" href="#"><span class="u-ul">Text link with icon</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-circle-right"></use></svg></a></p>
+  </div></section>
+  <section class="l-section s-surface" data-theme="dark"><div class="l-container">
+    <p class="sg-label" style="color:var(--text)"><code>.c-btn</code> buttons — dark theme</p>
+<div class="c-btn-group">
+  <a class="c-btn c-btn--primary" href="#">Primary button <svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a>
+  <a class="c-btn c-btn--secondary" href="#">Secondary button <svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a>
+  <button class="c-btn c-btn--primary" type="button" disabled>Disabled</button>
+  <button class="c-btn c-btn--primary c-btn--round" type="button" aria-label="Next"><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button>
+  <a class="c-btn c-btn--social" href="#" aria-label="YouTube"><svg class="c-icon" aria-hidden="true"><use href="#i-youtube"></use></svg></a>
+</div>
+<div class="u-mt-sm" style="max-width:24rem">
+  <a class="c-btn c-btn--primary c-btn--block c-btn--split" href="#">Full-width split button <svg class="c-icon c-icon--xs" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a>
+</div>
+<p class="u-mt-sm"><a class="c-text-link" href="#"><span class="u-ul">Text link with icon</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-circle-right"></use></svg></a></p>
+  </div></section>
+
+  <section class="l-section"><div class="l-container">
+    <p class="sg-label"><code>.c-badge</code> <code>.c-tag</code> <code>.c-chip</code> <code>.c-meta</code></p>
+<dl class="c-badge">
+  <div><dt>Published</dt><dd><time datetime="2026-11-04">04 November 2026</time></dd></div>
+  <div><dt>Reading time</dt><dd>6 minutes</dd></div>
+</dl>
+<ul class="c-tags u-mt-sm">
+  <li><span class="c-tag">Static tag</span></li>
+  <li><a class="c-tag" href="#">Linked tag</a></li>
+</ul>
+<div class="c-filters__active u-mt-sm">
+  <span class="c-chip">Humanities <button type="button" aria-label="Remove filter: Humanities"><svg class="c-icon" aria-hidden="true"><use href="#i-close"></use></svg></button></span>
+</div>
+<ul class="c-meta u-mt-sm">
+  <li><svg class="c-icon" aria-hidden="true"><use href="#i-calendar"></use></svg>Thursday 12 November 2026, 18:00–19:30</li>
+  <li><svg class="c-icon" aria-hidden="true"><use href="#i-map-pin"></use></svg>Main Lecture Theatre, Example Building</li>
+  <li><svg class="c-icon" aria-hidden="true"><use href="#i-user"></use></svg>Open to all · Free, booking required</li>
+</ul>
+  </div></section>
+
+  <section class="l-section u-pt-0"><p class="sg-label l-container"><code>.c-page-hero</code> (title + intro, image straddling)</p>
+<div class="c-page-hero" data-theme="dark">
+  <div class="c-page-hero__head">
+    <div class="l-container">
+      <div class="l-grid">
+        <div class="c-page-hero__title-col"><h1 class="c-page-hero__title">About the University</h1></div>
+        <div class="c-page-hero__intro-col"><p class="c-page-hero__intro">A world-leading centre of learning, teaching and research. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="c-page-hero__media">
+    <div class="l-container">
+      <figure class="c-page-hero__figure"><img src="assets/images/ph-wide-4.svg" alt="Placeholder: students talking on a lawn"></figure>
+    </div>
+  </div>
+</div>
+  </section>
+  <section class="l-section u-pt-0"><p class="sg-label l-container"><code>.c-page-hero--stacked</code> (intro + meta below title)</p>
+<div class="c-page-hero c-page-hero--stacked" data-theme="dark">
+  <div class="c-page-hero__head">
+    <div class="l-container">
+      <div class="l-grid">
+        <div class="c-page-hero__title-col"><h1 class="c-page-hero__title">Events</h1></div>
+        <div class="c-page-hero__intro-col">
+          <p class="c-page-hero__intro">The University hosts a wide range of events for the public. Lorem ipsum dolor sit amet.</p>
+          <div class="c-page-hero__meta"><dl class="c-badge"><div><dt>Published</dt><dd>04 November 2026</dd></div><div><dt>Reading time</dt><dd>5 minutes</dd></div></dl></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="c-page-hero__media">
+    <div class="l-container">
+      <figure class="c-page-hero__figure"><img src="assets/images/ph-wide-1.svg" alt="Placeholder: lecture in a library"></figure>
+    </div>
+  </div>
+</div>
+  </section>
+
+  <section class="l-section"><div class="l-container">
+    <p class="sg-label"><code>.c-link-grid</code> “Pages in this section”</p>
+<nav class="c-link-grid" aria-labelledby="pages-in-section">
+  <h2 class="c-link-grid__title" id="pages-in-section">Pages in this section</h2>
+  <ul class="c-link-grid__list">
+    <li><a class="c-link-grid__link" href="#"><span class="u-ul">The University</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-circle-right"></use></svg></a></li>
+    <li><a class="c-link-grid__link" href="#"><span class="u-ul">How we are run</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-circle-right"></use></svg></a></li>
+    <li><a class="c-link-grid__link" href="#"><span class="u-ul">Our people</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-circle-right"></use></svg></a></li>
+    <li><a class="c-link-grid__link" href="#"><span class="u-ul">Access and outreach</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-circle-right"></use></svg></a></li>
+    <li><a class="c-link-grid__link" href="#"><span class="u-ul">Visit us</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-circle-right"></use></svg></a></li>
+    <li><a class="c-link-grid__link" href="#"><span class="u-ul">Contact us</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-circle-right"></use></svg></a></li>
+  </ul>
+</nav>
+  </div></section>
+
+  <section class="l-section s-surface"><div class="l-container">
+    <p class="sg-label"><code>.c-section-head</code> + <code>.c-card</code> variants in <code>.c-card-grid--3</code></p>
+    <div class="c-section-head"><h2 class="c-section-head__title">Section heading</h2><a class="c-btn c-btn--secondary" href="#">View all <svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></div>
+<div class="c-card-grid c-card-grid--3">
+  <!-- Basic teaser card -->
+  <article class="c-card"><div class="c-card__inner">
+    <div class="c-card__media"><img class="c-card__img" src="assets/images/ph-3x2-2.svg" alt="Placeholder image"></div>
+    <div class="c-card__body">
+      <h3 class="c-card__title"><a class="c-card__link" href="#"><span class="u-ul">Teaser card title</span></a></h3>
+      <p class="c-card__text">Short summary text. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+    </div>
+  </div></article>
+  <!-- News card: date/meta badge over the image + tags -->
+  <article class="c-card"><div class="c-card__inner">
+    <div class="c-card__media">
+      <img class="c-card__img" src="assets/images/ph-3x2-1.svg" alt="Placeholder image">
+      <div class="c-card__badge"><dl class="c-badge"><div><dt>Published</dt><dd><time datetime="2026-11-04">04 November 2026</time></dd></div><div><dt>Reading time</dt><dd>4 minutes</dd></div></dl></div>
+    </div>
+    <div class="c-card__body">
+      <h3 class="c-card__title"><a class="c-card__link" href="#"><span class="u-ul">News card title runs over two or three lines</span></a></h3>
+      <ul class="c-tags"><li><span class="c-tag">Research</span></li><li><span class="c-tag">Health</span></li></ul>
+    </div>
+  </div></article>
+  <!-- Person / expert card -->
+  <article class="c-card c-card--person"><div class="c-card__inner">
+    <div class="c-card__media"><img class="c-card__img" src="assets/images/ph-1x1-6.svg" alt="Placeholder portrait"></div>
+    <div class="c-card__body">
+      <h3 class="c-card__title"><a class="c-card__link" href="people/profile/index.html"><span class="u-ul">Professor A. Example</span></a></h3>
+      <p class="c-card__role">Professor of Data Ethics, Example Institute</p>
+    </div>
+  </div></article>
+</div>
+  </div></section>
+
+  <section class="l-section" data-theme="dark" style="background:var(--surface)"><div class="l-container">
+    <p class="sg-label" style="color:var(--text)"><code>.c-tiles</code> image tiles</p>
+<div class="c-tiles">
+  <article class="c-tile"><a class="c-tile__link" href="#">
+    <div class="c-tile__media"><img src="assets/images/ph-4x5-1.svg" alt="Placeholder image"></div>
+    <div class="c-tile__shade" aria-hidden="true"></div>
+    <div class="c-tile__body"><h3 class="c-tile__title"><span class="u-ul">Image tile title</span></h3></div>
+  </a></article>
+  <article class="c-tile"><a class="c-tile__link" href="#">
+    <div class="c-tile__media"><img src="assets/images/ph-4x5-6.svg" alt="Placeholder image"></div>
+    <div class="c-tile__shade" aria-hidden="true"></div>
+    <div class="c-tile__body"><h3 class="c-tile__title"><span class="u-ul">Second tile</span></h3></div>
+  </a></article>
+  <article class="c-tile"><a class="c-tile__link" href="#">
+    <div class="c-tile__media"><img src="assets/images/ph-4x5-4.svg" alt="Placeholder image"></div>
+    <div class="c-tile__shade" aria-hidden="true"></div>
+    <div class="c-tile__body"><h3 class="c-tile__title"><span class="u-ul">Third tile</span></h3></div>
+  </a></article>
+</div>
+  </div></section>
+
+  <section class="l-section"><div class="l-container">
+    <p class="sg-label"><code>.c-feature</code></p>
+<div class="c-feature" data-theme="dark">
+  <div class="c-feature__media"><img src="assets/images/ph-16x9-2.svg" alt="Placeholder image"></div>
+  <div class="c-feature__body">
+    <h2 class="c-feature__title">Feature split heading</h2>
+    <div class="c-prose"><p>Supporting copy for the feature. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div>
+    <a class="c-btn c-btn--primary c-feature__cta" href="#">Call to action <svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a>
+  </div>
+</div>
+<!-- Add .c-feature--reverse to put the image on the right at >=1024px. Use data-theme="light" for a sky-blue box. -->
+    <p class="sg-label u-mt-lg"><code>.c-cta-band</code></p>
+<div class="c-cta-band" data-theme="dark">
+  <h2 class="c-cta-band__title">Emergency contacts</h2>
+  <div class="c-cta-band__body">
+    <p>Who to contact when you need help. Lorem ipsum dolor sit amet.</p>
+    <a class="c-btn c-btn--primary" href="#">Who can I call? <svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a>
+  </div>
+</div>
+  </div></section>
+
+  <section class="l-section"><div class="l-container">
+    <p class="sg-label"><code>.c-text-split</code> + <code>.c-prose</code></p>
+<div class="c-text-split">
+  <h2 class="c-text-split__title">Two-column text section</h2>
+  <div class="c-prose">
+    <p class="lead">Lead paragraph in a larger size. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+    <p>Body copy with an <a href="#">inline link</a> whose underline retracts on hover. Integer posuere erat a ante venenatis dapibus.</p>
+    <ul>
+      <li>Unordered list item with an accent marker</li>
+      <li>Second item with <a href="#">a link</a>
+        <ul><li>Nested item</li></ul>
+      </li>
+    </ul>
+    <ol><li>Ordered list item</li><li>Second ordered item</li></ol>
+    <h3>Subheading inside prose</h3>
+    <img class="align-right" src="assets/images/ph-4x3-5.svg" alt="Placeholder image">
+    <p>Text flows around a right-aligned image at 768px and wider. Vestibulum id ligula porta felis euismod semper. Cras mattis consectetur purus sit amet fermentum. Donec ullamcorper nulla non metus auctor fringilla.</p>
+    <blockquote><p>A pull quote rendered in the light italic serif with a sky-blue rule.</p></blockquote>
+    <p class="breakout">Breakout text: a highlighted paragraph on the surface colour.</p>
+  </div>
+</div>
+  </div></section>
+
+  <section class="l-section"><div class="l-container">
+    <p class="sg-label"><code>.c-accordion-block</code> + <code>.c-accordion</code> + <code>.c-toggle</code></p>
+<div class="c-accordion-block">
+  <div class="c-accordion-block__intro">
+    <h2>Key links</h2>
+    <label class="c-toggle"><span class="c-toggle__text">Expand all</span><span class="c-toggle__switch"><input class="c-toggle__checkbox" type="checkbox" data-accordion-expand-all="acc-demo"></span></label>
+    <div class="c-prose"><p>Find the content you need. Lorem ipsum dolor sit amet.</p></div>
+  </div>
+  <div class="c-accordion-block__items">
+    <div class="c-accordion" id="acc-demo" data-accordion>
+      <div class="c-accordion__item">
+        <h3 class="c-accordion__heading"><button class="c-accordion__trigger" type="button" id="acc-demo-t1" aria-expanded="false" aria-controls="acc-demo-p1"><span class="u-ul">Communications</span><svg class="c-icon c-accordion__icon" aria-hidden="true"><use href="#i-chevron-circle-down"></use></svg></button></h3>
+        <div class="c-accordion__panel" id="acc-demo-p1" role="region" aria-labelledby="acc-demo-t1">
+          <div class="c-accordion__content c-prose c-prose--small"><ul><li><a href="#">Media guidance</a></li><li><a href="#">Social media</a></li><li><a href="#">Brand guidelines</a></li></ul></div>
+        </div>
+      </div>
+      <div class="c-accordion__item">
+        <h3 class="c-accordion__heading"><button class="c-accordion__trigger" type="button" id="acc-demo-t2" aria-expanded="false" aria-controls="acc-demo-p2"><span class="u-ul">Finance</span><svg class="c-icon c-accordion__icon" aria-hidden="true"><use href="#i-chevron-circle-down"></use></svg></button></h3>
+        <div class="c-accordion__panel" id="acc-demo-p2" role="region" aria-labelledby="acc-demo-t2">
+          <div class="c-accordion__content c-prose c-prose--small"><p>Panel content. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div>
+        </div>
+      </div>
+      <div class="c-accordion__item">
+        <h3 class="c-accordion__heading"><button class="c-accordion__trigger" type="button" id="acc-demo-t3" aria-expanded="true" aria-controls="acc-demo-p3"><span class="u-ul">IT and digital (open by default)</span><svg class="c-icon c-accordion__icon" aria-hidden="true"><use href="#i-chevron-circle-down"></use></svg></button></h3>
+        <div class="c-accordion__panel" id="acc-demo-p3" role="region" aria-labelledby="acc-demo-t3">
+          <div class="c-accordion__content c-prose c-prose--small"><p>Set aria-expanded="true" on the trigger to start open.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+  </div></section>
+
+  <section class="l-section"><div class="l-container">
+    <div class="l-grid l-grid--gap-lg">
+      <div class="col-12 lg-col-6"><p class="sg-label"><code>.c-tabs</code></p>
+<div class="c-tabs" data-tabs>
+  <div class="c-tabs__list" role="tablist" aria-label="Course information">
+    <button class="c-tabs__tab" role="tab" type="button" id="tab-overview" aria-selected="true" aria-controls="panel-overview">Overview</button>
+    <button class="c-tabs__tab" role="tab" type="button" id="tab-entry" aria-selected="false" aria-controls="panel-entry" tabindex="-1">Entry requirements</button>
+    <button class="c-tabs__tab" role="tab" type="button" id="tab-fees" aria-selected="false" aria-controls="panel-fees" tabindex="-1">Fees and funding</button>
+  </div>
+  <div class="c-tabs__panel c-prose" role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" tabindex="0"><p>Overview content. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div>
+  <div class="c-tabs__panel c-prose" role="tabpanel" id="panel-entry" aria-labelledby="tab-entry" tabindex="0"><p>Entry requirements content.</p></div>
+  <div class="c-tabs__panel c-prose" role="tabpanel" id="panel-fees" aria-labelledby="tab-fees" tabindex="0"><p>Fees and funding content.</p></div>
+</div>
+      </div>
+      <div class="col-12 lg-col-6"><p class="sg-label"><code>.c-table</code></p>
+<div class="c-table-wrap">
+  <table class="c-table">
+    <caption>Term dates 2026–27</caption>
+    <thead><tr><th scope="col">Term</th><th scope="col">Starts</th><th scope="col">Ends</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Autumn</th><td>Sunday 11 October 2026</td><td>Saturday 5 December 2026</td></tr>
+      <tr><th scope="row">Spring</th><td>Sunday 17 January 2027</td><td>Saturday 13 March 2027</td></tr>
+      <tr><th scope="row">Summer</th><td>Sunday 25 April 2027</td><td>Saturday 19 June 2027</td></tr>
+    </tbody>
+  </table>
+</div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="l-section"><div class="l-container">
+    <p class="sg-label"><code>.c-quote</code> <code>.c-stats</code></p>
+<figure class="c-quote">
+  <blockquote><p>Inline quote: the light italic serif with a 6px surface-colour rule.</p></blockquote>
+  <figcaption class="c-quote__cite">Professor A. Example, Example Department</figcaption>
+</figure>
+<figure class="c-quote c-quote--feature u-mt-lg" data-theme="dark">
+  <svg class="c-icon c-quote__mark" aria-hidden="true"><use href="#i-quote"></use></svg>
+  <blockquote><p>Feature quote: large serif on a dark rounded panel. Lorem ipsum dolor sit amet.</p></blockquote>
+  <figcaption class="c-quote__cite">Student name, Course 2026</figcaption>
+</figure>
+<div class="c-stats u-mt-lg">
+  <div class="c-stat"><span class="c-stat__value">26,000</span><span class="c-stat__label">students, including 12,000 undergraduates</span></div>
+  <div class="c-stat"><span class="c-stat__value">44</span><span class="c-stat__label">colleges and halls</span></div>
+  <div class="c-stat"><span class="c-stat__value">100+</span><span class="c-stat__label">libraries across the city</span></div>
+  <div class="c-stat"><span class="c-stat__value">#1</span><span class="c-stat__label">placeholder ranking statistic</span></div>
+</div>
+  </div></section>
+
+  <section class="l-section"><div class="l-container">
+    <p class="sg-label"><code>.c-notice</code> <code>.c-video</code> <code>.c-figure-caption</code></p>
+<div class="c-notice" role="note"><svg class="c-icon" aria-hidden="true"><use href="#i-info"></use></svg><p>Information notice. Lorem ipsum dolor sit amet.</p></div>
+<div class="c-notice c-notice--warning u-mt-sm" role="note"><svg class="c-icon" aria-hidden="true"><use href="#i-alert"></use></svg><p>Warning notice: applications close on 15 October.</p></div>
+<div class="c-notice c-notice--error u-mt-sm" role="alert"><svg class="c-icon" aria-hidden="true"><use href="#i-alert"></use></svg><p>Error notice: something went wrong.</p></div>
+<figure class="u-mt-lg">
+  <div class="c-video" data-theme="dark">
+    <img src="assets/images/ph-16x9-6.svg" alt="">
+    <button class="c-btn c-btn--primary c-btn--round c-video__play" type="button" aria-label="Play video: campus tour"><svg class="c-icon c-icon--md" aria-hidden="true"><use href="#i-play"></use></svg></button>
+  </div>
+  <figcaption class="c-figure-caption"><svg class="c-icon" aria-hidden="true"><use href="#i-info"></use></svg>Video caption or transcript link.</figcaption>
+</figure>
+  </div></section>
+
+  <section class="l-section"><div class="l-container">
+    <div class="l-sidebar">
+      <aside><p class="sg-label"><code>.c-sidenav</code> <code>.c-toc</code></p>
+<nav class="c-sidenav" aria-labelledby="sidenav-title">
+  <button class="c-sidenav__toggle" type="button" data-disclosure aria-controls="sidenav-panel" aria-expanded="false">In this section <svg class="c-icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg></button>
+  <div class="c-sidenav__panel" id="sidenav-panel">
+    <h2 class="c-sidenav__title" id="sidenav-title"><a class="u-ul" href="#">About the University</a></h2>
+    <ul class="c-sidenav__list">
+      <li><a class="c-sidenav__link" href="#">History</a></li>
+      <li>
+        <a class="c-sidenav__link" href="#" aria-current="page">Facts and figures</a>
+        <ul class="c-sidenav__sub">
+          <li><a class="c-sidenav__link" href="#">Student numbers</a></li>
+          <li><a class="c-sidenav__link" href="#">Rankings</a></li>
+        </ul>
+      </li>
+      <li><a class="c-sidenav__link" href="#">Governance</a></li>
+      <li><a class="c-sidenav__link" href="#">Strategic plan</a></li>
+    </ul>
+  </div>
+</nav>
+<nav class="c-toc u-mt-lg" aria-labelledby="toc-title">
+  <h2 class="c-toc__title" id="toc-title">On this page</h2>
+  <ol>
+    <li><a class="u-ul" href="#">Overview</a></li>
+    <li><a class="u-ul" href="#">Key facts</a></li>
+    <li><a class="u-ul" href="#">Further information</a></li>
+  </ol>
+</nav>
+      </aside>
+      <div><p class="sg-label"><code>.c-filters</code> <code>.c-dropdown</code></p>
+<form class="c-filters" role="search" aria-label="Filter results">
+  <div class="c-filters__bar">
+    <div class="c-filters__search">
+      <label class="u-sr-only" for="filter-q">Search by keyword</label>
+      <input class="c-input" type="search" id="filter-q" name="q" placeholder="Search by keyword">
+      <button class="c-btn c-btn--primary" type="submit">Search <svg class="c-icon" aria-hidden="true"><use href="#i-search"></use></svg></button>
+    </div>
+    <div class="c-dropdown" data-dropdown>
+      <button class="c-dropdown__trigger" type="button" aria-controls="dd-topic">Topic <span class="c-dropdown__count"></span><svg class="c-icon c-dropdown__chevron" aria-hidden="true"><use href="#i-chevron-down"></use></svg></button>
+      <div class="c-dropdown__panel" id="dd-topic">
+        <fieldset><legend class="u-sr-only">Topic</legend>
+          <label class="c-dropdown__option"><input type="checkbox" name="topic" value="health" checked> Health and medicine</label>
+          <label class="c-dropdown__option"><input type="checkbox" name="topic" value="climate"> Climate and environment</label>
+          <label class="c-dropdown__option"><input type="checkbox" name="topic" value="humanities"> Humanities</label>
+          <label class="c-dropdown__option"><input type="checkbox" name="topic" value="tech"> Technology</label>
+        </fieldset>
+      </div>
+    </div>
+    <div class="c-dropdown" data-dropdown>
+      <button class="c-dropdown__trigger" type="button" aria-controls="dd-type">Type <span class="c-dropdown__count"></span><svg class="c-icon c-dropdown__chevron" aria-hidden="true"><use href="#i-chevron-down"></use></svg></button>
+      <div class="c-dropdown__panel" id="dd-type">
+        <fieldset><legend class="u-sr-only">Type</legend>
+          <label class="c-dropdown__option"><input type="checkbox" name="type" value="news"> News</label>
+          <label class="c-dropdown__option"><input type="checkbox" name="type" value="comment"> Expert comment</label>
+          <label class="c-dropdown__option"><input type="checkbox" name="type" value="feature"> Feature</label>
+        </fieldset>
+      </div>
+    </div>
+    <div class="c-field">
+      <label class="u-sr-only" for="filter-sort">Sort by</label>
+      <select class="c-select" id="filter-sort" name="sort"><option>Most recent</option><option>Oldest first</option><option>A–Z</option></select>
+    </div>
+  </div>
+  <div class="c-filters__active">
+    <span class="c-filters__count">48 results</span>
+    <span class="c-chip">Health and medicine <button type="button" aria-label="Remove filter: Health and medicine"><svg class="c-icon" aria-hidden="true"><use href="#i-close"></use></svg></button></span>
+    <a class="c-filters__clear u-ul--on u-ul" href="#">Clear all</a>
+  </div>
+</form>
+        <p class="sg-label u-mt-lg"><code>.c-news-list</code></p>
+<div class="c-news-list">
+  <article class="c-news-item">
+    <img class="c-news-item__img" src="assets/images/ph-3x2-3.svg" alt="Placeholder image">
+    <div class="c-news-item__body">
+      <dl class="c-badge"><div><dt>Published</dt><dd><time datetime="2026-11-04">04 November 2026</time></dd></div><div><dt>Reading time</dt><dd>4 minutes</dd></div></dl>
+      <h3 class="c-news-item__title"><a href="news/article/index.html"><span class="u-ul">News list item headline in the serif face</span></a></h3>
+      <p class="c-news-item__text">Standfirst summarising the story. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.</p>
+      <ul class="c-tags"><li><a class="c-tag" href="#">Research</a></li><li><a class="c-tag" href="#">Medical sciences</a></li></ul>
+    </div>
+  </article>
+  <article class="c-news-item">
+    <img class="c-news-item__img" src="assets/images/ph-3x2-6.svg" alt="Placeholder image">
+    <div class="c-news-item__body">
+      <dl class="c-badge"><div><dt>Published</dt><dd><time datetime="2026-11-03">03 November 2026</time></dd></div><div><dt>Reading time</dt><dd>3 minutes</dd></div></dl>
+      <h3 class="c-news-item__title"><a href="news/article/index.html"><span class="u-ul">Second news item</span></a></h3>
+      <p class="c-news-item__text">Standfirst summarising the story. Lorem ipsum dolor sit amet.</p>
+    </div>
+  </article>
+</div>
+<nav class="c-pagination" aria-label="Pagination">
+  <ul class="c-pagination__list">
+    <li><a class="c-pagination__link" href="#" aria-disabled="true"><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg><span>Previous</span></a></li>
+    <li class="c-pagination__item--num is-near"><a class="c-pagination__link" href="#" aria-current="page" aria-label="Page 1">1</a></li>
+    <li class="c-pagination__item--num is-near"><a class="c-pagination__link" href="#" aria-label="Page 2">2</a></li>
+    <li class="c-pagination__item--num"><a class="c-pagination__link" href="#" aria-label="Page 3">3</a></li>
+    <li><span class="c-pagination__ellipsis" aria-hidden="true">…</span></li>
+    <li class="c-pagination__item--num"><a class="c-pagination__link" href="#" aria-label="Page 12">12</a></li>
+    <li><a class="c-pagination__link" href="#"><span>Next</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
+  </ul>
+  <p class="c-pagination__summary">Showing 1–12 of 140 results</p>
+</nav>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="l-section"><div class="l-container">
+    <p class="sg-label"><code>.c-event-list</code> <code>.c-event</code></p>
+<div class="c-event-list">
+  <article class="c-event c-event--media">
+    <div class="c-event__date" aria-hidden="true"><span class="c-event__day">12</span><span class="c-event__month">Nov</span></div>
+    <div class="c-event__body">
+      <h3 class="c-event__title"><a href="events/event/index.html"><span class="u-ul">Public lecture: the future of cities</span></a></h3>
+      <ul class="c-meta">
+        <li><svg class="c-icon" aria-hidden="true"><use href="#i-calendar"></use></svg><time datetime="2026-11-12T18:00">Thursday 12 November 2026, 18:00–19:30</time></li>
+        <li><svg class="c-icon" aria-hidden="true"><use href="#i-map-pin"></use></svg>Main Lecture Theatre, Example Building</li>
+      </ul>
+      <p class="c-event__text">Event summary. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+      <ul class="c-tags"><li><span class="c-tag">Lecture</span></li><li><span class="c-tag">Free</span></li></ul>
+    </div>
+    <div class="c-event__media"><img src="assets/images/ph-3x2-5.svg" alt=""></div>
+  </article>
+  <article class="c-event">
+    <div class="c-event__date" aria-hidden="true"><span class="c-event__day">20</span><span class="c-event__month">Nov</span></div>
+    <div class="c-event__body">
+      <h3 class="c-event__title"><a href="events/event/index.html"><span class="u-ul">Museum late night (no image variant)</span></a></h3>
+      <ul class="c-meta c-meta--inline">
+        <li><svg class="c-icon" aria-hidden="true"><use href="#i-clock"></use></svg>19:00–22:00</li>
+        <li><svg class="c-icon" aria-hidden="true"><use href="#i-map-pin"></use></svg>Museum of Example History</li>
+      </ul>
+    </div>
+  </article>
+</div>
+  </div></section>
+
+  <section class="l-section"><div class="l-container">
+    <div class="l-grid l-grid--gap-lg">
+      <div class="col-12 lg-col-6"><p class="sg-label"><code>.c-search-result</code></p>
+<p class="c-results-summary" role="status">About 1,240 results for <strong>“climate”</strong></p>
+<ol class="c-search-results">
+  <li class="c-search-result">
+    <p class="c-search-result__url">university-name.example/research/climate</p>
+    <h3 class="c-search-result__title"><a href="#"><span class="u-ul">Climate research at University Name</span></a></h3>
+    <p class="c-search-result__text">Our <mark>climate</mark> research spans every division. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+  </li>
+  <li class="c-search-result">
+    <p class="c-search-result__url">university-name.example/news/2026-11-06-climate-health</p>
+    <h3 class="c-search-result__title"><a href="#"><span class="u-ul">Expert comment: health impacts of a warming <mark>climate</mark></span></a></h3>
+    <p class="c-search-result__text">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+  </li>
+</ol>
+      </div>
+      <div class="col-12 lg-col-6"><p class="sg-label"><code>.c-link-list--rules</code></p>
+<ul class="c-link-list c-link-list--rules">
+  <li><a href="#"><span class="u-ul">Annual report (PDF, 2.4MB)</span><svg class="c-icon" aria-hidden="true"><use href="#i-download"></use></svg></a></li>
+  <li><a href="#"><span class="u-ul">Strategic plan</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
+  <li><a href="#"><span class="u-ul">External partner site</span><svg class="c-icon" aria-hidden="true"><use href="#i-external"></use></svg></a></li>
+</ul>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="l-section"><div class="l-container">
+    <p class="sg-label"><code>.c-profile</code></p>
+<div class="c-profile">
+  <img class="c-profile__img" src="assets/images/ph-1x1-2.svg" alt="Placeholder portrait of Professor A. Example">
+  <div>
+    <h1 class="c-profile__name u-heading">Professor A. Example</h1>
+    <p class="c-profile__role">Professor of Data Ethics and Policy, Example Institute</p>
+    <ul class="c-tags"><li><a class="c-tag" href="#">Artificial intelligence</a></li><li><a class="c-tag" href="#">Ethics</a></li><li><a class="c-tag" href="#">Policy</a></li></ul>
+    <ul class="c-profile__contact">
+      <li><svg class="c-icon" aria-hidden="true"><use href="#i-mail"></use></svg><a class="u-ul--on u-ul" href="mailto:a.example@university-name.example">a.example@university-name.example</a></li>
+      <li><svg class="c-icon" aria-hidden="true"><use href="#i-phone"></use></svg>+44 (0)1234 567890</li>
+      <li><svg class="c-icon" aria-hidden="true"><use href="#i-map-pin"></use></svg>Example Building, Example Road</li>
+    </ul>
+    <div class="c-prose"><p>Short biography. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus.</p></div>
+  </div>
+</div>
+  </div></section>
+
+  <section class="l-section"><div class="l-container">
+    <p class="sg-label"><code>.c-az</code></p>
+<div class="c-az c-az--sticky">
+  <nav class="c-az__nav" aria-label="Jump to letter">
+    <a class="c-az__letter" href="#az-a">A</a><a class="c-az__letter" href="#az-b">B</a><a class="c-az__letter" href="#az-c">C</a>
+    <span class="c-az__letter is-empty" aria-hidden="true">D</span><a class="c-az__letter" href="#az-e">E</a>
+    <span class="c-az__letter is-empty" aria-hidden="true">F</span>
+  </nav>
+  <section class="c-az__group" id="az-a" aria-labelledby="az-a-h">
+    <h2 class="c-az__heading" id="az-a-h">A</h2>
+    <ul class="c-az__list">
+      <li><a class="u-ul" href="#">Academic Registry</a></li><li><a class="u-ul" href="#">Admissions Office</a></li>
+      <li><a class="u-ul" href="#">Alumni Office</a></li><li><a class="u-ul" href="#">Archaeology, School of</a></li>
+      <li><a class="u-ul" href="#">Art History</a></li>
+    </ul>
+  </section>
+  <section class="c-az__group" id="az-b" aria-labelledby="az-b-h">
+    <h2 class="c-az__heading" id="az-b-h">B</h2>
+    <ul class="c-az__list"><li><a class="u-ul" href="#">Biochemistry</a></li><li><a class="u-ul" href="#">Botanic Garden</a></li></ul>
+  </section>
+</div>
+  </div></section>
+
+  <section class="l-section"><div class="l-container">
+    <p class="sg-label"><code>.c-gallery</code> (click for lightbox)</p>
+<div class="c-gallery">
+  <a class="c-gallery__item" href="assets/images/ph-16x9-1.svg" data-lightbox="demo" data-caption="Placeholder caption one"><img src="assets/images/ph-4x3-1.svg" alt="Placeholder gallery image 1"></a>
+  <a class="c-gallery__item" href="assets/images/ph-16x9-2.svg" data-lightbox="demo" data-caption="Placeholder caption two"><img src="assets/images/ph-4x3-2.svg" alt="Placeholder gallery image 2"></a>
+  <a class="c-gallery__item c-gallery__item--wide" href="assets/images/ph-16x9-3.svg" data-lightbox="demo" data-caption="Wide item spans two columns"><img src="assets/images/ph-2x1-3.svg" alt="Placeholder gallery image 3"></a>
+  <a class="c-gallery__item" href="assets/images/ph-16x9-4.svg" data-lightbox="demo" data-caption="Placeholder caption four"><img src="assets/images/ph-4x3-4.svg" alt="Placeholder gallery image 4"></a>
+  <a class="c-gallery__item" href="assets/images/ph-16x9-5.svg" data-lightbox="demo" data-caption="Placeholder caption five"><img src="assets/images/ph-4x3-5.svg" alt="Placeholder gallery image 5"></a>
+</div>
+  </div></section>
+
+  <section class="l-section"><div class="l-container">
+    <div class="l-grid"><div class="col-12 lg-col-8">
+      <p class="sg-label"><code>.c-form</code> <code>.c-field</code> <code>.c-input</code> <code>.c-select</code> <code>.c-radio</code> <code>.c-check</code></p>
+<form class="c-form" action="#" novalidate>
+  <div class="c-form__row c-form__row--2">
+    <div class="c-field is-required">
+      <label class="c-label" for="f-first">First name</label>
+      <input class="c-input" id="f-first" name="first" autocomplete="given-name" required>
+    </div>
+    <div class="c-field is-required has-error">
+      <label class="c-label" for="f-email">Email address</label>
+      <p class="c-hint" id="f-email-hint">We will only use this to reply to your enquiry.</p>
+      <input class="c-input" type="email" id="f-email" name="email" autocomplete="email" aria-describedby="f-email-hint f-email-err" aria-invalid="true" value="not-an-email">
+      <p class="c-field__error" id="f-email-err"><svg class="c-icon c-icon--xs" aria-hidden="true"><use href="#i-alert"></use></svg>Enter an email address in the correct format.</p>
+    </div>
+  </div>
+  <div class="c-field">
+    <label class="c-label" for="f-topic">Enquiry type</label>
+    <select class="c-select" id="f-topic" name="topic"><option>General enquiry</option><option>Admissions</option><option>Media</option></select>
+  </div>
+  <fieldset class="c-field">
+    <legend class="c-label">Preferred contact method</legend>
+    <div class="c-radios">
+      <div class="c-radio"><input class="c-radio__input" type="radio" id="f-c1" name="contact" checked><label class="c-radio__label" for="f-c1">Email</label></div>
+      <div class="c-radio"><input class="c-radio__input" type="radio" id="f-c2" name="contact"><label class="c-radio__label" for="f-c2">Phone</label></div>
+    </div>
+  </fieldset>
+  <div class="c-field">
+    <label class="c-label" for="f-msg">Message</label>
+    <textarea class="c-textarea" id="f-msg" name="message" rows="5"></textarea>
+  </div>
+  <div class="c-check"><input class="c-check__input" type="checkbox" id="f-consent" name="consent"><label class="c-check__label" for="f-consent">I agree to the privacy notice</label></div>
+  <div class="c-form__actions">
+    <button class="c-btn c-btn--primary" type="submit">Send enquiry <svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button>
+    <button class="c-btn c-btn--secondary" type="reset">Clear form</button>
+  </div>
+</form>
+    </div></div>
+  </div></section>
+
+  <div data-theme="light"><p class="sg-label l-container"><code>course-search.html</code> (light)</p>
+<!-- Course search band. Theme comes from the nearest ancestor [data-theme] (dark on the home hero, light on interior pages). One per page (fixed ids). -->
+<div class="l-container">
+  <div class="c-search-band">
+    <div class="c-search-band__inner">
+      <div><h2 class="h4 c-search-band__title">Start your journey here: search our courses now.</h2></div>
+      <div>
+        <form action="courses/index.html" role="search" aria-label="Course search">
+          <fieldset class="c-radios">
+            <legend class="u-sr-only">Course type</legend>
+            <div class="c-radio"><input class="c-radio__input" type="radio" id="course-type-ug" name="type" value="ug" checked><label class="c-radio__label" for="course-type-ug">Undergraduate</label></div>
+            <div class="c-radio"><input class="c-radio__input" type="radio" id="course-type-pg" name="type" value="pg"><label class="c-radio__label" for="course-type-pg">Graduate</label></div>
+          </fieldset>
+          <div class="c-search-band__row">
+            <label class="u-sr-only" for="course-search-q">Search for a course</label>
+            <input class="c-input" data-theme="light" type="search" id="course-search-q" name="q" placeholder="Search">
+            <button class="c-btn c-btn--primary" type="submit">Search <svg class="c-icon" aria-hidden="true"><use href="#i-search"></use></svg></button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+  </div>
+</main>
+<!-- "Was this page helpful?" band — place directly before the footer on interior pages. -->
+<section class="l-section c-feedback-section" aria-labelledby="feedback-title" data-feedback>
+  <div class="l-container">
+    <div class="c-feedback__row">
+      <h2 class="c-feedback__title" id="feedback-title">Was this page helpful?</h2>
+      <ul class="c-feedback__actions">
+        <li><button class="c-btn c-btn--primary c-btn--block c-btn--split" type="button" data-feedback-answer="yes">Yes, it was <svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button></li>
+        <li><button class="c-btn c-btn--primary c-btn--block c-btn--split" type="button" data-feedback-answer="no">No, it wasn't <svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button></li>
+      </ul>
+    </div>
+    <p class="c-feedback__thanks" tabindex="-1" hidden>Thank you — your feedback helps us improve this website.</p>
+  </div>
+</section>
+<footer class="c-footer" data-theme="light">
+  <div class="c-footer__main">
+    <div class="l-container">
+      <div class="l-grid">
+        <div class="col-12 lg-col-3">
+          <a class="c-footer__logo" href="index.html"><img src="assets/images/logo.svg" alt="University Name — home" width="132" height="132"></a>
+        </div>
+        <nav class="col-12 md-col-6 lg-col-3" aria-labelledby="footer-about">
+          <h2 class="h4 c-footer__heading" id="footer-about">Information about</h2>
+          <ul class="c-footer__links">
+            <li><a class="u-ul" href="about/index.html">The University</a></li>
+            <li><a class="u-ul" href="content-page/index.html">Strategic plan</a></li>
+            <li><a class="u-ul" href="research/index.html">Our research</a></li>
+            <li><a class="u-ul" href="content-page/index.html">Fees and funding</a></li>
+            <li><a class="u-ul" href="content-page/index.html">Libraries</a></li>
+            <li><a class="u-ul" href="gallery/index.html">Museums and collections</a></li>
+            <li><a class="u-ul" href="events/index.html">Open days</a></li>
+            <li><a class="u-ul" href="a-z/index.html">Glossary and A–Z</a></li>
+            <li><a class="u-ul" href="content-page/index.html">Equality policy</a></li>
+            <li><a class="u-ul" href="content-page/index.html">Freedom of speech statement</a></li>
+            <li><a class="u-ul" href="content-page/index.html">Data protection</a></li>
+          </ul>
+        </nav>
+        <nav class="col-12 md-col-6 lg-col-3" aria-labelledby="footer-for">
+          <h2 class="h4 c-footer__heading" id="footer-for">Information for</h2>
+          <ul class="c-footer__links">
+            <li><a class="u-ul" href="courses/index.html">Prospective undergraduates</a></li>
+            <li><a class="u-ul" href="courses/index.html">Prospective graduate students</a></li>
+            <li><a class="u-ul" href="courses/index.html">Short course learners</a></li>
+            <li><a class="u-ul" href="content-page/index.html">Current students</a></li>
+            <li><a class="u-ul" href="staff/index.html">Current staff</a></li>
+            <li><a class="u-ul" href="contact/index.html">Visitors</a></li>
+            <li><a class="u-ul" href="news/index.html">Media</a></li>
+            <li><a class="u-ul" href="content-page/index.html">Alumni</a></li>
+            <li><a class="u-ul" href="content-page/index.html">Teachers</a></li>
+            <li><a class="u-ul" href="department/index.html">Business and partners</a></li>
+          </ul>
+        </nav>
+        <nav class="col-12 md-col-6 lg-col-3" aria-labelledby="footer-quick">
+          <h2 class="h4 c-footer__heading" id="footer-quick">Quick links</h2>
+          <ul class="c-footer__links">
+            <li><a class="u-ul" href="contact/index.html">Any questions?</a></li>
+            <li><a class="u-ul" href="careers/index.html">Jobs and vacancies</a></li>
+            <li><a class="u-ul" href="content-page/index.html">Term dates</a></li>
+            <li><a class="u-ul" href="contact/index.html">Map</a></li>
+            <li><a class="u-ul" href="content-page/index.html">Access guide</a></li>
+            <li><a class="u-ul" href="content-page/index.html">Staff email</a></li>
+            <li><a class="u-ul" href="content-page/index.html">Giving</a></li>
+            <li><a class="u-ul" href="contact/index.html">Contact us</a></li>
+            <li><a class="u-ul" href="content-page/index.html">Legal</a></li>
+            <li><a class="u-ul" href="content-page/index.html">Privacy policy</a></li>
+            <li><a class="u-ul" href="content-page/index.html">Accessibility statement</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <div class="c-footer__social">
+    <div class="l-container">
+      <div class="l-grid">
+        <div class="col-12 lg-col-3"><h2 class="h4 c-footer__social-title">Connect with us</h2></div>
+        <nav class="col-12 lg-col-9" aria-label="Social media">
+          <ul class="c-footer__social-list">
+            <li><a class="c-btn c-btn--social" href="#" aria-label="YouTube"><svg class="c-icon" aria-hidden="true"><use href="#i-youtube"></use></svg></a></li>
+            <li><a class="c-btn c-btn--social" href="#" aria-label="X"><svg class="c-icon" aria-hidden="true"><use href="#i-x"></use></svg></a></li>
+            <li><a class="c-btn c-btn--social" href="#" aria-label="Facebook"><svg class="c-icon" aria-hidden="true"><use href="#i-facebook"></use></svg></a></li>
+            <li><a class="c-btn c-btn--social" href="#" aria-label="TikTok"><svg class="c-icon" aria-hidden="true"><use href="#i-tiktok"></use></svg></a></li>
+            <li><a class="c-btn c-btn--social" href="#" aria-label="LinkedIn"><svg class="c-icon" aria-hidden="true"><use href="#i-linkedin"></use></svg></a></li>
+            <li><a class="c-btn c-btn--social" href="#" aria-label="Instagram"><svg class="c-icon" aria-hidden="true"><use href="#i-instagram"></use></svg></a></li>
+            <li><a class="c-btn c-btn--social" href="#" aria-label="Podcasts"><svg class="c-icon" aria-hidden="true"><use href="#i-podcast"></use></svg></a></li>
+            <li><a class="c-btn c-btn--social" href="#" aria-label="RSS news feed"><svg class="c-icon" aria-hidden="true"><use href="#i-rss"></use></svg></a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <div class="c-footer__bar">
+    <div class="l-container c-footer__bar-inner">
+      <p>&copy; <span data-year>2026</span> University Name</p>
+      <ul class="c-footer__legal">
+        <li><a class="u-ul" href="templates.html">Template index</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

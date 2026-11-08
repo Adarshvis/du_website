@@ -3,17 +3,28 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { RichText } from '@payloadcms/richtext-lexical/react'
-import { getNewsBySlug, getSiteSettingsData, mediaOf } from '@/lib/payload'
+import { getNewsBySlug, getOxPageBySlug, getSiteSettingsData, mediaOf } from '@/lib/payload'
+import { OxPage } from '@/components/ox/OxPage'
+import { OxNewsArticle } from '@/components/ox/OxNewsArticle'
 
 type ArticleProps = {
   params: Promise<{ slug: string }>
+  searchParams: Promise<Record<string, string | string[] | undefined>>
 }
 
 const cleanSlug = (s: string) => decodeURIComponent(s).replace(/\.html?$/i, '')
 
 export async function generateMetadata({ params }: ArticleProps): Promise<Metadata> {
-  const article = await getNewsBySlug(cleanSlug((await params).slug))
-  if (!article) return {}
+  const slug = cleanSlug((await params).slug)
+  const article = await getNewsBySlug(slug)
+  if (!article) {
+    const settings = await getSiteSettingsData()
+    if (settings?.siteTemplate === 'ox') {
+      const oxPage = await getOxPageBySlug(`news/${slug}`)
+      return oxPage ? { title: oxPage.title, description: oxPage.metaDescription || undefined } : { title: 'Page not found' }
+    }
+    return {}
+  }
   const img = mediaOf(article.featuredImage)
   return {
     title: article.title,
@@ -22,11 +33,16 @@ export async function generateMetadata({ params }: ArticleProps): Promise<Metada
   }
 }
 
-export default async function NewsArticlePage({ params }: ArticleProps) {
-  const [article, settings] = await Promise.all([
-    getNewsBySlug(cleanSlug((await params).slug)),
-    getSiteSettingsData(),
-  ])
+export default async function NewsArticlePage({ params, searchParams }: ArticleProps) {
+  const slug = cleanSlug((await params).slug)
+  const [article, settings] = await Promise.all([getNewsBySlug(slug), getSiteSettingsData()])
+  if (settings?.siteTemplate === 'ox') {
+    // Template 2: News doc → proto-ox news-article design; else an ox-pages doc at news/<slug>; else ox 404.
+    if (article) return <OxNewsArticle article={article} searchParams={await searchParams} />
+    const oxPage = await getOxPageBySlug(`news/${slug}`)
+    if (!oxPage) notFound()
+    return <OxPage page={oxPage} searchParams={await searchParams} path={`/news/${slug}`} />
+  }
   if (!article) notFound()
   const cfg = settings?.newsListing
   const split = (s?: string | null) => (s || '').split(',').map((t) => t.trim()).filter(Boolean)

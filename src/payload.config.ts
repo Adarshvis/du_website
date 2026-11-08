@@ -7,15 +7,20 @@ import sharp from 'sharp'
 
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
+import { OxMedia } from './collections/OxMedia'
 import { News } from './collections/News'
 import { Events } from './collections/Events'
 import { Locations } from './collections/Locations'
 import { Pages } from './collections/Pages'
+import { OxPages } from './collections/OxPages'
 
 import { Alerts } from './globals/Alerts'
 import { Header } from './globals/Header'
 import { Footer } from './globals/Footer'
 import { SiteSettings } from './globals/SiteSettings'
+import { OxThemeSettings } from './globals/OxThemeSettings'
+import { OxHeader } from './globals/OxHeader'
+import { OxFooter } from './globals/OxFooter'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -38,8 +43,8 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Pages, News, Events, Locations, Media, Users],
-  globals: [Alerts, Header, Footer, SiteSettings],
+  collections: [Pages, OxPages, News, Events, Locations, Media, OxMedia, Users],
+  globals: [Alerts, Header, Footer, SiteSettings, OxThemeSettings, OxHeader, OxFooter],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || 'du_cms_super_secret_payload_encryption_key_2026_usf_portal!',
   typescript: {

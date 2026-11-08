@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en-GB">
+<head>
+<!-- @include components/shared/head.html -->
+<link rel="stylesheet" href="{{root}}assets/css/pages/news-events.css">
+<title>Image and video gallery – University Name</title>
+</head>
+<body>
+<!-- @include components/shared/header.html -->
+<nav class="c-breadcrumb" data-theme="dark" aria-label="Breadcrumb">
+  <div class="l-container">
+    <ol class="c-breadcrumb__list">
+      <li class="c-breadcrumb__item"><a class="c-breadcrumb__link u-ul" href="{{root}}index.html">Home</a><svg class="c-icon c-breadcrumb__sep" aria-hidden="true"><use href="#i-chevron-right"></use></svg></li>
+      <li class="c-breadcrumb__item"><a class="c-breadcrumb__link u-ul" href="{{root}}news/index.html">News and research</a><svg class="c-icon c-breadcrumb__sep" aria-hidden="true"><use href="#i-chevron-right"></use></svg></li>
+      <li class="c-breadcrumb__item" aria-current="page">Image and video gallery</li>
+    </ol>
+  </div>
+</nav>
+<main id="main-content" tabindex="-1">
+
+  <!-- 01 Stacked page hero, no image (the gallery is the content) -->
+  <div class="c-page-hero c-page-hero--stacked c-page-hero--no-image" data-theme="dark">
+    <div class="c-page-hero__head">
+      <div class="l-container">
+        <div class="l-grid">
+          <div class="c-page-hero__title-col"><h1 class="c-page-hero__title">Image and video gallery</h1></div>
+          <div class="c-page-hero__intro-col"><p class="c-page-hero__intro">Photographs and films from across the University — free to use for editorial purposes with credit. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+<!-- @include components/shared/watermark.html -->
+
+  <!-- 02 Filters + tabs (Photos / Videos) -->
+  <section class="l-section" aria-labelledby="gallery-browse">
+    <div class="l-container">
+      <div class="c-section-head" data-reveal>
+        <h2 class="c-section-head__title" id="gallery-browse">Browse the collection</h2>
+      </div>
+      <form class="c-filters" role="search" aria-label="Filter gallery" action="#">
+        <div class="c-filters__bar">
+          <div class="c-filters__search">
+            <label class="u-sr-only" for="gallery-q">Search images and videos</label>
+            <input class="c-input" type="search" id="gallery-q" name="q" placeholder="Search images and videos">
+            <button class="c-btn c-btn--primary" type="submit">Search <svg class="c-icon" aria-hidden="true"><use href="#i-search"></use></svg></button>
+          </div>
+          <div class="c-dropdown" data-dropdown>
+            <button class="c-dropdown__trigger" type="button" aria-controls="gallery-dd-collection">Collection <span class="c-dropdown__count"></span><svg class="c-icon c-dropdown__chevron" aria-hidden="true"><use href="#i-chevron-down"></use></svg></button>
+            <div class="c-dropdown__panel" id="gallery-dd-collection">
+              <fieldset><legend class="u-sr-only">Collection</legend>
+                <label class="c-dropdown__option"><input type="checkbox" name="collection" value="campus"> Campus and buildings</label>
+                <label class="c-dropdown__option"><input type="checkbox" name="collection" value="students"> Student life</label>
+                <label class="c-dropdown__option"><input type="checkbox" name="collection" value="research"> Research</label>
+                <label class="c-dropdown__option"><input type="checkbox" name="collection" value="events"> Events and ceremonies</label>
+                <label class="c-dropdown__option"><input type="checkbox" name="collection" value="museums"> Gardens, libraries and museums</label>
+              </fieldset>
+            </div>
+          </div>
+          <div class="c-dropdown" data-dropdown>
+            <button class="c-dropdown__trigger" type="button" aria-controls="gallery-dd-year">Year <span class="c-dropdown__count"></span><svg class="c-icon c-dropdown__chevron" aria-hidden="true"><use href="#i-chevron-down"></use></svg></button>
+            <div class="c-dropdown__panel" id="gallery-dd-year">
+              <fieldset><legend class="u-sr-only">Year</legend>
+                <label class="c-dropdown__option"><input type="checkbox" name="year" value="2026"> 2026</label>
+                <label class="c-dropdown__option"><input type="checkbox" name="year" value="2025"> 2025</label>
+                <label class="c-dropdown__option"><input type="checkbox" name="year" value="2024"> 2024</label>
+                <label class="c-dropdown__option"><input type="checkbox" name="year" value="older"> Older</label>
+              </fieldset>
+            </div>
+          </div>
+          <div class="c-field">
+            <label class="u-sr-only" for="gallery-sort">Sort by</label>
+            <select class="c-select" id="gallery-sort" name="sort"><option>Newest first</option><option>Oldest first</option><option>Most viewed</option></select>
+          </div>
+        </div>
+      </form>
+
+      <div class="c-tabs" data-tabs>
+        <div class="c-tabs__list" role="tablist" aria-label="Media type">
+          <button class="c-tabs__tab" role="tab" type="button" id="tab-photos" aria-selected="true" aria-controls="panel-photos">Photos (14)</button>
+          <button class="c-tabs__tab" role="tab" type="button" id="tab-videos" aria-selected="false" aria-controls="panel-videos" tabindex="-1">Videos (6)</button>
+        </div>
+
+        <div class="c-tabs__panel" role="tabpanel" id="panel-photos" aria-labelledby="tab-photos" tabindex="0">
+          <div class="c-gallery">
+            <a class="c-gallery__item c-gallery__item--wide" href="{{root}}assets/images/ph-16x9-3.svg" data-lightbox="gallery-photos" data-caption="Panorama of the city from the observatory tower. Image credit: Placeholder Photo Agency."><img src="{{root}}assets/images/ph-2x1-3.svg" alt="Placeholder: panorama of the city from the observatory tower"></a>
+            <a class="c-gallery__item" href="{{root}}assets/images/ph-16x9-1.svg" data-lightbox="gallery-photos" data-caption="Graduation day in the main quadrangle. Image credit: Placeholder Photo Agency."><img src="{{root}}assets/images/ph-4x3-1.svg" alt="Placeholder: graduation day in the main quadrangle"></a>
+            <a class="c-gallery__item" href="{{root}}assets/images/ph-16x9-2.svg" data-lightbox="gallery-photos" data-caption="Students crossing the bridge in spring. Image credit: Placeholder Photo Agency."><img src="{{root}}assets/images/ph-4x3-2.svg" alt="Placeholder: students crossing the bridge in spring"></a>
+            <a class="c-gallery__item" href="{{root}}assets/images/ph-16x9-4.svg" data-lightbox="gallery-photos" data-caption="Reading room of the Example Library. Image credit: Placeholder Photo Agency."><img src="{{root}}assets/images/ph-4x3-4.svg" alt="Placeholder: reading room of the Example Library"></a>
+            <a class="c-gallery__item" href="{{root}}assets/images/ph-16x9-5.svg" data-lightbox="gallery-photos" data-caption="Researchers in the new materials laboratory. Image credit: Placeholder Photo Agency."><img src="{{root}}assets/images/ph-4x3-5.svg" alt="Placeholder: researchers in the new materials laboratory"></a>
+            <a class="c-gallery__item" href="{{root}}assets/images/ph-16x9-6.svg" data-lightbox="gallery-photos" data-caption="Winter light trail at the Botanic Garden. Image credit: Placeholder Photo Agency."><img src="{{root}}assets/images/ph-4x3-6.svg" alt="Placeholder: winter light trail at the Botanic Garden"></a>
+            <a class="c-gallery__item" href="{{root}}assets/images/ph-16x9-3.svg" data-lightbox="gallery-photos" data-caption="Rowers on the river at dawn. Image credit: Placeholder Photo Agency."><img src="{{root}}assets/images/ph-4x3-3.svg" alt="Placeholder: rowers on the river at dawn"></a>
+            <a class="c-gallery__item" href="{{root}}assets/images/ph-16x9-1.svg" data-lightbox="gallery-photos" data-caption="Open day visitors on the main lawn. Image credit: Placeholder Photo Agency."><img src="{{root}}assets/images/ph-4x3-1.svg" alt="Placeholder: open day visitors on the main lawn"></a>
+            <a class="c-gallery__item" href="{{root}}assets/images/ph-16x9-2.svg" data-lightbox="gallery-photos" data-caption="Archive conservator handling a manuscript. Image credit: Placeholder Photo Agency."><img src="{{root}}assets/images/ph-4x3-2.svg" alt="Placeholder: archive conservator handling a manuscript"></a>
+            <a class="c-gallery__item" href="{{root}}assets/images/ph-16x9-6.svg" data-lightbox="gallery-photos" data-caption="Field research on the coastal wetlands. Image credit: Placeholder Photo Agency."><img src="{{root}}assets/images/ph-4x3-6.svg" alt="Placeholder: field research on the coastal wetlands"></a>
+            <a class="c-gallery__item" href="{{root}}assets/images/ph-16x9-4.svg" data-lightbox="gallery-photos" data-caption="Public lecture audience in the main theatre. Image credit: Placeholder Photo Agency."><img src="{{root}}assets/images/ph-4x3-4.svg" alt="Placeholder: public lecture audience in the main theatre"></a>
+            <a class="c-gallery__item c-gallery__item--wide" href="{{root}}assets/images/ph-16x9-5.svg" data-lightbox="gallery-photos" data-caption="Concert in the Great Hall. Image credit: Placeholder Photo Agency."><img src="{{root}}assets/images/ph-2x1-5.svg" alt="Placeholder: concert in the Great Hall"></a>
+            <a class="c-gallery__item" href="{{root}}assets/images/ph-16x9-3.svg" data-lightbox="gallery-photos" data-caption="Seminar in a college library. Image credit: Placeholder Photo Agency."><img src="{{root}}assets/images/ph-4x3-3.svg" alt="Placeholder: seminar in a college library"></a>
+            <a class="c-gallery__item" href="{{root}}assets/images/ph-16x9-5.svg" data-lightbox="gallery-photos" data-caption="Cyclists outside the science area. Image credit: Placeholder Photo Agency."><img src="{{root}}assets/images/ph-4x3-5.svg" alt="Placeholder: cyclists outside the science area"></a>
+          </div>
+          <nav class="c-pagination" aria-label="Photo pagination">
+            <ul class="c-pagination__list">
+              <li><a class="c-pagination__link" href="#" aria-disabled="true"><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg><span>Previous</span></a></li>
+              <li class="c-pagination__item--num is-near"><a class="c-pagination__link" href="#" aria-current="page" aria-label="Page 1">1</a></li>
+              <li class="c-pagination__item--num is-near"><a class="c-pagination__link" href="#" aria-label="Page 2">2</a></li>
+              <li class="c-pagination__item--num"><a class="c-pagination__link" href="#" aria-label="Page 3">3</a></li>
+              <li><span class="c-pagination__ellipsis" aria-hidden="true">…</span></li>
+              <li class="c-pagination__item--num"><a class="c-pagination__link" href="#" aria-label="Page 9">9</a></li>
+              <li><a class="c-pagination__link" href="#"><span>Next</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
+            </ul>
+            <p class="c-pagination__summary">Showing 1–14 of 126 photos</p>
+          </nav>
+        </div>
+
+        <div class="c-tabs__panel" role="tabpanel" id="panel-videos" aria-labelledby="tab-videos" tabindex="0">
+          <div class="l-grid l-grid--gap-lg">
+            <figure class="lg-col-8">
+              <div class="c-video" data-theme="dark">
+                <img src="{{root}}assets/images/ph-16x9-2.svg" alt="">
+                <button class="c-btn c-btn--primary c-btn--round c-video__play" type="button" aria-label="Play video: a year at University Name (4 minutes 12 seconds)"><svg class="c-icon c-icon--md" aria-hidden="true"><use href="#i-play"></use></svg></button>
+              </div>
+              <figcaption class="c-figure-caption"><svg class="c-icon" aria-hidden="true"><use href="#i-info"></use></svg><span>A year at University Name (4:12). <a class="u-ul--on u-ul" href="#">Read the transcript</a></span></figcaption>
+            </figure>
+            <div class="lg-col-4">
+              <h3 class="u-heading">Featured film: a year at University Name</h3>
+              <div class="c-prose c-prose--small"><p>Twelve months, four seasons and thousands of stories in four minutes. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></div>
+              <ul class="c-tags u-mt-sm"><li><span class="c-tag">Campus</span></li><li><span class="c-tag">Student life</span></li></ul>
+            </div>
+          </div>
+          <div class="c-card-grid c-card-grid--3 u-mt-xl">
+            <article class="c-card"><div class="c-card__inner">
+              <div class="c-card__media">
+                <img class="c-card__img" src="{{root}}assets/images/ph-3x2-5.svg" alt="">
+                <span class="c-btn c-btn--primary c-btn--round c-card__play" aria-hidden="true"><svg class="c-icon" aria-hidden="true"><use href="#i-play"></use></svg></span>
+                <div class="c-card__badge"><dl class="c-badge"><div><dt>Type</dt><dd>Video</dd></div><div><dt>Duration</dt><dd>3:24</dd></div></dl></div>
+              </div>
+              <div class="c-card__body">
+                <h3 class="c-card__title"><a class="c-card__link" href="{{root}}news/article/index.html"><span class="u-ul">Expert explainer: what the local results mean</span></a></h3>
+                <ul class="c-tags"><li><span class="c-tag">Politics and government</span></li></ul>
+              </div>
+            </div></article>
+            <article class="c-card"><div class="c-card__inner">
+              <div class="c-card__media">
+                <img class="c-card__img" src="{{root}}assets/images/ph-3x2-3.svg" alt="">
+                <span class="c-btn c-btn--primary c-btn--round c-card__play" aria-hidden="true"><svg class="c-icon" aria-hidden="true"><use href="#i-play"></use></svg></span>
+                <div class="c-card__badge"><dl class="c-badge"><div><dt>Type</dt><dd>Video</dd></div><div><dt>Duration</dt><dd>5:48</dd></div></dl></div>
+              </div>
+              <div class="c-card__body">
+                <h3 class="c-card__title"><a class="c-card__link" href="#"><span class="u-ul">Inside the wetlands field station</span></a></h3>
+                <ul class="c-tags"><li><span class="c-tag">Research</span></li><li><span class="c-tag">Climate</span></li></ul>
+              </div>
+            </div></article>
+            <article class="c-card"><div class="c-card__inner">
+              <div class="c-card__media">
+                <img class="c-card__img" src="{{root}}assets/images/ph-3x2-1.svg" alt="">
+                <span class="c-btn c-btn--primary c-btn--round c-card__play" aria-hidden="true"><svg class="c-icon" aria-hidden="true"><use href="#i-play"></use></svg></span>
+                <div class="c-card__badge"><dl class="c-badge"><div><dt>Type</dt><dd>Video</dd></div><div><dt>Duration</dt><dd>58:10</dd></div></dl></div>
+              </div>
+              <div class="c-card__body">
+                <h3 class="c-card__title"><a class="c-card__link" href="{{root}}events/event/index.html"><span class="u-ul">Recording: annual public lecture 2025</span></a></h3>
+                <ul class="c-tags"><li><span class="c-tag">Lecture</span></li><li><span class="c-tag">Recording</span></li></ul>
+              </div>
+            </div></article>
+            <article class="c-card"><div class="c-card__inner">
+              <div class="c-card__media">
+                <img class="c-card__img" src="{{root}}assets/images/ph-3x2-2.svg" alt="">
+                <span class="c-btn c-btn--primary c-btn--round c-card__play" aria-hidden="true"><svg class="c-icon" aria-hidden="true"><use href="#i-play"></use></svg></span>
+                <div class="c-card__badge"><dl class="c-badge"><div><dt>Type</dt><dd>Video</dd></div><div><dt>Duration</dt><dd>2:05</dd></div></dl></div>
+              </div>
+              <div class="c-card__body">
+                <h3 class="c-card__title"><a class="c-card__link" href="#"><span class="u-ul">Student stories: my first week</span></a></h3>
+                <ul class="c-tags"><li><span class="c-tag">Student life</span></li></ul>
+              </div>
+            </div></article>
+            <article class="c-card"><div class="c-card__inner">
+              <div class="c-card__media">
+                <img class="c-card__img" src="{{root}}assets/images/ph-3x2-6.svg" alt="">
+                <span class="c-btn c-btn--primary c-btn--round c-card__play" aria-hidden="true"><svg class="c-icon" aria-hidden="true"><use href="#i-play"></use></svg></span>
+                <div class="c-card__badge"><dl class="c-badge"><div><dt>Type</dt><dd>Video</dd></div><div><dt>Duration</dt><dd>4:30</dd></div></dl></div>
+              </div>
+              <div class="c-card__body">
+                <h3 class="c-card__title"><a class="c-card__link" href="#"><span class="u-ul">Behind the scenes at the museum</span></a></h3>
+                <ul class="c-tags"><li><span class="c-tag">Museums</span></li></ul>
+              </div>
+            </div></article>
+            <article class="c-card"><div class="c-card__inner">
+              <div class="c-card__media">
+                <img class="c-card__img" src="{{root}}assets/images/ph-3x2-4.svg" alt="">
+                <span class="c-btn c-btn--primary c-btn--round c-card__play" aria-hidden="true"><svg class="c-icon" aria-hidden="true"><use href="#i-play"></use></svg></span>
+                <div class="c-card__badge"><dl class="c-badge"><div><dt>Type</dt><dd>Video</dd></div><div><dt>Duration</dt><dd>6:15</dd></div></dl></div>
+              </div>
+              <div class="c-card__body">
+                <h3 class="c-card__title"><a class="c-card__link" href="#"><span class="u-ul">How a new vaccine is tested</span></a></h3>
+                <ul class="c-tags"><li><span class="c-tag">Health and medicine</span></li></ul>
+              </div>
+            </div></article>
+          </div>
+          <nav class="c-pagination" aria-label="Video pagination">
+            <ul class="c-pagination__list">
+              <li><a class="c-pagination__link" href="#" aria-disabled="true"><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg><span>Previous</span></a></li>
+              <li class="c-pagination__item--num is-near"><a class="c-pagination__link" href="#" aria-current="page" aria-label="Page 1">1</a></li>
+              <li class="c-pagination__item--num is-near"><a class="c-pagination__link" href="#" aria-label="Page 2">2</a></li>
+              <li><a class="c-pagination__link" href="#"><span>Next</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
+            </ul>
+            <p class="c-pagination__summary">Showing 1–6 of 11 videos</p>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 More collections — sky band, image tiles -->
+  <div class="s-surface">
+    <section class="l-section" aria-labelledby="gallery-more">
+      <div class="l-container">
+        <div class="c-section-head" data-reveal>
+          <h2 class="c-section-head__title" id="gallery-more">Explore more collections</h2>
+          <a class="c-btn c-btn--secondary" href="{{root}}contact/index.html">Media enquiries <svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a>
+        </div>
+        <div class="c-tiles" data-reveal-stagger>
+          <article class="c-tile"><a class="c-tile__link" href="#">
+            <div class="c-tile__media"><img src="{{root}}assets/images/ph-4x5-1.svg" alt="Placeholder: historic building facade"></div>
+            <div class="c-tile__shade" aria-hidden="true"></div>
+            <div class="c-tile__body"><h3 class="c-tile__title"><span class="u-ul">Campus and buildings</span></h3></div>
+          </a></article>
+          <article class="c-tile"><a class="c-tile__link" href="#">
+            <div class="c-tile__media"><img src="{{root}}assets/images/ph-4x5-3.svg" alt="Placeholder: researcher at a microscope"></div>
+            <div class="c-tile__shade" aria-hidden="true"></div>
+            <div class="c-tile__body"><h3 class="c-tile__title"><span class="u-ul">Research in pictures</span></h3></div>
+          </a></article>
+          <article class="c-tile"><a class="c-tile__link" href="#">
+            <div class="c-tile__media"><img src="{{root}}assets/images/ph-4x5-5.svg" alt="Placeholder: graduates throwing caps"></div>
+            <div class="c-tile__shade" aria-hidden="true"></div>
+            <div class="c-tile__body"><h3 class="c-tile__title"><span class="u-ul">Events and ceremonies</span></h3></div>
+          </a></article>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+<!-- @include components/shared/feedback.html -->
+<!-- @include components/shared/footer.html -->
+<!-- @include components/shared/scripts.html -->
+</body>
+</html>
