@@ -3,6 +3,7 @@
  * after the first block / hero) → feedback band (interior pages only).
  */
 import React from 'react'
+import { PageRuntime } from './PageRuntime'
 import { getOxThemeSettings } from '@/lib/payload'
 import { OxBlocks } from './OxBlockRenderer'
 import { OxWatermark } from './OxWatermark'
@@ -38,6 +39,7 @@ export async function OxPage({
         <OxBlocks blocks={arr(page?.layout)} searchParams={searchParams} path={path} pageTitle={str(page?.title)} afterFirst={<OxWatermark settings={theme} />} />
       </main>
       {feedback && !page?.hideFeedback && <OxFeedback settings={theme} />}
+      <PageRuntime />
     </>
   )
 }

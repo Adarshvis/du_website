@@ -113,7 +113,12 @@ function makeConverters(opts: Opts): (args: { defaultConverters: Any }) => Any {
   }
 }
 
-export const hasRich = (data: Any) => Boolean(lexicalText(data).trim()) || JSON.stringify(data || '').includes('"upload"')
+/** True when the editor state has any visible content (text, uploads, lead/breakout blocks, rules…). */
+export const hasRich = (data: Any): boolean =>
+  Boolean(data?.root) &&
+  (Array.isArray(data.root.children) ? data.root.children : []).some(
+    (n: Any) => n && (n.type !== 'paragraph' || lexicalText(n).trim() !== '' || (Array.isArray(n.children) && n.children.some((c: Any) => c.type !== 'text' && c.type !== 'linebreak'))),
+  )
 
 /**
  * Renders Lexical rich text. `className` → wrapping div (e.g. "c-prose"); `bare` → no wrapper.

@@ -6,6 +6,7 @@
  * article layout (prose 7 cols + sticky share/topics panel) followed by related stories.
  */
 import React from 'react'
+import { PageRuntime } from './PageRuntime'
 import { getOxNews, getOxPageBySlug, getOxThemeSettings } from '@/lib/payload'
 import { Icon, Tags, arr, lexicalParas, str, type Any } from './lib'
 import { OxRich } from './OxRichText'
@@ -151,6 +152,7 @@ export async function OxNewsArticle({ article: n, searchParams = {} }: { article
         {body}
       </main>
       <OxFeedback settings={theme} />
+      <PageRuntime />
     </>
   )
 }

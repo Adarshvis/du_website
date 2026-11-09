@@ -66,9 +66,10 @@ export function imgAttrs(m: unknown, opts: ImgOpts = {}) {
   return attrs
 }
 
-export function Img(props: { media: unknown } & ImgOpts) {
+export function Img(props: { media: unknown; style?: React.CSSProperties } & ImgOpts) {
   const a = imgAttrs(props.media, props)
   if (!a) return null
+  if (props.style) a.style = props.style
   // eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text
   return <img {...a} />
 }

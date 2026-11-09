@@ -1,5 +1,6 @@
 import type { Block } from 'payload'
 import { appearance, media, newTab } from './shared'
+import { colorField } from '../globals/fields'
 
 const linkItems = [
   { name: 'label', type: 'text', required: true },
@@ -21,6 +22,59 @@ export const AudienceGatewayBlock: Block = {
       fields: [
         { name: 'label', type: 'text', required: true },
         { name: 'url', type: 'text', required: true },
+      ],
+    },
+    {
+      type: 'collapsible',
+      label: 'Dropdown & button colours',
+      admin: {
+        initCollapsed: true,
+        description:
+          'All optional — leave empty to keep the default look. The highlighted-row colours apply in browsers that support customisable selects (Chrome/Edge 135+); other browsers keep their own highlight but still use the list colours.',
+      },
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            colorField('agLabelColor', 'Label text ("Start your journey:")'),
+            colorField('agSelectBorder', 'Dropdown border'),
+          ],
+        },
+        {
+          type: 'row',
+          fields: [
+            colorField('agSelectBg', 'Dropdown background (closed)'),
+            colorField('agSelectText', 'Dropdown text + arrow (closed)'),
+          ],
+        },
+        {
+          type: 'row',
+          fields: [
+            colorField('agListBg', 'Option list background (open)'),
+            colorField('agListText', 'Option list text (open)'),
+          ],
+        },
+        {
+          type: 'row',
+          fields: [
+            colorField('agHoverBg', 'Highlighted option background'),
+            colorField('agHoverText', 'Highlighted option text'),
+          ],
+        },
+        {
+          type: 'row',
+          fields: [
+            colorField('agButtonBg', 'Button background'),
+            colorField('agButtonText', 'Button text'),
+          ],
+        },
+        {
+          type: 'row',
+          fields: [
+            colorField('agButtonHoverBg', 'Button hover background'),
+            colorField('agButtonHoverText', 'Button hover text'),
+          ],
+        },
       ],
     },
     ...appearance(),

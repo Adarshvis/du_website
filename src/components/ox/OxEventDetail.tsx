@@ -6,6 +6,7 @@
  * panel (facts, booking button, add-to-calendar) and related events are generated.
  */
 import React from 'react'
+import { PageRuntime } from './PageRuntime'
 import { getOxEvents, getOxPageBySlug, getOxThemeSettings } from '@/lib/payload'
 import { Icon, arr, fmtLongDate, isoDay, lexicalParas, str, type Any } from './lib'
 import { Breadcrumb, type SearchParams } from './parts'
@@ -209,6 +210,7 @@ export async function OxEventDetail({ event: e, searchParams = {} }: { event: An
         {body}
       </main>
       <OxFeedback settings={theme} />
+      <PageRuntime />
     </>
   )
 }

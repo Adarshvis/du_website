@@ -2,6 +2,7 @@ import React from 'react'
 import { AudienceGateway } from '../AudienceGateway'
 import { VideoGrid } from './Interactive'
 import { Ctx, SmartLink, blockStyle, mediaAlt, mediaUrl } from './util'
+import { HEX_RE } from '@/globals/fields'
 
 const ChevronLinks: React.FC<{ links?: any[]; inline?: boolean }> = ({ links, inline }) =>
   links && links.length > 0 ? (
@@ -83,14 +84,37 @@ export function renderHomeBlock(block: any, _uid: string, ctx: Ctx): React.React
   switch (block.blockType) {
     case 'audienceGateway': {
       const { className, style } = blockStyle(block)
+      // Dropdown & button colours -> CSS variables read by the .audience-gateway rules (styles.css).
+      const AG_VARS: [string, string][] = [
+        ['agLabelColor', '--ag-label'],
+        ['agSelectBorder', '--ag-select-border'],
+        ['agSelectBg', '--ag-select-bg'],
+        ['agSelectText', '--ag-select-text'],
+        ['agListBg', '--ag-list-bg'],
+        ['agListText', '--ag-list-text'],
+        ['agHoverBg', '--ag-hover-bg'],
+        ['agHoverText', '--ag-hover-text'],
+        ['agButtonBg', '--ag-button-bg'],
+        ['agButtonText', '--ag-button-text'],
+        ['agButtonHoverBg', '--ag-button-hover-bg'],
+        ['agButtonHoverText', '--ag-button-hover-text'],
+      ]
+      const agStyle: Record<string, string> = {}
+      for (const [field, v] of AG_VARS) {
+        const val = block[field]
+        if (typeof val === 'string' && HEX_RE.test(val)) agStyle[v] = val
+      }
+      // Highlight colours need the customisable <select> (appearance: base-select); only opt in when set,
+      // so the default dropdown keeps the browser's native rendering.
+      const customList = Boolean(agStyle['--ag-hover-bg'] || agStyle['--ag-hover-text'])
       return (
         <AudienceGateway
           title={block.title}
           options={block.options}
           buttonLabel={block.buttonLabel}
           buttonSrPrefix={block.buttonSrPrefix}
-          className={className}
-          style={style}
+          className={`${className}${customList ? ' audience-gateway--custom-list' : ''}`.trim()}
+          style={{ ...style, ...agStyle } as React.CSSProperties}
         />
       )
     }

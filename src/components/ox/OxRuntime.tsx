@@ -1,35 +1,39 @@
 'use client'
 /**
  * Mounts the Template 2 behaviours (./runtime.ts — port of proto-ox main.js + utility.js).
- * Header behaviours are initialised once; page behaviours are re-initialised on every route
- * change (pathname / search params), so menus, carousels, accordions, tabs, filters, reveal,
- * lightbox and forms work after Next.js client-side navigation too.
+ *  - <OxHeaderRuntime/> (layout): header panels, mega menu, sticky header — initialised once.
+ *  - <OxPageRuntime/> (rendered by every ox page AFTER its content): accordions, tabs, carousels,
+ *    filters, reveal, lightbox, forms… Because it lives in the page segment, its effect runs once
+ *    that segment has hydrated (streamed content included) and again on every client-side
+ *    navigation (pathname / search params), with full cleanup in between.
  */
-import { useEffect, useRef } from 'react'
+import { useEffect } from 'react'
 import { usePathname, useSearchParams } from 'next/navigation'
 import { initHeader, initPage, type HeaderController } from './runtime'
 
-export function OxRuntime() {
-  const pathname = usePathname()
-  const search = useSearchParams()
-  const header = useRef<HeaderController | null>(null)
+let header: HeaderController | null = null
 
+export function OxHeaderRuntime() {
   useEffect(() => {
     document.documentElement.classList.remove('no-js')
     document.documentElement.classList.add('js')
-    header.current = initHeader()
+    header = initHeader()
     return () => {
-      header.current?.cleanup()
-      header.current = null
+      header?.cleanup()
+      header = null
     }
   }, [])
+  return null
+}
 
+export function OxPageRuntime() {
+  const pathname = usePathname()
+  const search = useSearchParams()
+  const key = `${pathname}?${search?.toString() || ''}`
   useEffect(() => {
-    header.current?.closePanels()
-    header.current?.refresh()
-    const cleanup = initPage(document)
-    return cleanup
-  }, [pathname, search])
-
+    header?.closePanels()
+    header?.refresh()
+    return initPage(document)
+  }, [key])
   return null
 }

@@ -642,7 +642,7 @@ export async function OxSearchResultsBlock({ block: b, ctx }: P) {
     const summary =
       q || hits.length ? (
         <p className={cx('c-results-summary', i === 0 && showTabs && 'u-mb-0')} role={i === 0 ? 'status' : undefined}>
-          {tpl(pre || '', { count: hits.length.toLocaleString('en-GB') })}
+          {tpl(q ? pre || '' : (pre || '').replace(/\s+(for|matching|with)\s*$/i, ''), { count: hits.length.toLocaleString('en-GB') })}
           {q && (
             <strong>
               “{q}”

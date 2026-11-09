@@ -4,10 +4,9 @@ import { HeaderNav } from '@/components/HeaderNav'
 import { Footer } from '@/components/Footer'
 import { AlertBanner } from '@/components/AlertBanner'
 import { ScrollAnimator } from '@/components/ScrollAnimator'
-import { Suspense } from 'react'
 import { OxHeader } from '@/components/ox/OxHeader'
 import { OxFooter } from '@/components/ox/OxFooter'
-import { OxRuntime } from '@/components/ox/OxRuntime'
+import { OxHeaderRuntime } from '@/components/ox/OxRuntime'
 import { oxFontLinks, oxThemeCss } from '@/components/ox/theme'
 import { HEX_RE } from '@/globals/fields'
 import { FONTS, THEME_ROLES, resolveColor } from '@/globals/palette'
@@ -178,25 +177,27 @@ export default async function FrontendLayout({
           <link
             rel="stylesheet"
             href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400;1,9..40,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..500;1,8..60,300..500&display=swap"
+            precedence="ox-fonts"
           />
           {oxFontLinks(oxThemeSettings).map((href) => (
-            <link key={href} rel="stylesheet" href={href} />
+            <link key={href} rel="stylesheet" href={href} precedence="ox-fonts" />
           ))}
-          <link rel="stylesheet" href="/ox-assets/css/tokens.css" />
-          <link rel="stylesheet" href="/ox-assets/css/base.css" />
-          <link rel="stylesheet" href="/ox-assets/css/components.css" />
-          <link rel="stylesheet" href="/ox-assets/css/pages/sections.css" />
-          <link rel="stylesheet" href="/ox-assets/css/pages/news-events.css" />
-          <link rel="stylesheet" href="/ox-assets/css/pages/utility.css" />
-          {oxCss && <style dangerouslySetInnerHTML={{ __html: oxCss }} />}
+          <link rel="stylesheet" href="/ox-assets/css/tokens.css" precedence="ox" />
+          <link rel="stylesheet" href="/ox-assets/css/base.css" precedence="ox" />
+          <link rel="stylesheet" href="/ox-assets/css/components.css" precedence="ox" />
+          <link rel="stylesheet" href="/ox-assets/css/pages/sections.css" precedence="ox" />
+          <link rel="stylesheet" href="/ox-assets/css/pages/news-events.css" precedence="ox" />
+          <link rel="stylesheet" href="/ox-assets/css/pages/utility.css" precedence="ox" />
+          {oxCss && (
+            // generated from validated hex values / fixed font maps only (see components/ox/theme.ts)
+            <style href={`ox-theme-${oxCss.length}-${[...oxCss].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 0)}`} precedence="ox-theme" dangerouslySetInnerHTML={{ __html: oxCss }} />
+          )}
         </head>
         <body>
           <OxHeader data={oxHeaderData} />
           {children}
           <OxFooter data={oxFooterData} />
-          <Suspense fallback={null}>
-            <OxRuntime />
-          </Suspense>
+          <OxHeaderRuntime />
         </body>
       </html>
     )

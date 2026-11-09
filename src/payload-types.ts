@@ -21167,6 +21167,54 @@ export interface Page {
             }[]
           | null;
         /**
+         * Hex color, e.g. #006747. Leave empty to keep the default.
+         */
+        agLabelColor?: string | null;
+        /**
+         * Hex color, e.g. #006747. Leave empty to keep the default.
+         */
+        agSelectBorder?: string | null;
+        /**
+         * Hex color, e.g. #006747. Leave empty to keep the default.
+         */
+        agSelectBg?: string | null;
+        /**
+         * Hex color, e.g. #006747. Leave empty to keep the default.
+         */
+        agSelectText?: string | null;
+        /**
+         * Hex color, e.g. #006747. Leave empty to keep the default.
+         */
+        agListBg?: string | null;
+        /**
+         * Hex color, e.g. #006747. Leave empty to keep the default.
+         */
+        agListText?: string | null;
+        /**
+         * Hex color, e.g. #006747. Leave empty to keep the default.
+         */
+        agHoverBg?: string | null;
+        /**
+         * Hex color, e.g. #006747. Leave empty to keep the default.
+         */
+        agHoverText?: string | null;
+        /**
+         * Hex color, e.g. #006747. Leave empty to keep the default.
+         */
+        agButtonBg?: string | null;
+        /**
+         * Hex color, e.g. #006747. Leave empty to keep the default.
+         */
+        agButtonText?: string | null;
+        /**
+         * Hex color, e.g. #006747. Leave empty to keep the default.
+         */
+        agButtonHoverBg?: string | null;
+        /**
+         * Hex color, e.g. #006747. Leave empty to keep the default.
+         */
+        agButtonHoverText?: string | null;
+        /**
          * Leave empty for the block default.
          */
         backgroundColor?:
@@ -41986,6 +42034,18 @@ export interface PagesSelect<T extends boolean = true> {
                     url?: T;
                     id?: T;
                   };
+              agLabelColor?: T;
+              agSelectBorder?: T;
+              agSelectBg?: T;
+              agSelectText?: T;
+              agListBg?: T;
+              agListText?: T;
+              agHoverBg?: T;
+              agHoverText?: T;
+              agButtonBg?: T;
+              agButtonText?: T;
+              agButtonHoverBg?: T;
+              agButtonHoverText?: T;
               backgroundColor?: T;
               backgroundColorCustom?: T;
               textColor?: T;

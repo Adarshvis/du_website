@@ -59,7 +59,7 @@ export function OxFigureBlock({ block: b, ctx }: P) {
   if (ctx.inProse) {
     return (
       <figure>
-        {img}
+        {b.rounded === false ? <Img media={b.image} size="hero" style={{ borderRadius: 0 }} /> : img}
         {caption && <figcaption>{caption}</figcaption>}
       </figure>
     )
@@ -230,11 +230,9 @@ export function VideoFigure({ b, className }: { b: Any; className?: string }) {
         {poster ? (
           <>
             <Img media={b.poster} decorative size="hero" />
-            {(embed || file) && (
-              <button className="c-btn c-btn--primary c-btn--round c-video__play" type="button" aria-label={label}>
-                <Icon name="play" className="c-icon--md" />
-              </button>
-            )}
+            <button className="c-btn c-btn--primary c-btn--round c-video__play" type="button" aria-label={label}>
+              <Icon name="play" className="c-icon--md" />
+            </button>
           </>
         ) : embed ? (
           <iframe src={embed} title={label} allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen loading="lazy"></iframe>
@@ -412,7 +410,7 @@ export function OxSearchBandBlock({ block: b, ctx }: P) {
   }
   return (
     <Section sec={b.sec} ctx={ctx} container={false}>
-      <SearchBand s={b} reveal={revealOn(b.sec)} />
+      <SearchBand s={b} reveal={revealOn(b.sec)} flushBottom={ctx.nextContinues} />
     </Section>
   )
 }

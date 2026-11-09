@@ -588,7 +588,14 @@ export function initPage(scope: ParentNode = document): Cleanup {
       },
       { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
     )
-    revealEls.forEach((el) => io.observe(el))
+    // Elements already on screen when the route initialises (after hydration) reveal straight
+    // away, exactly as the prototype's first IntersectionObserver pass would; the rest on scroll.
+    const vh = window.innerHeight * 0.92
+    revealEls.forEach((el) => {
+      const r = el.getBoundingClientRect()
+      if (r.bottom > 0 && r.top < vh && (r.width || r.height)) el.classList.add('is-revealed')
+      else io.observe(el)
+    })
     b.add(() => io.disconnect())
   } else {
     revealEls.forEach((el) => el.classList.add('is-revealed'))

@@ -22,6 +22,10 @@ export type Ctx = {
   inProse?: boolean
   /** a nested block directly after a prose column */
   afterProse?: boolean
+  /** the following top-level block continues this section (flushTop) */
+  nextContinues?: boolean
+  /** block slug (set by the renderer) */
+  blockType?: string
   /** renders a nested block list (tabs panels, columns) — injected by OxBlocks to avoid import cycles */
   renderNested?: (blocks: Any[], uidPrefix: string) => React.ReactNode
 }
@@ -150,7 +154,17 @@ export function Section({
     pad === 'none' && 'u-pt-0 u-pb-0',
     sec?.flushTop && 'l-section--flush-top',
   )
-  const sectionStyle: React.CSSProperties | undefined = pad === 'lg' ? { paddingBlock: 'var(--sp-2xl)', ...(sec?.flushTop ? { paddingTop: 0 } : {}) } : undefined
+  // flushTop continues the previous section: proto puts the next component in the SAME section with
+  // .u-mt-xl, so the visible gap is --sp-xl (previous bottom padding + this top padding). Real proto
+  // .l-section--flush-top sections (course / profile detail columns) keep padding-top 0.
+  const continuation = Boolean(sec?.flushTop) && ctx.blockType !== 'oxColumns'
+  const contTop = 'max(0px, calc(var(--sp-xl) - var(--section-pad)))'
+  const sectionStyle: React.CSSProperties | undefined =
+    pad === 'lg'
+      ? { paddingBlock: 'var(--sp-2xl)', ...(sec?.flushTop ? { paddingTop: continuation ? contTop : 0 } : {}) }
+      : continuation
+        ? { paddingTop: contTop }
+        : undefined
   const inner = container ? (
     <div className="l-container">
       {headEl}
@@ -158,7 +172,7 @@ export function Section({
     </div>
   ) : (
     <>
-      {headEl && <div className="l-container">{headEl}</div>}
+      {headEl && head?.title && <div className="l-container">{headEl}</div>}
       {children}
     </>
   )
@@ -475,13 +489,13 @@ export function Breadcrumb({ items }: { items: { label?: string | null; url?: st
 /* ------------------------------------------------------------------------------------------
  * Course / job search band (`.c-search-band`) — shared by oxHero (__after) and oxSearchBand
  * ---------------------------------------------------------------------------------------- */
-export function SearchBand({ s, reveal, id }: { s: Any; reveal?: boolean; id?: string }) {
+export function SearchBand({ s, reveal, id, flushBottom }: { s: Any; reveal?: boolean; id?: string; flushBottom?: boolean }) {
   const p = str(s?.idPrefix) || 'course'
   const radios = arr(s?.radios)
   const anyChecked = radios.some((r: Any) => r.checked)
   return (
     <div className="l-container" id={id}>
-      <div className="c-search-band" {...rv(Boolean(reveal))}>
+      <div className="c-search-band" {...rv(Boolean(reveal))} style={flushBottom ? { marginBottom: 0 } : undefined}>
         <div className="c-search-band__inner">
           <div>
             <h2 className="h4 c-search-band__title">{s?.title || 'Start your journey here: search our courses now.'}</h2>

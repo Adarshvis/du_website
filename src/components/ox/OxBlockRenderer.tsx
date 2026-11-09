@@ -117,6 +117,7 @@ export function isProseBlock(b: Any) {
 type RenderOpts = { searchParams: SearchParams; path: string; pageTitle?: string }
 
 function renderOne(block: Any, ctx: Ctx, key: React.Key) {
+  ctx.blockType = block?.blockType
   const Comp = OX_BLOCK_COMPONENTS[block?.blockType]
   if (!Comp) {
     if (process.env.NODE_ENV !== 'production') console.warn(`[ox] no renderer for block "${block?.blockType}"`)
@@ -191,6 +192,8 @@ export function OxBlocks({
           path,
           pageTitle,
           nested,
+          // proto: the next component sits in the same section, so trailing margins collapse into its .u-mt-xl
+          nextContinues: Boolean(list[i + 1]?.sec?.flushTop) && list[i + 1]?.blockType !== 'oxColumns',
           renderNested: (bs: Any[], prefix: string) => <NestedBlocks blocks={bs} uidPrefix={prefix} opts={{ searchParams, path, pageTitle }} />,
         }
         return (

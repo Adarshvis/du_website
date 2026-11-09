@@ -1848,6 +1848,79 @@ Audience Gateway
 	justify-content: center;
 }
 
+/* Audience Gateway: editor colours (block "Dropdown & button colours").
+   Every value falls back to the original prototype colour, so nothing changes until a field is set. */
+.audience-gateway__label { color: var(--ag-label, inherit); }
+.audience-gateway__select { border-color: var(--ag-select-border, #fff); }
+.audience-gateway__select select {
+	background-color: var(--ag-select-bg, var(--color-primary-usfgreen));
+	background-image: none;
+	color: var(--ag-select-text, var(--color-text-light));
+}
+/* Arrow drawn as a mask so it follows the dropdown text colour. */
+.audience-gateway__select::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	right: 0.5rem;
+	width: 1.5rem;
+	height: 1.5rem;
+	transform: translateY(-50%);
+	background-color: var(--ag-select-text, var(--color-text-light));
+	-webkit-mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M297.4 438.6C309.9 451.1 330.2 451.1 342.7 438.6L502.7 278.6C515.2 266.1 515.2 245.8 502.7 233.3C490.2 220.8 469.9 220.8 457.4 233.3L320 370.7L182.6 233.4C170.1 220.9 149.8 220.9 137.3 233.4C124.8 245.9 124.8 266.2 137.3 278.7L297.3 438.7z"/></svg>') no-repeat center / contain;
+	mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M297.4 438.6C309.9 451.1 330.2 451.1 342.7 438.6L502.7 278.6C515.2 266.1 515.2 245.8 502.7 233.3C490.2 220.8 469.9 220.8 457.4 233.3L320 370.7L182.6 233.4C170.1 220.9 149.8 220.9 137.3 233.4C124.8 245.9 124.8 266.2 137.3 278.7L297.3 438.7z"/></svg>') no-repeat center / contain;
+	pointer-events: none;
+}
+/* Open list (native picker): background + text. */
+.audience-gateway__select option {
+	background-color: var(--ag-list-bg, var(--ag-select-bg, var(--color-primary-usfgreen)));
+	color: var(--ag-list-text, var(--ag-select-text, var(--color-text-light)));
+}
+.audience-gateway__button,
+.audience-gateway__button:visited {
+	background-color: var(--ag-button-bg, var(--color-primary-gold));
+	color: var(--ag-button-text, var(--color-secondary-evergreen));
+}
+.audience-gateway__button:hover,
+.audience-gateway__button:active,
+.audience-gateway__button:focus {
+	background-color: var(--ag-button-hover-bg, var(--color-text-light));
+	color: var(--ag-button-hover-text, var(--color-secondary-evergreen));
+}
+/* Highlighted-row colours: only possible with the customisable select (Chrome/Edge 135+).
+   Opted into per block (class added only when a highlight colour is set). */
+@supports (appearance: base-select) {
+	.audience-gateway--custom-list .audience-gateway__select select,
+	.audience-gateway--custom-list .audience-gateway__select select::picker(select) {
+		appearance: base-select;
+	}
+	.audience-gateway--custom-list .audience-gateway__select select {
+		display: flex;
+		align-items: center;
+		border-radius: 0;
+	}
+	.audience-gateway--custom-list .audience-gateway__select select::picker-icon { display: none; }
+	.audience-gateway--custom-list .audience-gateway__select select::picker(select) {
+		margin-top: 1px;
+		padding: 0;
+		border: 1px solid var(--ag-select-border, #fff);
+		background-color: var(--ag-list-bg, var(--ag-select-bg, var(--color-primary-usfgreen)));
+		color: var(--ag-list-text, var(--ag-select-text, var(--color-text-light)));
+	}
+	.audience-gateway--custom-list .audience-gateway__select option {
+		padding: 0.35rem var(--space-3);
+		font: inherit;
+		letter-spacing: inherit;
+		text-transform: inherit;
+	}
+	.audience-gateway--custom-list .audience-gateway__select option::checkmark { display: none; }
+	.audience-gateway--custom-list .audience-gateway__select option:is(:hover, :focus-visible, :checked) {
+		background-color: var(--ag-hover-bg, #1a73e8);
+		color: var(--ag-hover-text, #fff);
+		outline: none;
+	}
+}
+
 @media (max-width: 767px) {
 	.audience-gateway .link-list--inline {
 		justify-content: center;

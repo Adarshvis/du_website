@@ -367,7 +367,7 @@ export function OxContactFormBlock({ block: b, ctx }: P) {
  * ---------------------------------------------------------------------------------------- */
 export function OxSidenavBlock({ block: b, ctx }: P) {
   const uid = ctx.uid
-  const cur = (it: Any) => Boolean(it.isCurrent) || (it.url && it.url === ctx.path)
+  const cur = (it: Any) => Boolean(it.isCurrent)
   const titleId = `${uid}-sidenav-title`
   const panelId = `${uid}-sidenav-panel`
   const toc = arr(b.tocItems)
