@@ -83,3 +83,4 @@ coverage/
 .nyc_output/
 .turbo/
 _review-ox/
+.sync/
