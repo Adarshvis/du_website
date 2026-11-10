@@ -7,6 +7,218 @@
  */
 
 /**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxTags".
+ */
+export type OxTags =
+  | {
+      label: string;
+      url?: string | null;
+      id?: string | null;
+    }[]
+  | null;
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxButtons".
+ */
+export type OxButtons =
+  | {
+      label: string;
+      /**
+       * Internal path (/news) or full URL.
+       */
+      url: string;
+      newTab?: boolean | null;
+      style?: ('primary' | 'secondary') | null;
+      /**
+       * Icon from the Template 2 icon set (leave empty for none / the component default).
+       */
+      icon?:
+        | (
+            | 'chevron-right'
+            | 'chevron-left'
+            | 'chevron-down'
+            | 'chevron-up'
+            | 'chevron-circle-right'
+            | 'chevron-circle-down'
+            | 'arrow-right'
+            | 'arrow-up'
+            | 'search'
+            | 'menu'
+            | 'close'
+            | 'plus'
+            | 'minus'
+            | 'check'
+            | 'external'
+            | 'calendar'
+            | 'clock'
+            | 'map-pin'
+            | 'user'
+            | 'mail'
+            | 'phone'
+            | 'download'
+            | 'document'
+            | 'filter'
+            | 'play'
+            | 'pause'
+            | 'quote'
+            | 'info'
+            | 'alert'
+            | 'globe'
+            | 'youtube'
+            | 'x'
+            | 'facebook'
+            | 'linkedin'
+            | 'instagram'
+            | 'tiktok'
+            | 'rss'
+            | 'podcast'
+          )
+        | null;
+      id?: string | null;
+    }[]
+  | null;
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxMetaRows".
+ */
+export type OxMetaRows =
+  | {
+      icon?:
+        | (
+            | 'chevron-right'
+            | 'chevron-left'
+            | 'chevron-down'
+            | 'chevron-up'
+            | 'chevron-circle-right'
+            | 'chevron-circle-down'
+            | 'arrow-right'
+            | 'arrow-up'
+            | 'search'
+            | 'menu'
+            | 'close'
+            | 'plus'
+            | 'minus'
+            | 'check'
+            | 'external'
+            | 'calendar'
+            | 'clock'
+            | 'map-pin'
+            | 'user'
+            | 'mail'
+            | 'phone'
+            | 'download'
+            | 'document'
+            | 'filter'
+            | 'play'
+            | 'pause'
+            | 'quote'
+            | 'info'
+            | 'alert'
+            | 'globe'
+            | 'youtube'
+            | 'x'
+            | 'facebook'
+            | 'linkedin'
+            | 'instagram'
+            | 'tiktok'
+            | 'rss'
+            | 'podcast'
+          )
+        | null;
+      text: string;
+      url?: string | null;
+      datetime?: string | null;
+      label?: string | null;
+      id?: string | null;
+    }[]
+  | null;
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxTileItems".
+ */
+export type OxTileItems =
+  | {
+      image?: (number | null) | OxMedia;
+      title: string;
+      url: string;
+      newTab?: boolean | null;
+      id?: string | null;
+    }[]
+  | null;
+/**
+ * Each item renders as one "|"-separated part of dl.c-badge, e.g. Published → 04 November 2026, Reading time → 6 minutes.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxBadges".
+ */
+export type OxBadges =
+  | {
+      label?: string | null;
+      /**
+       * Leave empty to format the date below.
+       */
+      value?: string | null;
+      date?: string | null;
+      id?: string | null;
+    }[]
+  | null;
+/**
+ * Round social buttons. Icon = platform; label = aria-label (e.g. "Share on X").
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxShareLinks".
+ */
+export type OxShareLinks =
+  | {
+      icon?:
+        | (
+            | 'chevron-right'
+            | 'chevron-left'
+            | 'chevron-down'
+            | 'chevron-up'
+            | 'chevron-circle-right'
+            | 'chevron-circle-down'
+            | 'arrow-right'
+            | 'arrow-up'
+            | 'search'
+            | 'menu'
+            | 'close'
+            | 'plus'
+            | 'minus'
+            | 'check'
+            | 'external'
+            | 'calendar'
+            | 'clock'
+            | 'map-pin'
+            | 'user'
+            | 'mail'
+            | 'phone'
+            | 'download'
+            | 'document'
+            | 'filter'
+            | 'play'
+            | 'pause'
+            | 'quote'
+            | 'info'
+            | 'alert'
+            | 'globe'
+            | 'youtube'
+            | 'x'
+            | 'facebook'
+            | 'linkedin'
+            | 'instagram'
+            | 'tiktok'
+            | 'rss'
+            | 'podcast'
+          )
+        | null;
+      label: string;
+      url: string;
+      id?: string | null;
+    }[]
+  | null;
+/**
  * Supported timezones in IANA format.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -68,10 +280,12 @@ export interface Config {
   blocks: {};
   collections: {
     pages: Page;
+    'ox-pages': OxPage;
     news: News;
     events: Event;
     locations: Location;
     media: Media;
+    'ox-media': OxMedia;
     users: User;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -81,10 +295,12 @@ export interface Config {
   collectionsJoins: {};
   collectionsSelect: {
     pages: PagesSelect<false> | PagesSelect<true>;
+    'ox-pages': OxPagesSelect<false> | OxPagesSelect<true>;
     news: NewsSelect<false> | NewsSelect<true>;
     events: EventsSelect<false> | EventsSelect<true>;
     locations: LocationsSelect<false> | LocationsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    'ox-media': OxMediaSelect<false> | OxMediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -100,12 +316,18 @@ export interface Config {
     header: Header;
     footer: Footer;
     'site-settings': SiteSetting;
+    'ox-theme-settings': OxThemeSetting;
+    'ox-header': OxHeader;
+    'ox-footer': OxFooter;
   };
   globalsSelect: {
     alerts: AlertsSelect<false> | AlertsSelect<true>;
     header: HeaderSelect<false> | HeaderSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+    'ox-theme-settings': OxThemeSettingsSelect<false> | OxThemeSettingsSelect<true>;
+    'ox-header': OxHeaderSelect<false> | OxHeaderSelect<true>;
+    'ox-footer': OxFooterSelect<false> | OxFooterSelect<true>;
   };
   locale: null;
   widgets: {
@@ -20945,6 +21167,54 @@ export interface Page {
             }[]
           | null;
         /**
+         * Hex color, e.g. #006747. Leave empty to keep the default.
+         */
+        agLabelColor?: string | null;
+        /**
+         * Hex color, e.g. #006747. Leave empty to keep the default.
+         */
+        agSelectBorder?: string | null;
+        /**
+         * Hex color, e.g. #006747. Leave empty to keep the default.
+         */
+        agSelectBg?: string | null;
+        /**
+         * Hex color, e.g. #006747. Leave empty to keep the default.
+         */
+        agSelectText?: string | null;
+        /**
+         * Hex color, e.g. #006747. Leave empty to keep the default.
+         */
+        agListBg?: string | null;
+        /**
+         * Hex color, e.g. #006747. Leave empty to keep the default.
+         */
+        agListText?: string | null;
+        /**
+         * Hex color, e.g. #006747. Leave empty to keep the default.
+         */
+        agHoverBg?: string | null;
+        /**
+         * Hex color, e.g. #006747. Leave empty to keep the default.
+         */
+        agHoverText?: string | null;
+        /**
+         * Hex color, e.g. #006747. Leave empty to keep the default.
+         */
+        agButtonBg?: string | null;
+        /**
+         * Hex color, e.g. #006747. Leave empty to keep the default.
+         */
+        agButtonText?: string | null;
+        /**
+         * Hex color, e.g. #006747. Leave empty to keep the default.
+         */
+        agButtonHoverBg?: string | null;
+        /**
+         * Hex color, e.g. #006747. Leave empty to keep the default.
+         */
+        agButtonHoverText?: string | null;
+        /**
          * Leave empty for the block default.
          */
         backgroundColor?:
@@ -30663,6 +30933,98 @@ export interface Media {
   };
 }
 /**
+ * Pages for Template 2 (Oxford-style / proto-ox). Each page is independently managed here.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ox-pages".
+ */
+export interface OxPage {
+  id: number;
+  title: string;
+  slug: string;
+  metaDescription?: string | null;
+  /**
+   * proto-ox omits it on the home page and the 404 page.
+   */
+  hideFeedback?: boolean | null;
+  breadcrumbs?:
+    | {
+        label: string;
+        url?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  layout?:
+    | (
+        | OxHeroBlock
+        | OxPageHeroBlock
+        | OxSplitHeroBlock
+        | OxRichTextBlock
+        | OxHeadingBlock
+        | OxFigureBlock
+        | OxQuoteBlock
+        | OxStatsBlock
+        | OxKeyFactsBlock
+        | OxNoticeBlock
+        | OxVideoBlock
+        | OxTableBlock
+        | OxTextSplitBlock
+        | OxFeatureBlock
+        | OxCtaBandBlock
+        | OxSearchBandBlock
+        | OxMapBlock
+        | OxTilesBlock
+        | OxCardGridBlock
+        | OxCarouselBlock
+        | OxLinkGridBlock
+        | OxLinkListBlock
+        | OxNewsListBlock
+        | OxEventListBlock
+        | OxSearchResultsBlock
+        | OxAzIndexBlock
+        | OxGalleryBlock
+        | OxContactCardsBlock
+        | OxProfileBlock
+        | OxAccordionBlock
+        | OxContactFormBlock
+        | OxSidenavBlock
+        | OxColumnsBlock
+        | OxTabsBlock
+        | OxPanelBlock
+        | OxShareBlock
+      )[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxHeroBlock".
+ */
+export interface OxHeroBlock {
+  source?: ('manual' | 'news') | null;
+  newsItem?: (number | null) | News;
+  /**
+   * With source = News this overrides the article image when set.
+   */
+  image?: (number | null) | OxMedia;
+  /**
+   * proto: <h1 class="u-sr-only">University Name</h1>. Empty = page title.
+   */
+  srTitle?: string | null;
+  badges?: OxBadges;
+  title?: string | null;
+  text?: string | null;
+  button?: OxLink;
+  showSearch?: boolean | null;
+  search?: OxSearchBandFields;
+  tiles?: OxTileItems;
+  sec?: OxSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'oxHero';
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "news".
  */
@@ -30696,8 +31058,1894 @@ export interface News {
     [k: string]: unknown;
   } | null;
   status?: ('draft' | 'published') | null;
+  /**
+   * Used only when Site Settings → Site template = Template 2. Title, Summary/Excerpt (standfirst) and Published date come from the fields above.
+   */
+  ox?: {
+    t2Only?: boolean | null;
+    image?: (number | null) | OxMedia;
+    caption?: string | null;
+    tags?: OxTags;
+    tagsLabel?: string | null;
+    readingTime?: string | null;
+    byline?: {
+      image?: (number | null) | OxMedia;
+      name?: string | null;
+      role?: string | null;
+    };
+    /**
+     * Sections below the hero (prose, aside panels, related cards …). Empty = the standard Content field in a .c-prose section.
+     */
+    layout?:
+      | (
+          | OxRichTextBlock
+          | OxHeadingBlock
+          | OxFigureBlock
+          | OxQuoteBlock
+          | OxStatsBlock
+          | OxKeyFactsBlock
+          | OxNoticeBlock
+          | OxVideoBlock
+          | OxTableBlock
+          | OxTextSplitBlock
+          | OxFeatureBlock
+          | OxCtaBandBlock
+          | OxSearchBandBlock
+          | OxMapBlock
+          | OxTilesBlock
+          | OxCardGridBlock
+          | OxCarouselBlock
+          | OxLinkGridBlock
+          | OxLinkListBlock
+          | OxNewsListBlock
+          | OxEventListBlock
+          | OxSearchResultsBlock
+          | OxAzIndexBlock
+          | OxGalleryBlock
+          | OxContactCardsBlock
+          | OxProfileBlock
+          | OxAccordionBlock
+          | OxContactFormBlock
+          | OxSidenavBlock
+          | OxPanelBlock
+          | OxShareBlock
+          | OxTabsBlock
+          | OxColumnsBlock
+        )[]
+      | null;
+  };
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * Media library for Template 2 (Oxford-style). Files are saved to public/media-ox/ and tracked in git. Videos must be MP4 (H.264) or WebM. Max sizes follow Site Settings → Uploads (defaults: video 50 MB, image 20 MB).
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ox-media".
+ */
+export interface OxMedia {
+  id: number;
+  alt?: string | null;
+  caption?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+  sizes?: {
+    thumbnail?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    card?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    hero?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+  };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxRichTextBlock".
+ */
+export interface OxRichTextBlock {
+  body?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  size?: ('base' | 'small') | null;
+  width?: ('full' | 'measure' | 'col8') | null;
+  head?: OxSectionHead;
+  sec?: OxSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'oxRichText';
+}
+/**
+ * Optional .c-section-head above the block content. Leave the title empty for none.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxSectionHead".
+ */
+export interface OxSectionHead {
+  title?: string | null;
+  intro?: string | null;
+  /**
+   * Keeps the heading for screen readers only (proto card bands without a visible head).
+   */
+  srOnly?: boolean | null;
+  stretch?: boolean | null;
+  link?: OxLink;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxLink".
+ */
+export interface OxLink {
+  label?: string | null;
+  /**
+   * Internal path (/news) or full URL.
+   */
+  url?: string | null;
+  newTab?: boolean | null;
+}
+/**
+ * Band/background, theme and spacing of the <section class="l-section"> wrapper. When this block is nested (inside tabs, a sidebar layout or a panel) only anchor, reveal and visibility apply.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxSection".
+ */
+export interface OxSection {
+  band?: ('page' | 'white' | 'sky' | 'navy' | 'custom') | null;
+  /**
+   * Auto = dark on navy, light otherwise.
+   */
+  theme?: ('auto' | 'light' | 'dark') | null;
+  /**
+   * Hex, e.g. #002147.
+   */
+  bg?: string | null;
+  /**
+   * Hex; sets --text and --text-strong.
+   */
+  text?: string | null;
+  /**
+   * Hex; sets --heading.
+   */
+  heading?: string | null;
+  padding?: ('none' | 'sm' | 'md' | 'lg') | null;
+  /**
+   * Removes top padding so this block continues the previous section.
+   */
+  flushTop?: boolean | null;
+  hideOn?: ('none' | 'mobile' | 'tablet' | 'desktop') | null;
+  /**
+   * Optional id for in-page links (e.g. "news-all" → #news-all). Letters, digits and dashes.
+   */
+  anchor?: string | null;
+  reveal?: boolean | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxHeadingBlock".
+ */
+export interface OxHeadingBlock {
+  text: string;
+  level?: ('h2' | 'h3' | 'h4') | null;
+  size?: ('auto' | 'h2' | 'h3' | 'h4' | 'h5') | null;
+  spaceAbove?: ('none' | 'lg' | 'xl') | null;
+  sec?: OxSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'oxHeading';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxFigureBlock".
+ */
+export interface OxFigureBlock {
+  image: number | OxMedia;
+  caption?: string | null;
+  captionStyle?: ('plain' | 'bar') | null;
+  rounded?: boolean | null;
+  sec?: OxSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'oxFigure';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxQuoteBlock".
+ */
+export interface OxQuoteBlock {
+  variant?: ('inline' | 'feature') | null;
+  theme?: ('dark' | 'light') | null;
+  quote: string;
+  cite?: string | null;
+  sec?: OxSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'oxQuote';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxStatsBlock".
+ */
+export interface OxStatsBlock {
+  items?:
+    | {
+        value: string;
+        label: string;
+        id?: string | null;
+      }[]
+    | null;
+  head?: OxSectionHead;
+  sec?: OxSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'oxStats';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxKeyFactsBlock".
+ */
+export interface OxKeyFactsBlock {
+  srTitle?: string | null;
+  items?:
+    | {
+        icon?:
+          | (
+              | 'chevron-right'
+              | 'chevron-left'
+              | 'chevron-down'
+              | 'chevron-up'
+              | 'chevron-circle-right'
+              | 'chevron-circle-down'
+              | 'arrow-right'
+              | 'arrow-up'
+              | 'search'
+              | 'menu'
+              | 'close'
+              | 'plus'
+              | 'minus'
+              | 'check'
+              | 'external'
+              | 'calendar'
+              | 'clock'
+              | 'map-pin'
+              | 'user'
+              | 'mail'
+              | 'phone'
+              | 'download'
+              | 'document'
+              | 'filter'
+              | 'play'
+              | 'pause'
+              | 'quote'
+              | 'info'
+              | 'alert'
+              | 'globe'
+              | 'youtube'
+              | 'x'
+              | 'facebook'
+              | 'linkedin'
+              | 'instagram'
+              | 'tiktok'
+              | 'rss'
+              | 'podcast'
+            )
+          | null;
+        label: string;
+        value: string;
+        note?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  head?: OxSectionHead;
+  sec?: OxSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'oxKeyFacts';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxNoticeBlock".
+ */
+export interface OxNoticeBlock {
+  variant?: ('info' | 'warning' | 'error' | 'success') | null;
+  title?: string | null;
+  text: string;
+  /**
+   * Empty = variant default (info / alert / check).
+   */
+  icon?:
+    | (
+        | 'chevron-right'
+        | 'chevron-left'
+        | 'chevron-down'
+        | 'chevron-up'
+        | 'chevron-circle-right'
+        | 'chevron-circle-down'
+        | 'arrow-right'
+        | 'arrow-up'
+        | 'search'
+        | 'menu'
+        | 'close'
+        | 'plus'
+        | 'minus'
+        | 'check'
+        | 'external'
+        | 'calendar'
+        | 'clock'
+        | 'map-pin'
+        | 'user'
+        | 'mail'
+        | 'phone'
+        | 'download'
+        | 'document'
+        | 'filter'
+        | 'play'
+        | 'pause'
+        | 'quote'
+        | 'info'
+        | 'alert'
+        | 'globe'
+        | 'youtube'
+        | 'x'
+        | 'facebook'
+        | 'linkedin'
+        | 'instagram'
+        | 'tiktok'
+        | 'rss'
+        | 'podcast'
+      )
+    | null;
+  sec?: OxSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'oxNotice';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxVideoBlock".
+ */
+export interface OxVideoBlock {
+  poster?: (number | null) | OxMedia;
+  sourceType?: ('embed' | 'file') | null;
+  embedUrl?: string | null;
+  file?: (number | null) | OxMedia;
+  playLabel?: string | null;
+  caption?: string | null;
+  transcript?: OxLink;
+  layout?: ('full' | 'withText') | null;
+  sideTitle?: string | null;
+  sideBody?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  sideTags?: OxTags;
+  head?: OxSectionHead;
+  sec?: OxSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'oxVideo';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxTableBlock".
+ */
+export interface OxTableBlock {
+  caption?: string | null;
+  rowHeaders?: boolean | null;
+  columns?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  rows?:
+    | {
+        cells?:
+          | {
+              text?: string | null;
+              url?: string | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  head?: OxSectionHead;
+  sec?: OxSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'oxTable';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxTextSplitBlock".
+ */
+export interface OxTextSplitBlock {
+  title: string;
+  body?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  buttons?: OxButtons;
+  sec?: OxSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'oxTextSplit';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxFeatureBlock".
+ */
+export interface OxFeatureBlock {
+  theme?: ('dark' | 'light') | null;
+  reverse?: boolean | null;
+  image?: (number | null) | OxMedia;
+  title: string;
+  body?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  contact?: OxMetaRows;
+  cta?: OxLink;
+  sec?: OxSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'oxFeature';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxCtaBandBlock".
+ */
+export interface OxCtaBandBlock {
+  theme?: ('dark' | 'light') | null;
+  title: string;
+  text?: string | null;
+  button?: OxLink;
+  sec?: OxSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'oxCtaBand';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxSearchBandBlock".
+ */
+export interface OxSearchBandBlock {
+  title?: string | null;
+  action?: string | null;
+  formLabel?: string | null;
+  /**
+   * Unique per page (proto: course / job).
+   */
+  idPrefix?: string | null;
+  radioLegend?: string | null;
+  radioName?: string | null;
+  radios?:
+    | {
+        label: string;
+        value: string;
+        checked?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  inputName?: string | null;
+  inputLabel?: string | null;
+  placeholder?: string | null;
+  buttonLabel?: string | null;
+  sec?: OxSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'oxSearchBand';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxMapBlock".
+ */
+export interface OxMapBlock {
+  image: number | OxMedia;
+  style?: ('event' | 'contact') | null;
+  pinX?: number | null;
+  pinY?: number | null;
+  showPin?: boolean | null;
+  caption?: string | null;
+  link?: OxIconLink;
+  head?: OxSectionHead;
+  sec?: OxSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'oxMap';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxIconLink".
+ */
+export interface OxIconLink {
+  label?: string | null;
+  /**
+   * Internal path (/news) or full URL.
+   */
+  url?: string | null;
+  newTab?: boolean | null;
+  /**
+   * Icon from the Template 2 icon set (leave empty for none / the component default).
+   */
+  icon?:
+    | (
+        | 'chevron-right'
+        | 'chevron-left'
+        | 'chevron-down'
+        | 'chevron-up'
+        | 'chevron-circle-right'
+        | 'chevron-circle-down'
+        | 'arrow-right'
+        | 'arrow-up'
+        | 'search'
+        | 'menu'
+        | 'close'
+        | 'plus'
+        | 'minus'
+        | 'check'
+        | 'external'
+        | 'calendar'
+        | 'clock'
+        | 'map-pin'
+        | 'user'
+        | 'mail'
+        | 'phone'
+        | 'download'
+        | 'document'
+        | 'filter'
+        | 'play'
+        | 'pause'
+        | 'quote'
+        | 'info'
+        | 'alert'
+        | 'globe'
+        | 'youtube'
+        | 'x'
+        | 'facebook'
+        | 'linkedin'
+        | 'instagram'
+        | 'tiktok'
+        | 'rss'
+        | 'podcast'
+      )
+    | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxTilesBlock".
+ */
+export interface OxTilesBlock {
+  items?: OxTileItems;
+  head?: OxSectionHead;
+  sec?: OxSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'oxTiles';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxCardGridBlock".
+ */
+export interface OxCardGridBlock {
+  source?: ('manual' | 'news' | 'events') | null;
+  limit?: number | null;
+  /**
+   * Matches News category / oxTags or Events category / oxTags (case-insensitive). Empty = all.
+   */
+  category?: string | null;
+  columns?: ('4' | '3' | '2') | null;
+  variant?: ('default' | 'person') | null;
+  tight?: boolean | null;
+  rules?: boolean | null;
+  items?:
+    | {
+        image?: (number | null) | OxMedia;
+        title: string;
+        url?: string | null;
+        newTab?: boolean | null;
+        kicker?: string | null;
+        text?: string | null;
+        role?: string | null;
+        badges?: OxBadges;
+        tags?: OxTags;
+        meta?: OxMetaRows;
+        play?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  filters?: OxFilters;
+  azFilter?: OxAzFilter;
+  pager?: OxPager;
+  emptyText?: string | null;
+  head?: OxSectionHead;
+  sec?: OxSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'oxCardGrid';
+}
+/**
+ * Keyword search + checkbox drop-downs + sort select + active-filter chips. Submits as GET to the current page.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxFilters".
+ */
+export interface OxFilters {
+  enabled?: boolean | null;
+  ariaLabel?: string | null;
+  keywordParam?: string | null;
+  keywordLabel?: string | null;
+  keywordPlaceholder?: string | null;
+  submitLabel?: string | null;
+  dropdowns?:
+    | {
+        label: string;
+        legend?: string | null;
+        /**
+         * News: "tag" or "type"; Events: "type", "date" or "audience"; any name for static lists.
+         */
+        param: string;
+        options?:
+          | {
+              label: string;
+              value: string;
+              checked?: boolean | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  sortParam?: string | null;
+  sortLabel?: string | null;
+  sortOptions?:
+    | {
+        label: string;
+        /**
+         * Live lists understand: newest, oldest, az, soonest.
+         */
+        value: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * {count} is replaced with the number of results (.c-filters__count).
+   */
+  countText?: string | null;
+  clearLabel?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxAzFilter".
+ */
+export interface OxAzFilter {
+  enabled?: boolean | null;
+  label?: string | null;
+  param?: string | null;
+  /**
+   * Other letters render as .is-empty. Empty = derive from card titles.
+   */
+  letters?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxPager".
+ */
+export interface OxPager {
+  enabled?: boolean | null;
+  pageSize?: number | null;
+  param?: string | null;
+  ariaLabel?: string | null;
+  prevLabel?: string | null;
+  nextLabel?: string | null;
+  /**
+   * Tokens: {from} {to} {total}. Empty = no summary.
+   */
+  summary?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxCarouselBlock".
+ */
+export interface OxCarouselBlock {
+  source?: ('manual' | 'news') | null;
+  limit?: number | null;
+  /**
+   * data-carousel-autoplay
+   */
+  autoplay?: number | null;
+  prevLabel?: string | null;
+  nextLabel?: string | null;
+  items?:
+    | {
+        image?: (number | null) | OxMedia;
+        kicker?: string | null;
+        title: string;
+        url?: string | null;
+        newTab?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  head?: OxSectionHead;
+  sec?: OxSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'oxCarousel';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxLinkGridBlock".
+ */
+export interface OxLinkGridBlock {
+  title?: string | null;
+  links?:
+    | {
+        label: string;
+        /**
+         * Internal path (/news) or full URL.
+         */
+        url: string;
+        newTab?: boolean | null;
+        /**
+         * Icon from the Template 2 icon set (leave empty for none / the component default).
+         */
+        icon?:
+          | (
+              | 'chevron-right'
+              | 'chevron-left'
+              | 'chevron-down'
+              | 'chevron-up'
+              | 'chevron-circle-right'
+              | 'chevron-circle-down'
+              | 'arrow-right'
+              | 'arrow-up'
+              | 'search'
+              | 'menu'
+              | 'close'
+              | 'plus'
+              | 'minus'
+              | 'check'
+              | 'external'
+              | 'calendar'
+              | 'clock'
+              | 'map-pin'
+              | 'user'
+              | 'mail'
+              | 'phone'
+              | 'download'
+              | 'document'
+              | 'filter'
+              | 'play'
+              | 'pause'
+              | 'quote'
+              | 'info'
+              | 'alert'
+              | 'globe'
+              | 'youtube'
+              | 'x'
+              | 'facebook'
+              | 'linkedin'
+              | 'instagram'
+              | 'tiktok'
+              | 'rss'
+              | 'podcast'
+            )
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  sec?: OxSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'oxLinkGrid';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxLinkListBlock".
+ */
+export interface OxLinkListBlock {
+  title?: string | null;
+  titleStyle?: ('h2' | 'h3small' | 'panel') | null;
+  style?: ('rules' | 'plain' | 'textLinks') | null;
+  items?:
+    | {
+        label: string;
+        url: string;
+        newTab?: boolean | null;
+        em?: string | null;
+        suffix?: string | null;
+        icon?:
+          | (
+              | 'chevron-right'
+              | 'chevron-left'
+              | 'chevron-down'
+              | 'chevron-up'
+              | 'chevron-circle-right'
+              | 'chevron-circle-down'
+              | 'arrow-right'
+              | 'arrow-up'
+              | 'search'
+              | 'menu'
+              | 'close'
+              | 'plus'
+              | 'minus'
+              | 'check'
+              | 'external'
+              | 'calendar'
+              | 'clock'
+              | 'map-pin'
+              | 'user'
+              | 'mail'
+              | 'phone'
+              | 'download'
+              | 'document'
+              | 'filter'
+              | 'play'
+              | 'pause'
+              | 'quote'
+              | 'info'
+              | 'alert'
+              | 'globe'
+              | 'youtube'
+              | 'x'
+              | 'facebook'
+              | 'linkedin'
+              | 'instagram'
+              | 'tiktok'
+              | 'rss'
+              | 'podcast'
+            )
+          | null;
+        emInside?: boolean | null;
+        download?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  more?: OxLink;
+  sec?: OxSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'oxLinkList';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxNewsListBlock".
+ */
+export interface OxNewsListBlock {
+  source?: ('latest' | 'manual') | null;
+  limit?: number | null;
+  category?: string | null;
+  showImages?: boolean | null;
+  titleLevel?: ('h2' | 'h3') | null;
+  items?:
+    | {
+        image?: (number | null) | OxMedia;
+        badges?: OxBadges;
+        title: string;
+        url?: string | null;
+        text?: string | null;
+        tags?: OxTags;
+        id?: string | null;
+      }[]
+    | null;
+  filters?: OxFilters;
+  pager?: OxPager;
+  emptyText?: string | null;
+  head?: OxSectionHead;
+  sec?: OxSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'oxNewsList';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxEventListBlock".
+ */
+export interface OxEventListBlock {
+  source?: ('upcoming' | 'past' | 'manual') | null;
+  limit?: number | null;
+  category?: string | null;
+  showImages?: boolean | null;
+  items?:
+    | {
+        day: string;
+        month: string;
+        inlineMeta?: boolean | null;
+        title: string;
+        url?: string | null;
+        newTab?: boolean | null;
+        meta?: OxMetaRows;
+        text?: string | null;
+        tags?: OxTags;
+        image?: (number | null) | OxMedia;
+        id?: string | null;
+      }[]
+    | null;
+  filters?: OxFilters;
+  pager?: OxPager;
+  emptyText?: string | null;
+  head?: OxSectionHead;
+  sec?: OxSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'oxEventList';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxSearchResultsBlock".
+ */
+export interface OxSearchResultsBlock {
+  param?: string | null;
+  /**
+   * p.c-results-summary; tokens {count} {q} ({q} rendered in <strong>).
+   */
+  summary?: string | null;
+  tabsLabel?: string | null;
+  tabs?:
+    | {
+        label: string;
+        source?: ('all' | 'pages' | 'news' | 'events' | 'manual') | null;
+        slugPrefix?: string | null;
+        display?: ('results' | 'news' | 'people') | null;
+        showCount?: boolean | null;
+        summary?: string | null;
+        footerLink?: OxLink;
+        id?: string | null;
+      }[]
+    | null;
+  typeLabels?: {
+    page?: string | null;
+    news?: string | null;
+    event?: string | null;
+  };
+  displayHost?: string | null;
+  manual?:
+    | {
+        tab?: string | null;
+        type?: string | null;
+        displayUrl?: string | null;
+        title: string;
+        url: string;
+        text?: string | null;
+        image?: (number | null) | OxMedia;
+        badges?: OxBadges;
+        id?: string | null;
+      }[]
+    | null;
+  pager?: OxPager;
+  noResults?: OxNoResults;
+  promptText?: string | null;
+  sec?: OxSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'oxSearchResults';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxNoResults".
+ */
+export interface OxNoResults {
+  title?: string | null;
+  text?: string | null;
+  notice?: string | null;
+  tips?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  popularTitle?: string | null;
+  popular?: OxTags;
+  preview?: boolean | null;
+  previewBadge?: string | null;
+  previewQuery?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxAzIndexBlock".
+ */
+export interface OxAzIndexBlock {
+  sticky?: boolean | null;
+  navLabel?: string | null;
+  backLabel?: string | null;
+  groups?:
+    | {
+        letter: string;
+        links?:
+          | {
+              label: string;
+              /**
+               * Internal path (/news) or full URL.
+               */
+              url: string;
+              newTab?: boolean | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  sec?: OxSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'oxAzIndex';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxGalleryBlock".
+ */
+export interface OxGalleryBlock {
+  group?: string | null;
+  items?:
+    | {
+        image: number | OxMedia;
+        large?: (number | null) | OxMedia;
+        caption?: string | null;
+        wide?: boolean | null;
+        videoUrl?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  pager?: OxPager;
+  head?: OxSectionHead;
+  sec?: OxSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'oxGallery';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxContactCardsBlock".
+ */
+export interface OxContactCardsBlock {
+  variant?: ('contact' | 'feature') | null;
+  columns?: ('3' | '4') | null;
+  items?:
+    | {
+        icon?:
+          | (
+              | 'chevron-right'
+              | 'chevron-left'
+              | 'chevron-down'
+              | 'chevron-up'
+              | 'chevron-circle-right'
+              | 'chevron-circle-down'
+              | 'arrow-right'
+              | 'arrow-up'
+              | 'search'
+              | 'menu'
+              | 'close'
+              | 'plus'
+              | 'minus'
+              | 'check'
+              | 'external'
+              | 'calendar'
+              | 'clock'
+              | 'map-pin'
+              | 'user'
+              | 'mail'
+              | 'phone'
+              | 'download'
+              | 'document'
+              | 'filter'
+              | 'play'
+              | 'pause'
+              | 'quote'
+              | 'info'
+              | 'alert'
+              | 'globe'
+              | 'youtube'
+              | 'x'
+              | 'facebook'
+              | 'linkedin'
+              | 'instagram'
+              | 'tiktok'
+              | 'rss'
+              | 'podcast'
+            )
+          | null;
+        title: string;
+        value?: string | null;
+        valueUrl?: string | null;
+        address?: boolean | null;
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  head?: OxSectionHead;
+  sec?: OxSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'oxContactCards';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxProfileBlock".
+ */
+export interface OxProfileBlock {
+  image?: (number | null) | OxMedia;
+  name: string;
+  nameLevel?: ('h1' | 'h2') | null;
+  role?: string | null;
+  tags?: OxTags;
+  contact?: OxMetaRows;
+  bio?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  buttons?: OxButtons;
+  sec?: OxSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'oxProfile';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxAccordionBlock".
+ */
+export interface OxAccordionBlock {
+  variant?: ('block' | 'plain') | null;
+  itemLevel?: ('h3' | 'h4') | null;
+  title?: string | null;
+  showExpandAll?: boolean | null;
+  /**
+   * Appears in the left intro column below the title.
+   */
+  intro?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  items: {
+    heading: string;
+    openByDefault?: boolean | null;
+    content: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    };
+    id?: string | null;
+  }[];
+  head?: OxSectionHead;
+  sec?: OxSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'oxAccordion';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxContactFormBlock".
+ */
+export interface OxContactFormBlock {
+  panel?: boolean | null;
+  panelTitle?: string | null;
+  idPrefix?: string | null;
+  requiredNote?: string | null;
+  intro?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  action?: string | null;
+  method?: ('post' | 'get') | null;
+  fields: {
+    name: string;
+    label: string;
+    fieldType?:
+      ('text' | 'email' | 'tel' | 'select' | 'radio' | 'textarea' | 'checkbox' | 'checkboxes' | 'file') | null;
+    required?: boolean | null;
+    halfWidth?: boolean | null;
+    placeholder?: string | null;
+    hint?: string | null;
+    error?: string | null;
+    autocomplete?: string | null;
+    rows?: number | null;
+    maxLength?: number | null;
+    accept?: string | null;
+    emptyOption?: string | null;
+    linkLabel?: string | null;
+    linkUrl?: string | null;
+    options?:
+      | {
+          label: string;
+          value: string;
+          checked?: boolean | null;
+          id?: string | null;
+        }[]
+      | null;
+    id?: string | null;
+  }[];
+  submitLabel?: string | null;
+  submitIcon?:
+    | (
+        | 'chevron-right'
+        | 'chevron-left'
+        | 'chevron-down'
+        | 'chevron-up'
+        | 'chevron-circle-right'
+        | 'chevron-circle-down'
+        | 'arrow-right'
+        | 'arrow-up'
+        | 'search'
+        | 'menu'
+        | 'close'
+        | 'plus'
+        | 'minus'
+        | 'check'
+        | 'external'
+        | 'calendar'
+        | 'clock'
+        | 'map-pin'
+        | 'user'
+        | 'mail'
+        | 'phone'
+        | 'download'
+        | 'document'
+        | 'filter'
+        | 'play'
+        | 'pause'
+        | 'quote'
+        | 'info'
+        | 'alert'
+        | 'globe'
+        | 'youtube'
+        | 'x'
+        | 'facebook'
+        | 'linkedin'
+        | 'instagram'
+        | 'tiktok'
+        | 'rss'
+        | 'podcast'
+      )
+    | null;
+  showReset?: boolean | null;
+  resetLabel?: string | null;
+  successMessage?: string | null;
+  errorMessage?: string | null;
+  errorTitle?: string | null;
+  successTitle?: string | null;
+  successBody?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  restartLabel?: string | null;
+  head?: OxSectionHead;
+  sec?: OxSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'oxContactForm';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxSidenavBlock".
+ */
+export interface OxSidenavBlock {
+  sectionTitle: string;
+  sectionUrl?: string | null;
+  mobileToggle?: string | null;
+  navItems: {
+    label: string;
+    url: string;
+    isCurrent?: boolean | null;
+    subItems?:
+      | {
+          label: string;
+          url: string;
+          isCurrent?: boolean | null;
+          id?: string | null;
+        }[]
+      | null;
+    id?: string | null;
+  }[];
+  showToc?: boolean | null;
+  tocTitle?: string | null;
+  tocItems?:
+    | {
+        label: string;
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  head?: OxSectionHead;
+  sec?: OxSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'oxSidenav';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxPanelBlock".
+ */
+export interface OxPanelBlock {
+  style?: ('info' | 'panel' | 'panelRule') | null;
+  sticky?: boolean | null;
+  title?: string | null;
+  facts?:
+    | {
+        icon?:
+          | (
+              | 'chevron-right'
+              | 'chevron-left'
+              | 'chevron-down'
+              | 'chevron-up'
+              | 'chevron-circle-right'
+              | 'chevron-circle-down'
+              | 'arrow-right'
+              | 'arrow-up'
+              | 'search'
+              | 'menu'
+              | 'close'
+              | 'plus'
+              | 'minus'
+              | 'check'
+              | 'external'
+              | 'calendar'
+              | 'clock'
+              | 'map-pin'
+              | 'user'
+              | 'mail'
+              | 'phone'
+              | 'download'
+              | 'document'
+              | 'filter'
+              | 'play'
+              | 'pause'
+              | 'quote'
+              | 'info'
+              | 'alert'
+              | 'globe'
+              | 'youtube'
+              | 'x'
+              | 'facebook'
+              | 'linkedin'
+              | 'instagram'
+              | 'tiktok'
+              | 'rss'
+              | 'podcast'
+            )
+          | null;
+        label: string;
+        value: string;
+        datetime?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  buttonStyle?: ('block' | 'secondary') | null;
+  buttonPosition?: ('afterFacts' | 'end') | null;
+  button?: OxLink;
+  sections?:
+    | {
+        heading?: string | null;
+        level?: ('h2' | 'h3') | null;
+        hideOn?: ('none' | 'mobile' | 'tablet' | 'desktop') | null;
+        meta?: OxMetaRows;
+        linksStyle?: ('rules' | 'textLinks') | null;
+        links?:
+          | {
+              label: string;
+              url: string;
+              icon?:
+                | (
+                    | 'chevron-right'
+                    | 'chevron-left'
+                    | 'chevron-down'
+                    | 'chevron-up'
+                    | 'chevron-circle-right'
+                    | 'chevron-circle-down'
+                    | 'arrow-right'
+                    | 'arrow-up'
+                    | 'search'
+                    | 'menu'
+                    | 'close'
+                    | 'plus'
+                    | 'minus'
+                    | 'check'
+                    | 'external'
+                    | 'calendar'
+                    | 'clock'
+                    | 'map-pin'
+                    | 'user'
+                    | 'mail'
+                    | 'phone'
+                    | 'download'
+                    | 'document'
+                    | 'filter'
+                    | 'play'
+                    | 'pause'
+                    | 'quote'
+                    | 'info'
+                    | 'alert'
+                    | 'globe'
+                    | 'youtube'
+                    | 'x'
+                    | 'facebook'
+                    | 'linkedin'
+                    | 'instagram'
+                    | 'tiktok'
+                    | 'rss'
+                    | 'podcast'
+                  )
+                | null;
+              newTab?: boolean | null;
+              download?: boolean | null;
+              id?: string | null;
+            }[]
+          | null;
+        tags?: OxTags;
+        share?: OxShareLinks;
+        id?: string | null;
+      }[]
+    | null;
+  sec?: OxSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'oxPanel';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxShareBlock".
+ */
+export interface OxShareBlock {
+  title?: string | null;
+  rule?: boolean | null;
+  items?: OxShareLinks;
+  sec?: OxSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'oxShare';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxTabsBlock".
+ */
+export interface OxTabsBlock {
+  /**
+   * Read by screen readers when navigating the tablist.
+   */
+  ariaLabel?: string | null;
+  filters?: OxFilters;
+  items: {
+    label: string;
+    icon?:
+      | (
+          | 'chevron-right'
+          | 'chevron-left'
+          | 'chevron-down'
+          | 'chevron-up'
+          | 'chevron-circle-right'
+          | 'chevron-circle-down'
+          | 'arrow-right'
+          | 'arrow-up'
+          | 'search'
+          | 'menu'
+          | 'close'
+          | 'plus'
+          | 'minus'
+          | 'check'
+          | 'external'
+          | 'calendar'
+          | 'clock'
+          | 'map-pin'
+          | 'user'
+          | 'mail'
+          | 'phone'
+          | 'download'
+          | 'document'
+          | 'filter'
+          | 'play'
+          | 'pause'
+          | 'quote'
+          | 'info'
+          | 'alert'
+          | 'globe'
+          | 'youtube'
+          | 'x'
+          | 'facebook'
+          | 'linkedin'
+          | 'instagram'
+          | 'tiktok'
+          | 'rss'
+          | 'podcast'
+        )
+      | null;
+    content?: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    } | null;
+    blocks?:
+      | (
+          | OxRichTextBlock
+          | OxHeadingBlock
+          | OxFigureBlock
+          | OxQuoteBlock
+          | OxStatsBlock
+          | OxKeyFactsBlock
+          | OxNoticeBlock
+          | OxVideoBlock
+          | OxTableBlock
+          | OxTextSplitBlock
+          | OxFeatureBlock
+          | OxCtaBandBlock
+          | OxSearchBandBlock
+          | OxMapBlock
+          | OxTilesBlock
+          | OxCardGridBlock
+          | OxCarouselBlock
+          | OxLinkGridBlock
+          | OxLinkListBlock
+          | OxNewsListBlock
+          | OxEventListBlock
+          | OxSearchResultsBlock
+          | OxAzIndexBlock
+          | OxGalleryBlock
+          | OxContactCardsBlock
+          | OxProfileBlock
+          | OxAccordionBlock
+          | OxContactFormBlock
+          | OxSidenavBlock
+          | OxPanelBlock
+          | OxShareBlock
+        )[]
+      | null;
+    id?: string | null;
+  }[];
+  head?: OxSectionHead;
+  sec?: OxSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'oxTabs';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxColumnsBlock".
+ */
+export interface OxColumnsBlock {
+  layout?: ('sidebar' | 'sidebarRight' | 'article' | 'wide' | 'split') | null;
+  mainTag?: ('div' | 'article') | null;
+  asideFirst?: boolean | null;
+  asideLabel?: string | null;
+  main?:
+    | (
+        | OxRichTextBlock
+        | OxHeadingBlock
+        | OxFigureBlock
+        | OxQuoteBlock
+        | OxStatsBlock
+        | OxKeyFactsBlock
+        | OxNoticeBlock
+        | OxVideoBlock
+        | OxTableBlock
+        | OxTextSplitBlock
+        | OxFeatureBlock
+        | OxCtaBandBlock
+        | OxSearchBandBlock
+        | OxMapBlock
+        | OxTilesBlock
+        | OxCardGridBlock
+        | OxCarouselBlock
+        | OxLinkGridBlock
+        | OxLinkListBlock
+        | OxNewsListBlock
+        | OxEventListBlock
+        | OxSearchResultsBlock
+        | OxAzIndexBlock
+        | OxGalleryBlock
+        | OxContactCardsBlock
+        | OxProfileBlock
+        | OxAccordionBlock
+        | OxContactFormBlock
+        | OxSidenavBlock
+        | OxPanelBlock
+        | OxShareBlock
+        | OxTabsBlock
+      )[]
+    | null;
+  aside?:
+    | (
+        | OxRichTextBlock
+        | OxHeadingBlock
+        | OxFigureBlock
+        | OxQuoteBlock
+        | OxStatsBlock
+        | OxKeyFactsBlock
+        | OxNoticeBlock
+        | OxVideoBlock
+        | OxTableBlock
+        | OxTextSplitBlock
+        | OxFeatureBlock
+        | OxCtaBandBlock
+        | OxSearchBandBlock
+        | OxMapBlock
+        | OxTilesBlock
+        | OxCardGridBlock
+        | OxCarouselBlock
+        | OxLinkGridBlock
+        | OxLinkListBlock
+        | OxNewsListBlock
+        | OxEventListBlock
+        | OxSearchResultsBlock
+        | OxAzIndexBlock
+        | OxGalleryBlock
+        | OxContactCardsBlock
+        | OxProfileBlock
+        | OxAccordionBlock
+        | OxContactFormBlock
+        | OxSidenavBlock
+        | OxPanelBlock
+        | OxShareBlock
+        | OxTabsBlock
+      )[]
+    | null;
+  head?: OxSectionHead;
+  sec?: OxSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'oxColumns';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxSearchBandFields".
+ */
+export interface OxSearchBandFields {
+  title?: string | null;
+  action?: string | null;
+  formLabel?: string | null;
+  /**
+   * Unique per page (proto: course / job).
+   */
+  idPrefix?: string | null;
+  radioLegend?: string | null;
+  radioName?: string | null;
+  radios?:
+    | {
+        label: string;
+        value: string;
+        checked?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  inputName?: string | null;
+  inputLabel?: string | null;
+  placeholder?: string | null;
+  buttonLabel?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxPageHeroBlock".
+ */
+export interface OxPageHeroBlock {
+  variant?: ('default' | 'stacked') | null;
+  /**
+   * Empty = the page title.
+   */
+  title?: string | null;
+  intro?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * Leave empty for the no-image variant (.c-page-hero--no-image).
+   */
+  image?: (number | null) | OxMedia;
+  caption?: string | null;
+  badges?: OxBadges;
+  meta?: OxMetaRows;
+  byline?: OxByline;
+  tags?: OxTags;
+  tagsLabel?: string | null;
+  searchForm?: OxHeroSearch;
+  /**
+   * Set only on the 404 page; adds .c-error-page.
+   */
+  errorCode?: string | null;
+  errorLabel?: string | null;
+  sec?: OxSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'oxPageHero';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxByline".
+ */
+export interface OxByline {
+  image?: (number | null) | OxMedia;
+  name?: string | null;
+  role?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxHeroSearch".
+ */
+export interface OxHeroSearch {
+  enabled?: boolean | null;
+  action?: string | null;
+  param?: string | null;
+  label?: string | null;
+  placeholder?: string | null;
+  buttonLabel?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxSplitHeroBlock".
+ */
+export interface OxSplitHeroBlock {
+  title: string;
+  intro?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  buttons?: OxButtons;
+  image?: (number | null) | OxMedia;
+  sec?: OxSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'oxSplitHero';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -30714,6 +32962,57 @@ export interface Event {
   category?: ('Academic' | 'Campus Life' | 'Athletics' | 'Arts & Culture' | 'Career & Networking') | null;
   link?: string | null;
   description?: string | null;
+  /**
+   * Used only when Site Settings → Site template = Template 2. Title and Short Description (hero intro) come from the fields above.
+   */
+  ox?: {
+    t2Only?: boolean | null;
+    image?: (number | null) | OxMedia;
+    caption?: string | null;
+    tags?: OxTags;
+    tagsLabel?: string | null;
+    meta?: OxMetaRows;
+    /**
+     * Sections below the hero (prose, aside panels, related cards …). Empty = the standard Content field in a .c-prose section.
+     */
+    layout?:
+      | (
+          | OxRichTextBlock
+          | OxHeadingBlock
+          | OxFigureBlock
+          | OxQuoteBlock
+          | OxStatsBlock
+          | OxKeyFactsBlock
+          | OxNoticeBlock
+          | OxVideoBlock
+          | OxTableBlock
+          | OxTextSplitBlock
+          | OxFeatureBlock
+          | OxCtaBandBlock
+          | OxSearchBandBlock
+          | OxMapBlock
+          | OxTilesBlock
+          | OxCardGridBlock
+          | OxCarouselBlock
+          | OxLinkGridBlock
+          | OxLinkListBlock
+          | OxNewsListBlock
+          | OxEventListBlock
+          | OxSearchResultsBlock
+          | OxAzIndexBlock
+          | OxGalleryBlock
+          | OxContactCardsBlock
+          | OxProfileBlock
+          | OxAccordionBlock
+          | OxContactFormBlock
+          | OxSidenavBlock
+          | OxPanelBlock
+          | OxShareBlock
+          | OxTabsBlock
+          | OxColumnsBlock
+        )[]
+      | null;
+  };
   updatedAt: string;
   createdAt: string;
 }
@@ -30791,6 +33090,10 @@ export interface PayloadLockedDocument {
         value: number | Page;
       } | null)
     | ({
+        relationTo: 'ox-pages';
+        value: number | OxPage;
+      } | null)
+    | ({
         relationTo: 'news';
         value: number | News;
       } | null)
@@ -30805,6 +33108,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'media';
         value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'ox-media';
+        value: number | OxMedia;
       } | null)
     | ({
         relationTo: 'users';
@@ -39727,6 +42034,18 @@ export interface PagesSelect<T extends boolean = true> {
                     url?: T;
                     id?: T;
                   };
+              agLabelColor?: T;
+              agSelectBorder?: T;
+              agSelectBg?: T;
+              agSelectText?: T;
+              agListBg?: T;
+              agListText?: T;
+              agHoverBg?: T;
+              agHoverText?: T;
+              agButtonBg?: T;
+              agButtonText?: T;
+              agButtonHoverBg?: T;
+              agButtonHoverText?: T;
               backgroundColor?: T;
               backgroundColorCustom?: T;
               textColor?: T;
@@ -44085,6 +46404,1220 @@ export interface PagesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ox-pages_select".
+ */
+export interface OxPagesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  metaDescription?: T;
+  hideFeedback?: T;
+  breadcrumbs?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        id?: T;
+      };
+  layout?:
+    | T
+    | {
+        oxHero?: T | OxHeroBlockSelect<T>;
+        oxPageHero?: T | OxPageHeroBlockSelect<T>;
+        oxSplitHero?: T | OxSplitHeroBlockSelect<T>;
+        oxRichText?: T | OxRichTextBlockSelect<T>;
+        oxHeading?: T | OxHeadingBlockSelect<T>;
+        oxFigure?: T | OxFigureBlockSelect<T>;
+        oxQuote?: T | OxQuoteBlockSelect<T>;
+        oxStats?: T | OxStatsBlockSelect<T>;
+        oxKeyFacts?: T | OxKeyFactsBlockSelect<T>;
+        oxNotice?: T | OxNoticeBlockSelect<T>;
+        oxVideo?: T | OxVideoBlockSelect<T>;
+        oxTable?: T | OxTableBlockSelect<T>;
+        oxTextSplit?: T | OxTextSplitBlockSelect<T>;
+        oxFeature?: T | OxFeatureBlockSelect<T>;
+        oxCtaBand?: T | OxCtaBandBlockSelect<T>;
+        oxSearchBand?: T | OxSearchBandBlockSelect<T>;
+        oxMap?: T | OxMapBlockSelect<T>;
+        oxTiles?: T | OxTilesBlockSelect<T>;
+        oxCardGrid?: T | OxCardGridBlockSelect<T>;
+        oxCarousel?: T | OxCarouselBlockSelect<T>;
+        oxLinkGrid?: T | OxLinkGridBlockSelect<T>;
+        oxLinkList?: T | OxLinkListBlockSelect<T>;
+        oxNewsList?: T | OxNewsListBlockSelect<T>;
+        oxEventList?: T | OxEventListBlockSelect<T>;
+        oxSearchResults?: T | OxSearchResultsBlockSelect<T>;
+        oxAzIndex?: T | OxAzIndexBlockSelect<T>;
+        oxGallery?: T | OxGalleryBlockSelect<T>;
+        oxContactCards?: T | OxContactCardsBlockSelect<T>;
+        oxProfile?: T | OxProfileBlockSelect<T>;
+        oxAccordion?: T | OxAccordionBlockSelect<T>;
+        oxContactForm?: T | OxContactFormBlockSelect<T>;
+        oxSidenav?: T | OxSidenavBlockSelect<T>;
+        oxColumns?: T | OxColumnsBlockSelect<T>;
+        oxTabs?: T | OxTabsBlockSelect<T>;
+        oxPanel?: T | OxPanelBlockSelect<T>;
+        oxShare?: T | OxShareBlockSelect<T>;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxHeroBlock_select".
+ */
+export interface OxHeroBlockSelect<T extends boolean = true> {
+  source?: T;
+  newsItem?: T;
+  image?: T;
+  srTitle?: T;
+  badges?: T | OxBadgesSelect<T>;
+  title?: T;
+  text?: T;
+  button?: T | OxLinkSelect<T>;
+  showSearch?: T;
+  search?: T | OxSearchBandFieldsSelect<T>;
+  tiles?: T | OxTileItemsSelect<T>;
+  sec?: T | OxSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxBadges_select".
+ */
+export interface OxBadgesSelect<T extends boolean = true> {
+  label?: T;
+  value?: T;
+  date?: T;
+  id?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxLink_select".
+ */
+export interface OxLinkSelect<T extends boolean = true> {
+  label?: T;
+  url?: T;
+  newTab?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxSearchBandFields_select".
+ */
+export interface OxSearchBandFieldsSelect<T extends boolean = true> {
+  title?: T;
+  action?: T;
+  formLabel?: T;
+  idPrefix?: T;
+  radioLegend?: T;
+  radioName?: T;
+  radios?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        checked?: T;
+        id?: T;
+      };
+  inputName?: T;
+  inputLabel?: T;
+  placeholder?: T;
+  buttonLabel?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxTileItems_select".
+ */
+export interface OxTileItemsSelect<T extends boolean = true> {
+  image?: T;
+  title?: T;
+  url?: T;
+  newTab?: T;
+  id?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxSection_select".
+ */
+export interface OxSectionSelect<T extends boolean = true> {
+  band?: T;
+  theme?: T;
+  bg?: T;
+  text?: T;
+  heading?: T;
+  padding?: T;
+  flushTop?: T;
+  hideOn?: T;
+  anchor?: T;
+  reveal?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxPageHeroBlock_select".
+ */
+export interface OxPageHeroBlockSelect<T extends boolean = true> {
+  variant?: T;
+  title?: T;
+  intro?: T;
+  image?: T;
+  caption?: T;
+  badges?: T | OxBadgesSelect<T>;
+  meta?: T | OxMetaRowsSelect<T>;
+  byline?: T | OxBylineSelect<T>;
+  tags?: T | OxTagsSelect<T>;
+  tagsLabel?: T;
+  searchForm?: T | OxHeroSearchSelect<T>;
+  errorCode?: T;
+  errorLabel?: T;
+  sec?: T | OxSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxMetaRows_select".
+ */
+export interface OxMetaRowsSelect<T extends boolean = true> {
+  icon?: T;
+  text?: T;
+  url?: T;
+  datetime?: T;
+  label?: T;
+  id?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxByline_select".
+ */
+export interface OxBylineSelect<T extends boolean = true> {
+  image?: T;
+  name?: T;
+  role?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxTags_select".
+ */
+export interface OxTagsSelect<T extends boolean = true> {
+  label?: T;
+  url?: T;
+  id?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxHeroSearch_select".
+ */
+export interface OxHeroSearchSelect<T extends boolean = true> {
+  enabled?: T;
+  action?: T;
+  param?: T;
+  label?: T;
+  placeholder?: T;
+  buttonLabel?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxSplitHeroBlock_select".
+ */
+export interface OxSplitHeroBlockSelect<T extends boolean = true> {
+  title?: T;
+  intro?: T;
+  buttons?: T | OxButtonsSelect<T>;
+  image?: T;
+  sec?: T | OxSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxButtons_select".
+ */
+export interface OxButtonsSelect<T extends boolean = true> {
+  label?: T;
+  url?: T;
+  newTab?: T;
+  style?: T;
+  icon?: T;
+  id?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxRichTextBlock_select".
+ */
+export interface OxRichTextBlockSelect<T extends boolean = true> {
+  body?: T;
+  size?: T;
+  width?: T;
+  head?: T | OxSectionHeadSelect<T>;
+  sec?: T | OxSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxSectionHead_select".
+ */
+export interface OxSectionHeadSelect<T extends boolean = true> {
+  title?: T;
+  intro?: T;
+  srOnly?: T;
+  stretch?: T;
+  link?: T | OxLinkSelect<T>;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxHeadingBlock_select".
+ */
+export interface OxHeadingBlockSelect<T extends boolean = true> {
+  text?: T;
+  level?: T;
+  size?: T;
+  spaceAbove?: T;
+  sec?: T | OxSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxFigureBlock_select".
+ */
+export interface OxFigureBlockSelect<T extends boolean = true> {
+  image?: T;
+  caption?: T;
+  captionStyle?: T;
+  rounded?: T;
+  sec?: T | OxSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxQuoteBlock_select".
+ */
+export interface OxQuoteBlockSelect<T extends boolean = true> {
+  variant?: T;
+  theme?: T;
+  quote?: T;
+  cite?: T;
+  sec?: T | OxSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxStatsBlock_select".
+ */
+export interface OxStatsBlockSelect<T extends boolean = true> {
+  items?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        id?: T;
+      };
+  head?: T | OxSectionHeadSelect<T>;
+  sec?: T | OxSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxKeyFactsBlock_select".
+ */
+export interface OxKeyFactsBlockSelect<T extends boolean = true> {
+  srTitle?: T;
+  items?:
+    | T
+    | {
+        icon?: T;
+        label?: T;
+        value?: T;
+        note?: T;
+        id?: T;
+      };
+  head?: T | OxSectionHeadSelect<T>;
+  sec?: T | OxSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxNoticeBlock_select".
+ */
+export interface OxNoticeBlockSelect<T extends boolean = true> {
+  variant?: T;
+  title?: T;
+  text?: T;
+  icon?: T;
+  sec?: T | OxSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxVideoBlock_select".
+ */
+export interface OxVideoBlockSelect<T extends boolean = true> {
+  poster?: T;
+  sourceType?: T;
+  embedUrl?: T;
+  file?: T;
+  playLabel?: T;
+  caption?: T;
+  transcript?: T | OxLinkSelect<T>;
+  layout?: T;
+  sideTitle?: T;
+  sideBody?: T;
+  sideTags?: T | OxTagsSelect<T>;
+  head?: T | OxSectionHeadSelect<T>;
+  sec?: T | OxSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxTableBlock_select".
+ */
+export interface OxTableBlockSelect<T extends boolean = true> {
+  caption?: T;
+  rowHeaders?: T;
+  columns?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  rows?:
+    | T
+    | {
+        cells?:
+          | T
+          | {
+              text?: T;
+              url?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  head?: T | OxSectionHeadSelect<T>;
+  sec?: T | OxSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxTextSplitBlock_select".
+ */
+export interface OxTextSplitBlockSelect<T extends boolean = true> {
+  title?: T;
+  body?: T;
+  buttons?: T | OxButtonsSelect<T>;
+  sec?: T | OxSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxFeatureBlock_select".
+ */
+export interface OxFeatureBlockSelect<T extends boolean = true> {
+  theme?: T;
+  reverse?: T;
+  image?: T;
+  title?: T;
+  body?: T;
+  contact?: T | OxMetaRowsSelect<T>;
+  cta?: T | OxLinkSelect<T>;
+  sec?: T | OxSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxCtaBandBlock_select".
+ */
+export interface OxCtaBandBlockSelect<T extends boolean = true> {
+  theme?: T;
+  title?: T;
+  text?: T;
+  button?: T | OxLinkSelect<T>;
+  sec?: T | OxSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxSearchBandBlock_select".
+ */
+export interface OxSearchBandBlockSelect<T extends boolean = true> {
+  title?: T;
+  action?: T;
+  formLabel?: T;
+  idPrefix?: T;
+  radioLegend?: T;
+  radioName?: T;
+  radios?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        checked?: T;
+        id?: T;
+      };
+  inputName?: T;
+  inputLabel?: T;
+  placeholder?: T;
+  buttonLabel?: T;
+  sec?: T | OxSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxMapBlock_select".
+ */
+export interface OxMapBlockSelect<T extends boolean = true> {
+  image?: T;
+  style?: T;
+  pinX?: T;
+  pinY?: T;
+  showPin?: T;
+  caption?: T;
+  link?: T | OxIconLinkSelect<T>;
+  head?: T | OxSectionHeadSelect<T>;
+  sec?: T | OxSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxIconLink_select".
+ */
+export interface OxIconLinkSelect<T extends boolean = true> {
+  label?: T;
+  url?: T;
+  newTab?: T;
+  icon?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxTilesBlock_select".
+ */
+export interface OxTilesBlockSelect<T extends boolean = true> {
+  items?: T | OxTileItemsSelect<T>;
+  head?: T | OxSectionHeadSelect<T>;
+  sec?: T | OxSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxCardGridBlock_select".
+ */
+export interface OxCardGridBlockSelect<T extends boolean = true> {
+  source?: T;
+  limit?: T;
+  category?: T;
+  columns?: T;
+  variant?: T;
+  tight?: T;
+  rules?: T;
+  items?:
+    | T
+    | {
+        image?: T;
+        title?: T;
+        url?: T;
+        newTab?: T;
+        kicker?: T;
+        text?: T;
+        role?: T;
+        badges?: T | OxBadgesSelect<T>;
+        tags?: T | OxTagsSelect<T>;
+        meta?: T | OxMetaRowsSelect<T>;
+        play?: T;
+        id?: T;
+      };
+  filters?: T | OxFiltersSelect<T>;
+  azFilter?: T | OxAzFilterSelect<T>;
+  pager?: T | OxPagerSelect<T>;
+  emptyText?: T;
+  head?: T | OxSectionHeadSelect<T>;
+  sec?: T | OxSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxFilters_select".
+ */
+export interface OxFiltersSelect<T extends boolean = true> {
+  enabled?: T;
+  ariaLabel?: T;
+  keywordParam?: T;
+  keywordLabel?: T;
+  keywordPlaceholder?: T;
+  submitLabel?: T;
+  dropdowns?:
+    | T
+    | {
+        label?: T;
+        legend?: T;
+        param?: T;
+        options?:
+          | T
+          | {
+              label?: T;
+              value?: T;
+              checked?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  sortParam?: T;
+  sortLabel?: T;
+  sortOptions?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        id?: T;
+      };
+  countText?: T;
+  clearLabel?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxAzFilter_select".
+ */
+export interface OxAzFilterSelect<T extends boolean = true> {
+  enabled?: T;
+  label?: T;
+  param?: T;
+  letters?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxPager_select".
+ */
+export interface OxPagerSelect<T extends boolean = true> {
+  enabled?: T;
+  pageSize?: T;
+  param?: T;
+  ariaLabel?: T;
+  prevLabel?: T;
+  nextLabel?: T;
+  summary?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxCarouselBlock_select".
+ */
+export interface OxCarouselBlockSelect<T extends boolean = true> {
+  source?: T;
+  limit?: T;
+  autoplay?: T;
+  prevLabel?: T;
+  nextLabel?: T;
+  items?:
+    | T
+    | {
+        image?: T;
+        kicker?: T;
+        title?: T;
+        url?: T;
+        newTab?: T;
+        id?: T;
+      };
+  head?: T | OxSectionHeadSelect<T>;
+  sec?: T | OxSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxLinkGridBlock_select".
+ */
+export interface OxLinkGridBlockSelect<T extends boolean = true> {
+  title?: T;
+  links?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        newTab?: T;
+        icon?: T;
+        id?: T;
+      };
+  sec?: T | OxSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxLinkListBlock_select".
+ */
+export interface OxLinkListBlockSelect<T extends boolean = true> {
+  title?: T;
+  titleStyle?: T;
+  style?: T;
+  items?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        newTab?: T;
+        em?: T;
+        suffix?: T;
+        icon?: T;
+        emInside?: T;
+        download?: T;
+        id?: T;
+      };
+  more?: T | OxLinkSelect<T>;
+  sec?: T | OxSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxNewsListBlock_select".
+ */
+export interface OxNewsListBlockSelect<T extends boolean = true> {
+  source?: T;
+  limit?: T;
+  category?: T;
+  showImages?: T;
+  titleLevel?: T;
+  items?:
+    | T
+    | {
+        image?: T;
+        badges?: T | OxBadgesSelect<T>;
+        title?: T;
+        url?: T;
+        text?: T;
+        tags?: T | OxTagsSelect<T>;
+        id?: T;
+      };
+  filters?: T | OxFiltersSelect<T>;
+  pager?: T | OxPagerSelect<T>;
+  emptyText?: T;
+  head?: T | OxSectionHeadSelect<T>;
+  sec?: T | OxSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxEventListBlock_select".
+ */
+export interface OxEventListBlockSelect<T extends boolean = true> {
+  source?: T;
+  limit?: T;
+  category?: T;
+  showImages?: T;
+  items?:
+    | T
+    | {
+        day?: T;
+        month?: T;
+        inlineMeta?: T;
+        title?: T;
+        url?: T;
+        newTab?: T;
+        meta?: T | OxMetaRowsSelect<T>;
+        text?: T;
+        tags?: T | OxTagsSelect<T>;
+        image?: T;
+        id?: T;
+      };
+  filters?: T | OxFiltersSelect<T>;
+  pager?: T | OxPagerSelect<T>;
+  emptyText?: T;
+  head?: T | OxSectionHeadSelect<T>;
+  sec?: T | OxSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxSearchResultsBlock_select".
+ */
+export interface OxSearchResultsBlockSelect<T extends boolean = true> {
+  param?: T;
+  summary?: T;
+  tabsLabel?: T;
+  tabs?:
+    | T
+    | {
+        label?: T;
+        source?: T;
+        slugPrefix?: T;
+        display?: T;
+        showCount?: T;
+        summary?: T;
+        footerLink?: T | OxLinkSelect<T>;
+        id?: T;
+      };
+  typeLabels?:
+    | T
+    | {
+        page?: T;
+        news?: T;
+        event?: T;
+      };
+  displayHost?: T;
+  manual?:
+    | T
+    | {
+        tab?: T;
+        type?: T;
+        displayUrl?: T;
+        title?: T;
+        url?: T;
+        text?: T;
+        image?: T;
+        badges?: T | OxBadgesSelect<T>;
+        id?: T;
+      };
+  pager?: T | OxPagerSelect<T>;
+  noResults?: T | OxNoResultsSelect<T>;
+  promptText?: T;
+  sec?: T | OxSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxNoResults_select".
+ */
+export interface OxNoResultsSelect<T extends boolean = true> {
+  title?: T;
+  text?: T;
+  notice?: T;
+  tips?: T;
+  popularTitle?: T;
+  popular?: T | OxTagsSelect<T>;
+  preview?: T;
+  previewBadge?: T;
+  previewQuery?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxAzIndexBlock_select".
+ */
+export interface OxAzIndexBlockSelect<T extends boolean = true> {
+  sticky?: T;
+  navLabel?: T;
+  backLabel?: T;
+  groups?:
+    | T
+    | {
+        letter?: T;
+        links?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+              newTab?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  sec?: T | OxSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxGalleryBlock_select".
+ */
+export interface OxGalleryBlockSelect<T extends boolean = true> {
+  group?: T;
+  items?:
+    | T
+    | {
+        image?: T;
+        large?: T;
+        caption?: T;
+        wide?: T;
+        videoUrl?: T;
+        id?: T;
+      };
+  pager?: T | OxPagerSelect<T>;
+  head?: T | OxSectionHeadSelect<T>;
+  sec?: T | OxSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxContactCardsBlock_select".
+ */
+export interface OxContactCardsBlockSelect<T extends boolean = true> {
+  variant?: T;
+  columns?: T;
+  items?:
+    | T
+    | {
+        icon?: T;
+        title?: T;
+        value?: T;
+        valueUrl?: T;
+        address?: T;
+        text?: T;
+        id?: T;
+      };
+  head?: T | OxSectionHeadSelect<T>;
+  sec?: T | OxSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxProfileBlock_select".
+ */
+export interface OxProfileBlockSelect<T extends boolean = true> {
+  image?: T;
+  name?: T;
+  nameLevel?: T;
+  role?: T;
+  tags?: T | OxTagsSelect<T>;
+  contact?: T | OxMetaRowsSelect<T>;
+  bio?: T;
+  buttons?: T | OxButtonsSelect<T>;
+  sec?: T | OxSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxAccordionBlock_select".
+ */
+export interface OxAccordionBlockSelect<T extends boolean = true> {
+  variant?: T;
+  itemLevel?: T;
+  title?: T;
+  showExpandAll?: T;
+  intro?: T;
+  items?:
+    | T
+    | {
+        heading?: T;
+        openByDefault?: T;
+        content?: T;
+        id?: T;
+      };
+  head?: T | OxSectionHeadSelect<T>;
+  sec?: T | OxSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxContactFormBlock_select".
+ */
+export interface OxContactFormBlockSelect<T extends boolean = true> {
+  panel?: T;
+  panelTitle?: T;
+  idPrefix?: T;
+  requiredNote?: T;
+  intro?: T;
+  action?: T;
+  method?: T;
+  fields?:
+    | T
+    | {
+        name?: T;
+        label?: T;
+        fieldType?: T;
+        required?: T;
+        halfWidth?: T;
+        placeholder?: T;
+        hint?: T;
+        error?: T;
+        autocomplete?: T;
+        rows?: T;
+        maxLength?: T;
+        accept?: T;
+        emptyOption?: T;
+        linkLabel?: T;
+        linkUrl?: T;
+        options?:
+          | T
+          | {
+              label?: T;
+              value?: T;
+              checked?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  submitLabel?: T;
+  submitIcon?: T;
+  showReset?: T;
+  resetLabel?: T;
+  successMessage?: T;
+  errorMessage?: T;
+  errorTitle?: T;
+  successTitle?: T;
+  successBody?: T;
+  restartLabel?: T;
+  head?: T | OxSectionHeadSelect<T>;
+  sec?: T | OxSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxSidenavBlock_select".
+ */
+export interface OxSidenavBlockSelect<T extends boolean = true> {
+  sectionTitle?: T;
+  sectionUrl?: T;
+  mobileToggle?: T;
+  navItems?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        isCurrent?: T;
+        subItems?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+              isCurrent?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  showToc?: T;
+  tocTitle?: T;
+  tocItems?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        id?: T;
+      };
+  head?: T | OxSectionHeadSelect<T>;
+  sec?: T | OxSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxColumnsBlock_select".
+ */
+export interface OxColumnsBlockSelect<T extends boolean = true> {
+  layout?: T;
+  mainTag?: T;
+  asideFirst?: T;
+  asideLabel?: T;
+  main?:
+    | T
+    | {
+        oxRichText?: T | OxRichTextBlockSelect<T>;
+        oxHeading?: T | OxHeadingBlockSelect<T>;
+        oxFigure?: T | OxFigureBlockSelect<T>;
+        oxQuote?: T | OxQuoteBlockSelect<T>;
+        oxStats?: T | OxStatsBlockSelect<T>;
+        oxKeyFacts?: T | OxKeyFactsBlockSelect<T>;
+        oxNotice?: T | OxNoticeBlockSelect<T>;
+        oxVideo?: T | OxVideoBlockSelect<T>;
+        oxTable?: T | OxTableBlockSelect<T>;
+        oxTextSplit?: T | OxTextSplitBlockSelect<T>;
+        oxFeature?: T | OxFeatureBlockSelect<T>;
+        oxCtaBand?: T | OxCtaBandBlockSelect<T>;
+        oxSearchBand?: T | OxSearchBandBlockSelect<T>;
+        oxMap?: T | OxMapBlockSelect<T>;
+        oxTiles?: T | OxTilesBlockSelect<T>;
+        oxCardGrid?: T | OxCardGridBlockSelect<T>;
+        oxCarousel?: T | OxCarouselBlockSelect<T>;
+        oxLinkGrid?: T | OxLinkGridBlockSelect<T>;
+        oxLinkList?: T | OxLinkListBlockSelect<T>;
+        oxNewsList?: T | OxNewsListBlockSelect<T>;
+        oxEventList?: T | OxEventListBlockSelect<T>;
+        oxSearchResults?: T | OxSearchResultsBlockSelect<T>;
+        oxAzIndex?: T | OxAzIndexBlockSelect<T>;
+        oxGallery?: T | OxGalleryBlockSelect<T>;
+        oxContactCards?: T | OxContactCardsBlockSelect<T>;
+        oxProfile?: T | OxProfileBlockSelect<T>;
+        oxAccordion?: T | OxAccordionBlockSelect<T>;
+        oxContactForm?: T | OxContactFormBlockSelect<T>;
+        oxSidenav?: T | OxSidenavBlockSelect<T>;
+        oxPanel?: T | OxPanelBlockSelect<T>;
+        oxShare?: T | OxShareBlockSelect<T>;
+        oxTabs?: T | OxTabsBlockSelect<T>;
+      };
+  aside?:
+    | T
+    | {
+        oxRichText?: T | OxRichTextBlockSelect<T>;
+        oxHeading?: T | OxHeadingBlockSelect<T>;
+        oxFigure?: T | OxFigureBlockSelect<T>;
+        oxQuote?: T | OxQuoteBlockSelect<T>;
+        oxStats?: T | OxStatsBlockSelect<T>;
+        oxKeyFacts?: T | OxKeyFactsBlockSelect<T>;
+        oxNotice?: T | OxNoticeBlockSelect<T>;
+        oxVideo?: T | OxVideoBlockSelect<T>;
+        oxTable?: T | OxTableBlockSelect<T>;
+        oxTextSplit?: T | OxTextSplitBlockSelect<T>;
+        oxFeature?: T | OxFeatureBlockSelect<T>;
+        oxCtaBand?: T | OxCtaBandBlockSelect<T>;
+        oxSearchBand?: T | OxSearchBandBlockSelect<T>;
+        oxMap?: T | OxMapBlockSelect<T>;
+        oxTiles?: T | OxTilesBlockSelect<T>;
+        oxCardGrid?: T | OxCardGridBlockSelect<T>;
+        oxCarousel?: T | OxCarouselBlockSelect<T>;
+        oxLinkGrid?: T | OxLinkGridBlockSelect<T>;
+        oxLinkList?: T | OxLinkListBlockSelect<T>;
+        oxNewsList?: T | OxNewsListBlockSelect<T>;
+        oxEventList?: T | OxEventListBlockSelect<T>;
+        oxSearchResults?: T | OxSearchResultsBlockSelect<T>;
+        oxAzIndex?: T | OxAzIndexBlockSelect<T>;
+        oxGallery?: T | OxGalleryBlockSelect<T>;
+        oxContactCards?: T | OxContactCardsBlockSelect<T>;
+        oxProfile?: T | OxProfileBlockSelect<T>;
+        oxAccordion?: T | OxAccordionBlockSelect<T>;
+        oxContactForm?: T | OxContactFormBlockSelect<T>;
+        oxSidenav?: T | OxSidenavBlockSelect<T>;
+        oxPanel?: T | OxPanelBlockSelect<T>;
+        oxShare?: T | OxShareBlockSelect<T>;
+        oxTabs?: T | OxTabsBlockSelect<T>;
+      };
+  head?: T | OxSectionHeadSelect<T>;
+  sec?: T | OxSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxPanelBlock_select".
+ */
+export interface OxPanelBlockSelect<T extends boolean = true> {
+  style?: T;
+  sticky?: T;
+  title?: T;
+  facts?:
+    | T
+    | {
+        icon?: T;
+        label?: T;
+        value?: T;
+        datetime?: T;
+        id?: T;
+      };
+  buttonStyle?: T;
+  buttonPosition?: T;
+  button?: T | OxLinkSelect<T>;
+  sections?:
+    | T
+    | {
+        heading?: T;
+        level?: T;
+        hideOn?: T;
+        meta?: T | OxMetaRowsSelect<T>;
+        linksStyle?: T;
+        links?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+              icon?: T;
+              newTab?: T;
+              download?: T;
+              id?: T;
+            };
+        tags?: T | OxTagsSelect<T>;
+        share?: T | OxShareLinksSelect<T>;
+        id?: T;
+      };
+  sec?: T | OxSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxShareLinks_select".
+ */
+export interface OxShareLinksSelect<T extends boolean = true> {
+  icon?: T;
+  label?: T;
+  url?: T;
+  id?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxShareBlock_select".
+ */
+export interface OxShareBlockSelect<T extends boolean = true> {
+  title?: T;
+  rule?: T;
+  items?: T | OxShareLinksSelect<T>;
+  sec?: T | OxSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxTabsBlock_select".
+ */
+export interface OxTabsBlockSelect<T extends boolean = true> {
+  ariaLabel?: T;
+  filters?: T | OxFiltersSelect<T>;
+  items?:
+    | T
+    | {
+        label?: T;
+        icon?: T;
+        content?: T;
+        blocks?:
+          | T
+          | {
+              oxRichText?: T | OxRichTextBlockSelect<T>;
+              oxHeading?: T | OxHeadingBlockSelect<T>;
+              oxFigure?: T | OxFigureBlockSelect<T>;
+              oxQuote?: T | OxQuoteBlockSelect<T>;
+              oxStats?: T | OxStatsBlockSelect<T>;
+              oxKeyFacts?: T | OxKeyFactsBlockSelect<T>;
+              oxNotice?: T | OxNoticeBlockSelect<T>;
+              oxVideo?: T | OxVideoBlockSelect<T>;
+              oxTable?: T | OxTableBlockSelect<T>;
+              oxTextSplit?: T | OxTextSplitBlockSelect<T>;
+              oxFeature?: T | OxFeatureBlockSelect<T>;
+              oxCtaBand?: T | OxCtaBandBlockSelect<T>;
+              oxSearchBand?: T | OxSearchBandBlockSelect<T>;
+              oxMap?: T | OxMapBlockSelect<T>;
+              oxTiles?: T | OxTilesBlockSelect<T>;
+              oxCardGrid?: T | OxCardGridBlockSelect<T>;
+              oxCarousel?: T | OxCarouselBlockSelect<T>;
+              oxLinkGrid?: T | OxLinkGridBlockSelect<T>;
+              oxLinkList?: T | OxLinkListBlockSelect<T>;
+              oxNewsList?: T | OxNewsListBlockSelect<T>;
+              oxEventList?: T | OxEventListBlockSelect<T>;
+              oxSearchResults?: T | OxSearchResultsBlockSelect<T>;
+              oxAzIndex?: T | OxAzIndexBlockSelect<T>;
+              oxGallery?: T | OxGalleryBlockSelect<T>;
+              oxContactCards?: T | OxContactCardsBlockSelect<T>;
+              oxProfile?: T | OxProfileBlockSelect<T>;
+              oxAccordion?: T | OxAccordionBlockSelect<T>;
+              oxContactForm?: T | OxContactFormBlockSelect<T>;
+              oxSidenav?: T | OxSidenavBlockSelect<T>;
+              oxPanel?: T | OxPanelBlockSelect<T>;
+              oxShare?: T | OxShareBlockSelect<T>;
+            };
+        id?: T;
+      };
+  head?: T | OxSectionHeadSelect<T>;
+  sec?: T | OxSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "news_select".
  */
 export interface NewsSelect<T extends boolean = true> {
@@ -44102,6 +47635,60 @@ export interface NewsSelect<T extends boolean = true> {
   excerpt?: T;
   content?: T;
   status?: T;
+  ox?:
+    | T
+    | {
+        t2Only?: T;
+        image?: T;
+        caption?: T;
+        tags?: T | OxTagsSelect<T>;
+        tagsLabel?: T;
+        readingTime?: T;
+        byline?:
+          | T
+          | {
+              image?: T;
+              name?: T;
+              role?: T;
+            };
+        layout?:
+          | T
+          | {
+              oxRichText?: T | OxRichTextBlockSelect<T>;
+              oxHeading?: T | OxHeadingBlockSelect<T>;
+              oxFigure?: T | OxFigureBlockSelect<T>;
+              oxQuote?: T | OxQuoteBlockSelect<T>;
+              oxStats?: T | OxStatsBlockSelect<T>;
+              oxKeyFacts?: T | OxKeyFactsBlockSelect<T>;
+              oxNotice?: T | OxNoticeBlockSelect<T>;
+              oxVideo?: T | OxVideoBlockSelect<T>;
+              oxTable?: T | OxTableBlockSelect<T>;
+              oxTextSplit?: T | OxTextSplitBlockSelect<T>;
+              oxFeature?: T | OxFeatureBlockSelect<T>;
+              oxCtaBand?: T | OxCtaBandBlockSelect<T>;
+              oxSearchBand?: T | OxSearchBandBlockSelect<T>;
+              oxMap?: T | OxMapBlockSelect<T>;
+              oxTiles?: T | OxTilesBlockSelect<T>;
+              oxCardGrid?: T | OxCardGridBlockSelect<T>;
+              oxCarousel?: T | OxCarouselBlockSelect<T>;
+              oxLinkGrid?: T | OxLinkGridBlockSelect<T>;
+              oxLinkList?: T | OxLinkListBlockSelect<T>;
+              oxNewsList?: T | OxNewsListBlockSelect<T>;
+              oxEventList?: T | OxEventListBlockSelect<T>;
+              oxSearchResults?: T | OxSearchResultsBlockSelect<T>;
+              oxAzIndex?: T | OxAzIndexBlockSelect<T>;
+              oxGallery?: T | OxGalleryBlockSelect<T>;
+              oxContactCards?: T | OxContactCardsBlockSelect<T>;
+              oxProfile?: T | OxProfileBlockSelect<T>;
+              oxAccordion?: T | OxAccordionBlockSelect<T>;
+              oxContactForm?: T | OxContactFormBlockSelect<T>;
+              oxSidenav?: T | OxSidenavBlockSelect<T>;
+              oxPanel?: T | OxPanelBlockSelect<T>;
+              oxShare?: T | OxShareBlockSelect<T>;
+              oxTabs?: T | OxTabsBlockSelect<T>;
+              oxColumns?: T | OxColumnsBlockSelect<T>;
+            };
+      };
   updatedAt?: T;
   createdAt?: T;
 }
@@ -44119,6 +47706,53 @@ export interface EventsSelect<T extends boolean = true> {
   category?: T;
   link?: T;
   description?: T;
+  ox?:
+    | T
+    | {
+        t2Only?: T;
+        image?: T;
+        caption?: T;
+        tags?: T | OxTagsSelect<T>;
+        tagsLabel?: T;
+        meta?: T | OxMetaRowsSelect<T>;
+        layout?:
+          | T
+          | {
+              oxRichText?: T | OxRichTextBlockSelect<T>;
+              oxHeading?: T | OxHeadingBlockSelect<T>;
+              oxFigure?: T | OxFigureBlockSelect<T>;
+              oxQuote?: T | OxQuoteBlockSelect<T>;
+              oxStats?: T | OxStatsBlockSelect<T>;
+              oxKeyFacts?: T | OxKeyFactsBlockSelect<T>;
+              oxNotice?: T | OxNoticeBlockSelect<T>;
+              oxVideo?: T | OxVideoBlockSelect<T>;
+              oxTable?: T | OxTableBlockSelect<T>;
+              oxTextSplit?: T | OxTextSplitBlockSelect<T>;
+              oxFeature?: T | OxFeatureBlockSelect<T>;
+              oxCtaBand?: T | OxCtaBandBlockSelect<T>;
+              oxSearchBand?: T | OxSearchBandBlockSelect<T>;
+              oxMap?: T | OxMapBlockSelect<T>;
+              oxTiles?: T | OxTilesBlockSelect<T>;
+              oxCardGrid?: T | OxCardGridBlockSelect<T>;
+              oxCarousel?: T | OxCarouselBlockSelect<T>;
+              oxLinkGrid?: T | OxLinkGridBlockSelect<T>;
+              oxLinkList?: T | OxLinkListBlockSelect<T>;
+              oxNewsList?: T | OxNewsListBlockSelect<T>;
+              oxEventList?: T | OxEventListBlockSelect<T>;
+              oxSearchResults?: T | OxSearchResultsBlockSelect<T>;
+              oxAzIndex?: T | OxAzIndexBlockSelect<T>;
+              oxGallery?: T | OxGalleryBlockSelect<T>;
+              oxContactCards?: T | OxContactCardsBlockSelect<T>;
+              oxProfile?: T | OxProfileBlockSelect<T>;
+              oxAccordion?: T | OxAccordionBlockSelect<T>;
+              oxContactForm?: T | OxContactFormBlockSelect<T>;
+              oxSidenav?: T | OxSidenavBlockSelect<T>;
+              oxPanel?: T | OxPanelBlockSelect<T>;
+              oxShare?: T | OxShareBlockSelect<T>;
+              oxTabs?: T | OxTabsBlockSelect<T>;
+              oxColumns?: T | OxColumnsBlockSelect<T>;
+            };
+      };
   updatedAt?: T;
   createdAt?: T;
 }
@@ -44143,6 +47777,59 @@ export interface LocationsSelect<T extends boolean = true> {
  * via the `definition` "media_select".
  */
 export interface MediaSelect<T extends boolean = true> {
+  alt?: T;
+  caption?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+  sizes?:
+    | T
+    | {
+        thumbnail?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        card?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        hero?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+      };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ox-media_select".
+ */
+export interface OxMediaSelect<T extends boolean = true> {
   alt?: T;
   caption?: T;
   updatedAt?: T;
@@ -44496,6 +48183,10 @@ export interface Footer {
  */
 export interface SiteSetting {
   id: number;
+  /**
+   * Switches the active website design template. Template 1 uses USF styling and layout blocks; Template 2 uses Oxford-style (proto-ox) blocks and settings. Both maintain independent content in each page.
+   */
+  siteTemplate: 'usf' | 'ox';
   siteTitle?: string | null;
   metaDescription?: string | null;
   keywords?: string | null;
@@ -44819,6 +48510,296 @@ export interface SiteSetting {
   createdAt?: string | null;
 }
 /**
+ * Theme tokens, fonts, feedback widget and watermark for Template 2 (Oxford-style / proto-ox).
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ox-theme-settings".
+ */
+export interface OxThemeSetting {
+  id: number;
+  /**
+   * Raw palette tokens for Template 2. Leave any field empty to use the stylesheet defaults.
+   */
+  palette?: {
+    /**
+     * Hex color, e.g. #002147. Leave empty for default.
+     */
+    navy950?: string | null;
+    /**
+     * Hex color, e.g. #002147. Leave empty for default.
+     */
+    navy900?: string | null;
+    /**
+     * Hex color, e.g. #002147. Leave empty for default.
+     */
+    cyan400?: string | null;
+    /**
+     * Hex color, e.g. #002147. Leave empty for default.
+     */
+    azure800?: string | null;
+    /**
+     * Hex color, e.g. #002147. Leave empty for default.
+     */
+    sky100?: string | null;
+    /**
+     * Hex color, e.g. #002147. Leave empty for default.
+     */
+    offwhite100?: string | null;
+    /**
+     * Hex color, e.g. #002147. Leave empty for default.
+     */
+    ash600?: string | null;
+    /**
+     * Hex color, e.g. #002147. Leave empty for default.
+     */
+    yellow300?: string | null;
+    /**
+     * Hex color, e.g. #002147. Leave empty for default.
+     */
+    teal800?: string | null;
+  };
+  /**
+   * CSS custom property role overrides. Leave empty to inherit from palette tokens above.
+   */
+  roles?: {
+    /**
+     * Hex color, e.g. #002147. Leave empty for default.
+     */
+    surfaceLight?: string | null;
+    /**
+     * Hex color, e.g. #002147. Leave empty for default.
+     */
+    surfaceDark?: string | null;
+    /**
+     * Hex color, e.g. #002147. Leave empty for default.
+     */
+    headingLight?: string | null;
+    /**
+     * Hex color, e.g. #002147. Leave empty for default.
+     */
+    headingDark?: string | null;
+    /**
+     * Hex color, e.g. #002147. Leave empty for default.
+     */
+    textLight?: string | null;
+    /**
+     * Hex color, e.g. #002147. Leave empty for default.
+     */
+    textDark?: string | null;
+    /**
+     * Hex color, e.g. #002147. Leave empty for default.
+     */
+    linkUnderline?: string | null;
+    /**
+     * Hex color, e.g. #002147. Leave empty for default.
+     */
+    btnPrimaryBg?: string | null;
+  };
+  /**
+   * Body and heading font choices for Template 2.
+   */
+  typography?: {
+    bodyFont?: ('dm-sans' | 'inter' | 'roboto' | 'open-sans' | 'system') | null;
+    headingFont?: ('source-serif-4' | 'merriweather' | 'playfair' | 'georgia' | 'system-serif') | null;
+    /**
+     * proto-ox uses 350 for light editorial serif headings.
+     */
+    headingWeight?: number | null;
+    baseFontSize?: number | null;
+  };
+  /**
+   * Configurable interactive feedback banner displayed right before the footer on interior pages.
+   */
+  feedback?: {
+    enabled?: boolean | null;
+    heading?: string | null;
+    yesLabel?: string | null;
+    noLabel?: string | null;
+    thanksMessage?: string | null;
+  };
+  /**
+   * Fixed decorative crest shown behind page content on grey backgrounds (.c-watermark--page).
+   */
+  watermark?: {
+    enabled?: boolean | null;
+    customImage?: (number | null) | OxMedia;
+    opacity?: number | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Header logo, styling, quick navigation, search panel and multi-level mega menu for Template 2 (proto-ox).
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ox-header".
+ */
+export interface OxHeader {
+  id: number;
+  branding: {
+    siteName: string;
+    /**
+     * e.g. assets/images/logo-reverse.svg
+     */
+    logoReverse?: (number | null) | OxMedia;
+    /**
+     * e.g. assets/images/logo.svg
+     */
+    logoFilled?: (number | null) | OxMedia;
+    logoWidth?: number | null;
+    logoHeight?: number | null;
+  };
+  styling?: {
+    theme?: ('dark' | 'light') | null;
+    overlayOnHero?: boolean | null;
+    sticky?: boolean | null;
+    /**
+     * Hex color, e.g. #002147. Leave empty for default.
+     */
+    customBg?: string | null;
+    /**
+     * Hex color, e.g. #002147. Leave empty for default.
+     */
+    customText?: string | null;
+  };
+  /**
+   * Short list of links shown in the header pill (e.g. Admissions, News, Research).
+   */
+  utilityLinks?:
+    | {
+        label: string;
+        url: string;
+        newTab?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Full-screen slide-down search overlay triggered by the Search button.
+   */
+  searchPanel?: {
+    enabled?: boolean | null;
+    toggleLabel?: string | null;
+    heading?: string | null;
+    actionUrl?: string | null;
+    intro?: string | null;
+    queryParam?: string | null;
+    placeholder?: string | null;
+    quickLinks?:
+      | {
+          label: string;
+          url: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  /**
+   * Slide-out multi-level navigation panel triggered by the Menu button.
+   */
+  megaMenu?: {
+    enabled?: boolean | null;
+    toggleLabel?: string | null;
+    items?:
+      | {
+          label: string;
+          url?: string | null;
+          subItems?:
+            | {
+                label: string;
+                url: string;
+                sublinks?:
+                  | {
+                      label: string;
+                      url: string;
+                      newTab?: boolean | null;
+                      id?: string | null;
+                    }[]
+                  | null;
+                id?: string | null;
+              }[]
+            | null;
+          id?: string | null;
+        }[]
+      | null;
+    promo?: {
+      enabled?: boolean | null;
+      image?: (number | null) | OxMedia;
+      heading?: string | null;
+      text?: string | null;
+      linkLabel?: string | null;
+      linkUrl?: string | null;
+    };
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Footer logo, navigation columns, social links and copyright bar for Template 2 (proto-ox).
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ox-footer".
+ */
+export interface OxFooter {
+  id: number;
+  branding?: {
+    /**
+     * e.g. assets/images/logo.svg
+     */
+    logo?: (number | null) | OxMedia;
+    logoAlt?: string | null;
+    logoUrl?: string | null;
+    logoWidth?: number | null;
+    logoHeight?: number | null;
+  };
+  styling?: {
+    theme?: ('light' | 'dark') | null;
+    /**
+     * Hex color, e.g. #002147. Leave empty for default.
+     */
+    customBg?: string | null;
+    /**
+     * Hex color, e.g. #002147. Leave empty for default.
+     */
+    customText?: string | null;
+  };
+  columns?:
+    | {
+        heading: string;
+        links: {
+          label: string;
+          url: string;
+          newTab?: boolean | null;
+          id?: string | null;
+        }[];
+        id?: string | null;
+      }[]
+    | null;
+  social?: {
+    title?: string | null;
+    links?:
+      | {
+          platform: 'youtube' | 'x' | 'facebook' | 'tiktok' | 'linkedin' | 'instagram' | 'podcast' | 'rss' | 'globe';
+          label: string;
+          url: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  bottomBar?: {
+    copyrightText?: string | null;
+    showDynamicYear?: boolean | null;
+    legalLinks?:
+      | {
+          label: string;
+          url: string;
+          newTab?: boolean | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "alerts_select".
  */
@@ -44977,6 +48958,7 @@ export interface FooterSelect<T extends boolean = true> {
  * via the `definition` "site-settings_select".
  */
 export interface SiteSettingsSelect<T extends boolean = true> {
+  siteTemplate?: T;
   siteTitle?: T;
   metaDescription?: T;
   keywords?: T;
@@ -45050,6 +49032,221 @@ export interface SiteSettingsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ox-theme-settings_select".
+ */
+export interface OxThemeSettingsSelect<T extends boolean = true> {
+  palette?:
+    | T
+    | {
+        navy950?: T;
+        navy900?: T;
+        cyan400?: T;
+        azure800?: T;
+        sky100?: T;
+        offwhite100?: T;
+        ash600?: T;
+        yellow300?: T;
+        teal800?: T;
+      };
+  roles?:
+    | T
+    | {
+        surfaceLight?: T;
+        surfaceDark?: T;
+        headingLight?: T;
+        headingDark?: T;
+        textLight?: T;
+        textDark?: T;
+        linkUnderline?: T;
+        btnPrimaryBg?: T;
+      };
+  typography?:
+    | T
+    | {
+        bodyFont?: T;
+        headingFont?: T;
+        headingWeight?: T;
+        baseFontSize?: T;
+      };
+  feedback?:
+    | T
+    | {
+        enabled?: T;
+        heading?: T;
+        yesLabel?: T;
+        noLabel?: T;
+        thanksMessage?: T;
+      };
+  watermark?:
+    | T
+    | {
+        enabled?: T;
+        customImage?: T;
+        opacity?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ox-header_select".
+ */
+export interface OxHeaderSelect<T extends boolean = true> {
+  branding?:
+    | T
+    | {
+        siteName?: T;
+        logoReverse?: T;
+        logoFilled?: T;
+        logoWidth?: T;
+        logoHeight?: T;
+      };
+  styling?:
+    | T
+    | {
+        theme?: T;
+        overlayOnHero?: T;
+        sticky?: T;
+        customBg?: T;
+        customText?: T;
+      };
+  utilityLinks?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        newTab?: T;
+        id?: T;
+      };
+  searchPanel?:
+    | T
+    | {
+        enabled?: T;
+        toggleLabel?: T;
+        heading?: T;
+        actionUrl?: T;
+        intro?: T;
+        queryParam?: T;
+        placeholder?: T;
+        quickLinks?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+              id?: T;
+            };
+      };
+  megaMenu?:
+    | T
+    | {
+        enabled?: T;
+        toggleLabel?: T;
+        items?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+              subItems?:
+                | T
+                | {
+                    label?: T;
+                    url?: T;
+                    sublinks?:
+                      | T
+                      | {
+                          label?: T;
+                          url?: T;
+                          newTab?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+            };
+        promo?:
+          | T
+          | {
+              enabled?: T;
+              image?: T;
+              heading?: T;
+              text?: T;
+              linkLabel?: T;
+              linkUrl?: T;
+            };
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ox-footer_select".
+ */
+export interface OxFooterSelect<T extends boolean = true> {
+  branding?:
+    | T
+    | {
+        logo?: T;
+        logoAlt?: T;
+        logoUrl?: T;
+        logoWidth?: T;
+        logoHeight?: T;
+      };
+  styling?:
+    | T
+    | {
+        theme?: T;
+        customBg?: T;
+        customText?: T;
+      };
+  columns?:
+    | T
+    | {
+        heading?: T;
+        links?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+              newTab?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  social?:
+    | T
+    | {
+        title?: T;
+        links?:
+          | T
+          | {
+              platform?: T;
+              label?: T;
+              url?: T;
+              id?: T;
+            };
+      };
+  bottomBar?:
+    | T
+    | {
+        copyrightText?: T;
+        showDynamicYear?: T;
+        legalLinks?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+              newTab?: T;
+              id?: T;
+            };
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "collections_widget".
  */
 export interface CollectionsWidget {
@@ -45057,6 +49254,26 @@ export interface CollectionsWidget {
     [k: string]: unknown;
   };
   width: 'full';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxLeadNode".
+ */
+export interface OxLeadNode {
+  text: string;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'oxLead';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OxBreakoutNode".
+ */
+export interface OxBreakoutNode {
+  text: string;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'oxBreakout';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

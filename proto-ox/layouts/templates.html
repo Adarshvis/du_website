@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en-GB">
+<head>
+<!-- @include components/shared/head.html -->
+<title>Page templates – University Name</title>
+<style>
+  .tpl-list { display: grid; grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--border); }
+  .tpl-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3xs) var(--sp-md); align-items: baseline; padding-block: var(--sp-sm); border-bottom: 1px solid var(--border); }
+  @media (min-width: 768px) { .tpl-row { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 2fr); } }
+  .tpl-row__name { font-family: var(--font-heading); font-weight: var(--fw-heading); font-size: var(--fs-lg); line-height: 1.2; color: var(--heading); }
+  .tpl-row__name a { text-decoration: none; }
+  .tpl-row__desc { font-size: var(--fs-sm); line-height: 1.5; color: var(--text-strong); }
+  .tpl-row__path { font-size: var(--fs-xs); color: var(--text); }
+  .tpl-status { justify-self: start; }
+  .tpl-status--coming { background: var(--c-white); color: var(--text); }
+</style>
+</head>
+<body>
+<!-- @include components/shared/header.html -->
+<nav class="c-breadcrumb" data-theme="dark" aria-label="Breadcrumb">
+  <div class="l-container">
+    <ol class="c-breadcrumb__list">
+      <li class="c-breadcrumb__item"><a class="c-breadcrumb__link u-ul" href="{{root}}index.html">Home</a><svg class="c-icon c-breadcrumb__sep" aria-hidden="true"><use href="#i-chevron-right"></use></svg></li>
+      <li class="c-breadcrumb__item" aria-current="page">Page templates</li>
+    </ol>
+  </div>
+</nav>
+<main id="main-content" tabindex="-1">
+  <div class="c-page-hero c-page-hero--stacked c-page-hero--no-image" data-theme="dark">
+    <div class="c-page-hero__head">
+      <div class="l-container"><div class="l-grid">
+        <div class="c-page-hero__title-col"><h1 class="c-page-hero__title">Page templates</h1></div>
+        <div class="c-page-hero__intro-col"><p class="c-page-hero__intro">Every page template in the design-reference prototype. All templates are built from DESIGN.md; sources live in layouts/.</p></div>
+      </div></div>
+    </div>
+  </div>
+
+  <section class="l-section" aria-labelledby="tpl-built">
+    <div class="l-container">
+      <div class="c-section-head"><h2 class="c-section-head__title" id="tpl-built">Templates</h2><a class="c-btn c-btn--secondary" href="{{root}}styleguide.html">Component styleguide <svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></div>
+      <div class="tpl-list">
+        <div class="tpl-row"><p class="tpl-row__name"><a class="u-ul" href="{{root}}index.html">Home</a></p><p class="tpl-row__desc">Overlay header, feature hero, course search, tiles, news, feature splits, card bands, carousel.</p><span class="c-badge tpl-status">Ready · index.html</span></div>
+        <div class="tpl-row"><p class="tpl-row__name"><a class="u-ul" href="{{root}}styleguide.html">Component styleguide</a></p><p class="tpl-row__desc">Every component rendered with live CSS/JS (source: components/ui/).</p><span class="c-badge tpl-status">Ready · styleguide.html</span></div>
+        <div class="tpl-row"><p class="tpl-row__name"><a class="u-ul" href="{{root}}about/index.html">Section landing — About</a></p><p class="tpl-row__desc">Page hero with image, “Pages in this section” link grid, course search (light), card band, feedback.</p><span class="c-badge tpl-status">Ready · about/</span></div>
+        <div class="tpl-row"><p class="tpl-row__name"><a class="u-ul" href="{{root}}research/index.html">Section landing — Research</a></p><p class="tpl-row__desc">Page hero, link grid, card bands, latest research news, feature split, CTA band, carousel.</p><span class="c-badge tpl-status">Ready · research/</span></div>
+        <div class="tpl-row"><p class="tpl-row__name"><a class="u-ul" href="{{root}}staff/index.html">Audience landing — Staff</a></p><p class="tpl-row__desc">Stacked page hero, feature split, accordion block with “Expand all”, CTA band, card bands.</p><span class="c-badge tpl-status">Ready · staff/</span></div>
+        <div class="tpl-row"><p class="tpl-row__name"><a class="u-ul" href="{{root}}content-page/index.html">Content page</a></p><p class="tpl-row__desc">Breadcrumb, stacked hero, side navigation + prose (lists, tables, quotes, figures, notices), related links.</p><span class="c-badge tpl-status">Ready · content-page/</span></div>
+        <div class="tpl-row"><p class="tpl-row__name"><a class="u-ul" href="{{root}}department/index.html">Department / faculty</a></p><p class="tpl-row__desc">Department home: hero, stats, link grid, people cards, news, events, contact CTA.</p><span class="c-badge tpl-status">Ready · department/</span></div>
+        <div class="tpl-row"><p class="tpl-row__name"><a class="u-ul" href="{{root}}news/index.html">News landing / listing</a></p><p class="tpl-row__desc">Feature hero, latest news cards, filters, news list, pagination, expert cards.</p><span class="c-badge tpl-status">Ready · news/</span></div>
+        <div class="tpl-row"><p class="tpl-row__name"><a class="u-ul" href="{{root}}news/article/index.html">News article</a></p><p class="tpl-row__desc">Article hero with badge + tags, prose body, quote, figure, share links, related news.</p><span class="c-badge tpl-status">Ready · news/article/</span></div>
+        <div class="tpl-row"><p class="tpl-row__name"><a class="u-ul" href="{{root}}events/index.html">Events listing</a></p><p class="tpl-row__desc">Stacked hero, filters, event list, pagination, text-split sections.</p><span class="c-badge tpl-status">Ready · events/</span></div>
+        <div class="tpl-row"><p class="tpl-row__name"><a class="u-ul" href="{{root}}events/event/index.html">Event detail</a></p><p class="tpl-row__desc">Event hero with meta, details sidebar, prose, booking CTA, related events.</p><span class="c-badge tpl-status">Ready · events/event/</span></div>
+        <div class="tpl-row"><p class="tpl-row__name"><a class="u-ul" href="{{root}}gallery/index.html">Gallery</a></p><p class="tpl-row__desc">Image gallery grid with lightbox, video embed.</p><span class="c-badge tpl-status">Ready · gallery/</span></div>
+        <div class="tpl-row"><p class="tpl-row__name"><a class="u-ul" href="{{root}}careers/index.html">Careers</a></p><p class="tpl-row__desc">Careers landing: hero, job search band, benefits stats, feature splits, vacancies list.</p><span class="c-badge tpl-status">Ready · careers/</span></div>
+        <div class="tpl-row"><p class="tpl-row__name"><a class="u-ul" href="{{root}}search/index.html">Search results</a></p><p class="tpl-row__desc">Search form, filter tabs, results list, pagination.</p><span class="c-badge tpl-status">Ready · search/</span></div>
+        <div class="tpl-row"><p class="tpl-row__name"><a class="u-ul" href="{{root}}contact/index.html">Contact</a></p><p class="tpl-row__desc">Contact details, map placeholder, enquiry form.</p><span class="c-badge tpl-status">Ready · contact/</span></div>
+        <div class="tpl-row"><p class="tpl-row__name"><a class="u-ul" href="{{root}}courses/index.html">Course finder</a></p><p class="tpl-row__desc">Course search band, filters, A–Z / card results.</p><span class="c-badge tpl-status">Ready · courses/</span></div>
+        <div class="tpl-row"><p class="tpl-row__name"><a class="u-ul" href="{{root}}courses/course/index.html">Course detail</a></p><p class="tpl-row__desc">Course hero with key facts, tabs (overview / entry / fees), accordion, apply CTA.</p><span class="c-badge tpl-status">Ready · courses/course/</span></div>
+        <div class="tpl-row"><p class="tpl-row__name"><a class="u-ul" href="{{root}}people/profile/index.html">Person profile</a></p><p class="tpl-row__desc">Profile header, biography prose, publications list, related news.</p><span class="c-badge tpl-status">Ready · people/profile/</span></div>
+        <div class="tpl-row"><p class="tpl-row__name"><a class="u-ul" href="{{root}}a-z/index.html">A–Z index</a></p><p class="tpl-row__desc">Sticky letter navigation and grouped link lists.</p><span class="c-badge tpl-status">Ready · a-z/</span></div>
+        <div class="tpl-row"><p class="tpl-row__name"><a class="u-ul" href="{{root}}404.html">404 — page not found</a></p><p class="tpl-row__desc">Error message, site search, popular links.</p><span class="c-badge tpl-status">Ready · 404.html</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+<!-- @include components/shared/footer.html -->
+<!-- @include components/shared/scripts.html -->
+</body>
+</html>

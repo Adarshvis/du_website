@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="University Name — design reference prototype (placeholder content).">
+<meta name="robots" content="noindex">
+<script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
+<link rel="icon" href="../assets/images/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400;1,9..40,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..500;1,8..60,300..500&display=swap">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages/utility.css">
+<title>Contact us – University Name</title>
+</head>
+<body>
+<a class="c-skip-link" href="#main-content">Skip to main content</a>
+<!-- Inline SVG icon sprite (original simple glyphs). Use: <svg class="c-icon" aria-hidden="true"><use href="#i-NAME"></use></svg> -->
+<svg class="c-icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron-up" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron-circle-right" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 8l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron-circle-down" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 10.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-document" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z M14 3v4h4 M9 12h6M9 16h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24"><path d="M4 17.5c0-4.5 1.5-8 5.5-10l1 1.5C8.3 10.4 7.4 12 7.3 13.5H10V19H4zm9.5 0c0-4.5 1.5-8 5.5-10l1 1.5c-2.2 1.4-3.1 3-3.2 4.5h2.7V19h-6z" fill="currentColor"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5.5M12 7.6v.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.2v.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z" fill="currentColor"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 4.5l14 15M19 4.5l-14 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M14 8h3V4.5h-3c-2.5 0-4 1.7-4 4.2V11H7.5v3.5H10V21h3.5v-6.5h3l.5-3.5h-3.5V9c0-.6.4-1 1-1z" fill="currentColor"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M4.5 9h3v11h-3zM6 3.5A1.75 1.75 0 1 1 6 7a1.75 1.75 0 0 1 0-3.5zM10 9h2.9v1.6c.5-.9 1.7-1.9 3.4-1.9 3.2 0 3.7 2 3.7 4.7V20h-3v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V20h-3z" fill="currentColor"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M14 3.5v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3.5c.6 2.6 2.4 4.4 5 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-rss" viewBox="0 0 24 24"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="6" cy="18" r="1.8" fill="currentColor"/></symbol>
+    <symbol id="i-podcast" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+<header class="c-header" data-theme="dark">
+  <div class="c-header__dim" aria-hidden="true"></div>
+  <div class="c-header__bar">
+    <div class="l-container c-header__inner">
+      <a class="c-header__logo" href="../index.html">
+        <img src="../assets/images/logo-reverse.svg" alt="University Name — home" width="88" height="88">
+      </a>
+      <nav class="c-header__utility" aria-label="Quick links">
+        <ul class="c-header__pill">
+          <li><a class="u-ul" href="../courses/index.html">Admissions</a></li>
+          <li><a class="u-ul" href="../news/index.html">News</a></li>
+          <li><a class="u-ul" href="../research/index.html">Research</a></li>
+        </ul>
+      </nav>
+      <div class="c-header__pill c-header__actions">
+        <button class="c-header__toggle" type="button" data-panel-toggle aria-controls="site-search" aria-expanded="false">
+          <span class="u-ul">Search</span>
+          <svg class="c-icon c-header__icon-open" aria-hidden="true"><use href="#i-search"></use></svg>
+          <svg class="c-icon c-header__icon-close" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+        <button class="c-header__toggle" type="button" data-panel-toggle aria-controls="site-menu" aria-expanded="false">
+          <span class="u-ul">Menu</span>
+          <svg class="c-icon c-header__icon-open" aria-hidden="true"><use href="#i-menu"></use></svg>
+          <svg class="c-icon c-header__icon-close" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Search panel ===== -->
+  <div class="c-panel" id="site-search" role="region" aria-label="Site search">
+    <div class="c-panel__shade" aria-hidden="true"></div>
+    <div class="c-watermark" aria-hidden="true"><img src="../assets/images/watermark.svg" alt=""></div>
+    <div class="c-panel__scroll">
+      <div class="l-container">
+        <div class="c-search-panel__body">
+          <h2 class="h1">Search University Name</h2>
+          <p>Search the whole website, or go straight to our undergraduate and graduate course listings.</p>
+          <form class="c-search-panel__form" action="../search/index.html" role="search">
+            <label class="u-sr-only" for="site-search-q">Search the website</label>
+            <input class="c-input" data-theme="light" type="search" id="site-search-q" name="q" placeholder="Search" data-autofocus>
+            <button class="c-btn c-btn--primary" type="submit">Search <svg class="c-icon" aria-hidden="true"><use href="#i-search"></use></svg></button>
+          </form>
+          <div class="c-search-panel__quick">
+            <a class="c-btn c-btn--secondary" href="../courses/index.html">Undergraduate courses</a>
+            <a class="c-btn c-btn--secondary" href="../courses/index.html">Graduate courses</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Mega menu panel ===== -->
+  <div class="c-panel" id="site-menu" role="region" aria-label="Site menu">
+    <div class="c-panel__shade" aria-hidden="true"></div>
+    <div class="c-watermark" aria-hidden="true"><img src="../assets/images/watermark.svg" alt=""></div>
+    <div class="c-panel__scroll">
+      <div class="l-container c-megamenu">
+        <div class="l-grid">
+          <nav class="c-megamenu__nav" data-megamenu aria-label="Main">
+            <!-- Level 1 -->
+            <div class="c-megamenu__level c-megamenu__level--root">
+              <ul>
+                <li><button class="c-megamenu__top" type="button" data-mm-open="mm-study"><span class="u-ul">Study</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button></li>
+                <li><button class="c-megamenu__top" type="button" data-mm-open="mm-research"><span class="u-ul">Research</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button></li>
+                <li><button class="c-megamenu__top" type="button" data-mm-open="mm-news"><span class="u-ul">News and events</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button></li>
+                <li><button class="c-megamenu__top" type="button" data-mm-open="mm-about"><span class="u-ul">About the University</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button></li>
+                <li><button class="c-megamenu__top" type="button" data-mm-open="mm-students"><span class="u-ul">Current students</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button></li>
+                <li><button class="c-megamenu__top" type="button" data-mm-open="mm-staff"><span class="u-ul">Staff</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button></li>
+                <li><a class="c-megamenu__top" href="../careers/index.html"><span class="u-ul">Jobs and careers</span></a></li>
+              </ul>
+              <ul class="c-megamenu__utility u-mt-md" aria-label="Quick links">
+                <li><a class="c-btn c-btn--secondary" href="../courses/index.html">Admissions</a></li>
+                <li><a class="c-btn c-btn--secondary" href="../news/index.html">News</a></li>
+                <li><a class="c-btn c-btn--secondary" href="../research/index.html">Research</a></li>
+              </ul>
+            </div>
+
+            <!-- Level 2: Study -->
+            <div class="c-megamenu__level" id="mm-study">
+              <button class="c-megamenu__back" type="button" data-mm-back><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg><span class="u-ul">Go back</span></button>
+              <a class="c-megamenu__parent" href="../courses/index.html"><span class="u-ul">Study</span></a>
+              <ul class="c-megamenu__links">
+                <li><button class="c-megamenu__link" type="button" data-mm-open="mm-study-ug"><span class="u-ul">Undergraduate study</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button></li>
+                <li><a class="c-megamenu__link" href="../courses/index.html"><span class="u-ul">Graduate study</span></a></li>
+                <li><a class="c-megamenu__link" href="../courses/index.html"><span class="u-ul">Short and online courses</span></a></li>
+                <li><a class="c-megamenu__link" href="../content-page/index.html"><span class="u-ul">Fees and funding</span></a></li>
+                <li><a class="c-megamenu__link" href="../events/index.html"><span class="u-ul">Open days and visits</span></a></li>
+                <li><a class="c-megamenu__link" href="../content-page/index.html"><span class="u-ul">International applicants</span></a></li>
+              </ul>
+            </div>
+            <!-- Level 3: Study › Undergraduate -->
+            <div class="c-megamenu__level" id="mm-study-ug">
+              <button class="c-megamenu__back" type="button" data-mm-back><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg><span class="u-ul">Go back</span></button>
+              <a class="c-megamenu__parent" href="../courses/index.html"><span class="u-ul">Undergraduate study</span></a>
+              <ul class="c-megamenu__links">
+                <li><a class="c-megamenu__link" href="../courses/index.html"><span class="u-ul">Course finder</span></a></li>
+                <li><a class="c-megamenu__link" href="../courses/course/index.html"><span class="u-ul">How to apply</span></a></li>
+                <li><a class="c-megamenu__link" href="../content-page/index.html"><span class="u-ul">Colleges and halls</span></a></li>
+                <li><a class="c-megamenu__link" href="../content-page/index.html"><span class="u-ul">Student life</span></a></li>
+                <li><a class="c-megamenu__link" href="../content-page/index.html"><span class="u-ul">Access and outreach</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Level 2: Research -->
+            <div class="c-megamenu__level" id="mm-research">
+              <button class="c-megamenu__back" type="button" data-mm-back><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg><span class="u-ul">Go back</span></button>
+              <a class="c-megamenu__parent" href="../research/index.html"><span class="u-ul">Research</span></a>
+              <ul class="c-megamenu__links">
+                <li><a class="c-megamenu__link" href="../research/index.html"><span class="u-ul">Research themes</span></a></li>
+                <li><a class="c-megamenu__link" href="../department/index.html"><span class="u-ul">Divisions and departments</span></a></li>
+                <li><a class="c-megamenu__link" href="../people/profile/index.html"><span class="u-ul">Find an expert</span></a></li>
+                <li><a class="c-megamenu__link" href="../content-page/index.html"><span class="u-ul">Working with industry</span></a></li>
+                <li><a class="c-megamenu__link" href="../content-page/index.html"><span class="u-ul">Public engagement</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Level 2: News and events -->
+            <div class="c-megamenu__level" id="mm-news">
+              <button class="c-megamenu__back" type="button" data-mm-back><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg><span class="u-ul">Go back</span></button>
+              <a class="c-megamenu__parent" href="../news/index.html"><span class="u-ul">News and events</span></a>
+              <ul class="c-megamenu__links">
+                <li><a class="c-megamenu__link" href="../news/index.html"><span class="u-ul">Latest news</span></a></li>
+                <li><a class="c-megamenu__link" href="../news/article/index.html"><span class="u-ul">Expert comment</span></a></li>
+                <li><a class="c-megamenu__link" href="../events/index.html"><span class="u-ul">Events</span></a></li>
+                <li><a class="c-megamenu__link" href="../gallery/index.html"><span class="u-ul">Image gallery</span></a></li>
+                <li><a class="c-megamenu__link" href="../contact/index.html"><span class="u-ul">Media contacts</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Level 2: About -->
+            <div class="c-megamenu__level" id="mm-about">
+              <button class="c-megamenu__back" type="button" data-mm-back><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg><span class="u-ul">Go back</span></button>
+              <a class="c-megamenu__parent" href="../about/index.html"><span class="u-ul">About the University</span></a>
+              <ul class="c-megamenu__links">
+                <li><a class="c-megamenu__link" href="../content-page/index.html"><span class="u-ul">History</span></a></li>
+                <li><a class="c-megamenu__link" href="../content-page/index.html"><span class="u-ul">Facts and figures</span></a></li>
+                <li><a class="c-megamenu__link" href="../content-page/index.html"><span class="u-ul">Governance</span></a></li>
+                <li><a class="c-megamenu__link" href="../a-z/index.html"><span class="u-ul">A–Z of the University</span></a></li>
+                <li><a class="c-megamenu__link" href="../contact/index.html"><span class="u-ul">Visit and contact us</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Level 2: Students -->
+            <div class="c-megamenu__level" id="mm-students">
+              <button class="c-megamenu__back" type="button" data-mm-back><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg><span class="u-ul">Go back</span></button>
+              <a class="c-megamenu__parent" href="../content-page/index.html"><span class="u-ul">Current students</span></a>
+              <ul class="c-megamenu__links">
+                <li><a class="c-megamenu__link" href="../content-page/index.html"><span class="u-ul">Term dates</span></a></li>
+                <li><a class="c-megamenu__link" href="../content-page/index.html"><span class="u-ul">Wellbeing and support</span></a></li>
+                <li><a class="c-megamenu__link" href="../content-page/index.html"><span class="u-ul">Exams and assessment</span></a></li>
+                <li><a class="c-megamenu__link" href="../content-page/index.html"><span class="u-ul">Careers service</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Level 2: Staff -->
+            <div class="c-megamenu__level" id="mm-staff">
+              <button class="c-megamenu__back" type="button" data-mm-back><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg><span class="u-ul">Go back</span></button>
+              <a class="c-megamenu__parent" href="../staff/index.html"><span class="u-ul">Staff</span></a>
+              <ul class="c-megamenu__links">
+                <li><a class="c-megamenu__link" href="../staff/index.html"><span class="u-ul">Staff intranet</span></a></li>
+                <li><a class="c-megamenu__link" href="../staff/index.html"><span class="u-ul">IT services</span></a></li>
+                <li><a class="c-megamenu__link" href="../staff/index.html"><span class="u-ul">Emergency contacts</span></a></li>
+                <li><a class="c-megamenu__link" href="../careers/index.html"><span class="u-ul">Working here</span></a></li>
+              </ul>
+            </div>
+          </nav>
+
+          <aside class="c-megamenu__promo" aria-label="Featured">
+            <img src="../assets/images/ph-1x1-5.svg" alt="">
+            <div class="c-megamenu__promo-body">
+              <h2 class="h4">Campaign headline</h2>
+              <p>Together we can turn today's biggest questions into tomorrow's breakthroughs. Lorem ipsum dolor sit amet.</p>
+              <a class="c-btn c-btn--primary c-btn--block c-btn--split" href="../content-page/index.html">Explore the campaign <svg class="c-icon c-icon--xs" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<nav class="c-breadcrumb" data-theme="dark" aria-label="Breadcrumb">
+  <div class="l-container">
+    <ol class="c-breadcrumb__list">
+      <li class="c-breadcrumb__item"><a class="c-breadcrumb__link u-ul" href="../index.html">Home</a><svg class="c-icon c-breadcrumb__sep" aria-hidden="true"><use href="#i-chevron-right"></use></svg></li>
+      <li class="c-breadcrumb__item" aria-current="page">Contact us</li>
+    </ol>
+  </div>
+</nav>
+<main id="main-content" tabindex="-1">
+
+  <div class="c-page-hero" data-theme="dark">
+    <div class="c-page-hero__head">
+      <div class="l-container">
+        <div class="l-grid">
+          <div class="c-page-hero__title-col"><h1 class="c-page-hero__title">Contact us</h1></div>
+          <div class="c-page-hero__intro-col"><p class="c-page-hero__intro">Get in touch with the right team at University Name. Most enquiries receive a reply within two working days. Lorem ipsum dolor sit amet.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="c-page-hero__media">
+      <div class="l-container">
+        <figure class="c-page-hero__figure"><img src="../assets/images/ph-wide-2.svg" alt="Placeholder: visitors at the main reception desk"></figure>
+      </div>
+    </div>
+  </div>
+<!-- Fixed decorative crest behind page content (shows through on the grey page background). Place once, right after the hero. -->
+<div class="c-watermark c-watermark--page" aria-hidden="true"><img src="../assets/images/watermark.svg" alt=""></div>
+
+  <!-- Contact cards -->
+  <section class="l-section" aria-labelledby="contact-ways">
+    <div class="l-container">
+      <div class="c-section-head" data-reveal>
+        <h2 class="c-section-head__title" id="contact-ways">Ways to get in touch</h2>
+      </div>
+      <div class="p-grid-3" data-reveal-stagger>
+        <div class="p-panel p-contact-card">
+          <span class="p-icon-badge"><svg class="c-icon" aria-hidden="true"><use href="#i-phone"></use></svg></span>
+          <h3 class="p-contact-card__title">Phone</h3>
+          <p class="p-contact-card__value"><a class="u-ul" href="tel:+441234567890">+44 (0)1234 567890</a></p>
+          <p class="p-contact-card__text">Switchboard, Monday to Friday, 08:00–18:00. Calls may be recorded for training purposes.</p>
+        </div>
+        <div class="p-panel p-contact-card">
+          <span class="p-icon-badge"><svg class="c-icon" aria-hidden="true"><use href="#i-mail"></use></svg></span>
+          <h3 class="p-contact-card__title">Email</h3>
+          <p class="p-contact-card__value"><a class="u-ul" href="mailto:enquiries@university-name.example">enquiries@university-name.example</a></p>
+          <p class="p-contact-card__text">General enquiries. For admissions questions use the form below and choose “Admissions”.</p>
+        </div>
+        <div class="p-panel p-contact-card">
+          <span class="p-icon-badge"><svg class="c-icon" aria-hidden="true"><use href="#i-map-pin"></use></svg></span>
+          <h3 class="p-contact-card__title">Address</h3>
+          <address class="p-contact-card__value">University Name<br>Example Road<br>Example City EX1 2MP</address>
+          <p class="p-contact-card__text">Reception is open to visitors Monday to Friday, 09:00–17:00.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Enquiry form + map -->
+  <div class="s-surface">
+    <section class="l-section" aria-labelledby="contact-form-title">
+      <div class="l-container">
+        <div class="l-grid l-grid--gap-lg l-grid--row-gap-xl">
+          <div class="lg-col-7">
+            <div class="p-panel">
+              <h2 class="p-panel__title" id="contact-form-title">Send us an enquiry</h2>
+              <p class="p-form-note u-mb-lg">Fields marked <span aria-hidden="true">*</span><span class="u-sr-only">with an asterisk</span> are required.</p>
+
+              <div class="c-notice c-notice--error p-error-summary u-mb-lg" id="contact-errors" role="alert" aria-labelledby="contact-errors-title" tabindex="-1" data-error-summary hidden>
+                <h3 class="p-error-summary__title" id="contact-errors-title"><svg class="c-icon" aria-hidden="true"><use href="#i-alert"></use></svg>There is a problem</h3>
+                <ul></ul>
+              </div>
+
+              <form class="c-form" id="contact-form" action="#" novalidate data-demo-form data-error-summary="#contact-errors" data-form-success="#contact-success">
+                <div class="c-form__row c-form__row--2">
+                  <div class="c-field is-required">
+                    <label class="c-label" for="cf-first">First name</label>
+                    <input class="c-input" id="cf-first" name="first" autocomplete="given-name" required data-error="Enter your first name">
+                    <p class="c-field__error" id="cf-first-err" hidden><svg class="c-icon c-icon--xs" aria-hidden="true"><use href="#i-alert"></use></svg>Enter your first name</p>
+                  </div>
+                  <div class="c-field is-required">
+                    <label class="c-label" for="cf-last">Last name</label>
+                    <input class="c-input" id="cf-last" name="last" autocomplete="family-name" required data-error="Enter your last name">
+                    <p class="c-field__error" id="cf-last-err" hidden><svg class="c-icon c-icon--xs" aria-hidden="true"><use href="#i-alert"></use></svg>Enter your last name</p>
+                  </div>
+                </div>
+                <div class="c-form__row c-form__row--2">
+                  <div class="c-field is-required">
+                    <label class="c-label" for="cf-email">Email address</label>
+                    <p class="c-hint" id="cf-email-hint">We will only use this to reply to your enquiry.</p>
+                    <input class="c-input" type="email" id="cf-email" name="email" autocomplete="email" spellcheck="false" required aria-describedby="cf-email-hint" data-error="Enter an email address in the correct format, like name@example.com">
+                    <p class="c-field__error" id="cf-email-err" hidden><svg class="c-icon c-icon--xs" aria-hidden="true"><use href="#i-alert"></use></svg>Enter an email address in the correct format, like name@example.com</p>
+                  </div>
+                  <div class="c-field">
+                    <label class="c-label" for="cf-phone">Phone number (optional)</label>
+                    <p class="c-hint" id="cf-phone-hint">Include the country code if you are outside the UK.</p>
+                    <input class="c-input" type="tel" id="cf-phone" name="phone" autocomplete="tel" aria-describedby="cf-phone-hint">
+                  </div>
+                </div>
+                <div class="c-field is-required">
+                  <label class="c-label" for="cf-topic">What is your enquiry about?</label>
+                  <select class="c-select" id="cf-topic" name="topic" required data-error="Select what your enquiry is about">
+                    <option value="">Please select</option>
+                    <option>General enquiry</option>
+                    <option>Undergraduate admissions</option>
+                    <option>Graduate admissions</option>
+                    <option>Media and press</option>
+                    <option>Events and visits</option>
+                    <option>Jobs and careers</option>
+                  </select>
+                  <p class="c-field__error" id="cf-topic-err" hidden><svg class="c-icon c-icon--xs" aria-hidden="true"><use href="#i-alert"></use></svg>Select what your enquiry is about</p>
+                </div>
+                <fieldset class="c-field is-required">
+                  <legend class="c-label">Which best describes you?</legend>
+                  <div class="c-radios">
+                    <div class="c-radio"><input class="c-radio__input" type="radio" id="cf-who-1" name="who" value="prospective" required data-error="Select which best describes you"><label class="c-radio__label" for="cf-who-1">Prospective student</label></div>
+                    <div class="c-radio"><input class="c-radio__input" type="radio" id="cf-who-2" name="who" value="current"><label class="c-radio__label" for="cf-who-2">Current student</label></div>
+                    <div class="c-radio"><input class="c-radio__input" type="radio" id="cf-who-3" name="who" value="staff"><label class="c-radio__label" for="cf-who-3">Staff</label></div>
+                    <div class="c-radio"><input class="c-radio__input" type="radio" id="cf-who-4" name="who" value="other"><label class="c-radio__label" for="cf-who-4">Other</label></div>
+                  </div>
+                  <p class="c-field__error" id="cf-who-1-err" hidden><svg class="c-icon c-icon--xs" aria-hidden="true"><use href="#i-alert"></use></svg>Select which best describes you</p>
+                </fieldset>
+                <div class="c-field is-required">
+                  <label class="c-label" for="cf-msg">Your message</label>
+                  <p class="c-hint" id="cf-msg-hint">Please do not include sensitive personal information. Maximum 1,000 characters.</p>
+                  <textarea class="c-textarea" id="cf-msg" name="message" rows="6" maxlength="1000" required aria-describedby="cf-msg-hint" data-error="Enter your message"></textarea>
+                  <p class="c-field__error" id="cf-msg-err" hidden><svg class="c-icon c-icon--xs" aria-hidden="true"><use href="#i-alert"></use></svg>Enter your message</p>
+                </div>
+                <div class="c-field p-file">
+                  <label class="c-label" for="cf-file">Attach a file (optional)</label>
+                  <p class="c-hint" id="cf-file-hint">PDF, Word or image files up to 5MB.</p>
+                  <input class="c-input" type="file" id="cf-file" name="file" accept=".pdf,.doc,.docx,.png,.jpg" aria-describedby="cf-file-hint">
+                </div>
+                <fieldset class="c-field">
+                  <legend class="c-label">How would you like us to reply? (optional)</legend>
+                  <div class="p-checks">
+                    <div class="c-check"><input class="c-check__input" type="checkbox" id="cf-reply-email" name="reply" value="email" checked><label class="c-check__label" for="cf-reply-email">By email</label></div>
+                    <div class="c-check"><input class="c-check__input" type="checkbox" id="cf-reply-phone" name="reply" value="phone"><label class="c-check__label" for="cf-reply-phone">By phone</label></div>
+                  </div>
+                </fieldset>
+                <div class="c-field">
+                  <div class="c-check"><input class="c-check__input" type="checkbox" id="cf-consent" name="consent" required data-error="Confirm that you have read the privacy notice"><label class="c-check__label" for="cf-consent">I have read the <a class="u-ul u-ul--on" href="#">privacy notice</a><span class="u-sr-only"> (required)</span></label></div>
+                  <p class="c-field__error" id="cf-consent-err" hidden><svg class="c-icon c-icon--xs" aria-hidden="true"><use href="#i-alert"></use></svg>Confirm that you have read the privacy notice</p>
+                </div>
+                <div class="c-form__actions">
+                  <button class="c-btn c-btn--primary" type="submit">Send enquiry <svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button>
+                  <button class="c-btn c-btn--secondary" type="reset">Clear form</button>
+                </div>
+              </form>
+
+              <div class="c-notice p-form-success" id="contact-success" role="status" tabindex="-1" data-form-success hidden>
+                <h3 class="p-form-success__title"><svg class="c-icon c-icon--md" aria-hidden="true"><use href="#i-check"></use></svg>Thank you — your enquiry has been sent</h3>
+                <p>We have emailed you a copy of your message. Reference number <strong>ENQ-204517</strong>. We aim to reply within two working days.</p>
+                <p><button class="c-text-link" type="button" data-form-restart><span class="u-ul">Send another enquiry</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-circle-right"></use></svg></button></p>
+              </div>
+            </div>
+          </div>
+
+          <aside class="lg-col-5 l-stack l-stack--lg" aria-labelledby="contact-visit">
+            <figure>
+              <div class="p-map">
+                <img src="../assets/images/ph-4x3-2.svg" alt="Placeholder: map showing the main University Name site">
+                <span class="p-map__pin" aria-hidden="true"><svg class="c-icon" aria-hidden="true"><use href="#i-map-pin"></use></svg></span>
+              </div>
+              <figcaption class="c-figure-caption"><svg class="c-icon" aria-hidden="true"><use href="#i-info"></use></svg>Map placeholder — an interactive map would load here.</figcaption>
+            </figure>
+            <div class="p-panel">
+              <h2 class="p-panel__title" id="contact-visit">Visiting us</h2>
+              <ul class="c-meta">
+                <li><svg class="c-icon" aria-hidden="true"><use href="#i-map-pin"></use></svg>Main Reception, Example Building, Example Road, Example City EX1 2MP</li>
+                <li><svg class="c-icon" aria-hidden="true"><use href="#i-clock"></use></svg>Monday to Friday, 09:00–17:00 (closed on public holidays)</li>
+                <li><svg class="c-icon" aria-hidden="true"><use href="#i-info"></use></svg>Step-free access via the east entrance</li>
+              </ul>
+              <a class="c-btn c-btn--secondary" href="#">Maps and directions <svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a>
+            </div>
+            <div class="p-panel">
+              <h2 class="p-panel__title">Other contacts</h2>
+              <ul class="c-link-list c-link-list--rules">
+                <li><a href="#"><span class="u-ul">Media and press office</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
+                <li><a href="#"><span class="u-ul">Admissions enquiries</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
+                <li><a href="../a-z/index.html"><span class="u-ul">A–Z of departments</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- FAQs -->
+  <section class="l-section" aria-labelledby="contact-faq">
+    <div class="l-container">
+      <div class="c-accordion-block" data-reveal>
+        <div class="c-accordion-block__intro">
+          <h2 id="contact-faq">Frequently asked questions</h2>
+          <label class="c-toggle"><span class="c-toggle__text">Expand all</span><span class="c-toggle__switch"><input class="c-toggle__checkbox" type="checkbox" data-accordion-expand-all="faq"></span></label>
+          <div class="c-prose"><p>Answers to the questions we are asked most often. Lorem ipsum dolor sit amet.</p></div>
+        </div>
+        <div class="c-accordion-block__items">
+          <div class="c-accordion" id="faq" data-accordion>
+            <div class="c-accordion__item">
+              <h3 class="c-accordion__heading"><button class="c-accordion__trigger" type="button" id="faq-t1" aria-expanded="false" aria-controls="faq-p1"><span class="u-ul">How quickly will I get a reply?</span><svg class="c-icon c-accordion__icon" aria-hidden="true"><use href="#i-chevron-circle-down"></use></svg></button></h3>
+              <div class="c-accordion__panel" id="faq-p1" role="region" aria-labelledby="faq-t1"><div class="c-accordion__content c-prose c-prose--small"><p>We aim to reply to all enquiries within two working days. During busy periods such as results day it may take a little longer. Lorem ipsum dolor sit amet.</p></div></div>
+            </div>
+            <div class="c-accordion__item">
+              <h3 class="c-accordion__heading"><button class="c-accordion__trigger" type="button" id="faq-t2" aria-expanded="false" aria-controls="faq-p2"><span class="u-ul">Can I visit without an appointment?</span><svg class="c-icon c-accordion__icon" aria-hidden="true"><use href="#i-chevron-circle-down"></use></svg></button></h3>
+              <div class="c-accordion__panel" id="faq-p2" role="region" aria-labelledby="faq-t2"><div class="c-accordion__content c-prose c-prose--small"><p>Public areas, museums and gardens are open without booking. Departments and colleges may require an appointment. Integer posuere erat a ante venenatis dapibus.</p></div></div>
+            </div>
+            <div class="c-accordion__item">
+              <h3 class="c-accordion__heading"><button class="c-accordion__trigger" type="button" id="faq-t3" aria-expanded="false" aria-controls="faq-p3"><span class="u-ul">How do I contact a member of staff?</span><svg class="c-icon c-accordion__icon" aria-hidden="true"><use href="#i-chevron-circle-down"></use></svg></button></h3>
+              <div class="c-accordion__panel" id="faq-p3" role="region" aria-labelledby="faq-t3"><div class="c-accordion__content c-prose c-prose--small"><p>Use the <a href="../search/index.html">site search</a> to find a person's profile and contact details, or contact their department via the <a href="../a-z/index.html">A–Z index</a>.</p></div></div>
+            </div>
+            <div class="c-accordion__item">
+              <h3 class="c-accordion__heading"><button class="c-accordion__trigger" type="button" id="faq-t4" aria-expanded="false" aria-controls="faq-p4"><span class="u-ul">Who do I contact about a complaint?</span><svg class="c-icon c-accordion__icon" aria-hidden="true"><use href="#i-chevron-circle-down"></use></svg></button></h3>
+              <div class="c-accordion__panel" id="faq-p4" role="region" aria-labelledby="faq-t4"><div class="c-accordion__content c-prose c-prose--small"><ul><li><a href="#">Student complaints procedure</a></li><li><a href="#">Public complaints procedure</a></li><li><a href="#">Freedom of information requests</a></li></ul></div></div>
+            </div>
+            <div class="c-accordion__item">
+              <h3 class="c-accordion__heading"><button class="c-accordion__trigger" type="button" id="faq-t5" aria-expanded="false" aria-controls="faq-p5"><span class="u-ul">How do I report a data protection concern?</span><svg class="c-icon c-accordion__icon" aria-hidden="true"><use href="#i-chevron-circle-down"></use></svg></button></h3>
+              <div class="c-accordion__panel" id="faq-p5" role="region" aria-labelledby="faq-t5"><div class="c-accordion__content c-prose c-prose--small"><p>Email <a href="mailto:data.protection@university-name.example">data.protection@university-name.example</a>. Cras mattis consectetur purus sit amet fermentum.</p></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<!-- "Was this page helpful?" band — place directly before the footer on interior pages. -->
+<section class="l-section c-feedback-section" aria-labelledby="feedback-title" data-feedback>
+  <div class="l-container">
+    <div class="c-feedback__row">
+      <h2 class="c-feedback__title" id="feedback-title">Was this page helpful?</h2>
+      <ul class="c-feedback__actions">
+        <li><button class="c-btn c-btn--primary c-btn--block c-btn--split" type="button" data-feedback-answer="yes">Yes, it was <svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button></li>
+        <li><button class="c-btn c-btn--primary c-btn--block c-btn--split" type="button" data-feedback-answer="no">No, it wasn't <svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button></li>
+      </ul>
+    </div>
+    <p class="c-feedback__thanks" tabindex="-1" hidden>Thank you — your feedback helps us improve this website.</p>
+  </div>
+</section>
+<footer class="c-footer" data-theme="light">
+  <div class="c-footer__main">
+    <div class="l-container">
+      <div class="l-grid">
+        <div class="col-12 lg-col-3">
+          <a class="c-footer__logo" href="../index.html"><img src="../assets/images/logo.svg" alt="University Name — home" width="132" height="132"></a>
+        </div>
+        <nav class="col-12 md-col-6 lg-col-3" aria-labelledby="footer-about">
+          <h2 class="h4 c-footer__heading" id="footer-about">Information about</h2>
+          <ul class="c-footer__links">
+            <li><a class="u-ul" href="../about/index.html">The University</a></li>
+            <li><a class="u-ul" href="../content-page/index.html">Strategic plan</a></li>
+            <li><a class="u-ul" href="../research/index.html">Our research</a></li>
+            <li><a class="u-ul" href="../content-page/index.html">Fees and funding</a></li>
+            <li><a class="u-ul" href="../content-page/index.html">Libraries</a></li>
+            <li><a class="u-ul" href="../gallery/index.html">Museums and collections</a></li>
+            <li><a class="u-ul" href="../events/index.html">Open days</a></li>
+            <li><a class="u-ul" href="../a-z/index.html">Glossary and A–Z</a></li>
+            <li><a class="u-ul" href="../content-page/index.html">Equality policy</a></li>
+            <li><a class="u-ul" href="../content-page/index.html">Freedom of speech statement</a></li>
+            <li><a class="u-ul" href="../content-page/index.html">Data protection</a></li>
+          </ul>
+        </nav>
+        <nav class="col-12 md-col-6 lg-col-3" aria-labelledby="footer-for">
+          <h2 class="h4 c-footer__heading" id="footer-for">Information for</h2>
+          <ul class="c-footer__links">
+            <li><a class="u-ul" href="../courses/index.html">Prospective undergraduates</a></li>
+            <li><a class="u-ul" href="../courses/index.html">Prospective graduate students</a></li>
+            <li><a class="u-ul" href="../courses/index.html">Short course learners</a></li>
+            <li><a class="u-ul" href="../content-page/index.html">Current students</a></li>
+            <li><a class="u-ul" href="../staff/index.html">Current staff</a></li>
+            <li><a class="u-ul" href="../contact/index.html">Visitors</a></li>
+            <li><a class="u-ul" href="../news/index.html">Media</a></li>
+            <li><a class="u-ul" href="../content-page/index.html">Alumni</a></li>
+            <li><a class="u-ul" href="../content-page/index.html">Teachers</a></li>
+            <li><a class="u-ul" href="../department/index.html">Business and partners</a></li>
+          </ul>
+        </nav>
+        <nav class="col-12 md-col-6 lg-col-3" aria-labelledby="footer-quick">
+          <h2 class="h4 c-footer__heading" id="footer-quick">Quick links</h2>
+          <ul class="c-footer__links">
+            <li><a class="u-ul" href="../contact/index.html">Any questions?</a></li>
+            <li><a class="u-ul" href="../careers/index.html">Jobs and vacancies</a></li>
+            <li><a class="u-ul" href="../content-page/index.html">Term dates</a></li>
+            <li><a class="u-ul" href="../contact/index.html">Map</a></li>
+            <li><a class="u-ul" href="../content-page/index.html">Access guide</a></li>
+            <li><a class="u-ul" href="../content-page/index.html">Staff email</a></li>
+            <li><a class="u-ul" href="../content-page/index.html">Giving</a></li>
+            <li><a class="u-ul" href="../contact/index.html">Contact us</a></li>
+            <li><a class="u-ul" href="../content-page/index.html">Legal</a></li>
+            <li><a class="u-ul" href="../content-page/index.html">Privacy policy</a></li>
+            <li><a class="u-ul" href="../content-page/index.html">Accessibility statement</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <div class="c-footer__social">
+    <div class="l-container">
+      <div class="l-grid">
+        <div class="col-12 lg-col-3"><h2 class="h4 c-footer__social-title">Connect with us</h2></div>
+        <nav class="col-12 lg-col-9" aria-label="Social media">
+          <ul class="c-footer__social-list">
+            <li><a class="c-btn c-btn--social" href="#" aria-label="YouTube"><svg class="c-icon" aria-hidden="true"><use href="#i-youtube"></use></svg></a></li>
+            <li><a class="c-btn c-btn--social" href="#" aria-label="X"><svg class="c-icon" aria-hidden="true"><use href="#i-x"></use></svg></a></li>
+            <li><a class="c-btn c-btn--social" href="#" aria-label="Facebook"><svg class="c-icon" aria-hidden="true"><use href="#i-facebook"></use></svg></a></li>
+            <li><a class="c-btn c-btn--social" href="#" aria-label="TikTok"><svg class="c-icon" aria-hidden="true"><use href="#i-tiktok"></use></svg></a></li>
+            <li><a class="c-btn c-btn--social" href="#" aria-label="LinkedIn"><svg class="c-icon" aria-hidden="true"><use href="#i-linkedin"></use></svg></a></li>
+            <li><a class="c-btn c-btn--social" href="#" aria-label="Instagram"><svg class="c-icon" aria-hidden="true"><use href="#i-instagram"></use></svg></a></li>
+            <li><a class="c-btn c-btn--social" href="#" aria-label="Podcasts"><svg class="c-icon" aria-hidden="true"><use href="#i-podcast"></use></svg></a></li>
+            <li><a class="c-btn c-btn--social" href="#" aria-label="RSS news feed"><svg class="c-icon" aria-hidden="true"><use href="#i-rss"></use></svg></a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <div class="c-footer__bar">
+    <div class="l-container c-footer__bar-inner">
+      <p>&copy; <span data-year>2026</span> University Name</p>
+      <ul class="c-footer__legal">
+        <li><a class="u-ul" href="../templates.html">Template index</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/main.js" defer></script>
+<script src="../assets/js/pages/utility.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Placeholder image 4:5">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0edf9"/><stop offset="1" stop-color="#61aaf9"/></linearGradient></defs>
+<rect width="800" height="1000" fill="url(#g)"/>
+<circle cx="304" cy="280" r="112.00000000000001" fill="#ffffff" opacity=".22"/>
+<path d="M0 820 Q 240 700 440.00000000000006 800 T 800 740 V 1000 H 0 Z" fill="#ffffff" opacity=".12"/>
+<path d="M57.33333333333333 1000 V530 a42.66666666666667 42.66666666666667 0 0 1 85.33333333333334 0 V1000 Z" fill="#ffffff" opacity="0.14"/>
+<path d="M190.66666666666669 1000 V580 a42.66666666666667 42.66666666666667 0 0 1 85.33333333333334 0 V1000 Z" fill="#ffffff" opacity="0.18"/>
+<path d="M324 1000 V480 a42.66666666666667 42.66666666666667 0 0 1 85.33333333333334 0 V1000 Z" fill="#ffffff" opacity="0.22"/>
+<path d="M457.3333333333333 1000 V530 a42.66666666666667 42.66666666666667 0 0 1 85.33333333333334 0 V1000 Z" fill="#ffffff" opacity="0.1"/>
+<path d="M590.6666666666667 1000 V580 a42.66666666666667 42.66666666666667 0 0 1 85.33333333333334 0 V1000 Z" fill="#ffffff" opacity="0.14"/>
+<text x="768" y="968" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="40" fill="#ffffff" fill-opacity=".75">4:5</text>
+</svg>

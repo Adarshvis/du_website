@@ -1,0 +1,45 @@
+/**
+ * Template 2 page shell (proto-ox DESIGN.md §1.2): breadcrumb → <main> (blocks, watermark right
+ * after the first block / hero) → feedback band (interior pages only).
+ */
+import React from 'react'
+import { PageRuntime } from './PageRuntime'
+import { getOxThemeSettings } from '@/lib/payload'
+import { OxBlocks } from './OxBlockRenderer'
+import { OxWatermark } from './OxWatermark'
+import { OxFeedback } from './OxFeedback'
+import { Breadcrumb, type SearchParams } from './parts'
+import { arr, str, type Any } from './lib'
+
+export function withHome(items: unknown): { label: string; url?: string }[] {
+  const list = arr(items).filter((c: Any) => c?.label) as Any[]
+  if (!list.length) return []
+  const first = list[0]
+  const isHome = first.url === '/' || /^home$/i.test(str(first.label))
+  return isHome ? list : [{ label: 'Home', url: '/' }, ...list]
+}
+
+export async function OxPage({
+  page,
+  searchParams = {},
+  path,
+  feedback = true,
+}: {
+  page: Any
+  searchParams?: SearchParams
+  path: string
+  feedback?: boolean
+}) {
+  const theme = await getOxThemeSettings()
+  const crumbs = withHome(page?.breadcrumbs)
+  return (
+    <>
+      <Breadcrumb items={crumbs} />
+      <main id="main-content" tabIndex={-1}>
+        <OxBlocks blocks={arr(page?.layout)} searchParams={searchParams} path={path} pageTitle={str(page?.title)} afterFirst={<OxWatermark settings={theme} />} />
+      </main>
+      {feedback && !page?.hideFeedback && <OxFeedback settings={theme} />}
+      <PageRuntime />
+    </>
+  )
+}

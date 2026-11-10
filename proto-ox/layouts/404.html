@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en-GB">
+<head>
+<!-- @include components/shared/head.html -->
+<link rel="stylesheet" href="{{root}}assets/css/pages/utility.css">
+<title>Page not found – University Name</title>
+</head>
+<body>
+<!-- @include components/shared/header.html -->
+<main id="main-content" tabindex="-1">
+
+  <div class="c-page-hero c-page-hero--stacked c-page-hero--no-image c-error-page" data-theme="dark">
+    <div class="c-page-hero__head">
+      <div class="l-container">
+        <div class="l-grid">
+          <div class="c-page-hero__title-col">
+            <p class="c-error-page__code p-error-code"><span class="u-sr-only">Error </span>404</p>
+            <h1 class="c-page-hero__title">Sorry, we can't find that page</h1>
+          </div>
+          <div class="c-page-hero__intro-col">
+            <p class="c-page-hero__intro">The page may have moved or no longer exists, or the address may have been typed incorrectly. Try searching for what you need, or use one of the links below.</p>
+          </div>
+        </div>
+        <form class="c-search-panel__form p-search-form" action="{{root}}search/index.html" role="search" aria-label="Site search">
+          <label class="u-sr-only" for="error-search-q">Search the website</label>
+          <input class="c-input" data-theme="light" type="search" id="error-search-q" name="q" placeholder="Search University Name">
+          <button class="c-btn c-btn--primary" type="submit">Search <svg class="c-icon" aria-hidden="true"><use href="#i-search"></use></svg></button>
+        </form>
+      </div>
+    </div>
+  </div>
+<!-- @include components/shared/watermark.html -->
+
+  <section class="l-section">
+    <div class="l-container">
+      <nav class="c-link-grid" aria-labelledby="popular-pages">
+        <h2 class="c-link-grid__title" id="popular-pages">Popular pages</h2>
+        <ul class="c-link-grid__list">
+          <li><a class="c-link-grid__link" href="{{root}}index.html"><span class="u-ul">Home page</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-circle-right"></use></svg></a></li>
+          <li><a class="c-link-grid__link" href="{{root}}courses/index.html"><span class="u-ul">Course finder</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-circle-right"></use></svg></a></li>
+          <li><a class="c-link-grid__link" href="{{root}}news/index.html"><span class="u-ul">News</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-circle-right"></use></svg></a></li>
+          <li><a class="c-link-grid__link" href="{{root}}research/index.html"><span class="u-ul">Research</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-circle-right"></use></svg></a></li>
+          <li><a class="c-link-grid__link" href="{{root}}careers/index.html"><span class="u-ul">Jobs and careers</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-circle-right"></use></svg></a></li>
+          <li><a class="c-link-grid__link" href="{{root}}a-z/index.html"><span class="u-ul">A–Z of departments and services</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-circle-right"></use></svg></a></li>
+          <li><a class="c-link-grid__link" href="{{root}}events/index.html"><span class="u-ul">Events</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-circle-right"></use></svg></a></li>
+          <li><a class="c-link-grid__link" href="{{root}}staff/index.html"><span class="u-ul">Staff</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-circle-right"></use></svg></a></li>
+          <li><a class="c-link-grid__link" href="{{root}}contact/index.html"><span class="u-ul">Contact us</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-circle-right"></use></svg></a></li>
+        </ul>
+      </nav>
+      <div class="c-cta-band u-mt-xl" data-theme="dark">
+        <h2 class="c-cta-band__title">Still can't find it?</h2>
+        <div class="c-cta-band__body">
+          <p>If you followed a link from another page, let us know and we will fix it. Lorem ipsum dolor sit amet.</p>
+          <a class="c-btn c-btn--primary" href="{{root}}contact/index.html">Report a broken link <svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<!-- @include components/shared/footer.html -->
+<!-- @include components/shared/scripts.html -->
+</body>
+</html>

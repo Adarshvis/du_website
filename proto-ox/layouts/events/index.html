@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en-GB">
+<head>
+<!-- @include components/shared/head.html -->
+<link rel="stylesheet" href="{{root}}assets/css/pages/news-events.css">
+<title>Events – University Name</title>
+</head>
+<body>
+<!-- @include components/shared/header.html -->
+<nav class="c-breadcrumb" data-theme="dark" aria-label="Breadcrumb">
+  <div class="l-container">
+    <ol class="c-breadcrumb__list">
+      <li class="c-breadcrumb__item"><a class="c-breadcrumb__link u-ul" href="{{root}}index.html">Home</a><svg class="c-icon c-breadcrumb__sep" aria-hidden="true"><use href="#i-chevron-right"></use></svg></li>
+      <li class="c-breadcrumb__item" aria-current="page">Events</li>
+    </ol>
+  </div>
+</nav>
+<main id="main-content" tabindex="-1">
+
+  <!-- 01 Stacked page hero with image -->
+  <div class="c-page-hero c-page-hero--stacked" data-theme="dark">
+    <div class="c-page-hero__head">
+      <div class="l-container">
+        <div class="l-grid">
+          <div class="c-page-hero__title-col"><h1 class="c-page-hero__title">University Name events</h1></div>
+          <div class="c-page-hero__intro-col"><p class="c-page-hero__intro">The University hosts a wide range of events for the public.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="c-page-hero__media">
+      <div class="l-container">
+        <figure class="c-page-hero__figure"><img src="{{root}}assets/images/ph-wide-1.svg" alt="Placeholder: student lecture in a library"></figure>
+      </div>
+    </div>
+  </div>
+<!-- @include components/shared/watermark.html -->
+
+  <!-- 02 Featured events — grey band, 3 cards with date badges -->
+  <section class="l-section" aria-labelledby="events-featured">
+    <div class="l-container">
+      <div class="c-section-head c-section-head--stretch" data-reveal>
+        <h2 class="c-section-head__title" id="events-featured">Featured events</h2>
+        <a class="c-btn c-btn--secondary" href="#events-all">Browse all events <svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a>
+      </div>
+      <div class="c-card-grid c-card-grid--3" data-reveal-stagger>
+        <article class="c-card"><div class="c-card__inner">
+          <div class="c-card__media">
+            <img class="c-card__img" src="{{root}}assets/images/ph-3x2-5.svg" alt="Placeholder: speaker at a lectern in a historic hall">
+            <div class="c-card__badge"><dl class="c-badge"><div><dt>Date</dt><dd><time datetime="2026-11-12">12 November 2026</time></dd></div><div><dt>Time</dt><dd>18:00</dd></div></dl></div>
+          </div>
+          <div class="c-card__body">
+            <h3 class="c-card__title"><a class="c-card__link" href="{{root}}events/event/index.html"><span class="u-ul">Annual public lecture: the future of cities</span></a></h3>
+            <p class="c-card__text">Professor A. Example asks how our cities can adapt to a hotter, more crowded century. Lorem ipsum dolor sit amet.</p>
+            <ul class="c-tags"><li><span class="c-tag">Lecture</span></li><li><span class="c-tag">Free</span></li><li><span class="c-tag">Booking required</span></li></ul>
+          </div>
+        </div></article>
+        <hr class="c-card-grid__rule">
+        <article class="c-card"><div class="c-card__inner">
+          <div class="c-card__media">
+            <img class="c-card__img" src="{{root}}assets/images/ph-3x2-3.svg" alt="Placeholder: glasshouse in a botanic garden at night">
+            <div class="c-card__badge"><dl class="c-badge"><div><dt>Date</dt><dd><time datetime="2026-11-20">20 November 2026</time></dd></div><div><dt>Time</dt><dd>19:00</dd></div></dl></div>
+          </div>
+          <div class="c-card__body">
+            <h3 class="c-card__title"><a class="c-card__link" href="{{root}}events/event/index.html"><span class="u-ul">Garden after dark: winter light trail</span></a></h3>
+            <p class="c-card__text">An illuminated evening trail through the glasshouses and winter borders. Integer posuere erat a ante venenatis dapibus.</p>
+            <ul class="c-tags"><li><span class="c-tag">Family</span></li><li><span class="c-tag">Ticketed</span></li></ul>
+          </div>
+        </div></article>
+        <hr class="c-card-grid__rule">
+        <article class="c-card"><div class="c-card__inner">
+          <div class="c-card__media">
+            <img class="c-card__img" src="{{root}}assets/images/ph-3x2-6.svg" alt="Placeholder: museum gallery with display cases">
+            <div class="c-card__badge"><dl class="c-badge"><div><dt>Date</dt><dd><time datetime="2026-12-03">03 December 2026</time></dd></div><div><dt>Time</dt><dd>10:00</dd></div></dl></div>
+          </div>
+          <div class="c-card__body">
+            <h3 class="c-card__title"><a class="c-card__link" href="{{root}}events/event/index.html"><span class="u-ul">Exhibition opening: objects that changed the world</span></a></h3>
+            <p class="c-card__text">Twelve objects from our collections and the stories of the people who made them. Cras mattis consectetur purus.</p>
+            <ul class="c-tags"><li><span class="c-tag">Exhibition</span></li><li><span class="c-tag">Free</span></li></ul>
+          </div>
+        </div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 All events — sky band: filters, event list with date badges, pagination -->
+  <div class="s-surface">
+    <section class="l-section" aria-labelledby="events-all-title" id="events-all">
+      <div class="l-container">
+        <div class="c-section-head" data-reveal>
+          <h2 class="c-section-head__title" id="events-all-title">Upcoming events</h2>
+        </div>
+        <form class="c-filters" role="search" aria-label="Filter events" action="#">
+          <div class="c-filters__bar">
+            <div class="c-filters__search">
+              <label class="u-sr-only" for="events-q">Search events by keyword</label>
+              <input class="c-input" type="search" id="events-q" name="q" placeholder="Search events by keyword">
+              <button class="c-btn c-btn--primary" type="submit">Search <svg class="c-icon" aria-hidden="true"><use href="#i-search"></use></svg></button>
+            </div>
+            <div class="c-dropdown" data-dropdown>
+              <button class="c-dropdown__trigger" type="button" aria-controls="events-dd-date">Date <span class="c-dropdown__count"></span><svg class="c-icon c-dropdown__chevron" aria-hidden="true"><use href="#i-chevron-down"></use></svg></button>
+              <div class="c-dropdown__panel" id="events-dd-date">
+                <fieldset><legend class="u-sr-only">Date</legend>
+                  <label class="c-dropdown__option"><input type="checkbox" name="date" value="today"> Today</label>
+                  <label class="c-dropdown__option"><input type="checkbox" name="date" value="week"> This week</label>
+                  <label class="c-dropdown__option"><input type="checkbox" name="date" value="month" checked> This month</label>
+                  <label class="c-dropdown__option"><input type="checkbox" name="date" value="next"> Next month</label>
+                </fieldset>
+              </div>
+            </div>
+            <div class="c-dropdown" data-dropdown>
+              <button class="c-dropdown__trigger" type="button" aria-controls="events-dd-type">Event type <span class="c-dropdown__count"></span><svg class="c-icon c-dropdown__chevron" aria-hidden="true"><use href="#i-chevron-down"></use></svg></button>
+              <div class="c-dropdown__panel" id="events-dd-type">
+                <fieldset><legend class="u-sr-only">Event type</legend>
+                  <label class="c-dropdown__option"><input type="checkbox" name="type" value="lecture" checked> Lectures and talks</label>
+                  <label class="c-dropdown__option"><input type="checkbox" name="type" value="exhibition"> Exhibitions</label>
+                  <label class="c-dropdown__option"><input type="checkbox" name="type" value="music"> Music and performance</label>
+                  <label class="c-dropdown__option"><input type="checkbox" name="type" value="family"> Family events</label>
+                  <label class="c-dropdown__option"><input type="checkbox" name="type" value="online"> Online events</label>
+                </fieldset>
+              </div>
+            </div>
+            <div class="c-dropdown" data-dropdown>
+              <button class="c-dropdown__trigger" type="button" aria-controls="events-dd-audience">Audience <span class="c-dropdown__count"></span><svg class="c-icon c-dropdown__chevron" aria-hidden="true"><use href="#i-chevron-down"></use></svg></button>
+              <div class="c-dropdown__panel" id="events-dd-audience">
+                <fieldset><legend class="u-sr-only">Audience</legend>
+                  <label class="c-dropdown__option"><input type="checkbox" name="audience" value="public"> Open to the public</label>
+                  <label class="c-dropdown__option"><input type="checkbox" name="audience" value="students"> Students</label>
+                  <label class="c-dropdown__option"><input type="checkbox" name="audience" value="staff"> Staff</label>
+                  <label class="c-dropdown__option"><input type="checkbox" name="audience" value="alumni"> Alumni</label>
+                </fieldset>
+              </div>
+            </div>
+            <div class="c-field">
+              <label class="u-sr-only" for="events-sort">Sort by</label>
+              <select class="c-select" id="events-sort" name="sort"><option>Soonest first</option><option>Latest first</option><option>A–Z</option></select>
+            </div>
+          </div>
+          <div class="c-filters__active">
+            <span class="c-filters__count" role="status">24 events</span>
+            <span class="c-chip">This month <button type="button" aria-label="Remove filter: This month"><svg class="c-icon" aria-hidden="true"><use href="#i-close"></use></svg></button></span>
+            <span class="c-chip">Lectures and talks <button type="button" aria-label="Remove filter: Lectures and talks"><svg class="c-icon" aria-hidden="true"><use href="#i-close"></use></svg></button></span>
+            <a class="c-filters__clear u-ul--on u-ul" href="#">Clear all</a>
+          </div>
+        </form>
+
+        <div class="c-event-list" data-reveal-stagger>
+          <article class="c-event c-event--media">
+            <div class="c-event__date" aria-hidden="true"><span class="c-event__day">12</span><span class="c-event__month">Nov</span></div>
+            <div class="c-event__body">
+              <h3 class="c-event__title"><a href="{{root}}events/event/index.html"><span class="u-ul">Annual public lecture: the future of cities</span></a></h3>
+              <ul class="c-meta">
+                <li><svg class="c-icon" aria-hidden="true"><use href="#i-calendar"></use></svg><time datetime="2026-11-12T18:00">Thursday 12 November 2026, 18:00–19:30</time></li>
+                <li><svg class="c-icon" aria-hidden="true"><use href="#i-map-pin"></use></svg>Main Lecture Theatre, Example Building</li>
+              </ul>
+              <p class="c-event__text">Professor A. Example asks how our cities can adapt to a hotter, more crowded century. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+              <ul class="c-tags"><li><span class="c-tag">Lecture</span></li><li><span class="c-tag">Free</span></li><li><span class="c-tag">Booking required</span></li></ul>
+            </div>
+            <div class="c-event__media"><img src="{{root}}assets/images/ph-3x2-5.svg" alt=""></div>
+          </article>
+          <article class="c-event c-event--media">
+            <div class="c-event__date" aria-hidden="true"><span class="c-event__day">14</span><span class="c-event__month">Nov</span></div>
+            <div class="c-event__body">
+              <h3 class="c-event__title"><a href="{{root}}events/event/index.html"><span class="u-ul">Panel discussion: artificial intelligence and the law</span></a></h3>
+              <ul class="c-meta">
+                <li><svg class="c-icon" aria-hidden="true"><use href="#i-calendar"></use></svg><time datetime="2026-11-14T17:30">Saturday 14 November 2026, 17:30–19:00</time></li>
+                <li><svg class="c-icon" aria-hidden="true"><use href="#i-globe"></use></svg>Online and in person, Faculty of Law</li>
+              </ul>
+              <p class="c-event__text">Dr B. Example chairs a panel of researchers and practitioners. Integer posuere erat a ante venenatis dapibus posuere velit aliquet.</p>
+              <ul class="c-tags"><li><span class="c-tag">Panel</span></li><li><span class="c-tag">Hybrid</span></li></ul>
+            </div>
+            <div class="c-event__media"><img src="{{root}}assets/images/ph-3x2-1.svg" alt=""></div>
+          </article>
+          <article class="c-event">
+            <div class="c-event__date" aria-hidden="true"><span class="c-event__day">18</span><span class="c-event__month">Nov</span></div>
+            <div class="c-event__body">
+              <h3 class="c-event__title"><a href="{{root}}events/event/index.html"><span class="u-ul">Lunchtime concert: chamber music in the chapel</span></a></h3>
+              <ul class="c-meta c-meta--inline">
+                <li><svg class="c-icon" aria-hidden="true"><use href="#i-clock"></use></svg>13:15–14:00</li>
+                <li><svg class="c-icon" aria-hidden="true"><use href="#i-map-pin"></use></svg>Example College Chapel</li>
+              </ul>
+              <ul class="c-tags"><li><span class="c-tag">Music</span></li><li><span class="c-tag">Free</span></li></ul>
+            </div>
+          </article>
+          <article class="c-event c-event--media">
+            <div class="c-event__date" aria-hidden="true"><span class="c-event__day">20</span><span class="c-event__month">Nov</span></div>
+            <div class="c-event__body">
+              <h3 class="c-event__title"><a href="{{root}}events/event/index.html"><span class="u-ul">Garden after dark: winter light trail</span></a></h3>
+              <ul class="c-meta">
+                <li><svg class="c-icon" aria-hidden="true"><use href="#i-calendar"></use></svg><time datetime="2026-11-20T19:00">Friday 20 November 2026, 19:00–22:00</time></li>
+                <li><svg class="c-icon" aria-hidden="true"><use href="#i-map-pin"></use></svg>University Botanic Garden</li>
+              </ul>
+              <p class="c-event__text">An illuminated evening trail through the glasshouses and winter borders. Cras mattis consectetur purus sit amet fermentum.</p>
+              <ul class="c-tags"><li><span class="c-tag">Family</span></li><li><span class="c-tag">Ticketed</span></li></ul>
+            </div>
+            <div class="c-event__media"><img src="{{root}}assets/images/ph-3x2-3.svg" alt=""></div>
+          </article>
+          <article class="c-event">
+            <div class="c-event__date" aria-hidden="true"><span class="c-event__day">25</span><span class="c-event__month">Nov</span></div>
+            <div class="c-event__body">
+              <h3 class="c-event__title"><a href="{{root}}events/event/index.html"><span class="u-ul">Museum late: night at the collections</span></a></h3>
+              <ul class="c-meta c-meta--inline">
+                <li><svg class="c-icon" aria-hidden="true"><use href="#i-clock"></use></svg>19:00–22:00</li>
+                <li><svg class="c-icon" aria-hidden="true"><use href="#i-map-pin"></use></svg>Museum of Example History</li>
+              </ul>
+              <ul class="c-tags"><li><span class="c-tag">Museum</span></li><li><span class="c-tag">18+</span></li></ul>
+            </div>
+          </article>
+          <article class="c-event c-event--media">
+            <div class="c-event__date" aria-hidden="true"><span class="c-event__day">03</span><span class="c-event__month">Dec</span></div>
+            <div class="c-event__body">
+              <h3 class="c-event__title"><a href="{{root}}events/event/index.html"><span class="u-ul">Exhibition opening: objects that changed the world</span></a></h3>
+              <ul class="c-meta">
+                <li><svg class="c-icon" aria-hidden="true"><use href="#i-calendar"></use></svg><time datetime="2026-12-03">3 December 2026 – 28 February 2027</time></li>
+                <li><svg class="c-icon" aria-hidden="true"><use href="#i-map-pin"></use></svg>Special Exhibitions Gallery, Example Library</li>
+              </ul>
+              <p class="c-event__text">Twelve objects from our collections and the stories of the people who made them. Donec ullamcorper nulla non metus auctor fringilla.</p>
+              <ul class="c-tags"><li><span class="c-tag">Exhibition</span></li><li><span class="c-tag">Free</span></li></ul>
+            </div>
+            <div class="c-event__media"><img src="{{root}}assets/images/ph-3x2-6.svg" alt=""></div>
+          </article>
+        </div>
+
+        <nav class="c-pagination" aria-label="Events pagination">
+          <ul class="c-pagination__list">
+            <li><a class="c-pagination__link" href="#" aria-disabled="true"><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg><span>Previous</span></a></li>
+            <li class="c-pagination__item--num is-near"><a class="c-pagination__link" href="#" aria-current="page" aria-label="Page 1">1</a></li>
+            <li class="c-pagination__item--num is-near"><a class="c-pagination__link" href="#" aria-label="Page 2">2</a></li>
+            <li class="c-pagination__item--num"><a class="c-pagination__link" href="#" aria-label="Page 3">3</a></li>
+            <li class="c-pagination__item--num"><a class="c-pagination__link" href="#" aria-label="Page 4">4</a></li>
+            <li><a class="c-pagination__link" href="#"><span>Next</span><svg class="c-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a></li>
+          </ul>
+          <p class="c-pagination__summary">Showing 1–6 of 24 events</p>
+        </nav>
+      </div>
+    </section>
+  </div>
+
+  <!-- 04 Text sections (reference: "Finding events", "Regular events", "Dates of term") — grey bands, text split -->
+  <section class="l-section" aria-labelledby="events-finding">
+    <div class="l-container">
+      <div class="c-text-split" data-reveal>
+        <h2 class="c-text-split__title" id="events-finding">Finding University Name events</h2>
+        <div class="c-prose">
+          <ul>
+            <li>Event listings can be found via <a href="#">University Name Events</a>. Please note that not all events listed are open to the public; check before booking.</li>
+            <li>If you're thinking about applying for an undergraduate degree, please also see the information on <a href="{{root}}courses/index.html">open days, events and visiting</a>.</li>
+            <li>Online and part-time courses are offered by our lifelong learning department. Please see the <a href="{{root}}courses/index.html">course listing</a> for more information.</li>
+            <li>Divisions, departments and colleges may advertise their own events; please see the <a href="{{root}}a-z/index.html">departments listing</a> to find individual websites.</li>
+            <li>The University's gardens, libraries and museums hold a variety of events open to the public. You can find out more at:
+              <ul>
+                <li><a href="#">Museum of Example Art</a></li>
+                <li><a href="#">Example Library</a></li>
+                <li><a href="#">University Botanic Garden</a></li>
+                <li><a href="#">Museum of Natural Example</a></li>
+                <li><a href="#">Museum of Example History</a></li>
+              </ul>
+            </li>
+            <li>The <a href="#">Centre for the Humanities</a> runs a variety of events as part of its cultural programme.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="l-section" aria-labelledby="events-regular">
+    <div class="l-container">
+      <div class="c-text-split" data-reveal>
+        <h2 class="c-text-split__title" id="events-regular">Regular events in the University year</h2>
+        <div class="c-prose">
+          <p>The academic year runs from October to June and is divided into three eight-week terms. These are the regular high-profile events and sporting fixtures:</p>
+          <ul>
+            <li><a href="#">Honorary degrees ceremony</a> – the annual ceremony to award honorary degrees.</li>
+            <li><a href="#">Vice-Chancellor's series</a> – a termly event discussing the big issues of the day.</li>
+            <li><a href="#">The annual public lecture</a> – the principal lecture of the year, open to the public.</li>
+            <li><a href="#">The boat races</a> – thousands of spectators watch the annual race each spring.</li>
+            <li><a href="#">Volunteer awards</a> – presented to individuals who have acted as exceptional volunteers.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="l-section" aria-labelledby="events-term">
+    <div class="l-container">
+      <div class="c-text-split" data-reveal>
+        <h2 class="c-text-split__title" id="events-term">Dates of term</h2>
+        <div class="c-prose">
+          <img class="align-right" src="{{root}}assets/images/ph-4x3-5.svg" alt="Placeholder: student looking through a microscope">
+          <p>The year is divided into three terms and three vacations. Within each term, a 'full term' of eight weeks is the main teaching period. See the <a href="#">dates of term</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<!-- @include components/shared/feedback.html -->
+<!-- @include components/shared/footer.html -->
+<!-- @include components/shared/scripts.html -->
+</body>
+</html>

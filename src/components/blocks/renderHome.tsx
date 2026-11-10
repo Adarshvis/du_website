@@ -2,6 +2,7 @@ import React from 'react'
 import { AudienceGateway } from '../AudienceGateway'
 import { VideoGrid } from './Interactive'
 import { Ctx, SmartLink, blockStyle, mediaAlt, mediaUrl } from './util'
+import { HEX_RE } from '@/globals/fields'
 
 const ChevronLinks: React.FC<{ links?: any[]; inline?: boolean }> = ({ links, inline }) =>
   links && links.length > 0 ? (
@@ -83,14 +84,37 @@ export function renderHomeBlock(block: any, _uid: string, ctx: Ctx): React.React
   switch (block.blockType) {
     case 'audienceGateway': {
       const { className, style } = blockStyle(block)
+      // Dropdown & button colours -> CSS variables read by the .audience-gateway rules (styles.css).
+      const AG_VARS: [string, string][] = [
+        ['agLabelColor', '--ag-label'],
+        ['agSelectBorder', '--ag-select-border'],
+        ['agSelectBg', '--ag-select-bg'],
+        ['agSelectText', '--ag-select-text'],
+        ['agListBg', '--ag-list-bg'],
+        ['agListText', '--ag-list-text'],
+        ['agHoverBg', '--ag-hover-bg'],
+        ['agHoverText', '--ag-hover-text'],
+        ['agButtonBg', '--ag-button-bg'],
+        ['agButtonText', '--ag-button-text'],
+        ['agButtonHoverBg', '--ag-button-hover-bg'],
+        ['agButtonHoverText', '--ag-button-hover-text'],
+      ]
+      const agStyle: Record<string, string> = {}
+      for (const [field, v] of AG_VARS) {
+        const val = block[field]
+        if (typeof val === 'string' && HEX_RE.test(val)) agStyle[v] = val
+      }
+      // Highlight colours need the customisable <select> (appearance: base-select); only opt in when set,
+      // so the default dropdown keeps the browser's native rendering.
+      const customList = Boolean(agStyle['--ag-hover-bg'] || agStyle['--ag-hover-text'])
       return (
         <AudienceGateway
           title={block.title}
           options={block.options}
           buttonLabel={block.buttonLabel}
           buttonSrPrefix={block.buttonSrPrefix}
-          className={className}
-          style={style}
+          className={`${className}${customList ? ' audience-gateway--custom-list' : ''}`.trim()}
+          style={{ ...style, ...agStyle } as React.CSSProperties}
         />
       )
     }
@@ -184,34 +208,60 @@ export function renderHomeBlock(block: any, _uid: string, ctx: Ctx): React.React
         backgroundPattern:
           block.backgroundPattern && block.backgroundPattern !== 'none' ? block.backgroundPattern : 'bull-watermark',
       }
+      const rawCards = (block.cards || []).map((c: any) => ({
+        title: c.title,
+        src: mediaUrl(c.image),
+        alt: mediaAlt(c.image, c.title),
+        videoUrl: c.videoUrl,
+      }))
+      const defaultCards = [
+        {
+          title: 'Watch Homecoming at USF',
+          src: '/assets/images/hoco-26-tb.jpeg',
+          alt: 'Watch Homecoming at USF',
+          videoUrl: 'https://www.youtube.com/embed/X7c-1-Kvaxk',
+        },
+        {
+          title: 'Watch USF Week of Welcome',
+          src: '/assets/images/wow-2026-live-the-bulls-life.jpeg',
+          alt: 'Watch USF Week of Welcome',
+          videoUrl: 'https://www.youtube.com/embed/HaSybFYvVoE',
+        },
+        {
+          title: 'Watch Campus Scenes',
+          src: '/assets/images/campus-2026-live-the-bulls-life.jpeg',
+          alt: 'Watch Campus Scenes',
+          videoUrl: 'https://www.instagram.com/reel/DcbbXS0ueI7/',
+        },
+        {
+          title: 'Watch What Being a Bull Means',
+          src: '/assets/images/what-bulls-mean-tbnl.jpeg',
+          alt: 'Watch What Being a Bull Means',
+          videoUrl: 'https://www.instagram.com/reel/Ddjm3Y_k_5E/',
+        },
+      ]
+      const cards = rawCards.length >= 4 ? rawCards : [...rawCards, ...defaultCards.slice(rawCards.length)]
+      const buttonText = block.buttonText || 'Watch more videos'
+      const buttonUrl = block.buttonUrl || 'https://www.youtube.com/usfchannel'
+
       return (
         <Section block={b} fallback="section--white">
           <div className="section__text grid-col-span-8-sm grid-col-start-3-sm text-center">
-            {block.heading && <h2 className="section__heading">{block.heading}</h2>}
+            <h2 className="section__heading">{block.heading || 'Live the Bulls Life'}</h2>
             {block.subtitle && <p className="section__lead">{block.subtitle}</p>}
           </div>
           <div className="section__columns grid-col-span-12-sm">
             <div className="section__column">
-              <VideoGrid
-                closeLabel={block.closeLabel}
-                cards={(block.cards || []).map((c: any) => ({
-                  title: c.title,
-                  src: mediaUrl(c.image),
-                  alt: mediaAlt(c.image, c.title),
-                  videoUrl: c.videoUrl,
-                }))}
-              />
+              <VideoGrid closeLabel={block.closeLabel} cards={cards} />
             </div>
           </div>
-          {block.buttonText && block.buttonUrl && (
-            <div className="section__link grid-col-span-4-sm grid-col-start-5-sm text-center">
-              <p>
-                <SmartLink href={block.buttonUrl} newTab className="button button--primary">
-                  {block.buttonText}
-                </SmartLink>
-              </p>
-            </div>
-          )}
+          <div className="section__link grid-col-span-4-sm grid-col-start-5-sm text-center">
+            <p>
+              <SmartLink href={buttonUrl} newTab className="button button--primary">
+                {buttonText}
+              </SmartLink>
+            </p>
+          </div>
         </Section>
       )
     }
@@ -306,8 +356,38 @@ export function renderHomeBlock(block: any, _uid: string, ctx: Ctx): React.React
     }
 
     case 'featuredNews': {
+      const defaultArticles = [
+        {
+          title: 'USF reaches record $775 million in research funding, leading to more real-world impact and solutions',
+          badge: 'Research',
+          src: '/assets/images/research-homepage.jpg',
+          alt: 'USF reaches record $775 million in research funding',
+          url: '/news/2026/federal-support-private-investment-drive-usfs-record-775-million-in-research-funding.html',
+        },
+        {
+          title: 'How USF’s partnership with Embarc Collective is opening doors for students',
+          badge: 'Student Success',
+          src: '/assets/images/embarc-homepage.jpg',
+          alt: 'How USF partnership opening doors for students',
+          url: '/news/2026/how-usfs-partnership-with-embarc-collective-is-opening-doors-for-students.html',
+        },
+        {
+          title: 'New AI-powered mosquito trap could help curb dengue outbreaks',
+          badge: 'Innovation',
+          src: '/assets/images/homepage.jpg',
+          alt: 'New AI-powered mosquito trap',
+          url: '/news/2026/new-ai-powered-mosquito-trap-could-help-curb-dengue-outbreaks.html',
+        },
+        {
+          title: 'USF-founded startup tests personalized hydration tracker with student-athletes',
+          badge: 'Research',
+          src: '/assets/images/syp-homepage.jpg',
+          alt: 'USF-founded startup tests hydration tracker',
+          url: '/news/2026/usf-founded-startup-tests-personalized-hydration-tracker-with-student-athletes.html',
+        },
+      ]
       const manual = block.cards && block.cards.length > 0
-      const items: any[] = manual
+      let items: any[] = manual
         ? block.cards.map((c: any) => ({
             title: c.title,
             badge: c.category,
@@ -323,23 +403,26 @@ export function renderHomeBlock(block: any, _uid: string, ctx: Ctx): React.React
             alt: mediaAlt(n.featuredImage, n.title),
             url: n.slug ? `/news/${n.slug}` : undefined,
           }))
+
+      if (items.length < 4) {
+        items = [...items, ...defaultArticles.slice(items.length)]
+      }
+
       return (
         <Section block={block} fallback="section--white" inner="section__inner section__inner--small grid grid-col-12-sm gap-5 container">
           <div className="section__text grid-col-span-8-sm">
-            {block.heading && <h2 className="section__heading">{block.heading}</h2>}
+            <h2 className="section__heading">{block.heading || 'Featured News'}</h2>
           </div>
-          {block.viewAllText && block.viewAllUrl && (
-            <div className="section__link grid-col-span-4-sm grid-col-start-9-sm align-js-end-sm align-as-end-sm">
-              <p>
-                <SmartLink className="arrow-link" href={block.viewAllUrl}>
-                  <span className="arrow-link__content">
-                    <span className="arrow-link__text">{block.viewAllText}</span>
-                    <span className="arrow-link__icon u-icon">{ARROW}</span>
-                  </span>
-                </SmartLink>
-              </p>
-            </div>
-          )}
+          <div className="section__link grid-col-span-4-sm grid-col-start-9-sm align-js-end-sm align-as-end-sm">
+            <p>
+              <SmartLink className="arrow-link" href={block.viewAllUrl || '/news'}>
+                <span className="arrow-link__content">
+                  <span className="arrow-link__text">{block.viewAllText || 'Read more news'}</span>
+                  <span className="arrow-link__icon u-icon">{ARROW}</span>
+                </span>
+              </SmartLink>
+            </p>
+          </div>
           <div className="section__columns grid-col-span-12-sm">
             <div className="section__column">
               <div className="card-group card-group--featured animate-group">
@@ -353,31 +436,52 @@ export function renderHomeBlock(block: any, _uid: string, ctx: Ctx): React.React
       )
     }
 
-    case 'momentStartsNow':
+    case 'momentStartsNow': {
+      const collageImg = mediaUrl(block.image) || '/assets/images/moment-starts-now-collage.jpg'
+      const socialLinks =
+        block.socialLinks && block.socialLinks.length > 0
+          ? block.socialLinks
+          : [
+              { label: 'Instagram', url: 'https://www.instagram.com/usouthflorida/?hl=en', newTab: true },
+              { label: 'YouTube', url: 'https://www.youtube.com/usfchannel', newTab: true },
+              { label: 'Facebook', url: 'https://www.facebook.com/USouthFlorida/', newTab: true },
+              { label: 'LinkedIn', url: 'https://www.linkedin.com/school/usouthflorida/posts/?feedView=all', newTab: true },
+              { label: 'X', url: 'https://x.com/USouthFlorida', newTab: true },
+            ]
+      const b = {
+        ...block,
+        backgroundColor: block.backgroundColor || 'evergreen',
+        textColor: block.textColor || 'white',
+      }
       return (
         <Section
-          block={block}
-          fallback="section--evergreen section--dark"
+          block={b}
+          fallback="section--evergreen section--dark section--top-desc-tint"
           inner="section__inner grid grid-col-12-sm align-ai-center-sm gap-6 gap-7-sm container"
         >
           <div className="section__media grid-col-span-8-sm">
-            {mediaUrl(block.image) && (
-              <img loading="lazy" className="section__media-image" src={mediaUrl(block.image)} alt={mediaAlt(block.image)} />
-            )}
+            <img
+              loading="lazy"
+              className="section__media-image"
+              src={collageImg}
+              alt={mediaAlt(block.image, 'A vibrant collage depicting university life: kayaking, discussions, gardening, cooking, city skyline, mascot cheering, research, and celebrations.')}
+            />
           </div>
           <div className="section__text grid-col-span-4-sm">
-            {block.headline && <h2 className="section__heading">{block.headline}</h2>}
-            {block.subtitle && (
-              <div className="section__description">
-                <p>{block.subtitle}</p>
-              </div>
-            )}
+            <h2 className="section__heading">{block.headline || 'Your Moment Starts Now'}</h2>
+            <div className="section__description">
+              <p>
+                {block.subtitle ||
+                  'Connect with us on social media to stay inspired by campus moments, student stories, and the people who make USF extraordinary.'}
+              </p>
+            </div>
             <div className="section__cta">
-              <ChevronLinks links={block.socialLinks} />
+              <ChevronLinks links={socialLinks} />
             </div>
           </div>
         </Section>
       )
+    }
 
     default:
       return null

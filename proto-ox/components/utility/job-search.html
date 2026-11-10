@@ -1,0 +1,23 @@
+<!-- Job search band (careers). Reuses .c-search-band (light theme) with its own ids — one per page. -->
+<div class="l-container" id="job-search">
+  <div class="c-search-band" data-reveal>
+    <div class="c-search-band__inner">
+      <div><h2 class="h4 c-search-band__title">Find your next role: search our current vacancies.</h2></div>
+      <div>
+        <form action="#vacancies" role="search" aria-label="Job search">
+          <fieldset class="c-radios">
+            <legend class="u-sr-only">Type of role</legend>
+            <div class="c-radio"><input class="c-radio__input" type="radio" id="job-type-all" name="job-type" value="all" checked><label class="c-radio__label" for="job-type-all">All roles</label></div>
+            <div class="c-radio"><input class="c-radio__input" type="radio" id="job-type-academic" name="job-type" value="academic"><label class="c-radio__label" for="job-type-academic">Academic</label></div>
+            <div class="c-radio"><input class="c-radio__input" type="radio" id="job-type-professional" name="job-type" value="professional"><label class="c-radio__label" for="job-type-professional">Professional services</label></div>
+          </fieldset>
+          <div class="c-search-band__row">
+            <label class="u-sr-only" for="job-search-q">Search by job title or keyword</label>
+            <input class="c-input" data-theme="light" type="search" id="job-search-q" name="q" placeholder="Job title or keyword">
+            <button class="c-btn c-btn--primary" type="submit">Search <svg class="c-icon" aria-hidden="true"><use href="#i-search"></use></svg></button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

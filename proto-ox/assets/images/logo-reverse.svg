@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="University Name">
+  <!-- Placeholder logo (reverse / on dark): outlined square, shield crest, wordmark. Original artwork. -->
+  <rect x="1" y="1" width="118" height="118" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+  <g fill="none" stroke="#ffffff" stroke-width="2" stroke-linejoin="round">
+    <path d="M44 18 H76 V44 C76 56 68 63 60 67 C52 63 44 56 44 44 Z"/>
+    <path d="M44 33 H76"/>
+  </g>
+  <g fill="#ffffff">
+    <path d="M60 22 l2.4 4.8 5.3.8 -3.8 3.7 .9 5.3 -4.8-2.5 -4.8 2.5 .9-5.3 -3.8-3.7 5.3-.8z" transform="translate(0 -1) scale(1)"/>
+    <path d="M50 39 h8.5 v15 h-8.5 c-1 0-1.5-.5-1.5-1.5 v-12 c0-1 .5-1.5 1.5-1.5z M61.5 39 h8.5 c1 0 1.5.5 1.5 1.5 v12 c0 1-.5 1.5-1.5 1.5 h-8.5z" opacity=".95"/>
+  </g>
+  <text x="60" y="86" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="7.2" letter-spacing="1.1" fill="#ffffff">UNIVERSITY</text>
+  <text x="60" y="104" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="16.5" letter-spacing=".6" fill="#ffffff">NAME</text>
+</svg>

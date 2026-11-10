@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { oxNewsFields } from './OxNewsEventsFields'
 
 export const News: CollectionConfig = {
   slug: 'news',
@@ -91,6 +92,7 @@ export const News: CollectionConfig = {
         position: 'sidebar',
       },
     },
+    oxNewsFields,
   ],
 }
 
