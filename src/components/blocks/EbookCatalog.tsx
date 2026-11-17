@@ -314,6 +314,96 @@ export const EbookCatalog: React.FC<EbookCatalogProps> = (props) => {
 
   return (
     <div className="ebook-catalog-section" style={customStyles}>
+      <style>{`
+        /* Neutralize legacy-global.css (.content * + * { margin-top: 1.5em }) */
+        .content .ebook-catalog-section * + *,
+        .ebook-catalog-section * + * {
+          margin-top: 0;
+        }
+
+        .ebook-catalog-section .ebook-view-toggle,
+        .ebook-catalog-section .ebook-view-toggle *,
+        .ebook-catalog-section .ebook-view-toggle * + *,
+        .ebook-catalog-section .ebook-btn-read,
+        .ebook-catalog-section .ebook-btn-read *,
+        .ebook-catalog-section .ebook-btn-read * + *,
+        .ebook-catalog-section .ebook-btn-download,
+        .ebook-catalog-section .ebook-btn-download *,
+        .ebook-catalog-section .ebook-search-form,
+        .ebook-catalog-section .ebook-search-form *,
+        .ebook-catalog-section .ebook-search-form * + * {
+          margin-top: 0 !important;
+          margin-bottom: 0 !important;
+        }
+
+        .ebook-btn-read,
+        .ebook-catalog-section a.ebook-btn-read,
+        .mainContent .ebook-catalog-section a.ebook-btn-read {
+          display: inline-flex !important;
+          flex-direction: row !important;
+          flex-wrap: nowrap !important;
+          align-items: center !important;
+          justify-content: center !important;
+          gap: 0.45rem !important;
+          height: 2.25rem !important;
+          line-height: 1 !important;
+          white-space: nowrap !important;
+          vertical-align: middle !important;
+          box-sizing: border-box !important;
+        }
+        .ebook-btn-read svg,
+        .ebook-catalog-section a.ebook-btn-read svg,
+        .mainContent .ebook-catalog-section a.ebook-btn-read svg {
+          display: inline-block !important;
+          flex-shrink: 0 !important;
+          vertical-align: middle !important;
+          margin: 0 !important;
+        }
+        .ebook-btn-read span,
+        .ebook-catalog-section a.ebook-btn-read span,
+        .mainContent .ebook-catalog-section a.ebook-btn-read span {
+          display: inline-block !important;
+          white-space: nowrap !important;
+          line-height: 1 !important;
+          vertical-align: middle !important;
+          margin: 0 !important;
+        }
+        .ebook-view-toggle {
+          display: inline-flex !important;
+          flex-direction: row !important;
+          flex-wrap: nowrap !important;
+          align-items: center !important;
+          height: 2.85rem !important;
+          box-sizing: border-box !important;
+        }
+        .ebook-view-btn {
+          display: inline-flex !important;
+          flex-direction: row !important;
+          flex-wrap: nowrap !important;
+          align-items: center !important;
+          justify-content: center !important;
+          gap: 0.45rem !important;
+          height: calc(2.85rem - 0.5rem) !important;
+          line-height: 1 !important;
+          white-space: nowrap !important;
+          box-sizing: border-box !important;
+          flex-shrink: 0 !important;
+        }
+        .ebook-view-btn svg {
+          display: inline-block !important;
+          flex-shrink: 0 !important;
+          vertical-align: middle !important;
+          margin: 0 !important;
+        }
+        .ebook-view-btn span {
+          display: inline-block !important;
+          white-space: nowrap !important;
+          line-height: 1 !important;
+          vertical-align: middle !important;
+          margin: 0 !important;
+        }
+      `}</style>
+
       {/* Section Header */}
       {(props.heading || props.subheading) && (
         <div className={`ebook-section-header text-${props.headingAlignment || 'left'}`}>
@@ -370,14 +460,38 @@ export const EbookCatalog: React.FC<EbookCatalogProps> = (props) => {
                 onClick={() => setViewMode('grid')}
                 aria-label="Grid view"
                 title="Grid view"
+                style={{
+                  display: 'inline-flex',
+                  flexDirection: 'row',
+                  flexWrap: 'nowrap',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '0.45rem',
+                  height: '100%',
+                  lineHeight: 1,
+                  whiteSpace: 'nowrap',
+                  boxSizing: 'border-box',
+                }}
               >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <svg
+                  style={{ display: 'inline-block', flexShrink: 0, verticalAlign: 'middle', margin: 0 }}
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
                   <rect x="3" y="3" width="7" height="7"></rect>
                   <rect x="14" y="3" width="7" height="7"></rect>
                   <rect x="14" y="14" width="7" height="7"></rect>
                   <rect x="3" y="14" width="7" height="7"></rect>
                 </svg>
-                <span>Grid</span>
+                <span style={{ display: 'inline-block', lineHeight: 1, whiteSpace: 'nowrap', verticalAlign: 'middle', margin: 0 }}>
+                  Grid
+                </span>
               </button>
               <button
                 type="button"
@@ -385,8 +499,30 @@ export const EbookCatalog: React.FC<EbookCatalogProps> = (props) => {
                 onClick={() => setViewMode('list')}
                 aria-label="List view"
                 title="List view"
+                style={{
+                  display: 'inline-flex',
+                  flexDirection: 'row',
+                  flexWrap: 'nowrap',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '0.45rem',
+                  height: '100%',
+                  lineHeight: 1,
+                  whiteSpace: 'nowrap',
+                  boxSizing: 'border-box',
+                }}
               >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <svg
+                  style={{ display: 'inline-block', flexShrink: 0, verticalAlign: 'middle', margin: 0 }}
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
                   <line x1="8" y1="6" x2="21" y2="6"></line>
                   <line x1="8" y1="12" x2="21" y2="12"></line>
                   <line x1="8" y1="18" x2="21" y2="18"></line>
@@ -394,7 +530,9 @@ export const EbookCatalog: React.FC<EbookCatalogProps> = (props) => {
                   <line x1="3" y1="12" x2="3.01" y2="12"></line>
                   <line x1="3" y1="18" x2="3.01" y2="18"></line>
                 </svg>
-                <span>List</span>
+                <span style={{ display: 'inline-block', lineHeight: 1, whiteSpace: 'nowrap', verticalAlign: 'middle', margin: 0 }}>
+                  List
+                </span>
               </button>
             </div>
           )}
@@ -423,7 +561,7 @@ export const EbookCatalog: React.FC<EbookCatalogProps> = (props) => {
                   <div
                     className="ebook-cover-inner"
                     style={{
-                      background: coverBg,
+                      background: coverImgUrl ? '#f8fafc' : coverBg,
                       color: coverText,
                     }}
                   >
@@ -455,12 +593,37 @@ export const EbookCatalog: React.FC<EbookCatalogProps> = (props) => {
                       className="ebook-btn-read"
                       target={book.readNewTab !== false ? '_blank' : undefined}
                       rel={book.readNewTab !== false ? 'noopener noreferrer' : undefined}
+                      style={{
+                        display: 'inline-flex',
+                        flexDirection: 'row',
+                        flexWrap: 'nowrap',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        gap: '0.45rem',
+                        height: '2.25rem',
+                        lineHeight: 1,
+                        whiteSpace: 'nowrap',
+                        boxSizing: 'border-box',
+                      }}
                     >
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <svg
+                        style={{ display: 'inline-block', flexShrink: 0, verticalAlign: 'middle', margin: 0 }}
+                        width="15"
+                        height="15"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
                         <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
                         <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
                       </svg>
-                      <span>{book.readButtonText || 'Read Now'}</span>
+                      <span style={{ display: 'inline-block', lineHeight: 1, whiteSpace: 'nowrap', verticalAlign: 'middle', margin: 0 }}>
+                        {book.readButtonText || 'Read Now'}
+                      </span>
                     </a>
 
                     {book.showDownload !== false && (
@@ -470,8 +633,27 @@ export const EbookCatalog: React.FC<EbookCatalogProps> = (props) => {
                         download
                         aria-label={`Download ${book.title}`}
                         title="Download"
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          width: '2.25rem',
+                          height: '2.25rem',
+                          boxSizing: 'border-box',
+                        }}
                       >
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <svg
+                          style={{ display: 'inline-block', flexShrink: 0, verticalAlign: 'middle', margin: 0 }}
+                          width="15"
+                          height="15"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                        >
                           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                           <polyline points="7 10 12 15 17 10"></polyline>
                           <line x1="12" y1="15" x2="12" y2="3"></line>

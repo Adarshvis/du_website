@@ -429,6 +429,7 @@ Header Navigation
 		gap: var(--space-5);
 	}
 	.header__nav-list,
+	.header__nav-list-item,
 	.header__nav-link.collapsible-button {
 		position: relative;
 	}
@@ -459,7 +460,7 @@ Header Navigation
 		border-left: var(--space-2) solid transparent;
 		border-right: var(--space-2) solid transparent;
 		border-bottom: var(--space-2) solid var(--color-primary-usfgreen);
-		z-index: var(--z-dropdown);
+		z-index: calc(var(--z-dropdown) + 2);
 	}
 	
 	.header__nav-link-text {
@@ -494,12 +495,14 @@ Header Navigation
 
 	.js .header__nav-menu {
 		position: absolute;
+		top: 100%;
 		left: 0;
-		width: 100%;
-		max-width: 850px;
+		right: auto;
+		width: 620px;
+		max-width: calc(100vw - 32px);
 		background-color: var(--color-primary-usfgreen);
 		border-radius: var(--radius-sm);
-		box-shadow: 5px 5px 5px rgba(0,0,0,0.25);
+		box-shadow: 0 10px 25px -5px rgba(0,0,0,0.3), 0 8px 10px -6px rgba(0,0,0,0.2);
 		color: var(--color-text-light);
 		padding: var(--space-5) var(--space-4);
 		transform: translateY(var(--space-3));
@@ -507,15 +510,12 @@ Header Navigation
 		animation: usfNavDropdownSlide 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 	}
 	
-	.js .header__nav-list--4 .header__nav-list-item:nth-child(3) .header__nav-menu,
-	.js .header__nav-list-item:nth-child(n+4) .header__nav-menu {
+	.js .header__nav-menu.header__nav-menu--align-right,
+	.js .header__nav-list-item:nth-child(n+5) .header__nav-menu,
+	.js .header__nav-list--4 .header__nav-list-item:nth-child(n+3) .header__nav-menu,
+	.js .header__nav-list--5 .header__nav-list-item:nth-child(n+4) .header__nav-menu {
 		left: auto;
 		right: 0;
-	}
-	.js .header__nav-list--5 .header__nav-list-item:nth-child(3) .header__nav-menu {
-		left: 50%;
-		transform: translate(-50%, var(--space-3));
-		animation: usfNavDropdownSlideCentered 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 	}
 	
 	.js .header__nav-heading {
@@ -691,11 +691,10 @@ Header - Overlay
 		padding-bottom: 0;
 	}
 
+	/* Ensure dropdown anchors directly beneath its respective item */
 	.js .header--overlay .header__nav-menu {
-		left: auto;
-		right: 0;
-		width: 100%;
-		max-width: 850px;
+		width: 620px;
+		max-width: calc(100vw - 32px);
 	}
 }
 @media (min-width: 1280px) {

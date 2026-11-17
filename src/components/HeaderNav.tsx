@@ -52,6 +52,7 @@ export const HeaderNav: React.FC<HeaderProps> = ({ headerData, logo }) => {
 
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false)
   const [activeDesktopMenu, setActiveDesktopMenu] = useState<string | null>(null)
+  const [navMenuStyles, setNavMenuStyles] = useState<{ [key: string]: React.CSSProperties }>({})
   const [activeMobileMenu, setActiveMobileMenu] = useState<string | null>(null)
   const [desktopSearchOpen, setDesktopSearchOpen] = useState(false)
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false)
@@ -110,7 +111,67 @@ export const HeaderNav: React.FC<HeaderProps> = ({ headerData, logo }) => {
     }
   }, [mobileDrawerOpen])
 
-const mainNav = (headerData?.mainNavItems || []) as NavItem[]
+  // Dropdown toggles with mutual exclusivity (opening one closes all others)
+  const toggleDesktopNav = (label: string) => {
+    setActiveDesktopMenu((prev) => {
+      const next = prev === label ? null : label
+      if (next) {
+        setActiveUtilityMenu(null)
+        setDesktopSearchOpen(false)
+      }
+      return next
+    })
+  }
+
+  const toggleUtilityMenu = (key: 'info' | 'quick') => {
+    setActiveUtilityMenu((prev) => {
+      const next = prev === key ? null : key
+      if (next) {
+        setActiveDesktopMenu(null)
+        setDesktopSearchOpen(false)
+      }
+      return next
+    })
+  }
+
+  const toggleDesktopSearch = () => {
+    setDesktopSearchOpen((prev) => {
+      const next = !prev
+      if (next) {
+        setActiveDesktopMenu(null)
+        setActiveUtilityMenu(null)
+      }
+      return next
+    })
+  }
+
+  const closeAllDesktopMenus = () => {
+    setActiveDesktopMenu(null)
+    setActiveUtilityMenu(null)
+    setDesktopSearchOpen(false)
+  }
+
+  const toggleMobileNav = (label: string) => {
+    setActiveMobileMenu((prev) => {
+      const next = prev === label ? null : label
+      if (next) {
+        setMobileSearchOpen(false)
+      }
+      return next
+    })
+  }
+
+  const toggleMobileSearch = () => {
+    setMobileSearchOpen((prev) => {
+      const next = !prev
+      if (next) {
+        setActiveMobileMenu(null)
+      }
+      return next
+    })
+  }
+
+  const mainNav = (headerData?.mainNavItems || []) as NavItem[]
   const quickLinks = headerData?.quickLinks || []
   const audienceLinks = headerData?.quickAudienceLinks || []
   const ctas = headerData?.ctaButtons || []
@@ -118,6 +179,52 @@ const mainNav = (headerData?.mainNavItems || []) as NavItem[]
   const searchAction = headerData?.searchActionUrl || ''
   const searchName = headerData?.searchQueryParam || 'q'
   const searchPlaceholder = headerData?.searchPlaceholder || ''
+
+  // Dynamically position dropdown beneath selected item ensuring it stays within viewport
+  useEffect(() => {
+    if (!activeDesktopMenu) return
+
+    const updateMenuPosition = () => {
+      const activeIdx = mainNav.findIndex((item) => item.label === activeDesktopMenu)
+      if (activeIdx === -1) return
+
+      const btn = document.getElementById(`desktop-nav-button-${activeIdx}`)
+      if (!btn) return
+
+      const rect = btn.getBoundingClientRect()
+      const viewportWidth = window.innerWidth
+      const menuWidth = 620 // Preferred width of dropdown panel
+
+      // If left-aligned would overflow off the right edge of viewport:
+      if (rect.left + menuWidth > viewportWidth - 20) {
+        // If right-aligned would also overflow off the left edge of viewport:
+        if (rect.right - menuWidth < 20) {
+          // Clamp to stay within viewport with 20px padding
+          const offsetLeft = -(rect.left - 20)
+          setNavMenuStyles((prev) => ({
+            ...prev,
+            [activeDesktopMenu]: { left: `${offsetLeft}px`, right: 'auto' },
+          }))
+        } else {
+          // Align right edge of menu directly with right edge of button
+          setNavMenuStyles((prev) => ({
+            ...prev,
+            [activeDesktopMenu]: { left: 'auto', right: '0px' },
+          }))
+        }
+      } else {
+        // Align left edge of menu directly with left edge of button
+        setNavMenuStyles((prev) => ({
+          ...prev,
+          [activeDesktopMenu]: { left: '0px', right: 'auto' },
+        }))
+      }
+    }
+
+    updateMenuPosition()
+    window.addEventListener('resize', updateMenuPosition)
+    return () => window.removeEventListener('resize', updateMenuPosition)
+  }, [activeDesktopMenu, mainNav])
 
   
   // Shared Logo Component
@@ -210,7 +317,7 @@ const mainNav = (headerData?.mainNavItems || []) as NavItem[]
               type="button"
               id="mobile-search-button"
               className={`collapsible-button search-button ${mobileSearchOpen ? 'js-collapsible-button-expanded' : 'js-collapsible-button-collapsed'}`}
-              onClick={() => setMobileSearchOpen(!mobileSearchOpen)}
+              onClick={toggleMobileSearch}
               aria-label="Toggle mobile search"
               aria-expanded={mobileSearchOpen}
               aria-controls="mobile-search-content"
@@ -263,7 +370,7 @@ const mainNav = (headerData?.mainNavItems || []) as NavItem[]
                     type="button"
                     id={`mobile-nav-button-${idx}`}
                     className={`mobile-drawer__nav-link collapsible-button ${isExpanded ? 'js-collapsible-button-expanded' : 'js-collapsible-button-collapsed'}`}
-                    onClick={() => setActiveMobileMenu(isExpanded ? null : item.label)}
+                    onClick={() => toggleMobileNav(item.label)}
                     aria-expanded={isExpanded}
                     aria-controls={`mobile-nav-menu-${idx}`}
                   >
@@ -329,7 +436,7 @@ const mainNav = (headerData?.mainNavItems || []) as NavItem[]
             className={`header__utilities-link collapsible-button ${activeUtilityMenu === 'info' ? 'js-collapsible-button-expanded' : 'js-collapsible-button-collapsed'}`}
             onClick={(e) => {
               e.stopPropagation()
-              setActiveUtilityMenu(activeUtilityMenu === 'info' ? null : 'info')
+              toggleUtilityMenu('info')
             }}
             aria-expanded={activeUtilityMenu === 'info'}
           >
@@ -351,7 +458,7 @@ const mainNav = (headerData?.mainNavItems || []) as NavItem[]
               <ul className="link-list link-list--alt chevrons-list chevrons-list_teal" role="list">
                 {audienceLinks.map((link, idx) => (
                   <li key={idx}>
-                    <NavLink link={link} onClick={() => setActiveUtilityMenu(null)} />
+                    <NavLink link={link} onClick={closeAllDesktopMenus} />
                   </li>
                 ))}
               </ul>
@@ -367,7 +474,7 @@ const mainNav = (headerData?.mainNavItems || []) as NavItem[]
             className={`header__utilities-link collapsible-button ${activeUtilityMenu === 'quick' ? 'js-collapsible-button-expanded' : 'js-collapsible-button-collapsed'}`}
             onClick={(e) => {
               e.stopPropagation()
-              setActiveUtilityMenu(activeUtilityMenu === 'quick' ? null : 'quick')
+              toggleUtilityMenu('quick')
             }}
             aria-expanded={activeUtilityMenu === 'quick'}
           >
@@ -389,7 +496,7 @@ const mainNav = (headerData?.mainNavItems || []) as NavItem[]
               <ul className="link-list link-list--alt square-arrow-list square-arrow-list_teal" role="list">
                 {quickLinks.map((link, idx) => (
                   <li key={idx}>
-                    <NavLink link={link} onClick={() => setActiveUtilityMenu(null)} />
+                    <NavLink link={link} onClick={closeAllDesktopMenus} />
                   </li>
                 ))}
               </ul>
@@ -412,7 +519,7 @@ const mainNav = (headerData?.mainNavItems || []) as NavItem[]
             className={`header__utilities-link search-button collapsible-button ${desktopSearchOpen ? 'js-collapsible-button-expanded' : 'js-collapsible-button-collapsed'}`}
             onClick={(e) => {
               e.stopPropagation()
-              setDesktopSearchOpen(!desktopSearchOpen)
+              toggleDesktopSearch()
             }}
             aria-label="Toggle search"
           >
@@ -475,9 +582,13 @@ const mainNav = (headerData?.mainNavItems || []) as NavItem[]
   // Shared Desktop Main Navigation Component
   const renderDesktopNav = () => (
     <nav className="header__nav">
-      <ul className="header__nav-list header__nav-list--6 container" role="list">
+      <ul className={`header__nav-list header__nav-list--${mainNav.length || 6} container`} role="list">
         {mainNav.map((item, idx) => {
           const isExpanded = activeDesktopMenu === item.label
+          const isRightHalf = idx >= Math.ceil(mainNav.length / 2)
+          const dynamicStyle = navMenuStyles[item.label]
+          const isAlignRight = dynamicStyle?.right === '0px' || (!dynamicStyle && isRightHalf)
+
           return (
             <li key={idx} className="header__nav-list-item">
               <button
@@ -486,7 +597,7 @@ const mainNav = (headerData?.mainNavItems || []) as NavItem[]
                 className={`header__nav-link collapsible-button ${isExpanded ? 'js-collapsible-button-expanded' : 'js-collapsible-button-collapsed'}`}
                 onClick={(e) => {
                   e.stopPropagation()
-                  setActiveDesktopMenu(isExpanded ? null : item.label)
+                  toggleDesktopNav(item.label)
                 }}
                 aria-expanded={isExpanded}
                 aria-controls={`desktop-nav-menu-${idx}`}
@@ -503,16 +614,19 @@ const mainNav = (headerData?.mainNavItems || []) as NavItem[]
               {isExpanded && item.subItems && (
                 <div
                   id={`desktop-nav-menu-${idx}`}
-                  className="header__nav-menu collapsible-content js-collapsible-content-expanded"
+                  className={`header__nav-menu collapsible-content js-collapsible-content-expanded ${isAlignRight ? 'header__nav-menu--align-right' : 'header__nav-menu--align-left'}`}
                   aria-hidden="false"
-                  style={{ display: 'block' }}
+                  style={{
+                    display: 'block',
+                    ...(dynamicStyle || {}),
+                  }}
                 >
                   <div className="container">
                     <h3 className="header__nav-heading"><span>{item.label}</span></h3>
                     <ul role="list">
                       {item.subItems.map((sub, sIdx) => (
                         <li key={sIdx}>
-                          <NavLink link={sub} onClick={() => setActiveDesktopMenu(null)} />
+                          <NavLink link={sub} onClick={closeAllDesktopMenus} />
                         </li>
                       ))}
                     </ul>

@@ -239,7 +239,7 @@ export default async function FrontendLayout({
         <link rel="stylesheet" href="/assets/css/media-controls.css" />
         <link rel="stylesheet" href="/assets/css/profile-cards.css" />
         <link rel="stylesheet" href="/assets/css/directory-grid.css" />
-        <link rel="stylesheet" href="/assets/css/ebook-catalog.css" />
+        <link rel="stylesheet" href="/assets/css/ebook-catalog.css?v=1.2" />
         {css && <style dangerouslySetInnerHTML={{ __html: css }} />}
       </head>
       <body>
