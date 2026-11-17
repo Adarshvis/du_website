@@ -4,6 +4,7 @@
  * configuration produces no CSS and the prototype defaults apply untouched.
  */
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { toneOf } from '@/components/blocks/util'
 const HEX = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i
 const hex = (v: unknown) => (typeof v === 'string' && HEX.test(v) ? v : null)
 
@@ -61,6 +62,7 @@ export function oxThemeCss(theme: any, header: any, footer: any): string {
 
   // Role overrides (the role tokens are re-declared on every [data-theme], so scope them the same way).
   const btn = hex(roles.btnPrimaryBg)
+  const btnText = btn ? (toneOf(btn) === 'light' ? 'var(--c-navy-950, #0a192f)' : 'var(--c-white, #fff)') : null
   rule(':root,[data-theme="light"]', [
     ['--surface', hex(roles.surfaceLight)],
     ['--caption-bg', hex(roles.surfaceLight)],
@@ -71,6 +73,7 @@ export function oxThemeCss(theme: any, header: any, footer: any): string {
     ['--btn-border', btn],
     ['--btn-focus-bg', btn],
     ['--btn-focus-border', btn],
+    ['--btn-text', btnText],
   ])
   rule('[data-theme="dark"]', [
     ['--surface', hex(roles.surfaceDark)],

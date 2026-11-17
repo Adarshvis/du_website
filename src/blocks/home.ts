@@ -142,8 +142,19 @@ export const LiveLifeBlock: Block = {
   fields: [
     { name: 'heading', type: 'text', label: 'Section heading' },
     { name: 'subtitle', type: 'textarea', label: 'Intro text' },
-    { name: 'buttonText', type: 'text', label: 'Button label' },
-    { name: 'buttonUrl', type: 'text', label: 'Button URL' },
+    { name: 'showButton', type: 'checkbox', label: 'Show button', defaultValue: true },
+    {
+      name: 'buttonText',
+      type: 'text',
+      label: 'Button label (leave empty to hide button)',
+      admin: { condition: (_, s) => s?.showButton !== false },
+    },
+    {
+      name: 'buttonUrl',
+      type: 'text',
+      label: 'Button URL',
+      admin: { condition: (_, s) => s?.showButton !== false },
+    },
     {
       name: 'cards',
       type: 'array',
@@ -206,8 +217,19 @@ export const FeaturedNewsBlock: Block = {
   labels: { singular: 'Featured News', plural: 'Featured News' },
   fields: [
     { name: 'heading', type: 'text', label: 'Heading' },
-    { name: 'viewAllText', type: 'text', label: 'View-all link label' },
-    { name: 'viewAllUrl', type: 'text', label: 'View-all link URL' },
+    { name: 'showViewAll', type: 'checkbox', label: 'Show "View all" / "Read more" link', defaultValue: true },
+    {
+      name: 'viewAllText',
+      type: 'text',
+      label: 'View-all link label (leave empty to hide link)',
+      admin: { condition: (_, s) => s?.showViewAll !== false },
+    },
+    {
+      name: 'viewAllUrl',
+      type: 'text',
+      label: 'View-all link URL',
+      admin: { condition: (_, s) => s?.showViewAll !== false },
+    },
     {
       name: 'maxArticles',
       type: 'number',

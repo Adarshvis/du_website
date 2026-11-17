@@ -120,14 +120,49 @@ const mainNav = (headerData?.mainNavItems || []) as NavItem[]
   const searchPlaceholder = headerData?.searchPlaceholder || ''
 
   
-// Shared Logo Component
+  // Shared Logo Component
   const logoAlt = [headerData?.universityName, headerData?.anniversaryLogoTag].filter(Boolean).join(' - ')
+  const logoPos = (headerData as any)?.logoPosition || 'left'
+  const logoMaxWidth = (headerData as any)?.logoMaxWidth || 320
+  const logoMarginTop = (headerData as any)?.logoMarginTop || 0
+  const logoMarginBottom = (headerData as any)?.logoMarginBottom || 0
+  const logoMarginLeft = (headerData as any)?.logoMarginLeft || 0
+  const logoMarginRight = (headerData as any)?.logoMarginRight !== undefined ? (headerData as any)?.logoMarginRight : 24
+  const logoVAlign = (headerData as any)?.logoVerticalAlign || 'middle'
+
+  const logoLinkStyle: React.CSSProperties = {
+    maxWidth: `${logoMaxWidth}px`,
+    width: '100%',
+    display: 'inline-block',
+  }
+
+  const logoWrapperStyle: React.CSSProperties = {
+    marginTop: logoMarginTop ? `${logoMarginTop}px` : undefined,
+    marginBottom: logoMarginBottom ? `${logoMarginBottom}px` : undefined,
+    marginLeft: logoMarginLeft ? `${logoMarginLeft}px` : undefined,
+    marginRight: logoMarginRight ? `${logoMarginRight}px` : undefined,
+    alignSelf: logoVAlign === 'top' ? 'flex-start' : logoVAlign === 'bottom' ? 'flex-end' : 'center',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: logoPos === 'center' ? 'center' : logoPos === 'right' ? 'flex-end' : 'flex-start',
+  }
+
   const renderLogo = (onClick?: () => void) => (
-    <h2 className="header__title">
-      <Link href="/" className="header__global-logo-link header__global-logo-link--70" aria-label={headerData?.universityName || undefined} onClick={onClick}>
-        <span className="header__global-logo u-icon">
+    <h2 className="header__title" style={{ margin: 0 }}>
+      <Link
+        href="/"
+        className="header__global-logo-link header__global-logo-link--70"
+        style={logoLinkStyle}
+        aria-label={headerData?.universityName || undefined}
+        onClick={onClick}
+      >
+        <span className="header__global-logo u-icon" style={{ display: 'block', maxWidth: '100%' }}>
           {logo?.url ? (
-            <img src={logo.url} alt={logoAlt} style={{ display: 'block', maxWidth: '100%', height: 'auto' }} />
+            <img
+              src={logo.url}
+              alt={logoAlt}
+              style={{ display: 'block', maxWidth: '100%', width: '100%', height: 'auto' }}
+            />
           ) : (
             <span className="u-hidden">{logoAlt}</span>
           )}
@@ -491,10 +526,12 @@ const mainNav = (headerData?.mainNavItems || []) as NavItem[]
     </nav>
   )
 
+  const posClass = `header-logo-pos-${logoPos}`
+
   // 1. Homepage Header (Transparent hero video overlay)
   if (isHomepage) {
     return (
-      <header className="header--overlay" ref={headerRef}>
+      <header className={`header--overlay ${posClass}`} ref={headerRef}>
         <div className="header--overlay-inner">
           <div className="header__skip container">
             <a href="#content" className="skip-link button button--primary">
@@ -503,7 +540,7 @@ const mainNav = (headerData?.mainNavItems || []) as NavItem[]
           </div>
 
           <div className="header__inner container">
-            <div className="header__name grid-row-start-2-lg">
+            <div className="header__name grid-row-start-2-lg" style={logoWrapperStyle}>
               {renderLogo()}
             </div>
             {renderMobileDrawer()}
@@ -517,7 +554,7 @@ const mainNav = (headerData?.mainNavItems || []) as NavItem[]
 
   // 2. Secondary Pages Header (Solid evergreen bar with white dropdowns, in document flow)
   return (
-    <header className="header--dropdown-white" ref={headerRef}>
+    <header className={`header--dropdown-white ${posClass}`} ref={headerRef}>
       <div className="header__skip container">
         <a href="#content" className="skip-link button button--primary">
           {headerData?.skipLinkText}
@@ -526,7 +563,7 @@ const mainNav = (headerData?.mainNavItems || []) as NavItem[]
 
       <div className="header__global">
         <div className="header__global-inner container">
-          <div className="header__global-name">
+          <div className="header__global-name" style={logoWrapperStyle}>
             {renderLogo()}
           </div>
           {renderMobileDrawer()}

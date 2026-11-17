@@ -37,13 +37,13 @@ header .button:visited {
 header .button--primary, 
 header .button--primary:visited {
 	background-color: var(--color-text-light);
-	color: var(--color-secondary-evergreen);
+	color: var(--theme-button-dark-section-text, var(--color-primary-usfgreen, #005432));
 }
 header .button:hover, 
 header .button:active,
 header .button:focus {
 	background-color: var(--color-primary-gold);
-	color: var(--color-secondary-evergreen);
+	color: var(--theme-button-dark-section-hover-text, var(--color-text-dark, #1b1b1b));
 	border-color: var(--color-primary-gold);
 }
 
@@ -224,6 +224,30 @@ Header - Utilities
 	.js .header__utilities-menu :is(.square-arrow-list, .chevrons-list) a::before {
 		background-color: var(--color-text-light);
 		height: 0.875rem;
+		width: 0.875rem;
+	}
+	.js .header__utilities-menu .square-arrow-list a,
+	.js .header__utilities-menu .link-list--alt.square-arrow-list a {
+		position: relative;
+		display: block;
+		padding-left: 1.75rem;
+		padding-right: var(--space-2);
+	}
+	.js .header__utilities-menu .square-arrow-list a::before,
+	.js .header__utilities-menu .link-list--alt.square-arrow-list a::before {
+		left: 0;
+		top: 0.75rem;
+		transform: translateY(-50%);
+		width: 0.875rem;
+		height: 0.875rem;
+		mask-size: contain;
+		-webkit-mask-size: contain;
+	}
+	.js .header__utilities-menu .square-arrow-list a:hover::before,
+	.js .header__utilities-menu .square-arrow-list a:focus::before,
+	.js .header__utilities-menu .link-list--alt.square-arrow-list a:hover::before,
+	.js .header__utilities-menu .link-list--alt.square-arrow-list a:focus::before {
+		transform: translate(0.25rem, -50%);
 	}
 	.js .header__utilities-menu .link-list--alt a, 
 	.js .header__utilities-menu .link-list--alt a:visited {
@@ -685,6 +709,144 @@ Header - Overlay
 	}
 }
 
+/*  ==========================================================================
+    Header - Configurable Logo Positioning (Left, Stacked-Left, Center, Right)
+    ========================================================================== */
+
+/* 1. Stacked-Left (Full Row on Top Left - Ideal for DU & Wide Crests) */
+@media (min-width: 1024px) {
+	.header-logo-pos-stacked-left.header--overlay .header__inner {
+		display: grid;
+		grid-template-columns: repeat(12, 1fr);
+		row-gap: 0.75rem;
+		align-items: center;
+	}
+	.header-logo-pos-stacked-left.header--overlay .header__name {
+		grid-column: 1 / span 8 !important;
+		grid-row: 1 !important;
+		justify-self: start !important;
+	}
+	.header-logo-pos-stacked-left.header--overlay .header__utilities {
+		grid-column: 9 / -1 !important;
+		grid-row: 1 !important;
+		justify-self: end !important;
+	}
+	.header-logo-pos-stacked-left.header--overlay .header__nav {
+		grid-column: 1 / -1 !important;
+		grid-row: 2 !important;
+		width: 100% !important;
+	}
+	.header-logo-pos-stacked-left.header--overlay .header__nav-list {
+		justify-content: flex-start !important;
+		gap: 1.5rem !important;
+	}
+
+	.header-logo-pos-stacked-left .header__global-inner {
+		display: grid;
+		grid-template-columns: repeat(12, 1fr);
+		row-gap: 0.75rem;
+		align-items: center;
+	}
+	.header-logo-pos-stacked-left .header__global-name {
+		grid-column: 1 / span 8 !important;
+		justify-self: start !important;
+	}
+}
+
+/* 2. Center (Logo Centered Above Navigation) */
+@media (min-width: 1024px) {
+	.header-logo-pos-center.header--overlay .header__inner {
+		display: grid;
+		grid-template-columns: repeat(12, 1fr);
+		row-gap: 1rem;
+		align-items: center;
+		position: relative;
+	}
+	.header-logo-pos-center.header--overlay .header__name {
+		grid-column: 1 / -1 !important;
+		grid-row: 1 !important;
+		justify-self: center !important;
+		text-align: center !important;
+		display: flex !important;
+		justify-content: center !important;
+	}
+	.header-logo-pos-center.header--overlay .header__utilities {
+		grid-column: 1 / -1 !important;
+		grid-row: 1 !important;
+		justify-self: end !important;
+		position: absolute !important;
+		right: 0 !important;
+		top: 0 !important;
+	}
+	.header-logo-pos-center.header--overlay .header__nav {
+		grid-column: 1 / -1 !important;
+		grid-row: 2 !important;
+		width: 100% !important;
+	}
+	.header-logo-pos-center.header--overlay .header__nav-list {
+		justify-content: center !important;
+		gap: 1.5rem !important;
+	}
+
+	.header-logo-pos-center .header__global-inner {
+		position: relative;
+	}
+	.header-logo-pos-center .header__global-name {
+		grid-column: 1 / -1 !important;
+		justify-self: center !important;
+		display: flex !important;
+		justify-content: center !important;
+	}
+}
+
+/* 3. Right (Logo on the Right, Nav on the Left) */
+@media (min-width: 1024px) {
+	.header-logo-pos-right.header--overlay .header__inner {
+		display: grid;
+		grid-template-columns: repeat(12, 1fr);
+		align-items: center;
+	}
+	.header-logo-pos-right.header--overlay .header__name {
+		grid-column: 9 / -1 !important;
+		grid-row: 2 !important;
+		justify-self: end !important;
+	}
+	.header-logo-pos-right.header--overlay .header__utilities {
+		grid-column: 9 / -1 !important;
+		grid-row: 1 !important;
+		justify-self: end !important;
+	}
+	.header-logo-pos-right.header--overlay .header__nav {
+		grid-column: 1 / span 8 !important;
+		grid-row: 2 !important;
+	}
+	.header-logo-pos-right.header--overlay .header__nav-list {
+		justify-content: flex-start !important;
+		gap: 1.25rem !important;
+	}
+
+	.header-logo-pos-right .header__global-name {
+		grid-column: 7 / span 6 !important;
+		justify-self: end !important;
+	}
+}
+
+/* 4. Left (Standard Inline - with proper column allocation & clearance) */
+@media (min-width: 1024px) {
+	.header-logo-pos-left.header--overlay .header__name {
+		grid-column-end: span 4 !important;
+		justify-self: start !important;
+	}
+	.header-logo-pos-left.header--overlay .header__nav {
+		grid-column-start: 5 !important;
+		grid-column-end: span 8 !important;
+	}
+	.header-logo-pos-left.header--overlay .header__nav-list {
+		justify-content: flex-end !important;
+		gap: 1rem !important;
+	}
+}
+
 
 /*  ==========================================================================
 Header - Mobile - JS
@@ -1005,7 +1167,7 @@ Header - Slate
 .header--slate .button--primary:hover, 
 .header--slate .button--primary:active,
 .header--slate .button--primary:focus {
-	color: var(--color-secondary-evergreen);
+	color: var(--theme-button-dark-section-hover-text, var(--color-text-dark, #1b1b1b));
 }
 .header--slate .header__utilities-link.js-collapsible-button-expanded:not(.search-button):after {
 	border-bottom-color: var(--color-neutral-slate-900);
@@ -2144,7 +2306,7 @@ Section - Dark
 .section--dark .button--primary,
 .section--dark .button--primary:visited {
     background-color: #fff;
-    color: var(--color-secondary-evergreen);
+    color: var(--theme-button-dark-section-text, var(--color-primary-usfgreen, #005432));
 }
 .section--dark .button--secondary,
 .section--dark .button--secondary:visited {
@@ -2156,7 +2318,7 @@ Section - Dark
 .section--dark .button:focus {
 	background-color: var(--color-primary-gold);
 	border-color: var(--color-primary-gold);
-    color: var(--color-secondary-evergreen);
+    color: var(--theme-button-dark-section-hover-text, var(--color-text-dark, #1b1b1b));
 }
 
 /* Section UI components - cards */

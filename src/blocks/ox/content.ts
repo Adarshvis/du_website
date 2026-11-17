@@ -288,6 +288,35 @@ export const OxTable: Block = {
       { name: 'caption', type: 'text', label: 'Caption (table caption)' },
       { name: 'rowHeaders', type: 'checkbox', label: 'First cell of each row is a header (th scope=row)', defaultValue: true },
       {
+        type: 'row',
+        fields: [
+          {
+            name: 'verticalAlign',
+            type: 'select',
+            label: 'Default Row Vertical Alignment',
+            defaultValue: 'top',
+            admin: { width: '50%' },
+            options: [
+              { label: 'Top', value: 'top' },
+              { label: 'Middle / Center', value: 'middle' },
+              { label: 'Bottom', value: 'bottom' },
+            ],
+          },
+          {
+            name: 'align',
+            type: 'select',
+            label: 'Default Text Alignment',
+            defaultValue: 'left',
+            admin: { width: '50%' },
+            options: [
+              { label: 'Left', value: 'left' },
+              { label: 'Center', value: 'center' },
+              { label: 'Right', value: 'right' },
+            ],
+          },
+        ],
+      },
+      {
         name: 'columns',
         type: 'array',
         label: 'Header row (thead th scope=col)',
@@ -299,6 +328,37 @@ export const OxTable: Block = {
         label: 'Body rows (tbody tr)',
         fields: [
           {
+            type: 'row',
+            fields: [
+              {
+                name: 'verticalAlign',
+                type: 'select',
+                label: 'Row Vertical Alignment',
+                defaultValue: 'default',
+                options: [
+                  { label: 'Inherit / Default', value: 'default' },
+                  { label: 'Top', value: 'top' },
+                  { label: 'Middle / Center', value: 'middle' },
+                  { label: 'Bottom', value: 'bottom' },
+                ],
+                admin: { width: '50%' },
+              },
+              {
+                name: 'align',
+                type: 'select',
+                label: 'Row Text Alignment',
+                defaultValue: 'default',
+                options: [
+                  { label: 'Inherit / Default', value: 'default' },
+                  { label: 'Left', value: 'left' },
+                  { label: 'Center', value: 'center' },
+                  { label: 'Right', value: 'right' },
+                ],
+                admin: { width: '50%' },
+              },
+            ],
+          },
+          {
             name: 'cells',
             type: 'array',
             label: 'Cells (in column order)',
@@ -308,6 +368,37 @@ export const OxTable: Block = {
                 fields: [
                   { name: 'text', type: 'text', label: 'Text', admin: { width: '60%' } },
                   { name: 'url', type: 'text', label: 'Link URL (optional)', admin: { width: '40%' } },
+                ],
+              },
+              {
+                type: 'row',
+                fields: [
+                  {
+                    name: 'verticalAlign',
+                    type: 'select',
+                    label: 'Cell Vertical Align (override)',
+                    defaultValue: 'default',
+                    options: [
+                      { label: 'Inherit', value: 'default' },
+                      { label: 'Top', value: 'top' },
+                      { label: 'Middle', value: 'middle' },
+                      { label: 'Bottom', value: 'bottom' },
+                    ],
+                    admin: { width: '50%' },
+                  },
+                  {
+                    name: 'align',
+                    type: 'select',
+                    label: 'Cell Text Align (override)',
+                    defaultValue: 'default',
+                    options: [
+                      { label: 'Inherit', value: 'default' },
+                      { label: 'Left', value: 'left' },
+                      { label: 'Center', value: 'center' },
+                      { label: 'Right', value: 'right' },
+                    ],
+                    admin: { width: '50%' },
+                  },
                 ],
               },
             ],

@@ -9,6 +9,9 @@ export * from './heroes'
 export * from './content'
 export * from './layout'
 export * from './home'
+export * from './profileCards'
+export * from './directoryGrid'
+export * from './ebookCatalog'
 
 /** Every block a Page can contain at the top level. */
 export const pageBlocks: Block[] = [...heroBlocks, ...layoutBlocks, ...homeBlocks, ...bodyBlocks]

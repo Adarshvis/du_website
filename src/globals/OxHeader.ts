@@ -44,8 +44,20 @@ export const OxHeader: GlobalConfig = {
         {
           type: 'row',
           fields: [
-            { name: 'logoWidth', type: 'number', label: 'Logo width (px)', defaultValue: 88, admin: { width: '50%' } },
-            { name: 'logoHeight', type: 'number', label: 'Logo height (px)', defaultValue: 88, admin: { width: '50%' } },
+            { name: 'logoWidth', type: 'number', label: 'Logo width (px)', defaultValue: 88, admin: { width: '33%' } },
+            { name: 'logoHeight', type: 'number', label: 'Logo height (px)', defaultValue: 88, admin: { width: '33%' } },
+            {
+              name: 'logoPosition',
+              type: 'select',
+              label: 'Logo Position',
+              defaultValue: 'left',
+              options: [
+                { label: 'Left (Default)', value: 'left' },
+                { label: 'Center', value: 'center' },
+                { label: 'Right', value: 'right' },
+              ],
+              admin: { width: '34%' },
+            },
           ],
         },
       ],

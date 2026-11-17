@@ -288,6 +288,9 @@ export function OxVideoBlock({ block: b, ctx }: P) {
 export function Table({ b }: { b: Any }) {
   const cols = arr(b.columns)
   const rowHead = b.rowHeaders !== false
+  const defaultVAlign = b.verticalAlign && b.verticalAlign !== 'default' ? b.verticalAlign : 'top'
+  const defaultHAlign = b.align && b.align !== 'default' ? b.align : undefined
+
   return (
     <div className="c-table-wrap">
       <table className="c-table">
@@ -304,20 +307,35 @@ export function Table({ b }: { b: Any }) {
           </thead>
         )}
         <tbody>
-          {arr(b.rows).map((r: Any, i) => (
-            <tr key={r.id || i}>
-              {arr(r.cells).map((c: Any, j) => {
-                const content = c.url ? <A href={c.url}>{c.text}</A> : c.text
-                return rowHead && j === 0 ? (
-                  <th scope="row" key={c.id || j}>
-                    {content}
-                  </th>
-                ) : (
-                  <td key={c.id || j}>{content}</td>
-                )
-              })}
-            </tr>
-          ))}
+          {arr(b.rows).map((r: Any, i) => {
+            const rowVAlign = r.verticalAlign && r.verticalAlign !== 'default' ? r.verticalAlign : defaultVAlign
+            const rowHAlign = r.align && r.align !== 'default' ? r.align : defaultHAlign
+
+            return (
+              <tr key={r.id || i}>
+                {arr(r.cells).map((c: Any, j) => {
+                  const cellVAlign = c.verticalAlign && c.verticalAlign !== 'default' ? c.verticalAlign : rowVAlign
+                  const cellHAlign = c.align && c.align !== 'default' ? c.align : rowHAlign
+
+                  const cellStyle: React.CSSProperties = {
+                    ...(cellVAlign ? { verticalAlign: cellVAlign } : {}),
+                    ...(cellHAlign ? { textAlign: cellHAlign } : {}),
+                  }
+
+                  const content = c.url ? <A href={c.url}>{c.text}</A> : c.text
+                  return rowHead && j === 0 ? (
+                    <th scope="row" key={c.id || j} style={Object.keys(cellStyle).length ? cellStyle : undefined}>
+                      {content}
+                    </th>
+                  ) : (
+                    <td key={c.id || j} style={Object.keys(cellStyle).length ? cellStyle : undefined}>
+                      {content}
+                    </td>
+                  )
+                })}
+              </tr>
+            )
+          })}
         </tbody>
       </table>
     </div>
