@@ -846,6 +846,93 @@ Header - Overlay
 	}
 }
 
+/*  ==========================================================================
+    Header - Sticky & Smart Reveal Modes
+    ========================================================================== */
+
+/* 1. Base Sticky for Secondary Pages (.header--dropdown-white) */
+.header--dropdown-white.header--sticky {
+	position: sticky;
+	top: 0;
+	left: 0;
+	right: 0;
+	width: 100%;
+	z-index: 1000;
+	transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+}
+
+.header--dropdown-white.header--sticky.header--scrolled {
+	box-shadow: 0 6px 20px -2px rgba(0, 0, 0, 0.18);
+}
+
+.header--dropdown-white.header--sticky.header--sticky-blur.header--scrolled {
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
+}
+
+/* 2. Sticky for Homepage Overlay Header (.header--overlay) */
+.header--overlay.header--sticky {
+	position: relative;
+	z-index: 1000;
+}
+
+.header--overlay.header--sticky .header--overlay-inner {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	width: 100%;
+	z-index: 1000;
+	transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+	            background-color 0.3s ease,
+	            backdrop-filter 0.3s ease,
+	            padding 0.3s ease,
+	            box-shadow 0.3s ease;
+}
+
+/* Scrolled state on homepage */
+.header--overlay.header--sticky.header--scrolled .header--overlay-inner {
+	background-color: var(--header-sticky-bg, #2b001d);
+	box-shadow: 0 6px 24px -2px rgba(0, 0, 0, 0.35);
+	padding-top: 0.65rem;
+	padding-bottom: 0.65rem;
+}
+
+.header--overlay.header--sticky.header--sticky-blur.header--scrolled .header--overlay-inner {
+	background-color: var(--header-sticky-bg, rgba(43, 0, 29, 0.94));
+	backdrop-filter: blur(14px);
+	-webkit-backdrop-filter: blur(14px);
+}
+
+.header--overlay.header--sticky.header--scrolled .header--overlay-inner:before {
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.3s ease;
+}
+
+/* Smooth logo scaling when scrolled sticky */
+.header--sticky.header--scrolled .header__global-logo-link {
+	max-width: min(230px, 75%) !important;
+	transition: max-width 0.3s ease;
+}
+
+/* 3. Smart Reveal: Slide up on scroll down, slide down on scroll up */
+.header--sticky.header--slide-up {
+	transform: translateY(-100%);
+}
+
+.header--overlay.header--sticky.header--slide-up .header--overlay-inner {
+	transform: translateY(-100%);
+}
+
+.header--sticky.header--slide-down {
+	transform: translateY(0);
+}
+
+.header--overlay.header--sticky.header--slide-down .header--overlay-inner {
+	transform: translateY(0);
+}
+
 
 /*  ==========================================================================
 Header - Mobile - JS

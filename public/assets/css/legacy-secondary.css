@@ -164,6 +164,150 @@ Section Navigation
 }
 
 /*  ==========================================================================
+    Sticky Sidebar Navigation
+    ========================================================================== */
+@media (min-width: 850px) {
+	.content .mainContent_aside--sticky {
+		position: sticky;
+		top: var(--sidebar-sticky-top, 100px);
+		align-self: flex-start;
+		max-height: calc(100vh - var(--sidebar-sticky-top, 100px) - 1.5rem);
+		overflow-y: auto;
+		scrollbar-width: thin;
+		scrollbar-color: rgba(0, 0, 0, 0.15) transparent;
+	}
+	.content .mainContent_aside--sticky::-webkit-scrollbar {
+		width: 4px;
+	}
+	.content .mainContent_aside--sticky::-webkit-scrollbar-thumb {
+		background: rgba(0, 0, 0, 0.18);
+		border-radius: 4px;
+	}
+}
+
+/*  ==========================================================================
+    Card Style for Sidebar Navigation (.sectionNav--card)
+    ========================================================================== */
+.content .sectionNav--card {
+	background-color: var(--sidebar-card-bg, #ffffff);
+	border: 1px solid var(--sidebar-card-border, #e2e8f0);
+	border-radius: 14px;
+	padding: 1.25rem 0.85rem;
+	transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+/* Shadow variants */
+.content .sectionNav--card.sectionNav--shadow-none {
+	box-shadow: none;
+}
+.content .sectionNav--card.sectionNav--shadow-light {
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+.content .sectionNav--card.sectionNav--shadow-medium {
+	box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.07), 0 2px 6px -1px rgba(0, 0, 0, 0.04);
+}
+.content .sectionNav--card.sectionNav--shadow-strong {
+	box-shadow: 0 10px 30px -4px rgba(0, 0, 0, 0.12), 0 4px 10px -2px rgba(0, 0, 0, 0.06);
+}
+
+/* Card Header */
+.content .sectionNav--card .sectionNav_card-header {
+	display: block;
+	font-family: var(--font-family-secondary, "Barlow Condensed", sans-serif);
+	font-size: 0.95rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--sidebar-card-active, #741f47);
+	padding: 0 0.5rem 0.75rem 0.5rem;
+	border-bottom: 2px solid var(--sidebar-card-border, #f1f5f9);
+	margin-bottom: 0.65rem;
+}
+
+@media (max-width: 849px) {
+	.content .sectionNav--card .sectionNav_card-header {
+		display: none;
+	}
+}
+
+/* Card Links List */
+.content .sectionNav--card .sectionNav_menu {
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+.content .sectionNav--card .sectionNav_menu li {
+	margin-top: 0.25rem !important;
+	list-style: none !important;
+}
+
+.content .sectionNav--card .sectionNav_menu li:first-child {
+	margin-top: 0 !important;
+}
+
+.content .sectionNav--card .sectionNav_menu li + li {
+	margin-top: 0.25rem !important;
+}
+
+.content .sectionNav--card .sectionNav_menu > li > a,
+.content .sectionNav--card .sectionNav_menu ul:first-child > li > a {
+	display: flex !important;
+	align-items: center !important;
+	justify-content: space-between !important;
+	padding: 0.65rem 0.85rem !important;
+	border-radius: 8px !important;
+	font: 600 1.05rem/1.3 "Barlow Condensed", sans-serif !important;
+	text-transform: uppercase !important;
+	letter-spacing: 0.03em !important;
+	color: var(--sidebar-card-link, #334155) !important;
+	text-decoration: none !important;
+	background-color: transparent;
+	border-left: 3px solid transparent !important;
+	transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* Card Hover */
+.content .sectionNav--card .sectionNav_menu > li > a:hover,
+.content .sectionNav--card .sectionNav_menu > li > a:focus {
+	background-color: var(--sidebar-card-hover, rgba(116, 31, 71, 0.06)) !important;
+	color: var(--sidebar-card-active, #741f47) !important;
+	padding-left: 1.05rem !important;
+	border-left-color: var(--sidebar-card-active, #741f47) !important;
+}
+
+.content .sectionNav--card .sectionNav_menu > li > a:hover .sectionNav_arrow {
+	transform: translateX(3px);
+	opacity: 1;
+	color: var(--sidebar-card-active, #741f47);
+}
+
+/* Card Active (Current Page) */
+.content .sectionNav--card .sectionNav_active,
+.content .sectionNav--card .sectionNav_active:visited {
+	background-color: var(--sidebar-card-hover, rgba(116, 31, 71, 0.08)) !important;
+	color: var(--sidebar-card-active, #741f47) !important;
+	font-weight: 700 !important;
+	border-left-color: var(--sidebar-card-active, #741f47) !important;
+	padding-left: 1.05rem !important;
+}
+
+.content .sectionNav--card .sectionNav_active .sectionNav_arrow {
+	opacity: 1;
+	color: var(--sidebar-card-active, #741f47);
+}
+
+/* Arrow indicator inside Card links */
+.content .sectionNav--card .sectionNav_arrow {
+	display: inline-flex;
+	align-items: center;
+	opacity: 0.35;
+	color: inherit;
+	transition: transform 0.2s ease, opacity 0.2s ease;
+	margin-left: 0.5rem;
+	flex-shrink: 0;
+}
+
+/*  ==========================================================================
 Quick Links
 ==========================================================================  */
 .content * + .quickLinks {

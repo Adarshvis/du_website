@@ -3,6 +3,7 @@ import { ctaIcons, miscIcons } from './icons'
 import { LandingHeroMedia, Rotator, SectionNav, Toggle } from './Interactive'
 import { DirectoryGrid } from './DirectoryGrid'
 import { EbookCatalog } from './EbookCatalog'
+import { NewsUpdates } from './NewsUpdates'
 import {
   Ctx,
   Lines,
@@ -271,11 +272,34 @@ export function renderContentBlock(block: any, uid: string, ctx: Ctx): React.Rea
       const { className, style } = blockStyle(block, { className: 'mainContent u-flex--large u-wrapper u-clearfix' })
       const hasNav = block.sidebarLinks?.length > 0
       const hasSide = block.sidebar?.length > 0
+      const isSticky = Boolean(block.stickySidebar)
+      const isCard = Boolean(block.sidebarCardStyle)
+      const topOffset = typeof block.stickyTopOffset === 'number' ? block.stickyTopOffset : 100
+
+      const asideStyle: React.CSSProperties = isSticky
+        ? ({ '--sidebar-sticky-top': `${topOffset}px` } as React.CSSProperties)
+        : {}
+
       return (
         <div id="mainContent" className={className} style={style}>
           {(hasNav || hasSide) && (
-            <aside className="mainContent_aside u-flexItem--largeExtra">
-              {hasNav && <SectionNav title={block.sidebarTitle} links={block.sidebarLinks} />}
+            <aside
+              className={`mainContent_aside u-flexItem--largeExtra ${isSticky ? 'mainContent_aside--sticky' : ''}`}
+              style={asideStyle}
+            >
+              {hasNav && (
+                <SectionNav
+                  title={block.sidebarTitle}
+                  links={block.sidebarLinks}
+                  isCard={isCard}
+                  cardBg={block.sidebarCardBg}
+                  cardBorderColor={block.sidebarCardBorderColor}
+                  cardActiveColor={block.sidebarCardActiveColor}
+                  cardLinkColor={block.sidebarCardLinkColor}
+                  cardHoverBg={block.sidebarCardHoverBg}
+                  cardShadow={block.sidebarCardShadow}
+                />
+              )}
               {ctx.renderChildren(block.sidebar)}
             </aside>
           )}
@@ -1128,6 +1152,23 @@ export function renderContentBlock(block: any, uid: string, ctx: Ctx): React.Rea
       return (
         <div key={uid} className={className} style={style}>
           <EbookCatalog {...block} />
+        </div>
+      )
+    }
+
+    case 'newsUpdates': {
+      const { className, style } = blockStyle(block, {
+        section: false,
+        contrast: 'auto',
+      })
+      return (
+        <div key={uid} className={className} style={style}>
+          <NewsUpdates
+            block={block}
+            uid={uid}
+            initialNews={ctx.latestNews}
+            initialEvents={ctx.upcomingEvents}
+          />
         </div>
       )
     }

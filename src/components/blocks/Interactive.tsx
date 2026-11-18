@@ -6,10 +6,44 @@ import { miscIcons } from './icons'
 import { Svg, SmartLink } from './util'
 
 /** Secondary navigation (.sectionNav) with mobile toggle. */
-export const SectionNav: React.FC<{ title?: string; links: any[] }> = ({ title, links }) => {
+export const SectionNav: React.FC<{
+  title?: string
+  links: any[]
+  isCard?: boolean
+  cardBg?: string
+  cardBorderColor?: string
+  cardActiveColor?: string
+  cardLinkColor?: string
+  cardHoverBg?: string
+  cardShadow?: 'none' | 'light' | 'medium' | 'strong' | string
+}> = ({
+  title,
+  links,
+  isCard = false,
+  cardBg,
+  cardBorderColor,
+  cardActiveColor,
+  cardLinkColor,
+  cardHoverBg,
+  cardShadow = 'medium',
+}) => {
   const [open, setOpen] = useState(false)
+
+  const cardStyle: React.CSSProperties = isCard
+    ? ({
+        ...(cardBg ? { '--sidebar-card-bg': cardBg } : {}),
+        ...(cardBorderColor ? { '--sidebar-card-border': cardBorderColor } : {}),
+        ...(cardActiveColor ? { '--sidebar-card-active': cardActiveColor } : {}),
+        ...(cardLinkColor ? { '--sidebar-card-link': cardLinkColor } : {}),
+        ...(cardHoverBg ? { '--sidebar-card-hover': cardHoverBg } : {}),
+      } as React.CSSProperties)
+    : {}
+
   return (
-    <nav className="sectionNav">
+    <nav
+      className={`sectionNav ${isCard ? `sectionNav--card sectionNav--shadow-${cardShadow}` : ''}`}
+      style={cardStyle}
+    >
       <button
         type="button"
         className="sectionNav_toggle toggle toggle--global"
@@ -25,13 +59,25 @@ export const SectionNav: React.FC<{ title?: string; links: any[] }> = ({ title, 
             />
           </svg>
         </span>{' '}
-        {title}
+        {title || 'Section Navigation'}
       </button>
+      {isCard && title && (
+        <div className="sectionNav_card-header">
+          <span>{title}</span>
+        </div>
+      )}
       <ul className={`sectionNav_menu ${open ? 'is-open' : ''}`}>
         {links.map((l, i) => (
           <li key={i}>
             <SmartLink href={l.url} newTab={l.isExternal} className={l.isActive ? 'sectionNav_active' : ''}>
-              {l.label}
+              <span>{l.label}</span>
+              {isCard && (
+                <span className="sectionNav_arrow" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" width="10" height="10" fill="currentColor">
+                    <path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z" />
+                  </svg>
+                </span>
+              )}
             </SmartLink>
           </li>
         ))}

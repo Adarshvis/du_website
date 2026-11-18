@@ -116,6 +116,54 @@ export const Header: GlobalConfig = {
         },
       ],
     },
+    {
+      type: 'collapsible',
+      label: 'Sticky Header Options',
+      admin: { initCollapsed: false },
+      fields: [
+        {
+          name: 'isSticky',
+          type: 'checkbox',
+          label: 'Enable Sticky Header',
+          defaultValue: false,
+          admin: {
+            description: 'Fix the header at the top of the browser viewport when scrolling down the page.',
+          },
+        },
+        {
+          type: 'row',
+          admin: { condition: (_, s) => Boolean(s?.isSticky) },
+          fields: [
+            {
+              name: 'stickyBehavior',
+              type: 'select',
+              label: 'Sticky Behavior',
+              defaultValue: 'always',
+              options: [
+                { label: 'Always Visible (stays pinned to top while scrolling)', value: 'always' },
+                { label: 'Smart Reveal (hides on scroll down, reveals on scroll up)', value: 'scroll-up' },
+              ],
+              admin: { width: '50%' },
+            },
+            {
+              name: 'stickyBlur',
+              type: 'checkbox',
+              label: 'Frosted Glass / Backdrop Blur',
+              defaultValue: true,
+              admin: {
+                width: '50%',
+                description: 'Applies blur effect and drop-shadow when scrolled.',
+              },
+            },
+          ],
+        },
+        colorField(
+          'stickyBackgroundColor',
+          'Sticky Background Color (when scrolled)',
+          (_, s) => Boolean(s?.isSticky),
+        ),
+      ],
+    },
     { name: 'skipLinkText', type: 'text', label: 'Skip Link Text' },
     {
       type: 'collapsible',

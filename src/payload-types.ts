@@ -527,6 +527,39 @@ export interface Page {
               id?: string | null;
             }[]
           | null;
+        /**
+         * Keeps the side navigation fixed in view as user scrolls through the content column.
+         */
+        stickySidebar?: boolean | null;
+        /**
+         * Distance from top of screen when sticky (default: 100px).
+         */
+        stickyTopOffset?: number | null;
+        /**
+         * Wraps the navigation in a card container with background, rounded corners, subtle shadow, and polished link styling.
+         */
+        sidebarCardStyle?: boolean | null;
+        /**
+         * Hex color, e.g. #006747. Leave empty to keep the default.
+         */
+        sidebarCardBg?: string | null;
+        /**
+         * Hex color, e.g. #006747. Leave empty to keep the default.
+         */
+        sidebarCardBorderColor?: string | null;
+        /**
+         * Hex color, e.g. #006747. Leave empty to keep the default.
+         */
+        sidebarCardActiveColor?: string | null;
+        /**
+         * Hex color, e.g. #006747. Leave empty to keep the default.
+         */
+        sidebarCardLinkColor?: string | null;
+        /**
+         * Hex color, e.g. #006747. Leave empty to keep the default.
+         */
+        sidebarCardHoverBg?: string | null;
+        sidebarCardShadow?: ('none' | 'light' | 'medium' | 'strong') | null;
         mainHeading?: string | null;
         main?:
           | (
@@ -2110,6 +2143,199 @@ export interface Page {
                   id?: string | null;
                   blockName?: string | null;
                   blockType: 'ebookCatalog';
+                }
+              | {
+                  heading?: string | null;
+                  headingAlignment?: ('center' | 'left' | 'right') | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  headingColor?: string | null;
+                  headingSize?: ('h1' | 'h2' | 'h3') | null;
+                  subheading?: string | null;
+                  columnRatio?: ('62-38' | '50-50' | '70-30') | null;
+                  /**
+                   * Height of the scrollable list container (default: 420px).
+                   */
+                  cardHeight?: number | null;
+                  containerWidth?: ('container' | 'wide' | 'full') | null;
+                  /**
+                   * Shows smooth scrollbar when items exceed card height, matching the design.
+                   */
+                  enableScrollbar?: boolean | null;
+                  /**
+                   * e.g. Spotlight
+                   */
+                  leftDefaultTab?: string | null;
+                  leftMaxItems?: number | null;
+                  leftShowMetaBadge?: boolean | null;
+                  /**
+                   * Define category filter pills above the left card. Auto-fetches news matching the category.
+                   */
+                  leftTabs?:
+                    | {
+                        label: string;
+                        category?: string | null;
+                        isLink?: boolean | null;
+                        linkUrl?: string | null;
+                        newTab?: boolean | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  /**
+                   * Custom notices to display if the News collection has no matching items for the selected category.
+                   */
+                  leftManualItems?:
+                    | {
+                        title: string;
+                        date?: string | null;
+                        category?: string | null;
+                        metaText?: string | null;
+                        url?: string | null;
+                        newTab?: boolean | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  /**
+                   * e.g. Latest
+                   */
+                  rightDefaultTab?: string | null;
+                  rightMaxItems?: number | null;
+                  /**
+                   * Header tabs inside the right card. Switching to "Events" fetches from Events collection!
+                   */
+                  rightTabs?:
+                    | {
+                        label: string;
+                        sourceType?: ('latest_news' | 'news_category' | 'events' | 'link') | null;
+                        category?: string | null;
+                        linkUrl?: string | null;
+                        newTab?: boolean | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  /**
+                   * Custom items to display if collections have no matching entries.
+                   */
+                  rightManualItems?:
+                    | {
+                        title: string;
+                        date?: string | null;
+                        tabLabel?: string | null;
+                        url?: string | null;
+                        newTab?: boolean | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  sectionBgColor?: string | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  cardBgColor?: string | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  cardBorderColor?: string | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  activePillBg?: string | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  activePillTextColor?: string | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  inactivePillTextColor?: string | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  dateDayColor?: string | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  dateMonthColor?: string | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  itemTitleColor?: string | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  itemTitleHoverColor?: string | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  metaBadgeBg?: string | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  metaBadgeBorder?: string | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  metaBadgeTextColor?: string | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  scrollbarColor?: string | null;
+                  cardShadow?: ('none' | 'light' | 'medium' | 'strong') | null;
+                  cardBorderRadius?: number | null;
+                  sectionPaddingY?: number | null;
+                  /**
+                   * Leave empty for the block default.
+                   */
+                  backgroundColor?:
+                    | (
+                        | 'white'
+                        | 'usfgreen'
+                        | 'evergreen'
+                        | 'apple'
+                        | 'gold'
+                        | 'sand'
+                        | 'dark'
+                        | 'slate'
+                        | 'transparent'
+                      )
+                    | null;
+                  /**
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
+                   */
+                  backgroundColorCustom?: string | null;
+                  textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
+                  /**
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
+                   */
+                  textColorCustom?: string | null;
+                  backgroundImage?: (number | null) | Media;
+                  backgroundOverlay?: ('none' | 'dark' | 'green-tint' | 'gradient' | 'light') | null;
+                  backgroundPattern?:
+                    | (
+                        | 'none'
+                        | 'lines-left'
+                        | 'lines-right'
+                        | 'bull-watermark'
+                        | 'gradient-left'
+                        | 'gradient-right'
+                        | 'borders'
+                      )
+                    | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
+                  fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
+                  id?: string | null;
+                  blockName?: string | null;
+                  blockType: 'newsUpdates';
                 }
               | {
                   items?:
@@ -3710,6 +3936,199 @@ export interface Page {
                                   id?: string | null;
                                   blockName?: string | null;
                                   blockType: 'ebookCatalog';
+                                }
+                              | {
+                                  heading?: string | null;
+                                  headingAlignment?: ('center' | 'left' | 'right') | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  headingColor?: string | null;
+                                  headingSize?: ('h1' | 'h2' | 'h3') | null;
+                                  subheading?: string | null;
+                                  columnRatio?: ('62-38' | '50-50' | '70-30') | null;
+                                  /**
+                                   * Height of the scrollable list container (default: 420px).
+                                   */
+                                  cardHeight?: number | null;
+                                  containerWidth?: ('container' | 'wide' | 'full') | null;
+                                  /**
+                                   * Shows smooth scrollbar when items exceed card height, matching the design.
+                                   */
+                                  enableScrollbar?: boolean | null;
+                                  /**
+                                   * e.g. Spotlight
+                                   */
+                                  leftDefaultTab?: string | null;
+                                  leftMaxItems?: number | null;
+                                  leftShowMetaBadge?: boolean | null;
+                                  /**
+                                   * Define category filter pills above the left card. Auto-fetches news matching the category.
+                                   */
+                                  leftTabs?:
+                                    | {
+                                        label: string;
+                                        category?: string | null;
+                                        isLink?: boolean | null;
+                                        linkUrl?: string | null;
+                                        newTab?: boolean | null;
+                                        id?: string | null;
+                                      }[]
+                                    | null;
+                                  /**
+                                   * Custom notices to display if the News collection has no matching items for the selected category.
+                                   */
+                                  leftManualItems?:
+                                    | {
+                                        title: string;
+                                        date?: string | null;
+                                        category?: string | null;
+                                        metaText?: string | null;
+                                        url?: string | null;
+                                        newTab?: boolean | null;
+                                        id?: string | null;
+                                      }[]
+                                    | null;
+                                  /**
+                                   * e.g. Latest
+                                   */
+                                  rightDefaultTab?: string | null;
+                                  rightMaxItems?: number | null;
+                                  /**
+                                   * Header tabs inside the right card. Switching to "Events" fetches from Events collection!
+                                   */
+                                  rightTabs?:
+                                    | {
+                                        label: string;
+                                        sourceType?: ('latest_news' | 'news_category' | 'events' | 'link') | null;
+                                        category?: string | null;
+                                        linkUrl?: string | null;
+                                        newTab?: boolean | null;
+                                        id?: string | null;
+                                      }[]
+                                    | null;
+                                  /**
+                                   * Custom items to display if collections have no matching entries.
+                                   */
+                                  rightManualItems?:
+                                    | {
+                                        title: string;
+                                        date?: string | null;
+                                        tabLabel?: string | null;
+                                        url?: string | null;
+                                        newTab?: boolean | null;
+                                        id?: string | null;
+                                      }[]
+                                    | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  sectionBgColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  cardBgColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  cardBorderColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  activePillBg?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  activePillTextColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  inactivePillTextColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  dateDayColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  dateMonthColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  itemTitleColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  itemTitleHoverColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  metaBadgeBg?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  metaBadgeBorder?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  metaBadgeTextColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  scrollbarColor?: string | null;
+                                  cardShadow?: ('none' | 'light' | 'medium' | 'strong') | null;
+                                  cardBorderRadius?: number | null;
+                                  sectionPaddingY?: number | null;
+                                  /**
+                                   * Leave empty for the block default.
+                                   */
+                                  backgroundColor?:
+                                    | (
+                                        | 'white'
+                                        | 'usfgreen'
+                                        | 'evergreen'
+                                        | 'apple'
+                                        | 'gold'
+                                        | 'sand'
+                                        | 'dark'
+                                        | 'slate'
+                                        | 'transparent'
+                                      )
+                                    | null;
+                                  /**
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
+                                   */
+                                  backgroundColorCustom?: string | null;
+                                  textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
+                                  /**
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
+                                   */
+                                  textColorCustom?: string | null;
+                                  backgroundImage?: (number | null) | Media;
+                                  backgroundOverlay?: ('none' | 'dark' | 'green-tint' | 'gradient' | 'light') | null;
+                                  backgroundPattern?:
+                                    | (
+                                        | 'none'
+                                        | 'lines-left'
+                                        | 'lines-right'
+                                        | 'bull-watermark'
+                                        | 'gradient-left'
+                                        | 'gradient-right'
+                                        | 'borders'
+                                      )
+                                    | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
+                                  fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
+                                  id?: string | null;
+                                  blockName?: string | null;
+                                  blockType: 'newsUpdates';
                                 }
                             )[]
                           | null;
@@ -5366,6 +5785,199 @@ export interface Page {
                                   id?: string | null;
                                   blockName?: string | null;
                                   blockType: 'ebookCatalog';
+                                }
+                              | {
+                                  heading?: string | null;
+                                  headingAlignment?: ('center' | 'left' | 'right') | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  headingColor?: string | null;
+                                  headingSize?: ('h1' | 'h2' | 'h3') | null;
+                                  subheading?: string | null;
+                                  columnRatio?: ('62-38' | '50-50' | '70-30') | null;
+                                  /**
+                                   * Height of the scrollable list container (default: 420px).
+                                   */
+                                  cardHeight?: number | null;
+                                  containerWidth?: ('container' | 'wide' | 'full') | null;
+                                  /**
+                                   * Shows smooth scrollbar when items exceed card height, matching the design.
+                                   */
+                                  enableScrollbar?: boolean | null;
+                                  /**
+                                   * e.g. Spotlight
+                                   */
+                                  leftDefaultTab?: string | null;
+                                  leftMaxItems?: number | null;
+                                  leftShowMetaBadge?: boolean | null;
+                                  /**
+                                   * Define category filter pills above the left card. Auto-fetches news matching the category.
+                                   */
+                                  leftTabs?:
+                                    | {
+                                        label: string;
+                                        category?: string | null;
+                                        isLink?: boolean | null;
+                                        linkUrl?: string | null;
+                                        newTab?: boolean | null;
+                                        id?: string | null;
+                                      }[]
+                                    | null;
+                                  /**
+                                   * Custom notices to display if the News collection has no matching items for the selected category.
+                                   */
+                                  leftManualItems?:
+                                    | {
+                                        title: string;
+                                        date?: string | null;
+                                        category?: string | null;
+                                        metaText?: string | null;
+                                        url?: string | null;
+                                        newTab?: boolean | null;
+                                        id?: string | null;
+                                      }[]
+                                    | null;
+                                  /**
+                                   * e.g. Latest
+                                   */
+                                  rightDefaultTab?: string | null;
+                                  rightMaxItems?: number | null;
+                                  /**
+                                   * Header tabs inside the right card. Switching to "Events" fetches from Events collection!
+                                   */
+                                  rightTabs?:
+                                    | {
+                                        label: string;
+                                        sourceType?: ('latest_news' | 'news_category' | 'events' | 'link') | null;
+                                        category?: string | null;
+                                        linkUrl?: string | null;
+                                        newTab?: boolean | null;
+                                        id?: string | null;
+                                      }[]
+                                    | null;
+                                  /**
+                                   * Custom items to display if collections have no matching entries.
+                                   */
+                                  rightManualItems?:
+                                    | {
+                                        title: string;
+                                        date?: string | null;
+                                        tabLabel?: string | null;
+                                        url?: string | null;
+                                        newTab?: boolean | null;
+                                        id?: string | null;
+                                      }[]
+                                    | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  sectionBgColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  cardBgColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  cardBorderColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  activePillBg?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  activePillTextColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  inactivePillTextColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  dateDayColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  dateMonthColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  itemTitleColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  itemTitleHoverColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  metaBadgeBg?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  metaBadgeBorder?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  metaBadgeTextColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  scrollbarColor?: string | null;
+                                  cardShadow?: ('none' | 'light' | 'medium' | 'strong') | null;
+                                  cardBorderRadius?: number | null;
+                                  sectionPaddingY?: number | null;
+                                  /**
+                                   * Leave empty for the block default.
+                                   */
+                                  backgroundColor?:
+                                    | (
+                                        | 'white'
+                                        | 'usfgreen'
+                                        | 'evergreen'
+                                        | 'apple'
+                                        | 'gold'
+                                        | 'sand'
+                                        | 'dark'
+                                        | 'slate'
+                                        | 'transparent'
+                                      )
+                                    | null;
+                                  /**
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
+                                   */
+                                  backgroundColorCustom?: string | null;
+                                  textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
+                                  /**
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
+                                   */
+                                  textColorCustom?: string | null;
+                                  backgroundImage?: (number | null) | Media;
+                                  backgroundOverlay?: ('none' | 'dark' | 'green-tint' | 'gradient' | 'light') | null;
+                                  backgroundPattern?:
+                                    | (
+                                        | 'none'
+                                        | 'lines-left'
+                                        | 'lines-right'
+                                        | 'bull-watermark'
+                                        | 'gradient-left'
+                                        | 'gradient-right'
+                                        | 'borders'
+                                      )
+                                    | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
+                                  fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
+                                  id?: string | null;
+                                  blockName?: string | null;
+                                  blockType: 'newsUpdates';
                                 }
                               | {
                                   items?:
@@ -7032,6 +7644,202 @@ export interface Page {
                                                   id?: string | null;
                                                   blockName?: string | null;
                                                   blockType: 'ebookCatalog';
+                                                }
+                                              | {
+                                                  heading?: string | null;
+                                                  headingAlignment?: ('center' | 'left' | 'right') | null;
+                                                  /**
+                                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                   */
+                                                  headingColor?: string | null;
+                                                  headingSize?: ('h1' | 'h2' | 'h3') | null;
+                                                  subheading?: string | null;
+                                                  columnRatio?: ('62-38' | '50-50' | '70-30') | null;
+                                                  /**
+                                                   * Height of the scrollable list container (default: 420px).
+                                                   */
+                                                  cardHeight?: number | null;
+                                                  containerWidth?: ('container' | 'wide' | 'full') | null;
+                                                  /**
+                                                   * Shows smooth scrollbar when items exceed card height, matching the design.
+                                                   */
+                                                  enableScrollbar?: boolean | null;
+                                                  /**
+                                                   * e.g. Spotlight
+                                                   */
+                                                  leftDefaultTab?: string | null;
+                                                  leftMaxItems?: number | null;
+                                                  leftShowMetaBadge?: boolean | null;
+                                                  /**
+                                                   * Define category filter pills above the left card. Auto-fetches news matching the category.
+                                                   */
+                                                  leftTabs?:
+                                                    | {
+                                                        label: string;
+                                                        category?: string | null;
+                                                        isLink?: boolean | null;
+                                                        linkUrl?: string | null;
+                                                        newTab?: boolean | null;
+                                                        id?: string | null;
+                                                      }[]
+                                                    | null;
+                                                  /**
+                                                   * Custom notices to display if the News collection has no matching items for the selected category.
+                                                   */
+                                                  leftManualItems?:
+                                                    | {
+                                                        title: string;
+                                                        date?: string | null;
+                                                        category?: string | null;
+                                                        metaText?: string | null;
+                                                        url?: string | null;
+                                                        newTab?: boolean | null;
+                                                        id?: string | null;
+                                                      }[]
+                                                    | null;
+                                                  /**
+                                                   * e.g. Latest
+                                                   */
+                                                  rightDefaultTab?: string | null;
+                                                  rightMaxItems?: number | null;
+                                                  /**
+                                                   * Header tabs inside the right card. Switching to "Events" fetches from Events collection!
+                                                   */
+                                                  rightTabs?:
+                                                    | {
+                                                        label: string;
+                                                        sourceType?:
+                                                          ('latest_news' | 'news_category' | 'events' | 'link') | null;
+                                                        category?: string | null;
+                                                        linkUrl?: string | null;
+                                                        newTab?: boolean | null;
+                                                        id?: string | null;
+                                                      }[]
+                                                    | null;
+                                                  /**
+                                                   * Custom items to display if collections have no matching entries.
+                                                   */
+                                                  rightManualItems?:
+                                                    | {
+                                                        title: string;
+                                                        date?: string | null;
+                                                        tabLabel?: string | null;
+                                                        url?: string | null;
+                                                        newTab?: boolean | null;
+                                                        id?: string | null;
+                                                      }[]
+                                                    | null;
+                                                  /**
+                                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                   */
+                                                  sectionBgColor?: string | null;
+                                                  /**
+                                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                   */
+                                                  cardBgColor?: string | null;
+                                                  /**
+                                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                   */
+                                                  cardBorderColor?: string | null;
+                                                  /**
+                                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                   */
+                                                  activePillBg?: string | null;
+                                                  /**
+                                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                   */
+                                                  activePillTextColor?: string | null;
+                                                  /**
+                                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                   */
+                                                  inactivePillTextColor?: string | null;
+                                                  /**
+                                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                   */
+                                                  dateDayColor?: string | null;
+                                                  /**
+                                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                   */
+                                                  dateMonthColor?: string | null;
+                                                  /**
+                                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                   */
+                                                  itemTitleColor?: string | null;
+                                                  /**
+                                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                   */
+                                                  itemTitleHoverColor?: string | null;
+                                                  /**
+                                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                   */
+                                                  metaBadgeBg?: string | null;
+                                                  /**
+                                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                   */
+                                                  metaBadgeBorder?: string | null;
+                                                  /**
+                                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                   */
+                                                  metaBadgeTextColor?: string | null;
+                                                  /**
+                                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                   */
+                                                  scrollbarColor?: string | null;
+                                                  cardShadow?: ('none' | 'light' | 'medium' | 'strong') | null;
+                                                  cardBorderRadius?: number | null;
+                                                  sectionPaddingY?: number | null;
+                                                  /**
+                                                   * Leave empty for the block default.
+                                                   */
+                                                  backgroundColor?:
+                                                    | (
+                                                        | 'white'
+                                                        | 'usfgreen'
+                                                        | 'evergreen'
+                                                        | 'apple'
+                                                        | 'gold'
+                                                        | 'sand'
+                                                        | 'dark'
+                                                        | 'slate'
+                                                        | 'transparent'
+                                                      )
+                                                    | null;
+                                                  /**
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
+                                                   */
+                                                  backgroundColorCustom?: string | null;
+                                                  textColor?:
+                                                    ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
+                                                  /**
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
+                                                   */
+                                                  textColorCustom?: string | null;
+                                                  backgroundImage?: (number | null) | Media;
+                                                  backgroundOverlay?:
+                                                    ('none' | 'dark' | 'green-tint' | 'gradient' | 'light') | null;
+                                                  backgroundPattern?:
+                                                    | (
+                                                        | 'none'
+                                                        | 'lines-left'
+                                                        | 'lines-right'
+                                                        | 'bull-watermark'
+                                                        | 'gradient-left'
+                                                        | 'gradient-right'
+                                                        | 'borders'
+                                                      )
+                                                    | null;
+                                                  /**
+                                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                   */
+                                                  decoration?: ('auto' | 'none') | null;
+                                                  /**
+                                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                   */
+                                                  decorationColor?: string | null;
+                                                  fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
+                                                  id?: string | null;
+                                                  blockName?: string | null;
+                                                  blockType: 'newsUpdates';
                                                 }
                                             )[]
                                           | null;
@@ -8733,6 +9541,199 @@ export interface Page {
                             blockType: 'ebookCatalog';
                           }
                         | {
+                            heading?: string | null;
+                            headingAlignment?: ('center' | 'left' | 'right') | null;
+                            /**
+                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                             */
+                            headingColor?: string | null;
+                            headingSize?: ('h1' | 'h2' | 'h3') | null;
+                            subheading?: string | null;
+                            columnRatio?: ('62-38' | '50-50' | '70-30') | null;
+                            /**
+                             * Height of the scrollable list container (default: 420px).
+                             */
+                            cardHeight?: number | null;
+                            containerWidth?: ('container' | 'wide' | 'full') | null;
+                            /**
+                             * Shows smooth scrollbar when items exceed card height, matching the design.
+                             */
+                            enableScrollbar?: boolean | null;
+                            /**
+                             * e.g. Spotlight
+                             */
+                            leftDefaultTab?: string | null;
+                            leftMaxItems?: number | null;
+                            leftShowMetaBadge?: boolean | null;
+                            /**
+                             * Define category filter pills above the left card. Auto-fetches news matching the category.
+                             */
+                            leftTabs?:
+                              | {
+                                  label: string;
+                                  category?: string | null;
+                                  isLink?: boolean | null;
+                                  linkUrl?: string | null;
+                                  newTab?: boolean | null;
+                                  id?: string | null;
+                                }[]
+                              | null;
+                            /**
+                             * Custom notices to display if the News collection has no matching items for the selected category.
+                             */
+                            leftManualItems?:
+                              | {
+                                  title: string;
+                                  date?: string | null;
+                                  category?: string | null;
+                                  metaText?: string | null;
+                                  url?: string | null;
+                                  newTab?: boolean | null;
+                                  id?: string | null;
+                                }[]
+                              | null;
+                            /**
+                             * e.g. Latest
+                             */
+                            rightDefaultTab?: string | null;
+                            rightMaxItems?: number | null;
+                            /**
+                             * Header tabs inside the right card. Switching to "Events" fetches from Events collection!
+                             */
+                            rightTabs?:
+                              | {
+                                  label: string;
+                                  sourceType?: ('latest_news' | 'news_category' | 'events' | 'link') | null;
+                                  category?: string | null;
+                                  linkUrl?: string | null;
+                                  newTab?: boolean | null;
+                                  id?: string | null;
+                                }[]
+                              | null;
+                            /**
+                             * Custom items to display if collections have no matching entries.
+                             */
+                            rightManualItems?:
+                              | {
+                                  title: string;
+                                  date?: string | null;
+                                  tabLabel?: string | null;
+                                  url?: string | null;
+                                  newTab?: boolean | null;
+                                  id?: string | null;
+                                }[]
+                              | null;
+                            /**
+                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                             */
+                            sectionBgColor?: string | null;
+                            /**
+                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                             */
+                            cardBgColor?: string | null;
+                            /**
+                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                             */
+                            cardBorderColor?: string | null;
+                            /**
+                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                             */
+                            activePillBg?: string | null;
+                            /**
+                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                             */
+                            activePillTextColor?: string | null;
+                            /**
+                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                             */
+                            inactivePillTextColor?: string | null;
+                            /**
+                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                             */
+                            dateDayColor?: string | null;
+                            /**
+                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                             */
+                            dateMonthColor?: string | null;
+                            /**
+                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                             */
+                            itemTitleColor?: string | null;
+                            /**
+                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                             */
+                            itemTitleHoverColor?: string | null;
+                            /**
+                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                             */
+                            metaBadgeBg?: string | null;
+                            /**
+                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                             */
+                            metaBadgeBorder?: string | null;
+                            /**
+                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                             */
+                            metaBadgeTextColor?: string | null;
+                            /**
+                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                             */
+                            scrollbarColor?: string | null;
+                            cardShadow?: ('none' | 'light' | 'medium' | 'strong') | null;
+                            cardBorderRadius?: number | null;
+                            sectionPaddingY?: number | null;
+                            /**
+                             * Leave empty for the block default.
+                             */
+                            backgroundColor?:
+                              | (
+                                  | 'white'
+                                  | 'usfgreen'
+                                  | 'evergreen'
+                                  | 'apple'
+                                  | 'gold'
+                                  | 'sand'
+                                  | 'dark'
+                                  | 'slate'
+                                  | 'transparent'
+                                )
+                              | null;
+                            /**
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
+                             */
+                            backgroundColorCustom?: string | null;
+                            textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
+                            /**
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
+                             */
+                            textColorCustom?: string | null;
+                            backgroundImage?: (number | null) | Media;
+                            backgroundOverlay?: ('none' | 'dark' | 'green-tint' | 'gradient' | 'light') | null;
+                            backgroundPattern?:
+                              | (
+                                  | 'none'
+                                  | 'lines-left'
+                                  | 'lines-right'
+                                  | 'bull-watermark'
+                                  | 'gradient-left'
+                                  | 'gradient-right'
+                                  | 'borders'
+                                )
+                              | null;
+                            /**
+                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                             */
+                            decoration?: ('auto' | 'none') | null;
+                            /**
+                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                             */
+                            decorationColor?: string | null;
+                            fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'newsUpdates';
+                          }
+                        | {
                             items?:
                               | {
                                   title: string;
@@ -10361,6 +11362,201 @@ export interface Page {
                                             id?: string | null;
                                             blockName?: string | null;
                                             blockType: 'ebookCatalog';
+                                          }
+                                        | {
+                                            heading?: string | null;
+                                            headingAlignment?: ('center' | 'left' | 'right') | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            headingColor?: string | null;
+                                            headingSize?: ('h1' | 'h2' | 'h3') | null;
+                                            subheading?: string | null;
+                                            columnRatio?: ('62-38' | '50-50' | '70-30') | null;
+                                            /**
+                                             * Height of the scrollable list container (default: 420px).
+                                             */
+                                            cardHeight?: number | null;
+                                            containerWidth?: ('container' | 'wide' | 'full') | null;
+                                            /**
+                                             * Shows smooth scrollbar when items exceed card height, matching the design.
+                                             */
+                                            enableScrollbar?: boolean | null;
+                                            /**
+                                             * e.g. Spotlight
+                                             */
+                                            leftDefaultTab?: string | null;
+                                            leftMaxItems?: number | null;
+                                            leftShowMetaBadge?: boolean | null;
+                                            /**
+                                             * Define category filter pills above the left card. Auto-fetches news matching the category.
+                                             */
+                                            leftTabs?:
+                                              | {
+                                                  label: string;
+                                                  category?: string | null;
+                                                  isLink?: boolean | null;
+                                                  linkUrl?: string | null;
+                                                  newTab?: boolean | null;
+                                                  id?: string | null;
+                                                }[]
+                                              | null;
+                                            /**
+                                             * Custom notices to display if the News collection has no matching items for the selected category.
+                                             */
+                                            leftManualItems?:
+                                              | {
+                                                  title: string;
+                                                  date?: string | null;
+                                                  category?: string | null;
+                                                  metaText?: string | null;
+                                                  url?: string | null;
+                                                  newTab?: boolean | null;
+                                                  id?: string | null;
+                                                }[]
+                                              | null;
+                                            /**
+                                             * e.g. Latest
+                                             */
+                                            rightDefaultTab?: string | null;
+                                            rightMaxItems?: number | null;
+                                            /**
+                                             * Header tabs inside the right card. Switching to "Events" fetches from Events collection!
+                                             */
+                                            rightTabs?:
+                                              | {
+                                                  label: string;
+                                                  sourceType?:
+                                                    ('latest_news' | 'news_category' | 'events' | 'link') | null;
+                                                  category?: string | null;
+                                                  linkUrl?: string | null;
+                                                  newTab?: boolean | null;
+                                                  id?: string | null;
+                                                }[]
+                                              | null;
+                                            /**
+                                             * Custom items to display if collections have no matching entries.
+                                             */
+                                            rightManualItems?:
+                                              | {
+                                                  title: string;
+                                                  date?: string | null;
+                                                  tabLabel?: string | null;
+                                                  url?: string | null;
+                                                  newTab?: boolean | null;
+                                                  id?: string | null;
+                                                }[]
+                                              | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            sectionBgColor?: string | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            cardBgColor?: string | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            cardBorderColor?: string | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            activePillBg?: string | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            activePillTextColor?: string | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            inactivePillTextColor?: string | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            dateDayColor?: string | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            dateMonthColor?: string | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            itemTitleColor?: string | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            itemTitleHoverColor?: string | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            metaBadgeBg?: string | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            metaBadgeBorder?: string | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            metaBadgeTextColor?: string | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            scrollbarColor?: string | null;
+                                            cardShadow?: ('none' | 'light' | 'medium' | 'strong') | null;
+                                            cardBorderRadius?: number | null;
+                                            sectionPaddingY?: number | null;
+                                            /**
+                                             * Leave empty for the block default.
+                                             */
+                                            backgroundColor?:
+                                              | (
+                                                  | 'white'
+                                                  | 'usfgreen'
+                                                  | 'evergreen'
+                                                  | 'apple'
+                                                  | 'gold'
+                                                  | 'sand'
+                                                  | 'dark'
+                                                  | 'slate'
+                                                  | 'transparent'
+                                                )
+                                              | null;
+                                            /**
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
+                                             */
+                                            backgroundColorCustom?: string | null;
+                                            textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
+                                            /**
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
+                                             */
+                                            textColorCustom?: string | null;
+                                            backgroundImage?: (number | null) | Media;
+                                            backgroundOverlay?:
+                                              ('none' | 'dark' | 'green-tint' | 'gradient' | 'light') | null;
+                                            backgroundPattern?:
+                                              | (
+                                                  | 'none'
+                                                  | 'lines-left'
+                                                  | 'lines-right'
+                                                  | 'bull-watermark'
+                                                  | 'gradient-left'
+                                                  | 'gradient-right'
+                                                  | 'borders'
+                                                )
+                                              | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
+                                            fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
+                                            id?: string | null;
+                                            blockName?: string | null;
+                                            blockType: 'newsUpdates';
                                           }
                                       )[]
                                     | null;
@@ -12047,6 +13243,201 @@ export interface Page {
                                             id?: string | null;
                                             blockName?: string | null;
                                             blockType: 'ebookCatalog';
+                                          }
+                                        | {
+                                            heading?: string | null;
+                                            headingAlignment?: ('center' | 'left' | 'right') | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            headingColor?: string | null;
+                                            headingSize?: ('h1' | 'h2' | 'h3') | null;
+                                            subheading?: string | null;
+                                            columnRatio?: ('62-38' | '50-50' | '70-30') | null;
+                                            /**
+                                             * Height of the scrollable list container (default: 420px).
+                                             */
+                                            cardHeight?: number | null;
+                                            containerWidth?: ('container' | 'wide' | 'full') | null;
+                                            /**
+                                             * Shows smooth scrollbar when items exceed card height, matching the design.
+                                             */
+                                            enableScrollbar?: boolean | null;
+                                            /**
+                                             * e.g. Spotlight
+                                             */
+                                            leftDefaultTab?: string | null;
+                                            leftMaxItems?: number | null;
+                                            leftShowMetaBadge?: boolean | null;
+                                            /**
+                                             * Define category filter pills above the left card. Auto-fetches news matching the category.
+                                             */
+                                            leftTabs?:
+                                              | {
+                                                  label: string;
+                                                  category?: string | null;
+                                                  isLink?: boolean | null;
+                                                  linkUrl?: string | null;
+                                                  newTab?: boolean | null;
+                                                  id?: string | null;
+                                                }[]
+                                              | null;
+                                            /**
+                                             * Custom notices to display if the News collection has no matching items for the selected category.
+                                             */
+                                            leftManualItems?:
+                                              | {
+                                                  title: string;
+                                                  date?: string | null;
+                                                  category?: string | null;
+                                                  metaText?: string | null;
+                                                  url?: string | null;
+                                                  newTab?: boolean | null;
+                                                  id?: string | null;
+                                                }[]
+                                              | null;
+                                            /**
+                                             * e.g. Latest
+                                             */
+                                            rightDefaultTab?: string | null;
+                                            rightMaxItems?: number | null;
+                                            /**
+                                             * Header tabs inside the right card. Switching to "Events" fetches from Events collection!
+                                             */
+                                            rightTabs?:
+                                              | {
+                                                  label: string;
+                                                  sourceType?:
+                                                    ('latest_news' | 'news_category' | 'events' | 'link') | null;
+                                                  category?: string | null;
+                                                  linkUrl?: string | null;
+                                                  newTab?: boolean | null;
+                                                  id?: string | null;
+                                                }[]
+                                              | null;
+                                            /**
+                                             * Custom items to display if collections have no matching entries.
+                                             */
+                                            rightManualItems?:
+                                              | {
+                                                  title: string;
+                                                  date?: string | null;
+                                                  tabLabel?: string | null;
+                                                  url?: string | null;
+                                                  newTab?: boolean | null;
+                                                  id?: string | null;
+                                                }[]
+                                              | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            sectionBgColor?: string | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            cardBgColor?: string | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            cardBorderColor?: string | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            activePillBg?: string | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            activePillTextColor?: string | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            inactivePillTextColor?: string | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            dateDayColor?: string | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            dateMonthColor?: string | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            itemTitleColor?: string | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            itemTitleHoverColor?: string | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            metaBadgeBg?: string | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            metaBadgeBorder?: string | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            metaBadgeTextColor?: string | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            scrollbarColor?: string | null;
+                                            cardShadow?: ('none' | 'light' | 'medium' | 'strong') | null;
+                                            cardBorderRadius?: number | null;
+                                            sectionPaddingY?: number | null;
+                                            /**
+                                             * Leave empty for the block default.
+                                             */
+                                            backgroundColor?:
+                                              | (
+                                                  | 'white'
+                                                  | 'usfgreen'
+                                                  | 'evergreen'
+                                                  | 'apple'
+                                                  | 'gold'
+                                                  | 'sand'
+                                                  | 'dark'
+                                                  | 'slate'
+                                                  | 'transparent'
+                                                )
+                                              | null;
+                                            /**
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
+                                             */
+                                            backgroundColorCustom?: string | null;
+                                            textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
+                                            /**
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
+                                             */
+                                            textColorCustom?: string | null;
+                                            backgroundImage?: (number | null) | Media;
+                                            backgroundOverlay?:
+                                              ('none' | 'dark' | 'green-tint' | 'gradient' | 'light') | null;
+                                            backgroundPattern?:
+                                              | (
+                                                  | 'none'
+                                                  | 'lines-left'
+                                                  | 'lines-right'
+                                                  | 'bull-watermark'
+                                                  | 'gradient-left'
+                                                  | 'gradient-right'
+                                                  | 'borders'
+                                                )
+                                              | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
+                                            fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
+                                            id?: string | null;
+                                            blockName?: string | null;
+                                            blockType: 'newsUpdates';
                                           }
                                         | {
                                             items?:
@@ -13804,6 +15195,212 @@ export interface Page {
                                                             id?: string | null;
                                                             blockName?: string | null;
                                                             blockType: 'ebookCatalog';
+                                                          }
+                                                        | {
+                                                            heading?: string | null;
+                                                            headingAlignment?: ('center' | 'left' | 'right') | null;
+                                                            /**
+                                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                             */
+                                                            headingColor?: string | null;
+                                                            headingSize?: ('h1' | 'h2' | 'h3') | null;
+                                                            subheading?: string | null;
+                                                            columnRatio?: ('62-38' | '50-50' | '70-30') | null;
+                                                            /**
+                                                             * Height of the scrollable list container (default: 420px).
+                                                             */
+                                                            cardHeight?: number | null;
+                                                            containerWidth?: ('container' | 'wide' | 'full') | null;
+                                                            /**
+                                                             * Shows smooth scrollbar when items exceed card height, matching the design.
+                                                             */
+                                                            enableScrollbar?: boolean | null;
+                                                            /**
+                                                             * e.g. Spotlight
+                                                             */
+                                                            leftDefaultTab?: string | null;
+                                                            leftMaxItems?: number | null;
+                                                            leftShowMetaBadge?: boolean | null;
+                                                            /**
+                                                             * Define category filter pills above the left card. Auto-fetches news matching the category.
+                                                             */
+                                                            leftTabs?:
+                                                              | {
+                                                                  label: string;
+                                                                  category?: string | null;
+                                                                  isLink?: boolean | null;
+                                                                  linkUrl?: string | null;
+                                                                  newTab?: boolean | null;
+                                                                  id?: string | null;
+                                                                }[]
+                                                              | null;
+                                                            /**
+                                                             * Custom notices to display if the News collection has no matching items for the selected category.
+                                                             */
+                                                            leftManualItems?:
+                                                              | {
+                                                                  title: string;
+                                                                  date?: string | null;
+                                                                  category?: string | null;
+                                                                  metaText?: string | null;
+                                                                  url?: string | null;
+                                                                  newTab?: boolean | null;
+                                                                  id?: string | null;
+                                                                }[]
+                                                              | null;
+                                                            /**
+                                                             * e.g. Latest
+                                                             */
+                                                            rightDefaultTab?: string | null;
+                                                            rightMaxItems?: number | null;
+                                                            /**
+                                                             * Header tabs inside the right card. Switching to "Events" fetches from Events collection!
+                                                             */
+                                                            rightTabs?:
+                                                              | {
+                                                                  label: string;
+                                                                  sourceType?:
+                                                                    | (
+                                                                        | 'latest_news'
+                                                                        | 'news_category'
+                                                                        | 'events'
+                                                                        | 'link'
+                                                                      )
+                                                                    | null;
+                                                                  category?: string | null;
+                                                                  linkUrl?: string | null;
+                                                                  newTab?: boolean | null;
+                                                                  id?: string | null;
+                                                                }[]
+                                                              | null;
+                                                            /**
+                                                             * Custom items to display if collections have no matching entries.
+                                                             */
+                                                            rightManualItems?:
+                                                              | {
+                                                                  title: string;
+                                                                  date?: string | null;
+                                                                  tabLabel?: string | null;
+                                                                  url?: string | null;
+                                                                  newTab?: boolean | null;
+                                                                  id?: string | null;
+                                                                }[]
+                                                              | null;
+                                                            /**
+                                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                             */
+                                                            sectionBgColor?: string | null;
+                                                            /**
+                                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                             */
+                                                            cardBgColor?: string | null;
+                                                            /**
+                                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                             */
+                                                            cardBorderColor?: string | null;
+                                                            /**
+                                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                             */
+                                                            activePillBg?: string | null;
+                                                            /**
+                                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                             */
+                                                            activePillTextColor?: string | null;
+                                                            /**
+                                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                             */
+                                                            inactivePillTextColor?: string | null;
+                                                            /**
+                                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                             */
+                                                            dateDayColor?: string | null;
+                                                            /**
+                                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                             */
+                                                            dateMonthColor?: string | null;
+                                                            /**
+                                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                             */
+                                                            itemTitleColor?: string | null;
+                                                            /**
+                                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                             */
+                                                            itemTitleHoverColor?: string | null;
+                                                            /**
+                                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                             */
+                                                            metaBadgeBg?: string | null;
+                                                            /**
+                                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                             */
+                                                            metaBadgeBorder?: string | null;
+                                                            /**
+                                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                             */
+                                                            metaBadgeTextColor?: string | null;
+                                                            /**
+                                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                             */
+                                                            scrollbarColor?: string | null;
+                                                            cardShadow?:
+                                                              ('none' | 'light' | 'medium' | 'strong') | null;
+                                                            cardBorderRadius?: number | null;
+                                                            sectionPaddingY?: number | null;
+                                                            /**
+                                                             * Leave empty for the block default.
+                                                             */
+                                                            backgroundColor?:
+                                                              | (
+                                                                  | 'white'
+                                                                  | 'usfgreen'
+                                                                  | 'evergreen'
+                                                                  | 'apple'
+                                                                  | 'gold'
+                                                                  | 'sand'
+                                                                  | 'dark'
+                                                                  | 'slate'
+                                                                  | 'transparent'
+                                                                )
+                                                              | null;
+                                                            /**
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
+                                                             */
+                                                            backgroundColorCustom?: string | null;
+                                                            textColor?:
+                                                              | ('default' | 'white' | 'charcoal' | 'green' | 'gold')
+                                                              | null;
+                                                            /**
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
+                                                             */
+                                                            textColorCustom?: string | null;
+                                                            backgroundImage?: (number | null) | Media;
+                                                            backgroundOverlay?:
+                                                              | ('none' | 'dark' | 'green-tint' | 'gradient' | 'light')
+                                                              | null;
+                                                            backgroundPattern?:
+                                                              | (
+                                                                  | 'none'
+                                                                  | 'lines-left'
+                                                                  | 'lines-right'
+                                                                  | 'bull-watermark'
+                                                                  | 'gradient-left'
+                                                                  | 'gradient-right'
+                                                                  | 'borders'
+                                                                )
+                                                              | null;
+                                                            /**
+                                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                             */
+                                                            decoration?: ('auto' | 'none') | null;
+                                                            /**
+                                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                             */
+                                                            decorationColor?: string | null;
+                                                            fontStyle?:
+                                                              ('default' | 'condensed' | 'sans' | 'serif') | null;
+                                                            id?: string | null;
+                                                            blockName?: string | null;
+                                                            blockType: 'newsUpdates';
                                                           }
                                                       )[]
                                                     | null;
@@ -15556,6 +17153,199 @@ export interface Page {
                   blockName?: string | null;
                   blockType: 'ebookCatalog';
                 }
+              | {
+                  heading?: string | null;
+                  headingAlignment?: ('center' | 'left' | 'right') | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  headingColor?: string | null;
+                  headingSize?: ('h1' | 'h2' | 'h3') | null;
+                  subheading?: string | null;
+                  columnRatio?: ('62-38' | '50-50' | '70-30') | null;
+                  /**
+                   * Height of the scrollable list container (default: 420px).
+                   */
+                  cardHeight?: number | null;
+                  containerWidth?: ('container' | 'wide' | 'full') | null;
+                  /**
+                   * Shows smooth scrollbar when items exceed card height, matching the design.
+                   */
+                  enableScrollbar?: boolean | null;
+                  /**
+                   * e.g. Spotlight
+                   */
+                  leftDefaultTab?: string | null;
+                  leftMaxItems?: number | null;
+                  leftShowMetaBadge?: boolean | null;
+                  /**
+                   * Define category filter pills above the left card. Auto-fetches news matching the category.
+                   */
+                  leftTabs?:
+                    | {
+                        label: string;
+                        category?: string | null;
+                        isLink?: boolean | null;
+                        linkUrl?: string | null;
+                        newTab?: boolean | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  /**
+                   * Custom notices to display if the News collection has no matching items for the selected category.
+                   */
+                  leftManualItems?:
+                    | {
+                        title: string;
+                        date?: string | null;
+                        category?: string | null;
+                        metaText?: string | null;
+                        url?: string | null;
+                        newTab?: boolean | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  /**
+                   * e.g. Latest
+                   */
+                  rightDefaultTab?: string | null;
+                  rightMaxItems?: number | null;
+                  /**
+                   * Header tabs inside the right card. Switching to "Events" fetches from Events collection!
+                   */
+                  rightTabs?:
+                    | {
+                        label: string;
+                        sourceType?: ('latest_news' | 'news_category' | 'events' | 'link') | null;
+                        category?: string | null;
+                        linkUrl?: string | null;
+                        newTab?: boolean | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  /**
+                   * Custom items to display if collections have no matching entries.
+                   */
+                  rightManualItems?:
+                    | {
+                        title: string;
+                        date?: string | null;
+                        tabLabel?: string | null;
+                        url?: string | null;
+                        newTab?: boolean | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  sectionBgColor?: string | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  cardBgColor?: string | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  cardBorderColor?: string | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  activePillBg?: string | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  activePillTextColor?: string | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  inactivePillTextColor?: string | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  dateDayColor?: string | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  dateMonthColor?: string | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  itemTitleColor?: string | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  itemTitleHoverColor?: string | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  metaBadgeBg?: string | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  metaBadgeBorder?: string | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  metaBadgeTextColor?: string | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  scrollbarColor?: string | null;
+                  cardShadow?: ('none' | 'light' | 'medium' | 'strong') | null;
+                  cardBorderRadius?: number | null;
+                  sectionPaddingY?: number | null;
+                  /**
+                   * Leave empty for the block default.
+                   */
+                  backgroundColor?:
+                    | (
+                        | 'white'
+                        | 'usfgreen'
+                        | 'evergreen'
+                        | 'apple'
+                        | 'gold'
+                        | 'sand'
+                        | 'dark'
+                        | 'slate'
+                        | 'transparent'
+                      )
+                    | null;
+                  /**
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
+                   */
+                  backgroundColorCustom?: string | null;
+                  textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
+                  /**
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
+                   */
+                  textColorCustom?: string | null;
+                  backgroundImage?: (number | null) | Media;
+                  backgroundOverlay?: ('none' | 'dark' | 'green-tint' | 'gradient' | 'light') | null;
+                  backgroundPattern?:
+                    | (
+                        | 'none'
+                        | 'lines-left'
+                        | 'lines-right'
+                        | 'bull-watermark'
+                        | 'gradient-left'
+                        | 'gradient-right'
+                        | 'borders'
+                      )
+                    | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
+                  fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
+                  id?: string | null;
+                  blockName?: string | null;
+                  blockType: 'newsUpdates';
+                }
             )[]
           | null;
         /**
@@ -17176,6 +18966,199 @@ export interface Page {
                   blockType: 'ebookCatalog';
                 }
               | {
+                  heading?: string | null;
+                  headingAlignment?: ('center' | 'left' | 'right') | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  headingColor?: string | null;
+                  headingSize?: ('h1' | 'h2' | 'h3') | null;
+                  subheading?: string | null;
+                  columnRatio?: ('62-38' | '50-50' | '70-30') | null;
+                  /**
+                   * Height of the scrollable list container (default: 420px).
+                   */
+                  cardHeight?: number | null;
+                  containerWidth?: ('container' | 'wide' | 'full') | null;
+                  /**
+                   * Shows smooth scrollbar when items exceed card height, matching the design.
+                   */
+                  enableScrollbar?: boolean | null;
+                  /**
+                   * e.g. Spotlight
+                   */
+                  leftDefaultTab?: string | null;
+                  leftMaxItems?: number | null;
+                  leftShowMetaBadge?: boolean | null;
+                  /**
+                   * Define category filter pills above the left card. Auto-fetches news matching the category.
+                   */
+                  leftTabs?:
+                    | {
+                        label: string;
+                        category?: string | null;
+                        isLink?: boolean | null;
+                        linkUrl?: string | null;
+                        newTab?: boolean | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  /**
+                   * Custom notices to display if the News collection has no matching items for the selected category.
+                   */
+                  leftManualItems?:
+                    | {
+                        title: string;
+                        date?: string | null;
+                        category?: string | null;
+                        metaText?: string | null;
+                        url?: string | null;
+                        newTab?: boolean | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  /**
+                   * e.g. Latest
+                   */
+                  rightDefaultTab?: string | null;
+                  rightMaxItems?: number | null;
+                  /**
+                   * Header tabs inside the right card. Switching to "Events" fetches from Events collection!
+                   */
+                  rightTabs?:
+                    | {
+                        label: string;
+                        sourceType?: ('latest_news' | 'news_category' | 'events' | 'link') | null;
+                        category?: string | null;
+                        linkUrl?: string | null;
+                        newTab?: boolean | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  /**
+                   * Custom items to display if collections have no matching entries.
+                   */
+                  rightManualItems?:
+                    | {
+                        title: string;
+                        date?: string | null;
+                        tabLabel?: string | null;
+                        url?: string | null;
+                        newTab?: boolean | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  sectionBgColor?: string | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  cardBgColor?: string | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  cardBorderColor?: string | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  activePillBg?: string | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  activePillTextColor?: string | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  inactivePillTextColor?: string | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  dateDayColor?: string | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  dateMonthColor?: string | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  itemTitleColor?: string | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  itemTitleHoverColor?: string | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  metaBadgeBg?: string | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  metaBadgeBorder?: string | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  metaBadgeTextColor?: string | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  scrollbarColor?: string | null;
+                  cardShadow?: ('none' | 'light' | 'medium' | 'strong') | null;
+                  cardBorderRadius?: number | null;
+                  sectionPaddingY?: number | null;
+                  /**
+                   * Leave empty for the block default.
+                   */
+                  backgroundColor?:
+                    | (
+                        | 'white'
+                        | 'usfgreen'
+                        | 'evergreen'
+                        | 'apple'
+                        | 'gold'
+                        | 'sand'
+                        | 'dark'
+                        | 'slate'
+                        | 'transparent'
+                      )
+                    | null;
+                  /**
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
+                   */
+                  backgroundColorCustom?: string | null;
+                  textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
+                  /**
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
+                   */
+                  textColorCustom?: string | null;
+                  backgroundImage?: (number | null) | Media;
+                  backgroundOverlay?: ('none' | 'dark' | 'green-tint' | 'gradient' | 'light') | null;
+                  backgroundPattern?:
+                    | (
+                        | 'none'
+                        | 'lines-left'
+                        | 'lines-right'
+                        | 'bull-watermark'
+                        | 'gradient-left'
+                        | 'gradient-right'
+                        | 'borders'
+                      )
+                    | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
+                  fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
+                  id?: string | null;
+                  blockName?: string | null;
+                  blockType: 'newsUpdates';
+                }
+              | {
                   items?:
                     | {
                         title: string;
@@ -18774,6 +20757,199 @@ export interface Page {
                                   id?: string | null;
                                   blockName?: string | null;
                                   blockType: 'ebookCatalog';
+                                }
+                              | {
+                                  heading?: string | null;
+                                  headingAlignment?: ('center' | 'left' | 'right') | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  headingColor?: string | null;
+                                  headingSize?: ('h1' | 'h2' | 'h3') | null;
+                                  subheading?: string | null;
+                                  columnRatio?: ('62-38' | '50-50' | '70-30') | null;
+                                  /**
+                                   * Height of the scrollable list container (default: 420px).
+                                   */
+                                  cardHeight?: number | null;
+                                  containerWidth?: ('container' | 'wide' | 'full') | null;
+                                  /**
+                                   * Shows smooth scrollbar when items exceed card height, matching the design.
+                                   */
+                                  enableScrollbar?: boolean | null;
+                                  /**
+                                   * e.g. Spotlight
+                                   */
+                                  leftDefaultTab?: string | null;
+                                  leftMaxItems?: number | null;
+                                  leftShowMetaBadge?: boolean | null;
+                                  /**
+                                   * Define category filter pills above the left card. Auto-fetches news matching the category.
+                                   */
+                                  leftTabs?:
+                                    | {
+                                        label: string;
+                                        category?: string | null;
+                                        isLink?: boolean | null;
+                                        linkUrl?: string | null;
+                                        newTab?: boolean | null;
+                                        id?: string | null;
+                                      }[]
+                                    | null;
+                                  /**
+                                   * Custom notices to display if the News collection has no matching items for the selected category.
+                                   */
+                                  leftManualItems?:
+                                    | {
+                                        title: string;
+                                        date?: string | null;
+                                        category?: string | null;
+                                        metaText?: string | null;
+                                        url?: string | null;
+                                        newTab?: boolean | null;
+                                        id?: string | null;
+                                      }[]
+                                    | null;
+                                  /**
+                                   * e.g. Latest
+                                   */
+                                  rightDefaultTab?: string | null;
+                                  rightMaxItems?: number | null;
+                                  /**
+                                   * Header tabs inside the right card. Switching to "Events" fetches from Events collection!
+                                   */
+                                  rightTabs?:
+                                    | {
+                                        label: string;
+                                        sourceType?: ('latest_news' | 'news_category' | 'events' | 'link') | null;
+                                        category?: string | null;
+                                        linkUrl?: string | null;
+                                        newTab?: boolean | null;
+                                        id?: string | null;
+                                      }[]
+                                    | null;
+                                  /**
+                                   * Custom items to display if collections have no matching entries.
+                                   */
+                                  rightManualItems?:
+                                    | {
+                                        title: string;
+                                        date?: string | null;
+                                        tabLabel?: string | null;
+                                        url?: string | null;
+                                        newTab?: boolean | null;
+                                        id?: string | null;
+                                      }[]
+                                    | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  sectionBgColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  cardBgColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  cardBorderColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  activePillBg?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  activePillTextColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  inactivePillTextColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  dateDayColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  dateMonthColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  itemTitleColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  itemTitleHoverColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  metaBadgeBg?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  metaBadgeBorder?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  metaBadgeTextColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  scrollbarColor?: string | null;
+                                  cardShadow?: ('none' | 'light' | 'medium' | 'strong') | null;
+                                  cardBorderRadius?: number | null;
+                                  sectionPaddingY?: number | null;
+                                  /**
+                                   * Leave empty for the block default.
+                                   */
+                                  backgroundColor?:
+                                    | (
+                                        | 'white'
+                                        | 'usfgreen'
+                                        | 'evergreen'
+                                        | 'apple'
+                                        | 'gold'
+                                        | 'sand'
+                                        | 'dark'
+                                        | 'slate'
+                                        | 'transparent'
+                                      )
+                                    | null;
+                                  /**
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
+                                   */
+                                  backgroundColorCustom?: string | null;
+                                  textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
+                                  /**
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
+                                   */
+                                  textColorCustom?: string | null;
+                                  backgroundImage?: (number | null) | Media;
+                                  backgroundOverlay?: ('none' | 'dark' | 'green-tint' | 'gradient' | 'light') | null;
+                                  backgroundPattern?:
+                                    | (
+                                        | 'none'
+                                        | 'lines-left'
+                                        | 'lines-right'
+                                        | 'bull-watermark'
+                                        | 'gradient-left'
+                                        | 'gradient-right'
+                                        | 'borders'
+                                      )
+                                    | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
+                                  fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
+                                  id?: string | null;
+                                  blockName?: string | null;
+                                  blockType: 'newsUpdates';
                                 }
                             )[]
                           | null;
@@ -20430,6 +22606,199 @@ export interface Page {
                                   id?: string | null;
                                   blockName?: string | null;
                                   blockType: 'ebookCatalog';
+                                }
+                              | {
+                                  heading?: string | null;
+                                  headingAlignment?: ('center' | 'left' | 'right') | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  headingColor?: string | null;
+                                  headingSize?: ('h1' | 'h2' | 'h3') | null;
+                                  subheading?: string | null;
+                                  columnRatio?: ('62-38' | '50-50' | '70-30') | null;
+                                  /**
+                                   * Height of the scrollable list container (default: 420px).
+                                   */
+                                  cardHeight?: number | null;
+                                  containerWidth?: ('container' | 'wide' | 'full') | null;
+                                  /**
+                                   * Shows smooth scrollbar when items exceed card height, matching the design.
+                                   */
+                                  enableScrollbar?: boolean | null;
+                                  /**
+                                   * e.g. Spotlight
+                                   */
+                                  leftDefaultTab?: string | null;
+                                  leftMaxItems?: number | null;
+                                  leftShowMetaBadge?: boolean | null;
+                                  /**
+                                   * Define category filter pills above the left card. Auto-fetches news matching the category.
+                                   */
+                                  leftTabs?:
+                                    | {
+                                        label: string;
+                                        category?: string | null;
+                                        isLink?: boolean | null;
+                                        linkUrl?: string | null;
+                                        newTab?: boolean | null;
+                                        id?: string | null;
+                                      }[]
+                                    | null;
+                                  /**
+                                   * Custom notices to display if the News collection has no matching items for the selected category.
+                                   */
+                                  leftManualItems?:
+                                    | {
+                                        title: string;
+                                        date?: string | null;
+                                        category?: string | null;
+                                        metaText?: string | null;
+                                        url?: string | null;
+                                        newTab?: boolean | null;
+                                        id?: string | null;
+                                      }[]
+                                    | null;
+                                  /**
+                                   * e.g. Latest
+                                   */
+                                  rightDefaultTab?: string | null;
+                                  rightMaxItems?: number | null;
+                                  /**
+                                   * Header tabs inside the right card. Switching to "Events" fetches from Events collection!
+                                   */
+                                  rightTabs?:
+                                    | {
+                                        label: string;
+                                        sourceType?: ('latest_news' | 'news_category' | 'events' | 'link') | null;
+                                        category?: string | null;
+                                        linkUrl?: string | null;
+                                        newTab?: boolean | null;
+                                        id?: string | null;
+                                      }[]
+                                    | null;
+                                  /**
+                                   * Custom items to display if collections have no matching entries.
+                                   */
+                                  rightManualItems?:
+                                    | {
+                                        title: string;
+                                        date?: string | null;
+                                        tabLabel?: string | null;
+                                        url?: string | null;
+                                        newTab?: boolean | null;
+                                        id?: string | null;
+                                      }[]
+                                    | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  sectionBgColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  cardBgColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  cardBorderColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  activePillBg?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  activePillTextColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  inactivePillTextColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  dateDayColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  dateMonthColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  itemTitleColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  itemTitleHoverColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  metaBadgeBg?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  metaBadgeBorder?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  metaBadgeTextColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  scrollbarColor?: string | null;
+                                  cardShadow?: ('none' | 'light' | 'medium' | 'strong') | null;
+                                  cardBorderRadius?: number | null;
+                                  sectionPaddingY?: number | null;
+                                  /**
+                                   * Leave empty for the block default.
+                                   */
+                                  backgroundColor?:
+                                    | (
+                                        | 'white'
+                                        | 'usfgreen'
+                                        | 'evergreen'
+                                        | 'apple'
+                                        | 'gold'
+                                        | 'sand'
+                                        | 'dark'
+                                        | 'slate'
+                                        | 'transparent'
+                                      )
+                                    | null;
+                                  /**
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
+                                   */
+                                  backgroundColorCustom?: string | null;
+                                  textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
+                                  /**
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
+                                   */
+                                  textColorCustom?: string | null;
+                                  backgroundImage?: (number | null) | Media;
+                                  backgroundOverlay?: ('none' | 'dark' | 'green-tint' | 'gradient' | 'light') | null;
+                                  backgroundPattern?:
+                                    | (
+                                        | 'none'
+                                        | 'lines-left'
+                                        | 'lines-right'
+                                        | 'bull-watermark'
+                                        | 'gradient-left'
+                                        | 'gradient-right'
+                                        | 'borders'
+                                      )
+                                    | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
+                                  fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
+                                  id?: string | null;
+                                  blockName?: string | null;
+                                  blockType: 'newsUpdates';
                                 }
                               | {
                                   items?:
@@ -22096,6 +24465,202 @@ export interface Page {
                                                   id?: string | null;
                                                   blockName?: string | null;
                                                   blockType: 'ebookCatalog';
+                                                }
+                                              | {
+                                                  heading?: string | null;
+                                                  headingAlignment?: ('center' | 'left' | 'right') | null;
+                                                  /**
+                                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                   */
+                                                  headingColor?: string | null;
+                                                  headingSize?: ('h1' | 'h2' | 'h3') | null;
+                                                  subheading?: string | null;
+                                                  columnRatio?: ('62-38' | '50-50' | '70-30') | null;
+                                                  /**
+                                                   * Height of the scrollable list container (default: 420px).
+                                                   */
+                                                  cardHeight?: number | null;
+                                                  containerWidth?: ('container' | 'wide' | 'full') | null;
+                                                  /**
+                                                   * Shows smooth scrollbar when items exceed card height, matching the design.
+                                                   */
+                                                  enableScrollbar?: boolean | null;
+                                                  /**
+                                                   * e.g. Spotlight
+                                                   */
+                                                  leftDefaultTab?: string | null;
+                                                  leftMaxItems?: number | null;
+                                                  leftShowMetaBadge?: boolean | null;
+                                                  /**
+                                                   * Define category filter pills above the left card. Auto-fetches news matching the category.
+                                                   */
+                                                  leftTabs?:
+                                                    | {
+                                                        label: string;
+                                                        category?: string | null;
+                                                        isLink?: boolean | null;
+                                                        linkUrl?: string | null;
+                                                        newTab?: boolean | null;
+                                                        id?: string | null;
+                                                      }[]
+                                                    | null;
+                                                  /**
+                                                   * Custom notices to display if the News collection has no matching items for the selected category.
+                                                   */
+                                                  leftManualItems?:
+                                                    | {
+                                                        title: string;
+                                                        date?: string | null;
+                                                        category?: string | null;
+                                                        metaText?: string | null;
+                                                        url?: string | null;
+                                                        newTab?: boolean | null;
+                                                        id?: string | null;
+                                                      }[]
+                                                    | null;
+                                                  /**
+                                                   * e.g. Latest
+                                                   */
+                                                  rightDefaultTab?: string | null;
+                                                  rightMaxItems?: number | null;
+                                                  /**
+                                                   * Header tabs inside the right card. Switching to "Events" fetches from Events collection!
+                                                   */
+                                                  rightTabs?:
+                                                    | {
+                                                        label: string;
+                                                        sourceType?:
+                                                          ('latest_news' | 'news_category' | 'events' | 'link') | null;
+                                                        category?: string | null;
+                                                        linkUrl?: string | null;
+                                                        newTab?: boolean | null;
+                                                        id?: string | null;
+                                                      }[]
+                                                    | null;
+                                                  /**
+                                                   * Custom items to display if collections have no matching entries.
+                                                   */
+                                                  rightManualItems?:
+                                                    | {
+                                                        title: string;
+                                                        date?: string | null;
+                                                        tabLabel?: string | null;
+                                                        url?: string | null;
+                                                        newTab?: boolean | null;
+                                                        id?: string | null;
+                                                      }[]
+                                                    | null;
+                                                  /**
+                                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                   */
+                                                  sectionBgColor?: string | null;
+                                                  /**
+                                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                   */
+                                                  cardBgColor?: string | null;
+                                                  /**
+                                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                   */
+                                                  cardBorderColor?: string | null;
+                                                  /**
+                                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                   */
+                                                  activePillBg?: string | null;
+                                                  /**
+                                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                   */
+                                                  activePillTextColor?: string | null;
+                                                  /**
+                                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                   */
+                                                  inactivePillTextColor?: string | null;
+                                                  /**
+                                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                   */
+                                                  dateDayColor?: string | null;
+                                                  /**
+                                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                   */
+                                                  dateMonthColor?: string | null;
+                                                  /**
+                                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                   */
+                                                  itemTitleColor?: string | null;
+                                                  /**
+                                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                   */
+                                                  itemTitleHoverColor?: string | null;
+                                                  /**
+                                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                   */
+                                                  metaBadgeBg?: string | null;
+                                                  /**
+                                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                   */
+                                                  metaBadgeBorder?: string | null;
+                                                  /**
+                                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                   */
+                                                  metaBadgeTextColor?: string | null;
+                                                  /**
+                                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                   */
+                                                  scrollbarColor?: string | null;
+                                                  cardShadow?: ('none' | 'light' | 'medium' | 'strong') | null;
+                                                  cardBorderRadius?: number | null;
+                                                  sectionPaddingY?: number | null;
+                                                  /**
+                                                   * Leave empty for the block default.
+                                                   */
+                                                  backgroundColor?:
+                                                    | (
+                                                        | 'white'
+                                                        | 'usfgreen'
+                                                        | 'evergreen'
+                                                        | 'apple'
+                                                        | 'gold'
+                                                        | 'sand'
+                                                        | 'dark'
+                                                        | 'slate'
+                                                        | 'transparent'
+                                                      )
+                                                    | null;
+                                                  /**
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
+                                                   */
+                                                  backgroundColorCustom?: string | null;
+                                                  textColor?:
+                                                    ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
+                                                  /**
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
+                                                   */
+                                                  textColorCustom?: string | null;
+                                                  backgroundImage?: (number | null) | Media;
+                                                  backgroundOverlay?:
+                                                    ('none' | 'dark' | 'green-tint' | 'gradient' | 'light') | null;
+                                                  backgroundPattern?:
+                                                    | (
+                                                        | 'none'
+                                                        | 'lines-left'
+                                                        | 'lines-right'
+                                                        | 'bull-watermark'
+                                                        | 'gradient-left'
+                                                        | 'gradient-right'
+                                                        | 'borders'
+                                                      )
+                                                    | null;
+                                                  /**
+                                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                   */
+                                                  decoration?: ('auto' | 'none') | null;
+                                                  /**
+                                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                   */
+                                                  decorationColor?: string | null;
+                                                  fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
+                                                  id?: string | null;
+                                                  blockName?: string | null;
+                                                  blockType: 'newsUpdates';
                                                 }
                                             )[]
                                           | null;
@@ -23797,6 +26362,199 @@ export interface Page {
                             blockType: 'ebookCatalog';
                           }
                         | {
+                            heading?: string | null;
+                            headingAlignment?: ('center' | 'left' | 'right') | null;
+                            /**
+                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                             */
+                            headingColor?: string | null;
+                            headingSize?: ('h1' | 'h2' | 'h3') | null;
+                            subheading?: string | null;
+                            columnRatio?: ('62-38' | '50-50' | '70-30') | null;
+                            /**
+                             * Height of the scrollable list container (default: 420px).
+                             */
+                            cardHeight?: number | null;
+                            containerWidth?: ('container' | 'wide' | 'full') | null;
+                            /**
+                             * Shows smooth scrollbar when items exceed card height, matching the design.
+                             */
+                            enableScrollbar?: boolean | null;
+                            /**
+                             * e.g. Spotlight
+                             */
+                            leftDefaultTab?: string | null;
+                            leftMaxItems?: number | null;
+                            leftShowMetaBadge?: boolean | null;
+                            /**
+                             * Define category filter pills above the left card. Auto-fetches news matching the category.
+                             */
+                            leftTabs?:
+                              | {
+                                  label: string;
+                                  category?: string | null;
+                                  isLink?: boolean | null;
+                                  linkUrl?: string | null;
+                                  newTab?: boolean | null;
+                                  id?: string | null;
+                                }[]
+                              | null;
+                            /**
+                             * Custom notices to display if the News collection has no matching items for the selected category.
+                             */
+                            leftManualItems?:
+                              | {
+                                  title: string;
+                                  date?: string | null;
+                                  category?: string | null;
+                                  metaText?: string | null;
+                                  url?: string | null;
+                                  newTab?: boolean | null;
+                                  id?: string | null;
+                                }[]
+                              | null;
+                            /**
+                             * e.g. Latest
+                             */
+                            rightDefaultTab?: string | null;
+                            rightMaxItems?: number | null;
+                            /**
+                             * Header tabs inside the right card. Switching to "Events" fetches from Events collection!
+                             */
+                            rightTabs?:
+                              | {
+                                  label: string;
+                                  sourceType?: ('latest_news' | 'news_category' | 'events' | 'link') | null;
+                                  category?: string | null;
+                                  linkUrl?: string | null;
+                                  newTab?: boolean | null;
+                                  id?: string | null;
+                                }[]
+                              | null;
+                            /**
+                             * Custom items to display if collections have no matching entries.
+                             */
+                            rightManualItems?:
+                              | {
+                                  title: string;
+                                  date?: string | null;
+                                  tabLabel?: string | null;
+                                  url?: string | null;
+                                  newTab?: boolean | null;
+                                  id?: string | null;
+                                }[]
+                              | null;
+                            /**
+                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                             */
+                            sectionBgColor?: string | null;
+                            /**
+                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                             */
+                            cardBgColor?: string | null;
+                            /**
+                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                             */
+                            cardBorderColor?: string | null;
+                            /**
+                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                             */
+                            activePillBg?: string | null;
+                            /**
+                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                             */
+                            activePillTextColor?: string | null;
+                            /**
+                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                             */
+                            inactivePillTextColor?: string | null;
+                            /**
+                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                             */
+                            dateDayColor?: string | null;
+                            /**
+                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                             */
+                            dateMonthColor?: string | null;
+                            /**
+                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                             */
+                            itemTitleColor?: string | null;
+                            /**
+                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                             */
+                            itemTitleHoverColor?: string | null;
+                            /**
+                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                             */
+                            metaBadgeBg?: string | null;
+                            /**
+                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                             */
+                            metaBadgeBorder?: string | null;
+                            /**
+                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                             */
+                            metaBadgeTextColor?: string | null;
+                            /**
+                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                             */
+                            scrollbarColor?: string | null;
+                            cardShadow?: ('none' | 'light' | 'medium' | 'strong') | null;
+                            cardBorderRadius?: number | null;
+                            sectionPaddingY?: number | null;
+                            /**
+                             * Leave empty for the block default.
+                             */
+                            backgroundColor?:
+                              | (
+                                  | 'white'
+                                  | 'usfgreen'
+                                  | 'evergreen'
+                                  | 'apple'
+                                  | 'gold'
+                                  | 'sand'
+                                  | 'dark'
+                                  | 'slate'
+                                  | 'transparent'
+                                )
+                              | null;
+                            /**
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
+                             */
+                            backgroundColorCustom?: string | null;
+                            textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
+                            /**
+                             * Optional custom hex (e.g. #006747). Overrides the preset above.
+                             */
+                            textColorCustom?: string | null;
+                            backgroundImage?: (number | null) | Media;
+                            backgroundOverlay?: ('none' | 'dark' | 'green-tint' | 'gradient' | 'light') | null;
+                            backgroundPattern?:
+                              | (
+                                  | 'none'
+                                  | 'lines-left'
+                                  | 'lines-right'
+                                  | 'bull-watermark'
+                                  | 'gradient-left'
+                                  | 'gradient-right'
+                                  | 'borders'
+                                )
+                              | null;
+                            /**
+                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                             */
+                            decoration?: ('auto' | 'none') | null;
+                            /**
+                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                             */
+                            decorationColor?: string | null;
+                            fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'newsUpdates';
+                          }
+                        | {
                             items?:
                               | {
                                   title: string;
@@ -25425,6 +28183,201 @@ export interface Page {
                                             id?: string | null;
                                             blockName?: string | null;
                                             blockType: 'ebookCatalog';
+                                          }
+                                        | {
+                                            heading?: string | null;
+                                            headingAlignment?: ('center' | 'left' | 'right') | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            headingColor?: string | null;
+                                            headingSize?: ('h1' | 'h2' | 'h3') | null;
+                                            subheading?: string | null;
+                                            columnRatio?: ('62-38' | '50-50' | '70-30') | null;
+                                            /**
+                                             * Height of the scrollable list container (default: 420px).
+                                             */
+                                            cardHeight?: number | null;
+                                            containerWidth?: ('container' | 'wide' | 'full') | null;
+                                            /**
+                                             * Shows smooth scrollbar when items exceed card height, matching the design.
+                                             */
+                                            enableScrollbar?: boolean | null;
+                                            /**
+                                             * e.g. Spotlight
+                                             */
+                                            leftDefaultTab?: string | null;
+                                            leftMaxItems?: number | null;
+                                            leftShowMetaBadge?: boolean | null;
+                                            /**
+                                             * Define category filter pills above the left card. Auto-fetches news matching the category.
+                                             */
+                                            leftTabs?:
+                                              | {
+                                                  label: string;
+                                                  category?: string | null;
+                                                  isLink?: boolean | null;
+                                                  linkUrl?: string | null;
+                                                  newTab?: boolean | null;
+                                                  id?: string | null;
+                                                }[]
+                                              | null;
+                                            /**
+                                             * Custom notices to display if the News collection has no matching items for the selected category.
+                                             */
+                                            leftManualItems?:
+                                              | {
+                                                  title: string;
+                                                  date?: string | null;
+                                                  category?: string | null;
+                                                  metaText?: string | null;
+                                                  url?: string | null;
+                                                  newTab?: boolean | null;
+                                                  id?: string | null;
+                                                }[]
+                                              | null;
+                                            /**
+                                             * e.g. Latest
+                                             */
+                                            rightDefaultTab?: string | null;
+                                            rightMaxItems?: number | null;
+                                            /**
+                                             * Header tabs inside the right card. Switching to "Events" fetches from Events collection!
+                                             */
+                                            rightTabs?:
+                                              | {
+                                                  label: string;
+                                                  sourceType?:
+                                                    ('latest_news' | 'news_category' | 'events' | 'link') | null;
+                                                  category?: string | null;
+                                                  linkUrl?: string | null;
+                                                  newTab?: boolean | null;
+                                                  id?: string | null;
+                                                }[]
+                                              | null;
+                                            /**
+                                             * Custom items to display if collections have no matching entries.
+                                             */
+                                            rightManualItems?:
+                                              | {
+                                                  title: string;
+                                                  date?: string | null;
+                                                  tabLabel?: string | null;
+                                                  url?: string | null;
+                                                  newTab?: boolean | null;
+                                                  id?: string | null;
+                                                }[]
+                                              | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            sectionBgColor?: string | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            cardBgColor?: string | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            cardBorderColor?: string | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            activePillBg?: string | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            activePillTextColor?: string | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            inactivePillTextColor?: string | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            dateDayColor?: string | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            dateMonthColor?: string | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            itemTitleColor?: string | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            itemTitleHoverColor?: string | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            metaBadgeBg?: string | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            metaBadgeBorder?: string | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            metaBadgeTextColor?: string | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            scrollbarColor?: string | null;
+                                            cardShadow?: ('none' | 'light' | 'medium' | 'strong') | null;
+                                            cardBorderRadius?: number | null;
+                                            sectionPaddingY?: number | null;
+                                            /**
+                                             * Leave empty for the block default.
+                                             */
+                                            backgroundColor?:
+                                              | (
+                                                  | 'white'
+                                                  | 'usfgreen'
+                                                  | 'evergreen'
+                                                  | 'apple'
+                                                  | 'gold'
+                                                  | 'sand'
+                                                  | 'dark'
+                                                  | 'slate'
+                                                  | 'transparent'
+                                                )
+                                              | null;
+                                            /**
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
+                                             */
+                                            backgroundColorCustom?: string | null;
+                                            textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
+                                            /**
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
+                                             */
+                                            textColorCustom?: string | null;
+                                            backgroundImage?: (number | null) | Media;
+                                            backgroundOverlay?:
+                                              ('none' | 'dark' | 'green-tint' | 'gradient' | 'light') | null;
+                                            backgroundPattern?:
+                                              | (
+                                                  | 'none'
+                                                  | 'lines-left'
+                                                  | 'lines-right'
+                                                  | 'bull-watermark'
+                                                  | 'gradient-left'
+                                                  | 'gradient-right'
+                                                  | 'borders'
+                                                )
+                                              | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
+                                            fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
+                                            id?: string | null;
+                                            blockName?: string | null;
+                                            blockType: 'newsUpdates';
                                           }
                                       )[]
                                     | null;
@@ -27111,6 +30064,201 @@ export interface Page {
                                             id?: string | null;
                                             blockName?: string | null;
                                             blockType: 'ebookCatalog';
+                                          }
+                                        | {
+                                            heading?: string | null;
+                                            headingAlignment?: ('center' | 'left' | 'right') | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            headingColor?: string | null;
+                                            headingSize?: ('h1' | 'h2' | 'h3') | null;
+                                            subheading?: string | null;
+                                            columnRatio?: ('62-38' | '50-50' | '70-30') | null;
+                                            /**
+                                             * Height of the scrollable list container (default: 420px).
+                                             */
+                                            cardHeight?: number | null;
+                                            containerWidth?: ('container' | 'wide' | 'full') | null;
+                                            /**
+                                             * Shows smooth scrollbar when items exceed card height, matching the design.
+                                             */
+                                            enableScrollbar?: boolean | null;
+                                            /**
+                                             * e.g. Spotlight
+                                             */
+                                            leftDefaultTab?: string | null;
+                                            leftMaxItems?: number | null;
+                                            leftShowMetaBadge?: boolean | null;
+                                            /**
+                                             * Define category filter pills above the left card. Auto-fetches news matching the category.
+                                             */
+                                            leftTabs?:
+                                              | {
+                                                  label: string;
+                                                  category?: string | null;
+                                                  isLink?: boolean | null;
+                                                  linkUrl?: string | null;
+                                                  newTab?: boolean | null;
+                                                  id?: string | null;
+                                                }[]
+                                              | null;
+                                            /**
+                                             * Custom notices to display if the News collection has no matching items for the selected category.
+                                             */
+                                            leftManualItems?:
+                                              | {
+                                                  title: string;
+                                                  date?: string | null;
+                                                  category?: string | null;
+                                                  metaText?: string | null;
+                                                  url?: string | null;
+                                                  newTab?: boolean | null;
+                                                  id?: string | null;
+                                                }[]
+                                              | null;
+                                            /**
+                                             * e.g. Latest
+                                             */
+                                            rightDefaultTab?: string | null;
+                                            rightMaxItems?: number | null;
+                                            /**
+                                             * Header tabs inside the right card. Switching to "Events" fetches from Events collection!
+                                             */
+                                            rightTabs?:
+                                              | {
+                                                  label: string;
+                                                  sourceType?:
+                                                    ('latest_news' | 'news_category' | 'events' | 'link') | null;
+                                                  category?: string | null;
+                                                  linkUrl?: string | null;
+                                                  newTab?: boolean | null;
+                                                  id?: string | null;
+                                                }[]
+                                              | null;
+                                            /**
+                                             * Custom items to display if collections have no matching entries.
+                                             */
+                                            rightManualItems?:
+                                              | {
+                                                  title: string;
+                                                  date?: string | null;
+                                                  tabLabel?: string | null;
+                                                  url?: string | null;
+                                                  newTab?: boolean | null;
+                                                  id?: string | null;
+                                                }[]
+                                              | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            sectionBgColor?: string | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            cardBgColor?: string | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            cardBorderColor?: string | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            activePillBg?: string | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            activePillTextColor?: string | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            inactivePillTextColor?: string | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            dateDayColor?: string | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            dateMonthColor?: string | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            itemTitleColor?: string | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            itemTitleHoverColor?: string | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            metaBadgeBg?: string | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            metaBadgeBorder?: string | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            metaBadgeTextColor?: string | null;
+                                            /**
+                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                             */
+                                            scrollbarColor?: string | null;
+                                            cardShadow?: ('none' | 'light' | 'medium' | 'strong') | null;
+                                            cardBorderRadius?: number | null;
+                                            sectionPaddingY?: number | null;
+                                            /**
+                                             * Leave empty for the block default.
+                                             */
+                                            backgroundColor?:
+                                              | (
+                                                  | 'white'
+                                                  | 'usfgreen'
+                                                  | 'evergreen'
+                                                  | 'apple'
+                                                  | 'gold'
+                                                  | 'sand'
+                                                  | 'dark'
+                                                  | 'slate'
+                                                  | 'transparent'
+                                                )
+                                              | null;
+                                            /**
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
+                                             */
+                                            backgroundColorCustom?: string | null;
+                                            textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
+                                            /**
+                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
+                                             */
+                                            textColorCustom?: string | null;
+                                            backgroundImage?: (number | null) | Media;
+                                            backgroundOverlay?:
+                                              ('none' | 'dark' | 'green-tint' | 'gradient' | 'light') | null;
+                                            backgroundPattern?:
+                                              | (
+                                                  | 'none'
+                                                  | 'lines-left'
+                                                  | 'lines-right'
+                                                  | 'bull-watermark'
+                                                  | 'gradient-left'
+                                                  | 'gradient-right'
+                                                  | 'borders'
+                                                )
+                                              | null;
+                                            /**
+                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                             */
+                                            decoration?: ('auto' | 'none') | null;
+                                            /**
+                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                             */
+                                            decorationColor?: string | null;
+                                            fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
+                                            id?: string | null;
+                                            blockName?: string | null;
+                                            blockType: 'newsUpdates';
                                           }
                                         | {
                                             items?:
@@ -28868,6 +32016,212 @@ export interface Page {
                                                             id?: string | null;
                                                             blockName?: string | null;
                                                             blockType: 'ebookCatalog';
+                                                          }
+                                                        | {
+                                                            heading?: string | null;
+                                                            headingAlignment?: ('center' | 'left' | 'right') | null;
+                                                            /**
+                                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                             */
+                                                            headingColor?: string | null;
+                                                            headingSize?: ('h1' | 'h2' | 'h3') | null;
+                                                            subheading?: string | null;
+                                                            columnRatio?: ('62-38' | '50-50' | '70-30') | null;
+                                                            /**
+                                                             * Height of the scrollable list container (default: 420px).
+                                                             */
+                                                            cardHeight?: number | null;
+                                                            containerWidth?: ('container' | 'wide' | 'full') | null;
+                                                            /**
+                                                             * Shows smooth scrollbar when items exceed card height, matching the design.
+                                                             */
+                                                            enableScrollbar?: boolean | null;
+                                                            /**
+                                                             * e.g. Spotlight
+                                                             */
+                                                            leftDefaultTab?: string | null;
+                                                            leftMaxItems?: number | null;
+                                                            leftShowMetaBadge?: boolean | null;
+                                                            /**
+                                                             * Define category filter pills above the left card. Auto-fetches news matching the category.
+                                                             */
+                                                            leftTabs?:
+                                                              | {
+                                                                  label: string;
+                                                                  category?: string | null;
+                                                                  isLink?: boolean | null;
+                                                                  linkUrl?: string | null;
+                                                                  newTab?: boolean | null;
+                                                                  id?: string | null;
+                                                                }[]
+                                                              | null;
+                                                            /**
+                                                             * Custom notices to display if the News collection has no matching items for the selected category.
+                                                             */
+                                                            leftManualItems?:
+                                                              | {
+                                                                  title: string;
+                                                                  date?: string | null;
+                                                                  category?: string | null;
+                                                                  metaText?: string | null;
+                                                                  url?: string | null;
+                                                                  newTab?: boolean | null;
+                                                                  id?: string | null;
+                                                                }[]
+                                                              | null;
+                                                            /**
+                                                             * e.g. Latest
+                                                             */
+                                                            rightDefaultTab?: string | null;
+                                                            rightMaxItems?: number | null;
+                                                            /**
+                                                             * Header tabs inside the right card. Switching to "Events" fetches from Events collection!
+                                                             */
+                                                            rightTabs?:
+                                                              | {
+                                                                  label: string;
+                                                                  sourceType?:
+                                                                    | (
+                                                                        | 'latest_news'
+                                                                        | 'news_category'
+                                                                        | 'events'
+                                                                        | 'link'
+                                                                      )
+                                                                    | null;
+                                                                  category?: string | null;
+                                                                  linkUrl?: string | null;
+                                                                  newTab?: boolean | null;
+                                                                  id?: string | null;
+                                                                }[]
+                                                              | null;
+                                                            /**
+                                                             * Custom items to display if collections have no matching entries.
+                                                             */
+                                                            rightManualItems?:
+                                                              | {
+                                                                  title: string;
+                                                                  date?: string | null;
+                                                                  tabLabel?: string | null;
+                                                                  url?: string | null;
+                                                                  newTab?: boolean | null;
+                                                                  id?: string | null;
+                                                                }[]
+                                                              | null;
+                                                            /**
+                                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                             */
+                                                            sectionBgColor?: string | null;
+                                                            /**
+                                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                             */
+                                                            cardBgColor?: string | null;
+                                                            /**
+                                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                             */
+                                                            cardBorderColor?: string | null;
+                                                            /**
+                                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                             */
+                                                            activePillBg?: string | null;
+                                                            /**
+                                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                             */
+                                                            activePillTextColor?: string | null;
+                                                            /**
+                                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                             */
+                                                            inactivePillTextColor?: string | null;
+                                                            /**
+                                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                             */
+                                                            dateDayColor?: string | null;
+                                                            /**
+                                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                             */
+                                                            dateMonthColor?: string | null;
+                                                            /**
+                                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                             */
+                                                            itemTitleColor?: string | null;
+                                                            /**
+                                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                             */
+                                                            itemTitleHoverColor?: string | null;
+                                                            /**
+                                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                             */
+                                                            metaBadgeBg?: string | null;
+                                                            /**
+                                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                             */
+                                                            metaBadgeBorder?: string | null;
+                                                            /**
+                                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                             */
+                                                            metaBadgeTextColor?: string | null;
+                                                            /**
+                                                             * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                             */
+                                                            scrollbarColor?: string | null;
+                                                            cardShadow?:
+                                                              ('none' | 'light' | 'medium' | 'strong') | null;
+                                                            cardBorderRadius?: number | null;
+                                                            sectionPaddingY?: number | null;
+                                                            /**
+                                                             * Leave empty for the block default.
+                                                             */
+                                                            backgroundColor?:
+                                                              | (
+                                                                  | 'white'
+                                                                  | 'usfgreen'
+                                                                  | 'evergreen'
+                                                                  | 'apple'
+                                                                  | 'gold'
+                                                                  | 'sand'
+                                                                  | 'dark'
+                                                                  | 'slate'
+                                                                  | 'transparent'
+                                                                )
+                                                              | null;
+                                                            /**
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
+                                                             */
+                                                            backgroundColorCustom?: string | null;
+                                                            textColor?:
+                                                              | ('default' | 'white' | 'charcoal' | 'green' | 'gold')
+                                                              | null;
+                                                            /**
+                                                             * Optional custom hex (e.g. #006747). Overrides the preset above.
+                                                             */
+                                                            textColorCustom?: string | null;
+                                                            backgroundImage?: (number | null) | Media;
+                                                            backgroundOverlay?:
+                                                              | ('none' | 'dark' | 'green-tint' | 'gradient' | 'light')
+                                                              | null;
+                                                            backgroundPattern?:
+                                                              | (
+                                                                  | 'none'
+                                                                  | 'lines-left'
+                                                                  | 'lines-right'
+                                                                  | 'bull-watermark'
+                                                                  | 'gradient-left'
+                                                                  | 'gradient-right'
+                                                                  | 'borders'
+                                                                )
+                                                              | null;
+                                                            /**
+                                                             * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                             */
+                                                            decoration?: ('auto' | 'none') | null;
+                                                            /**
+                                                             * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                             */
+                                                            decorationColor?: string | null;
+                                                            fontStyle?:
+                                                              ('default' | 'condensed' | 'sans' | 'serif') | null;
+                                                            id?: string | null;
+                                                            blockName?: string | null;
+                                                            blockType: 'newsUpdates';
                                                           }
                                                       )[]
                                                     | null;
@@ -30793,6 +34147,180 @@ export interface Page {
         blockType: 'ebookCatalog';
       }
     | {
+        heading?: string | null;
+        headingAlignment?: ('center' | 'left' | 'right') | null;
+        /**
+         * Hex color, e.g. #006747. Leave empty to keep the default.
+         */
+        headingColor?: string | null;
+        headingSize?: ('h1' | 'h2' | 'h3') | null;
+        subheading?: string | null;
+        columnRatio?: ('62-38' | '50-50' | '70-30') | null;
+        /**
+         * Height of the scrollable list container (default: 420px).
+         */
+        cardHeight?: number | null;
+        containerWidth?: ('container' | 'wide' | 'full') | null;
+        /**
+         * Shows smooth scrollbar when items exceed card height, matching the design.
+         */
+        enableScrollbar?: boolean | null;
+        /**
+         * e.g. Spotlight
+         */
+        leftDefaultTab?: string | null;
+        leftMaxItems?: number | null;
+        leftShowMetaBadge?: boolean | null;
+        /**
+         * Define category filter pills above the left card. Auto-fetches news matching the category.
+         */
+        leftTabs?:
+          | {
+              label: string;
+              category?: string | null;
+              isLink?: boolean | null;
+              linkUrl?: string | null;
+              newTab?: boolean | null;
+              id?: string | null;
+            }[]
+          | null;
+        /**
+         * Custom notices to display if the News collection has no matching items for the selected category.
+         */
+        leftManualItems?:
+          | {
+              title: string;
+              date?: string | null;
+              category?: string | null;
+              metaText?: string | null;
+              url?: string | null;
+              newTab?: boolean | null;
+              id?: string | null;
+            }[]
+          | null;
+        /**
+         * e.g. Latest
+         */
+        rightDefaultTab?: string | null;
+        rightMaxItems?: number | null;
+        /**
+         * Header tabs inside the right card. Switching to "Events" fetches from Events collection!
+         */
+        rightTabs?:
+          | {
+              label: string;
+              sourceType?: ('latest_news' | 'news_category' | 'events' | 'link') | null;
+              category?: string | null;
+              linkUrl?: string | null;
+              newTab?: boolean | null;
+              id?: string | null;
+            }[]
+          | null;
+        /**
+         * Custom items to display if collections have no matching entries.
+         */
+        rightManualItems?:
+          | {
+              title: string;
+              date?: string | null;
+              tabLabel?: string | null;
+              url?: string | null;
+              newTab?: boolean | null;
+              id?: string | null;
+            }[]
+          | null;
+        /**
+         * Hex color, e.g. #006747. Leave empty to keep the default.
+         */
+        sectionBgColor?: string | null;
+        /**
+         * Hex color, e.g. #006747. Leave empty to keep the default.
+         */
+        cardBgColor?: string | null;
+        /**
+         * Hex color, e.g. #006747. Leave empty to keep the default.
+         */
+        cardBorderColor?: string | null;
+        /**
+         * Hex color, e.g. #006747. Leave empty to keep the default.
+         */
+        activePillBg?: string | null;
+        /**
+         * Hex color, e.g. #006747. Leave empty to keep the default.
+         */
+        activePillTextColor?: string | null;
+        /**
+         * Hex color, e.g. #006747. Leave empty to keep the default.
+         */
+        inactivePillTextColor?: string | null;
+        /**
+         * Hex color, e.g. #006747. Leave empty to keep the default.
+         */
+        dateDayColor?: string | null;
+        /**
+         * Hex color, e.g. #006747. Leave empty to keep the default.
+         */
+        dateMonthColor?: string | null;
+        /**
+         * Hex color, e.g. #006747. Leave empty to keep the default.
+         */
+        itemTitleColor?: string | null;
+        /**
+         * Hex color, e.g. #006747. Leave empty to keep the default.
+         */
+        itemTitleHoverColor?: string | null;
+        /**
+         * Hex color, e.g. #006747. Leave empty to keep the default.
+         */
+        metaBadgeBg?: string | null;
+        /**
+         * Hex color, e.g. #006747. Leave empty to keep the default.
+         */
+        metaBadgeBorder?: string | null;
+        /**
+         * Hex color, e.g. #006747. Leave empty to keep the default.
+         */
+        metaBadgeTextColor?: string | null;
+        /**
+         * Hex color, e.g. #006747. Leave empty to keep the default.
+         */
+        scrollbarColor?: string | null;
+        cardShadow?: ('none' | 'light' | 'medium' | 'strong') | null;
+        cardBorderRadius?: number | null;
+        sectionPaddingY?: number | null;
+        /**
+         * Leave empty for the block default.
+         */
+        backgroundColor?:
+          ('white' | 'usfgreen' | 'evergreen' | 'apple' | 'gold' | 'sand' | 'dark' | 'slate' | 'transparent') | null;
+        /**
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
+         */
+        backgroundColorCustom?: string | null;
+        textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
+        /**
+         * Optional custom hex (e.g. #006747). Overrides the preset above.
+         */
+        textColorCustom?: string | null;
+        backgroundImage?: (number | null) | Media;
+        backgroundOverlay?: ('none' | 'dark' | 'green-tint' | 'gradient' | 'light') | null;
+        backgroundPattern?:
+          | ('none' | 'lines-left' | 'lines-right' | 'bull-watermark' | 'gradient-left' | 'gradient-right' | 'borders')
+          | null;
+        /**
+         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+         */
+        decoration?: ('auto' | 'none') | null;
+        /**
+         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+         */
+        decorationColor?: string | null;
+        fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'newsUpdates';
+      }
+    | {
         items?:
           | {
               title: string;
@@ -32380,6 +35908,199 @@ export interface Page {
                         id?: string | null;
                         blockName?: string | null;
                         blockType: 'ebookCatalog';
+                      }
+                    | {
+                        heading?: string | null;
+                        headingAlignment?: ('center' | 'left' | 'right') | null;
+                        /**
+                         * Hex color, e.g. #006747. Leave empty to keep the default.
+                         */
+                        headingColor?: string | null;
+                        headingSize?: ('h1' | 'h2' | 'h3') | null;
+                        subheading?: string | null;
+                        columnRatio?: ('62-38' | '50-50' | '70-30') | null;
+                        /**
+                         * Height of the scrollable list container (default: 420px).
+                         */
+                        cardHeight?: number | null;
+                        containerWidth?: ('container' | 'wide' | 'full') | null;
+                        /**
+                         * Shows smooth scrollbar when items exceed card height, matching the design.
+                         */
+                        enableScrollbar?: boolean | null;
+                        /**
+                         * e.g. Spotlight
+                         */
+                        leftDefaultTab?: string | null;
+                        leftMaxItems?: number | null;
+                        leftShowMetaBadge?: boolean | null;
+                        /**
+                         * Define category filter pills above the left card. Auto-fetches news matching the category.
+                         */
+                        leftTabs?:
+                          | {
+                              label: string;
+                              category?: string | null;
+                              isLink?: boolean | null;
+                              linkUrl?: string | null;
+                              newTab?: boolean | null;
+                              id?: string | null;
+                            }[]
+                          | null;
+                        /**
+                         * Custom notices to display if the News collection has no matching items for the selected category.
+                         */
+                        leftManualItems?:
+                          | {
+                              title: string;
+                              date?: string | null;
+                              category?: string | null;
+                              metaText?: string | null;
+                              url?: string | null;
+                              newTab?: boolean | null;
+                              id?: string | null;
+                            }[]
+                          | null;
+                        /**
+                         * e.g. Latest
+                         */
+                        rightDefaultTab?: string | null;
+                        rightMaxItems?: number | null;
+                        /**
+                         * Header tabs inside the right card. Switching to "Events" fetches from Events collection!
+                         */
+                        rightTabs?:
+                          | {
+                              label: string;
+                              sourceType?: ('latest_news' | 'news_category' | 'events' | 'link') | null;
+                              category?: string | null;
+                              linkUrl?: string | null;
+                              newTab?: boolean | null;
+                              id?: string | null;
+                            }[]
+                          | null;
+                        /**
+                         * Custom items to display if collections have no matching entries.
+                         */
+                        rightManualItems?:
+                          | {
+                              title: string;
+                              date?: string | null;
+                              tabLabel?: string | null;
+                              url?: string | null;
+                              newTab?: boolean | null;
+                              id?: string | null;
+                            }[]
+                          | null;
+                        /**
+                         * Hex color, e.g. #006747. Leave empty to keep the default.
+                         */
+                        sectionBgColor?: string | null;
+                        /**
+                         * Hex color, e.g. #006747. Leave empty to keep the default.
+                         */
+                        cardBgColor?: string | null;
+                        /**
+                         * Hex color, e.g. #006747. Leave empty to keep the default.
+                         */
+                        cardBorderColor?: string | null;
+                        /**
+                         * Hex color, e.g. #006747. Leave empty to keep the default.
+                         */
+                        activePillBg?: string | null;
+                        /**
+                         * Hex color, e.g. #006747. Leave empty to keep the default.
+                         */
+                        activePillTextColor?: string | null;
+                        /**
+                         * Hex color, e.g. #006747. Leave empty to keep the default.
+                         */
+                        inactivePillTextColor?: string | null;
+                        /**
+                         * Hex color, e.g. #006747. Leave empty to keep the default.
+                         */
+                        dateDayColor?: string | null;
+                        /**
+                         * Hex color, e.g. #006747. Leave empty to keep the default.
+                         */
+                        dateMonthColor?: string | null;
+                        /**
+                         * Hex color, e.g. #006747. Leave empty to keep the default.
+                         */
+                        itemTitleColor?: string | null;
+                        /**
+                         * Hex color, e.g. #006747. Leave empty to keep the default.
+                         */
+                        itemTitleHoverColor?: string | null;
+                        /**
+                         * Hex color, e.g. #006747. Leave empty to keep the default.
+                         */
+                        metaBadgeBg?: string | null;
+                        /**
+                         * Hex color, e.g. #006747. Leave empty to keep the default.
+                         */
+                        metaBadgeBorder?: string | null;
+                        /**
+                         * Hex color, e.g. #006747. Leave empty to keep the default.
+                         */
+                        metaBadgeTextColor?: string | null;
+                        /**
+                         * Hex color, e.g. #006747. Leave empty to keep the default.
+                         */
+                        scrollbarColor?: string | null;
+                        cardShadow?: ('none' | 'light' | 'medium' | 'strong') | null;
+                        cardBorderRadius?: number | null;
+                        sectionPaddingY?: number | null;
+                        /**
+                         * Leave empty for the block default.
+                         */
+                        backgroundColor?:
+                          | (
+                              | 'white'
+                              | 'usfgreen'
+                              | 'evergreen'
+                              | 'apple'
+                              | 'gold'
+                              | 'sand'
+                              | 'dark'
+                              | 'slate'
+                              | 'transparent'
+                            )
+                          | null;
+                        /**
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
+                         */
+                        backgroundColorCustom?: string | null;
+                        textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
+                        /**
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
+                         */
+                        textColorCustom?: string | null;
+                        backgroundImage?: (number | null) | Media;
+                        backgroundOverlay?: ('none' | 'dark' | 'green-tint' | 'gradient' | 'light') | null;
+                        backgroundPattern?:
+                          | (
+                              | 'none'
+                              | 'lines-left'
+                              | 'lines-right'
+                              | 'bull-watermark'
+                              | 'gradient-left'
+                              | 'gradient-right'
+                              | 'borders'
+                            )
+                          | null;
+                        /**
+                         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                         */
+                        decoration?: ('auto' | 'none') | null;
+                        /**
+                         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                         */
+                        decorationColor?: string | null;
+                        fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
+                        id?: string | null;
+                        blockName?: string | null;
+                        blockType: 'newsUpdates';
                       }
                   )[]
                 | null;
@@ -34008,6 +37729,199 @@ export interface Page {
                         blockType: 'ebookCatalog';
                       }
                     | {
+                        heading?: string | null;
+                        headingAlignment?: ('center' | 'left' | 'right') | null;
+                        /**
+                         * Hex color, e.g. #006747. Leave empty to keep the default.
+                         */
+                        headingColor?: string | null;
+                        headingSize?: ('h1' | 'h2' | 'h3') | null;
+                        subheading?: string | null;
+                        columnRatio?: ('62-38' | '50-50' | '70-30') | null;
+                        /**
+                         * Height of the scrollable list container (default: 420px).
+                         */
+                        cardHeight?: number | null;
+                        containerWidth?: ('container' | 'wide' | 'full') | null;
+                        /**
+                         * Shows smooth scrollbar when items exceed card height, matching the design.
+                         */
+                        enableScrollbar?: boolean | null;
+                        /**
+                         * e.g. Spotlight
+                         */
+                        leftDefaultTab?: string | null;
+                        leftMaxItems?: number | null;
+                        leftShowMetaBadge?: boolean | null;
+                        /**
+                         * Define category filter pills above the left card. Auto-fetches news matching the category.
+                         */
+                        leftTabs?:
+                          | {
+                              label: string;
+                              category?: string | null;
+                              isLink?: boolean | null;
+                              linkUrl?: string | null;
+                              newTab?: boolean | null;
+                              id?: string | null;
+                            }[]
+                          | null;
+                        /**
+                         * Custom notices to display if the News collection has no matching items for the selected category.
+                         */
+                        leftManualItems?:
+                          | {
+                              title: string;
+                              date?: string | null;
+                              category?: string | null;
+                              metaText?: string | null;
+                              url?: string | null;
+                              newTab?: boolean | null;
+                              id?: string | null;
+                            }[]
+                          | null;
+                        /**
+                         * e.g. Latest
+                         */
+                        rightDefaultTab?: string | null;
+                        rightMaxItems?: number | null;
+                        /**
+                         * Header tabs inside the right card. Switching to "Events" fetches from Events collection!
+                         */
+                        rightTabs?:
+                          | {
+                              label: string;
+                              sourceType?: ('latest_news' | 'news_category' | 'events' | 'link') | null;
+                              category?: string | null;
+                              linkUrl?: string | null;
+                              newTab?: boolean | null;
+                              id?: string | null;
+                            }[]
+                          | null;
+                        /**
+                         * Custom items to display if collections have no matching entries.
+                         */
+                        rightManualItems?:
+                          | {
+                              title: string;
+                              date?: string | null;
+                              tabLabel?: string | null;
+                              url?: string | null;
+                              newTab?: boolean | null;
+                              id?: string | null;
+                            }[]
+                          | null;
+                        /**
+                         * Hex color, e.g. #006747. Leave empty to keep the default.
+                         */
+                        sectionBgColor?: string | null;
+                        /**
+                         * Hex color, e.g. #006747. Leave empty to keep the default.
+                         */
+                        cardBgColor?: string | null;
+                        /**
+                         * Hex color, e.g. #006747. Leave empty to keep the default.
+                         */
+                        cardBorderColor?: string | null;
+                        /**
+                         * Hex color, e.g. #006747. Leave empty to keep the default.
+                         */
+                        activePillBg?: string | null;
+                        /**
+                         * Hex color, e.g. #006747. Leave empty to keep the default.
+                         */
+                        activePillTextColor?: string | null;
+                        /**
+                         * Hex color, e.g. #006747. Leave empty to keep the default.
+                         */
+                        inactivePillTextColor?: string | null;
+                        /**
+                         * Hex color, e.g. #006747. Leave empty to keep the default.
+                         */
+                        dateDayColor?: string | null;
+                        /**
+                         * Hex color, e.g. #006747. Leave empty to keep the default.
+                         */
+                        dateMonthColor?: string | null;
+                        /**
+                         * Hex color, e.g. #006747. Leave empty to keep the default.
+                         */
+                        itemTitleColor?: string | null;
+                        /**
+                         * Hex color, e.g. #006747. Leave empty to keep the default.
+                         */
+                        itemTitleHoverColor?: string | null;
+                        /**
+                         * Hex color, e.g. #006747. Leave empty to keep the default.
+                         */
+                        metaBadgeBg?: string | null;
+                        /**
+                         * Hex color, e.g. #006747. Leave empty to keep the default.
+                         */
+                        metaBadgeBorder?: string | null;
+                        /**
+                         * Hex color, e.g. #006747. Leave empty to keep the default.
+                         */
+                        metaBadgeTextColor?: string | null;
+                        /**
+                         * Hex color, e.g. #006747. Leave empty to keep the default.
+                         */
+                        scrollbarColor?: string | null;
+                        cardShadow?: ('none' | 'light' | 'medium' | 'strong') | null;
+                        cardBorderRadius?: number | null;
+                        sectionPaddingY?: number | null;
+                        /**
+                         * Leave empty for the block default.
+                         */
+                        backgroundColor?:
+                          | (
+                              | 'white'
+                              | 'usfgreen'
+                              | 'evergreen'
+                              | 'apple'
+                              | 'gold'
+                              | 'sand'
+                              | 'dark'
+                              | 'slate'
+                              | 'transparent'
+                            )
+                          | null;
+                        /**
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
+                         */
+                        backgroundColorCustom?: string | null;
+                        textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
+                        /**
+                         * Optional custom hex (e.g. #006747). Overrides the preset above.
+                         */
+                        textColorCustom?: string | null;
+                        backgroundImage?: (number | null) | Media;
+                        backgroundOverlay?: ('none' | 'dark' | 'green-tint' | 'gradient' | 'light') | null;
+                        backgroundPattern?:
+                          | (
+                              | 'none'
+                              | 'lines-left'
+                              | 'lines-right'
+                              | 'bull-watermark'
+                              | 'gradient-left'
+                              | 'gradient-right'
+                              | 'borders'
+                            )
+                          | null;
+                        /**
+                         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                         */
+                        decoration?: ('auto' | 'none') | null;
+                        /**
+                         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                         */
+                        decorationColor?: string | null;
+                        fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
+                        id?: string | null;
+                        blockName?: string | null;
+                        blockType: 'newsUpdates';
+                      }
+                    | {
                         items?:
                           | {
                               title: string;
@@ -35626,6 +39540,200 @@ export interface Page {
                                         id?: string | null;
                                         blockName?: string | null;
                                         blockType: 'ebookCatalog';
+                                      }
+                                    | {
+                                        heading?: string | null;
+                                        headingAlignment?: ('center' | 'left' | 'right') | null;
+                                        /**
+                                         * Hex color, e.g. #006747. Leave empty to keep the default.
+                                         */
+                                        headingColor?: string | null;
+                                        headingSize?: ('h1' | 'h2' | 'h3') | null;
+                                        subheading?: string | null;
+                                        columnRatio?: ('62-38' | '50-50' | '70-30') | null;
+                                        /**
+                                         * Height of the scrollable list container (default: 420px).
+                                         */
+                                        cardHeight?: number | null;
+                                        containerWidth?: ('container' | 'wide' | 'full') | null;
+                                        /**
+                                         * Shows smooth scrollbar when items exceed card height, matching the design.
+                                         */
+                                        enableScrollbar?: boolean | null;
+                                        /**
+                                         * e.g. Spotlight
+                                         */
+                                        leftDefaultTab?: string | null;
+                                        leftMaxItems?: number | null;
+                                        leftShowMetaBadge?: boolean | null;
+                                        /**
+                                         * Define category filter pills above the left card. Auto-fetches news matching the category.
+                                         */
+                                        leftTabs?:
+                                          | {
+                                              label: string;
+                                              category?: string | null;
+                                              isLink?: boolean | null;
+                                              linkUrl?: string | null;
+                                              newTab?: boolean | null;
+                                              id?: string | null;
+                                            }[]
+                                          | null;
+                                        /**
+                                         * Custom notices to display if the News collection has no matching items for the selected category.
+                                         */
+                                        leftManualItems?:
+                                          | {
+                                              title: string;
+                                              date?: string | null;
+                                              category?: string | null;
+                                              metaText?: string | null;
+                                              url?: string | null;
+                                              newTab?: boolean | null;
+                                              id?: string | null;
+                                            }[]
+                                          | null;
+                                        /**
+                                         * e.g. Latest
+                                         */
+                                        rightDefaultTab?: string | null;
+                                        rightMaxItems?: number | null;
+                                        /**
+                                         * Header tabs inside the right card. Switching to "Events" fetches from Events collection!
+                                         */
+                                        rightTabs?:
+                                          | {
+                                              label: string;
+                                              sourceType?: ('latest_news' | 'news_category' | 'events' | 'link') | null;
+                                              category?: string | null;
+                                              linkUrl?: string | null;
+                                              newTab?: boolean | null;
+                                              id?: string | null;
+                                            }[]
+                                          | null;
+                                        /**
+                                         * Custom items to display if collections have no matching entries.
+                                         */
+                                        rightManualItems?:
+                                          | {
+                                              title: string;
+                                              date?: string | null;
+                                              tabLabel?: string | null;
+                                              url?: string | null;
+                                              newTab?: boolean | null;
+                                              id?: string | null;
+                                            }[]
+                                          | null;
+                                        /**
+                                         * Hex color, e.g. #006747. Leave empty to keep the default.
+                                         */
+                                        sectionBgColor?: string | null;
+                                        /**
+                                         * Hex color, e.g. #006747. Leave empty to keep the default.
+                                         */
+                                        cardBgColor?: string | null;
+                                        /**
+                                         * Hex color, e.g. #006747. Leave empty to keep the default.
+                                         */
+                                        cardBorderColor?: string | null;
+                                        /**
+                                         * Hex color, e.g. #006747. Leave empty to keep the default.
+                                         */
+                                        activePillBg?: string | null;
+                                        /**
+                                         * Hex color, e.g. #006747. Leave empty to keep the default.
+                                         */
+                                        activePillTextColor?: string | null;
+                                        /**
+                                         * Hex color, e.g. #006747. Leave empty to keep the default.
+                                         */
+                                        inactivePillTextColor?: string | null;
+                                        /**
+                                         * Hex color, e.g. #006747. Leave empty to keep the default.
+                                         */
+                                        dateDayColor?: string | null;
+                                        /**
+                                         * Hex color, e.g. #006747. Leave empty to keep the default.
+                                         */
+                                        dateMonthColor?: string | null;
+                                        /**
+                                         * Hex color, e.g. #006747. Leave empty to keep the default.
+                                         */
+                                        itemTitleColor?: string | null;
+                                        /**
+                                         * Hex color, e.g. #006747. Leave empty to keep the default.
+                                         */
+                                        itemTitleHoverColor?: string | null;
+                                        /**
+                                         * Hex color, e.g. #006747. Leave empty to keep the default.
+                                         */
+                                        metaBadgeBg?: string | null;
+                                        /**
+                                         * Hex color, e.g. #006747. Leave empty to keep the default.
+                                         */
+                                        metaBadgeBorder?: string | null;
+                                        /**
+                                         * Hex color, e.g. #006747. Leave empty to keep the default.
+                                         */
+                                        metaBadgeTextColor?: string | null;
+                                        /**
+                                         * Hex color, e.g. #006747. Leave empty to keep the default.
+                                         */
+                                        scrollbarColor?: string | null;
+                                        cardShadow?: ('none' | 'light' | 'medium' | 'strong') | null;
+                                        cardBorderRadius?: number | null;
+                                        sectionPaddingY?: number | null;
+                                        /**
+                                         * Leave empty for the block default.
+                                         */
+                                        backgroundColor?:
+                                          | (
+                                              | 'white'
+                                              | 'usfgreen'
+                                              | 'evergreen'
+                                              | 'apple'
+                                              | 'gold'
+                                              | 'sand'
+                                              | 'dark'
+                                              | 'slate'
+                                              | 'transparent'
+                                            )
+                                          | null;
+                                        /**
+                                         * Optional custom hex (e.g. #006747). Overrides the preset above.
+                                         */
+                                        backgroundColorCustom?: string | null;
+                                        textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
+                                        /**
+                                         * Optional custom hex (e.g. #006747). Overrides the preset above.
+                                         */
+                                        textColorCustom?: string | null;
+                                        backgroundImage?: (number | null) | Media;
+                                        backgroundOverlay?:
+                                          ('none' | 'dark' | 'green-tint' | 'gradient' | 'light') | null;
+                                        backgroundPattern?:
+                                          | (
+                                              | 'none'
+                                              | 'lines-left'
+                                              | 'lines-right'
+                                              | 'bull-watermark'
+                                              | 'gradient-left'
+                                              | 'gradient-right'
+                                              | 'borders'
+                                            )
+                                          | null;
+                                        /**
+                                         * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                         */
+                                        decoration?: ('auto' | 'none') | null;
+                                        /**
+                                         * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                         */
+                                        decorationColor?: string | null;
+                                        fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
+                                        id?: string | null;
+                                        blockName?: string | null;
+                                        blockType: 'newsUpdates';
                                       }
                                   )[]
                                 | null;
@@ -37305,6 +41413,199 @@ export interface Page {
                   blockType: 'ebookCatalog';
                 }
               | {
+                  heading?: string | null;
+                  headingAlignment?: ('center' | 'left' | 'right') | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  headingColor?: string | null;
+                  headingSize?: ('h1' | 'h2' | 'h3') | null;
+                  subheading?: string | null;
+                  columnRatio?: ('62-38' | '50-50' | '70-30') | null;
+                  /**
+                   * Height of the scrollable list container (default: 420px).
+                   */
+                  cardHeight?: number | null;
+                  containerWidth?: ('container' | 'wide' | 'full') | null;
+                  /**
+                   * Shows smooth scrollbar when items exceed card height, matching the design.
+                   */
+                  enableScrollbar?: boolean | null;
+                  /**
+                   * e.g. Spotlight
+                   */
+                  leftDefaultTab?: string | null;
+                  leftMaxItems?: number | null;
+                  leftShowMetaBadge?: boolean | null;
+                  /**
+                   * Define category filter pills above the left card. Auto-fetches news matching the category.
+                   */
+                  leftTabs?:
+                    | {
+                        label: string;
+                        category?: string | null;
+                        isLink?: boolean | null;
+                        linkUrl?: string | null;
+                        newTab?: boolean | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  /**
+                   * Custom notices to display if the News collection has no matching items for the selected category.
+                   */
+                  leftManualItems?:
+                    | {
+                        title: string;
+                        date?: string | null;
+                        category?: string | null;
+                        metaText?: string | null;
+                        url?: string | null;
+                        newTab?: boolean | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  /**
+                   * e.g. Latest
+                   */
+                  rightDefaultTab?: string | null;
+                  rightMaxItems?: number | null;
+                  /**
+                   * Header tabs inside the right card. Switching to "Events" fetches from Events collection!
+                   */
+                  rightTabs?:
+                    | {
+                        label: string;
+                        sourceType?: ('latest_news' | 'news_category' | 'events' | 'link') | null;
+                        category?: string | null;
+                        linkUrl?: string | null;
+                        newTab?: boolean | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  /**
+                   * Custom items to display if collections have no matching entries.
+                   */
+                  rightManualItems?:
+                    | {
+                        title: string;
+                        date?: string | null;
+                        tabLabel?: string | null;
+                        url?: string | null;
+                        newTab?: boolean | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  sectionBgColor?: string | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  cardBgColor?: string | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  cardBorderColor?: string | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  activePillBg?: string | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  activePillTextColor?: string | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  inactivePillTextColor?: string | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  dateDayColor?: string | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  dateMonthColor?: string | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  itemTitleColor?: string | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  itemTitleHoverColor?: string | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  metaBadgeBg?: string | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  metaBadgeBorder?: string | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  metaBadgeTextColor?: string | null;
+                  /**
+                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                   */
+                  scrollbarColor?: string | null;
+                  cardShadow?: ('none' | 'light' | 'medium' | 'strong') | null;
+                  cardBorderRadius?: number | null;
+                  sectionPaddingY?: number | null;
+                  /**
+                   * Leave empty for the block default.
+                   */
+                  backgroundColor?:
+                    | (
+                        | 'white'
+                        | 'usfgreen'
+                        | 'evergreen'
+                        | 'apple'
+                        | 'gold'
+                        | 'sand'
+                        | 'dark'
+                        | 'slate'
+                        | 'transparent'
+                      )
+                    | null;
+                  /**
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
+                   */
+                  backgroundColorCustom?: string | null;
+                  textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
+                  /**
+                   * Optional custom hex (e.g. #006747). Overrides the preset above.
+                   */
+                  textColorCustom?: string | null;
+                  backgroundImage?: (number | null) | Media;
+                  backgroundOverlay?: ('none' | 'dark' | 'green-tint' | 'gradient' | 'light') | null;
+                  backgroundPattern?:
+                    | (
+                        | 'none'
+                        | 'lines-left'
+                        | 'lines-right'
+                        | 'bull-watermark'
+                        | 'gradient-left'
+                        | 'gradient-right'
+                        | 'borders'
+                      )
+                    | null;
+                  /**
+                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                   */
+                  decoration?: ('auto' | 'none') | null;
+                  /**
+                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                   */
+                  decorationColor?: string | null;
+                  fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
+                  id?: string | null;
+                  blockName?: string | null;
+                  blockType: 'newsUpdates';
+                }
+              | {
                   items?:
                     | {
                         title: string;
@@ -38903,6 +43204,199 @@ export interface Page {
                                   id?: string | null;
                                   blockName?: string | null;
                                   blockType: 'ebookCatalog';
+                                }
+                              | {
+                                  heading?: string | null;
+                                  headingAlignment?: ('center' | 'left' | 'right') | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  headingColor?: string | null;
+                                  headingSize?: ('h1' | 'h2' | 'h3') | null;
+                                  subheading?: string | null;
+                                  columnRatio?: ('62-38' | '50-50' | '70-30') | null;
+                                  /**
+                                   * Height of the scrollable list container (default: 420px).
+                                   */
+                                  cardHeight?: number | null;
+                                  containerWidth?: ('container' | 'wide' | 'full') | null;
+                                  /**
+                                   * Shows smooth scrollbar when items exceed card height, matching the design.
+                                   */
+                                  enableScrollbar?: boolean | null;
+                                  /**
+                                   * e.g. Spotlight
+                                   */
+                                  leftDefaultTab?: string | null;
+                                  leftMaxItems?: number | null;
+                                  leftShowMetaBadge?: boolean | null;
+                                  /**
+                                   * Define category filter pills above the left card. Auto-fetches news matching the category.
+                                   */
+                                  leftTabs?:
+                                    | {
+                                        label: string;
+                                        category?: string | null;
+                                        isLink?: boolean | null;
+                                        linkUrl?: string | null;
+                                        newTab?: boolean | null;
+                                        id?: string | null;
+                                      }[]
+                                    | null;
+                                  /**
+                                   * Custom notices to display if the News collection has no matching items for the selected category.
+                                   */
+                                  leftManualItems?:
+                                    | {
+                                        title: string;
+                                        date?: string | null;
+                                        category?: string | null;
+                                        metaText?: string | null;
+                                        url?: string | null;
+                                        newTab?: boolean | null;
+                                        id?: string | null;
+                                      }[]
+                                    | null;
+                                  /**
+                                   * e.g. Latest
+                                   */
+                                  rightDefaultTab?: string | null;
+                                  rightMaxItems?: number | null;
+                                  /**
+                                   * Header tabs inside the right card. Switching to "Events" fetches from Events collection!
+                                   */
+                                  rightTabs?:
+                                    | {
+                                        label: string;
+                                        sourceType?: ('latest_news' | 'news_category' | 'events' | 'link') | null;
+                                        category?: string | null;
+                                        linkUrl?: string | null;
+                                        newTab?: boolean | null;
+                                        id?: string | null;
+                                      }[]
+                                    | null;
+                                  /**
+                                   * Custom items to display if collections have no matching entries.
+                                   */
+                                  rightManualItems?:
+                                    | {
+                                        title: string;
+                                        date?: string | null;
+                                        tabLabel?: string | null;
+                                        url?: string | null;
+                                        newTab?: boolean | null;
+                                        id?: string | null;
+                                      }[]
+                                    | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  sectionBgColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  cardBgColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  cardBorderColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  activePillBg?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  activePillTextColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  inactivePillTextColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  dateDayColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  dateMonthColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  itemTitleColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  itemTitleHoverColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  metaBadgeBg?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  metaBadgeBorder?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  metaBadgeTextColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  scrollbarColor?: string | null;
+                                  cardShadow?: ('none' | 'light' | 'medium' | 'strong') | null;
+                                  cardBorderRadius?: number | null;
+                                  sectionPaddingY?: number | null;
+                                  /**
+                                   * Leave empty for the block default.
+                                   */
+                                  backgroundColor?:
+                                    | (
+                                        | 'white'
+                                        | 'usfgreen'
+                                        | 'evergreen'
+                                        | 'apple'
+                                        | 'gold'
+                                        | 'sand'
+                                        | 'dark'
+                                        | 'slate'
+                                        | 'transparent'
+                                      )
+                                    | null;
+                                  /**
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
+                                   */
+                                  backgroundColorCustom?: string | null;
+                                  textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
+                                  /**
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
+                                   */
+                                  textColorCustom?: string | null;
+                                  backgroundImage?: (number | null) | Media;
+                                  backgroundOverlay?: ('none' | 'dark' | 'green-tint' | 'gradient' | 'light') | null;
+                                  backgroundPattern?:
+                                    | (
+                                        | 'none'
+                                        | 'lines-left'
+                                        | 'lines-right'
+                                        | 'bull-watermark'
+                                        | 'gradient-left'
+                                        | 'gradient-right'
+                                        | 'borders'
+                                      )
+                                    | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
+                                  fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
+                                  id?: string | null;
+                                  blockName?: string | null;
+                                  blockType: 'newsUpdates';
                                 }
                             )[]
                           | null;
@@ -40559,6 +45053,199 @@ export interface Page {
                                   id?: string | null;
                                   blockName?: string | null;
                                   blockType: 'ebookCatalog';
+                                }
+                              | {
+                                  heading?: string | null;
+                                  headingAlignment?: ('center' | 'left' | 'right') | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  headingColor?: string | null;
+                                  headingSize?: ('h1' | 'h2' | 'h3') | null;
+                                  subheading?: string | null;
+                                  columnRatio?: ('62-38' | '50-50' | '70-30') | null;
+                                  /**
+                                   * Height of the scrollable list container (default: 420px).
+                                   */
+                                  cardHeight?: number | null;
+                                  containerWidth?: ('container' | 'wide' | 'full') | null;
+                                  /**
+                                   * Shows smooth scrollbar when items exceed card height, matching the design.
+                                   */
+                                  enableScrollbar?: boolean | null;
+                                  /**
+                                   * e.g. Spotlight
+                                   */
+                                  leftDefaultTab?: string | null;
+                                  leftMaxItems?: number | null;
+                                  leftShowMetaBadge?: boolean | null;
+                                  /**
+                                   * Define category filter pills above the left card. Auto-fetches news matching the category.
+                                   */
+                                  leftTabs?:
+                                    | {
+                                        label: string;
+                                        category?: string | null;
+                                        isLink?: boolean | null;
+                                        linkUrl?: string | null;
+                                        newTab?: boolean | null;
+                                        id?: string | null;
+                                      }[]
+                                    | null;
+                                  /**
+                                   * Custom notices to display if the News collection has no matching items for the selected category.
+                                   */
+                                  leftManualItems?:
+                                    | {
+                                        title: string;
+                                        date?: string | null;
+                                        category?: string | null;
+                                        metaText?: string | null;
+                                        url?: string | null;
+                                        newTab?: boolean | null;
+                                        id?: string | null;
+                                      }[]
+                                    | null;
+                                  /**
+                                   * e.g. Latest
+                                   */
+                                  rightDefaultTab?: string | null;
+                                  rightMaxItems?: number | null;
+                                  /**
+                                   * Header tabs inside the right card. Switching to "Events" fetches from Events collection!
+                                   */
+                                  rightTabs?:
+                                    | {
+                                        label: string;
+                                        sourceType?: ('latest_news' | 'news_category' | 'events' | 'link') | null;
+                                        category?: string | null;
+                                        linkUrl?: string | null;
+                                        newTab?: boolean | null;
+                                        id?: string | null;
+                                      }[]
+                                    | null;
+                                  /**
+                                   * Custom items to display if collections have no matching entries.
+                                   */
+                                  rightManualItems?:
+                                    | {
+                                        title: string;
+                                        date?: string | null;
+                                        tabLabel?: string | null;
+                                        url?: string | null;
+                                        newTab?: boolean | null;
+                                        id?: string | null;
+                                      }[]
+                                    | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  sectionBgColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  cardBgColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  cardBorderColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  activePillBg?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  activePillTextColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  inactivePillTextColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  dateDayColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  dateMonthColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  itemTitleColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  itemTitleHoverColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  metaBadgeBg?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  metaBadgeBorder?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  metaBadgeTextColor?: string | null;
+                                  /**
+                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                   */
+                                  scrollbarColor?: string | null;
+                                  cardShadow?: ('none' | 'light' | 'medium' | 'strong') | null;
+                                  cardBorderRadius?: number | null;
+                                  sectionPaddingY?: number | null;
+                                  /**
+                                   * Leave empty for the block default.
+                                   */
+                                  backgroundColor?:
+                                    | (
+                                        | 'white'
+                                        | 'usfgreen'
+                                        | 'evergreen'
+                                        | 'apple'
+                                        | 'gold'
+                                        | 'sand'
+                                        | 'dark'
+                                        | 'slate'
+                                        | 'transparent'
+                                      )
+                                    | null;
+                                  /**
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
+                                   */
+                                  backgroundColorCustom?: string | null;
+                                  textColor?: ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
+                                  /**
+                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
+                                   */
+                                  textColorCustom?: string | null;
+                                  backgroundImage?: (number | null) | Media;
+                                  backgroundOverlay?: ('none' | 'dark' | 'green-tint' | 'gradient' | 'light') | null;
+                                  backgroundPattern?:
+                                    | (
+                                        | 'none'
+                                        | 'lines-left'
+                                        | 'lines-right'
+                                        | 'bull-watermark'
+                                        | 'gradient-left'
+                                        | 'gradient-right'
+                                        | 'borders'
+                                      )
+                                    | null;
+                                  /**
+                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                   */
+                                  decoration?: ('auto' | 'none') | null;
+                                  /**
+                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                   */
+                                  decorationColor?: string | null;
+                                  fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
+                                  id?: string | null;
+                                  blockName?: string | null;
+                                  blockType: 'newsUpdates';
                                 }
                               | {
                                   items?:
@@ -42225,6 +46912,202 @@ export interface Page {
                                                   id?: string | null;
                                                   blockName?: string | null;
                                                   blockType: 'ebookCatalog';
+                                                }
+                                              | {
+                                                  heading?: string | null;
+                                                  headingAlignment?: ('center' | 'left' | 'right') | null;
+                                                  /**
+                                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                   */
+                                                  headingColor?: string | null;
+                                                  headingSize?: ('h1' | 'h2' | 'h3') | null;
+                                                  subheading?: string | null;
+                                                  columnRatio?: ('62-38' | '50-50' | '70-30') | null;
+                                                  /**
+                                                   * Height of the scrollable list container (default: 420px).
+                                                   */
+                                                  cardHeight?: number | null;
+                                                  containerWidth?: ('container' | 'wide' | 'full') | null;
+                                                  /**
+                                                   * Shows smooth scrollbar when items exceed card height, matching the design.
+                                                   */
+                                                  enableScrollbar?: boolean | null;
+                                                  /**
+                                                   * e.g. Spotlight
+                                                   */
+                                                  leftDefaultTab?: string | null;
+                                                  leftMaxItems?: number | null;
+                                                  leftShowMetaBadge?: boolean | null;
+                                                  /**
+                                                   * Define category filter pills above the left card. Auto-fetches news matching the category.
+                                                   */
+                                                  leftTabs?:
+                                                    | {
+                                                        label: string;
+                                                        category?: string | null;
+                                                        isLink?: boolean | null;
+                                                        linkUrl?: string | null;
+                                                        newTab?: boolean | null;
+                                                        id?: string | null;
+                                                      }[]
+                                                    | null;
+                                                  /**
+                                                   * Custom notices to display if the News collection has no matching items for the selected category.
+                                                   */
+                                                  leftManualItems?:
+                                                    | {
+                                                        title: string;
+                                                        date?: string | null;
+                                                        category?: string | null;
+                                                        metaText?: string | null;
+                                                        url?: string | null;
+                                                        newTab?: boolean | null;
+                                                        id?: string | null;
+                                                      }[]
+                                                    | null;
+                                                  /**
+                                                   * e.g. Latest
+                                                   */
+                                                  rightDefaultTab?: string | null;
+                                                  rightMaxItems?: number | null;
+                                                  /**
+                                                   * Header tabs inside the right card. Switching to "Events" fetches from Events collection!
+                                                   */
+                                                  rightTabs?:
+                                                    | {
+                                                        label: string;
+                                                        sourceType?:
+                                                          ('latest_news' | 'news_category' | 'events' | 'link') | null;
+                                                        category?: string | null;
+                                                        linkUrl?: string | null;
+                                                        newTab?: boolean | null;
+                                                        id?: string | null;
+                                                      }[]
+                                                    | null;
+                                                  /**
+                                                   * Custom items to display if collections have no matching entries.
+                                                   */
+                                                  rightManualItems?:
+                                                    | {
+                                                        title: string;
+                                                        date?: string | null;
+                                                        tabLabel?: string | null;
+                                                        url?: string | null;
+                                                        newTab?: boolean | null;
+                                                        id?: string | null;
+                                                      }[]
+                                                    | null;
+                                                  /**
+                                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                   */
+                                                  sectionBgColor?: string | null;
+                                                  /**
+                                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                   */
+                                                  cardBgColor?: string | null;
+                                                  /**
+                                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                   */
+                                                  cardBorderColor?: string | null;
+                                                  /**
+                                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                   */
+                                                  activePillBg?: string | null;
+                                                  /**
+                                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                   */
+                                                  activePillTextColor?: string | null;
+                                                  /**
+                                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                   */
+                                                  inactivePillTextColor?: string | null;
+                                                  /**
+                                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                   */
+                                                  dateDayColor?: string | null;
+                                                  /**
+                                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                   */
+                                                  dateMonthColor?: string | null;
+                                                  /**
+                                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                   */
+                                                  itemTitleColor?: string | null;
+                                                  /**
+                                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                   */
+                                                  itemTitleHoverColor?: string | null;
+                                                  /**
+                                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                   */
+                                                  metaBadgeBg?: string | null;
+                                                  /**
+                                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                   */
+                                                  metaBadgeBorder?: string | null;
+                                                  /**
+                                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                   */
+                                                  metaBadgeTextColor?: string | null;
+                                                  /**
+                                                   * Hex color, e.g. #006747. Leave empty to keep the default.
+                                                   */
+                                                  scrollbarColor?: string | null;
+                                                  cardShadow?: ('none' | 'light' | 'medium' | 'strong') | null;
+                                                  cardBorderRadius?: number | null;
+                                                  sectionPaddingY?: number | null;
+                                                  /**
+                                                   * Leave empty for the block default.
+                                                   */
+                                                  backgroundColor?:
+                                                    | (
+                                                        | 'white'
+                                                        | 'usfgreen'
+                                                        | 'evergreen'
+                                                        | 'apple'
+                                                        | 'gold'
+                                                        | 'sand'
+                                                        | 'dark'
+                                                        | 'slate'
+                                                        | 'transparent'
+                                                      )
+                                                    | null;
+                                                  /**
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
+                                                   */
+                                                  backgroundColorCustom?: string | null;
+                                                  textColor?:
+                                                    ('default' | 'white' | 'charcoal' | 'green' | 'gold') | null;
+                                                  /**
+                                                   * Optional custom hex (e.g. #006747). Overrides the preset above.
+                                                   */
+                                                  textColorCustom?: string | null;
+                                                  backgroundImage?: (number | null) | Media;
+                                                  backgroundOverlay?:
+                                                    ('none' | 'dark' | 'green-tint' | 'gradient' | 'light') | null;
+                                                  backgroundPattern?:
+                                                    | (
+                                                        | 'none'
+                                                        | 'lines-left'
+                                                        | 'lines-right'
+                                                        | 'bull-watermark'
+                                                        | 'gradient-left'
+                                                        | 'gradient-right'
+                                                        | 'borders'
+                                                      )
+                                                    | null;
+                                                  /**
+                                                   * Automatic keeps the block's built-in decorative lines / tints / gradients, recoloured to match its background. None hides them.
+                                                   */
+                                                  decoration?: ('auto' | 'none') | null;
+                                                  /**
+                                                   * Optional hex (e.g. #005432) for the decorative lines, tints and gradient glow. Empty = derived from the background.
+                                                   */
+                                                  decorationColor?: string | null;
+                                                  fontStyle?: ('default' | 'condensed' | 'sans' | 'serif') | null;
+                                                  id?: string | null;
+                                                  blockName?: string | null;
+                                                  blockType: 'newsUpdates';
                                                 }
                                             )[]
                                           | null;
@@ -44782,6 +49665,15 @@ export interface PagesSelect<T extends boolean = true> {
                     isExternal?: T;
                     id?: T;
                   };
+              stickySidebar?: T;
+              stickyTopOffset?: T;
+              sidebarCardStyle?: T;
+              sidebarCardBg?: T;
+              sidebarCardBorderColor?: T;
+              sidebarCardActiveColor?: T;
+              sidebarCardLinkColor?: T;
+              sidebarCardHoverBg?: T;
+              sidebarCardShadow?: T;
               mainHeading?: T;
               main?:
                 | T
@@ -45459,6 +50351,94 @@ export interface PagesSelect<T extends boolean = true> {
                           sectionBgColor?: T;
                           headingColor?: T;
                           subheadingColor?: T;
+                          backgroundColor?: T;
+                          backgroundColorCustom?: T;
+                          textColor?: T;
+                          textColorCustom?: T;
+                          backgroundImage?: T;
+                          backgroundOverlay?: T;
+                          backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
+                          fontStyle?: T;
+                          id?: T;
+                          blockName?: T;
+                        };
+                    newsUpdates?:
+                      | T
+                      | {
+                          heading?: T;
+                          headingAlignment?: T;
+                          headingColor?: T;
+                          headingSize?: T;
+                          subheading?: T;
+                          columnRatio?: T;
+                          cardHeight?: T;
+                          containerWidth?: T;
+                          enableScrollbar?: T;
+                          leftDefaultTab?: T;
+                          leftMaxItems?: T;
+                          leftShowMetaBadge?: T;
+                          leftTabs?:
+                            | T
+                            | {
+                                label?: T;
+                                category?: T;
+                                isLink?: T;
+                                linkUrl?: T;
+                                newTab?: T;
+                                id?: T;
+                              };
+                          leftManualItems?:
+                            | T
+                            | {
+                                title?: T;
+                                date?: T;
+                                category?: T;
+                                metaText?: T;
+                                url?: T;
+                                newTab?: T;
+                                id?: T;
+                              };
+                          rightDefaultTab?: T;
+                          rightMaxItems?: T;
+                          rightTabs?:
+                            | T
+                            | {
+                                label?: T;
+                                sourceType?: T;
+                                category?: T;
+                                linkUrl?: T;
+                                newTab?: T;
+                                id?: T;
+                              };
+                          rightManualItems?:
+                            | T
+                            | {
+                                title?: T;
+                                date?: T;
+                                tabLabel?: T;
+                                url?: T;
+                                newTab?: T;
+                                id?: T;
+                              };
+                          sectionBgColor?: T;
+                          cardBgColor?: T;
+                          cardBorderColor?: T;
+                          activePillBg?: T;
+                          activePillTextColor?: T;
+                          inactivePillTextColor?: T;
+                          dateDayColor?: T;
+                          dateMonthColor?: T;
+                          itemTitleColor?: T;
+                          itemTitleHoverColor?: T;
+                          metaBadgeBg?: T;
+                          metaBadgeBorder?: T;
+                          metaBadgeTextColor?: T;
+                          scrollbarColor?: T;
+                          cardShadow?: T;
+                          cardBorderRadius?: T;
+                          sectionPaddingY?: T;
                           backgroundColor?: T;
                           backgroundColorCustom?: T;
                           textColor?: T;
@@ -46156,6 +51136,94 @@ export interface PagesSelect<T extends boolean = true> {
                                             sectionBgColor?: T;
                                             headingColor?: T;
                                             subheadingColor?: T;
+                                            backgroundColor?: T;
+                                            backgroundColorCustom?: T;
+                                            textColor?: T;
+                                            textColorCustom?: T;
+                                            backgroundImage?: T;
+                                            backgroundOverlay?: T;
+                                            backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
+                                            fontStyle?: T;
+                                            id?: T;
+                                            blockName?: T;
+                                          };
+                                      newsUpdates?:
+                                        | T
+                                        | {
+                                            heading?: T;
+                                            headingAlignment?: T;
+                                            headingColor?: T;
+                                            headingSize?: T;
+                                            subheading?: T;
+                                            columnRatio?: T;
+                                            cardHeight?: T;
+                                            containerWidth?: T;
+                                            enableScrollbar?: T;
+                                            leftDefaultTab?: T;
+                                            leftMaxItems?: T;
+                                            leftShowMetaBadge?: T;
+                                            leftTabs?:
+                                              | T
+                                              | {
+                                                  label?: T;
+                                                  category?: T;
+                                                  isLink?: T;
+                                                  linkUrl?: T;
+                                                  newTab?: T;
+                                                  id?: T;
+                                                };
+                                            leftManualItems?:
+                                              | T
+                                              | {
+                                                  title?: T;
+                                                  date?: T;
+                                                  category?: T;
+                                                  metaText?: T;
+                                                  url?: T;
+                                                  newTab?: T;
+                                                  id?: T;
+                                                };
+                                            rightDefaultTab?: T;
+                                            rightMaxItems?: T;
+                                            rightTabs?:
+                                              | T
+                                              | {
+                                                  label?: T;
+                                                  sourceType?: T;
+                                                  category?: T;
+                                                  linkUrl?: T;
+                                                  newTab?: T;
+                                                  id?: T;
+                                                };
+                                            rightManualItems?:
+                                              | T
+                                              | {
+                                                  title?: T;
+                                                  date?: T;
+                                                  tabLabel?: T;
+                                                  url?: T;
+                                                  newTab?: T;
+                                                  id?: T;
+                                                };
+                                            sectionBgColor?: T;
+                                            cardBgColor?: T;
+                                            cardBorderColor?: T;
+                                            activePillBg?: T;
+                                            activePillTextColor?: T;
+                                            inactivePillTextColor?: T;
+                                            dateDayColor?: T;
+                                            dateMonthColor?: T;
+                                            itemTitleColor?: T;
+                                            itemTitleHoverColor?: T;
+                                            metaBadgeBg?: T;
+                                            metaBadgeBorder?: T;
+                                            metaBadgeTextColor?: T;
+                                            scrollbarColor?: T;
+                                            cardShadow?: T;
+                                            cardBorderRadius?: T;
+                                            sectionPaddingY?: T;
                                             backgroundColor?: T;
                                             backgroundColorCustom?: T;
                                             textColor?: T;
@@ -46882,6 +51950,94 @@ export interface PagesSelect<T extends boolean = true> {
                                             id?: T;
                                             blockName?: T;
                                           };
+                                      newsUpdates?:
+                                        | T
+                                        | {
+                                            heading?: T;
+                                            headingAlignment?: T;
+                                            headingColor?: T;
+                                            headingSize?: T;
+                                            subheading?: T;
+                                            columnRatio?: T;
+                                            cardHeight?: T;
+                                            containerWidth?: T;
+                                            enableScrollbar?: T;
+                                            leftDefaultTab?: T;
+                                            leftMaxItems?: T;
+                                            leftShowMetaBadge?: T;
+                                            leftTabs?:
+                                              | T
+                                              | {
+                                                  label?: T;
+                                                  category?: T;
+                                                  isLink?: T;
+                                                  linkUrl?: T;
+                                                  newTab?: T;
+                                                  id?: T;
+                                                };
+                                            leftManualItems?:
+                                              | T
+                                              | {
+                                                  title?: T;
+                                                  date?: T;
+                                                  category?: T;
+                                                  metaText?: T;
+                                                  url?: T;
+                                                  newTab?: T;
+                                                  id?: T;
+                                                };
+                                            rightDefaultTab?: T;
+                                            rightMaxItems?: T;
+                                            rightTabs?:
+                                              | T
+                                              | {
+                                                  label?: T;
+                                                  sourceType?: T;
+                                                  category?: T;
+                                                  linkUrl?: T;
+                                                  newTab?: T;
+                                                  id?: T;
+                                                };
+                                            rightManualItems?:
+                                              | T
+                                              | {
+                                                  title?: T;
+                                                  date?: T;
+                                                  tabLabel?: T;
+                                                  url?: T;
+                                                  newTab?: T;
+                                                  id?: T;
+                                                };
+                                            sectionBgColor?: T;
+                                            cardBgColor?: T;
+                                            cardBorderColor?: T;
+                                            activePillBg?: T;
+                                            activePillTextColor?: T;
+                                            inactivePillTextColor?: T;
+                                            dateDayColor?: T;
+                                            dateMonthColor?: T;
+                                            itemTitleColor?: T;
+                                            itemTitleHoverColor?: T;
+                                            metaBadgeBg?: T;
+                                            metaBadgeBorder?: T;
+                                            metaBadgeTextColor?: T;
+                                            scrollbarColor?: T;
+                                            cardShadow?: T;
+                                            cardBorderRadius?: T;
+                                            sectionPaddingY?: T;
+                                            backgroundColor?: T;
+                                            backgroundColorCustom?: T;
+                                            textColor?: T;
+                                            textColorCustom?: T;
+                                            backgroundImage?: T;
+                                            backgroundOverlay?: T;
+                                            backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
+                                            fontStyle?: T;
+                                            id?: T;
+                                            blockName?: T;
+                                          };
                                       accordion?:
                                         | T
                                         | {
@@ -47566,6 +52722,94 @@ export interface PagesSelect<T extends boolean = true> {
                                                               sectionBgColor?: T;
                                                               headingColor?: T;
                                                               subheadingColor?: T;
+                                                              backgroundColor?: T;
+                                                              backgroundColorCustom?: T;
+                                                              textColor?: T;
+                                                              textColorCustom?: T;
+                                                              backgroundImage?: T;
+                                                              backgroundOverlay?: T;
+                                                              backgroundPattern?: T;
+                                                              decoration?: T;
+                                                              decorationColor?: T;
+                                                              fontStyle?: T;
+                                                              id?: T;
+                                                              blockName?: T;
+                                                            };
+                                                        newsUpdates?:
+                                                          | T
+                                                          | {
+                                                              heading?: T;
+                                                              headingAlignment?: T;
+                                                              headingColor?: T;
+                                                              headingSize?: T;
+                                                              subheading?: T;
+                                                              columnRatio?: T;
+                                                              cardHeight?: T;
+                                                              containerWidth?: T;
+                                                              enableScrollbar?: T;
+                                                              leftDefaultTab?: T;
+                                                              leftMaxItems?: T;
+                                                              leftShowMetaBadge?: T;
+                                                              leftTabs?:
+                                                                | T
+                                                                | {
+                                                                    label?: T;
+                                                                    category?: T;
+                                                                    isLink?: T;
+                                                                    linkUrl?: T;
+                                                                    newTab?: T;
+                                                                    id?: T;
+                                                                  };
+                                                              leftManualItems?:
+                                                                | T
+                                                                | {
+                                                                    title?: T;
+                                                                    date?: T;
+                                                                    category?: T;
+                                                                    metaText?: T;
+                                                                    url?: T;
+                                                                    newTab?: T;
+                                                                    id?: T;
+                                                                  };
+                                                              rightDefaultTab?: T;
+                                                              rightMaxItems?: T;
+                                                              rightTabs?:
+                                                                | T
+                                                                | {
+                                                                    label?: T;
+                                                                    sourceType?: T;
+                                                                    category?: T;
+                                                                    linkUrl?: T;
+                                                                    newTab?: T;
+                                                                    id?: T;
+                                                                  };
+                                                              rightManualItems?:
+                                                                | T
+                                                                | {
+                                                                    title?: T;
+                                                                    date?: T;
+                                                                    tabLabel?: T;
+                                                                    url?: T;
+                                                                    newTab?: T;
+                                                                    id?: T;
+                                                                  };
+                                                              sectionBgColor?: T;
+                                                              cardBgColor?: T;
+                                                              cardBorderColor?: T;
+                                                              activePillBg?: T;
+                                                              activePillTextColor?: T;
+                                                              inactivePillTextColor?: T;
+                                                              dateDayColor?: T;
+                                                              dateMonthColor?: T;
+                                                              itemTitleColor?: T;
+                                                              itemTitleHoverColor?: T;
+                                                              metaBadgeBg?: T;
+                                                              metaBadgeBorder?: T;
+                                                              metaBadgeTextColor?: T;
+                                                              scrollbarColor?: T;
+                                                              cardShadow?: T;
+                                                              cardBorderRadius?: T;
+                                                              sectionPaddingY?: T;
                                                               backgroundColor?: T;
                                                               backgroundColorCustom?: T;
                                                               textColor?: T;
@@ -48303,6 +53547,94 @@ export interface PagesSelect<T extends boolean = true> {
                                       id?: T;
                                       blockName?: T;
                                     };
+                                newsUpdates?:
+                                  | T
+                                  | {
+                                      heading?: T;
+                                      headingAlignment?: T;
+                                      headingColor?: T;
+                                      headingSize?: T;
+                                      subheading?: T;
+                                      columnRatio?: T;
+                                      cardHeight?: T;
+                                      containerWidth?: T;
+                                      enableScrollbar?: T;
+                                      leftDefaultTab?: T;
+                                      leftMaxItems?: T;
+                                      leftShowMetaBadge?: T;
+                                      leftTabs?:
+                                        | T
+                                        | {
+                                            label?: T;
+                                            category?: T;
+                                            isLink?: T;
+                                            linkUrl?: T;
+                                            newTab?: T;
+                                            id?: T;
+                                          };
+                                      leftManualItems?:
+                                        | T
+                                        | {
+                                            title?: T;
+                                            date?: T;
+                                            category?: T;
+                                            metaText?: T;
+                                            url?: T;
+                                            newTab?: T;
+                                            id?: T;
+                                          };
+                                      rightDefaultTab?: T;
+                                      rightMaxItems?: T;
+                                      rightTabs?:
+                                        | T
+                                        | {
+                                            label?: T;
+                                            sourceType?: T;
+                                            category?: T;
+                                            linkUrl?: T;
+                                            newTab?: T;
+                                            id?: T;
+                                          };
+                                      rightManualItems?:
+                                        | T
+                                        | {
+                                            title?: T;
+                                            date?: T;
+                                            tabLabel?: T;
+                                            url?: T;
+                                            newTab?: T;
+                                            id?: T;
+                                          };
+                                      sectionBgColor?: T;
+                                      cardBgColor?: T;
+                                      cardBorderColor?: T;
+                                      activePillBg?: T;
+                                      activePillTextColor?: T;
+                                      inactivePillTextColor?: T;
+                                      dateDayColor?: T;
+                                      dateMonthColor?: T;
+                                      itemTitleColor?: T;
+                                      itemTitleHoverColor?: T;
+                                      metaBadgeBg?: T;
+                                      metaBadgeBorder?: T;
+                                      metaBadgeTextColor?: T;
+                                      scrollbarColor?: T;
+                                      cardShadow?: T;
+                                      cardBorderRadius?: T;
+                                      sectionPaddingY?: T;
+                                      backgroundColor?: T;
+                                      backgroundColorCustom?: T;
+                                      textColor?: T;
+                                      textColorCustom?: T;
+                                      backgroundImage?: T;
+                                      backgroundOverlay?: T;
+                                      backgroundPattern?: T;
+                                      decoration?: T;
+                                      decorationColor?: T;
+                                      fontStyle?: T;
+                                      id?: T;
+                                      blockName?: T;
+                                    };
                                 accordion?:
                                   | T
                                   | {
@@ -48987,6 +54319,94 @@ export interface PagesSelect<T extends boolean = true> {
                                                         sectionBgColor?: T;
                                                         headingColor?: T;
                                                         subheadingColor?: T;
+                                                        backgroundColor?: T;
+                                                        backgroundColorCustom?: T;
+                                                        textColor?: T;
+                                                        textColorCustom?: T;
+                                                        backgroundImage?: T;
+                                                        backgroundOverlay?: T;
+                                                        backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
+                                                        fontStyle?: T;
+                                                        id?: T;
+                                                        blockName?: T;
+                                                      };
+                                                  newsUpdates?:
+                                                    | T
+                                                    | {
+                                                        heading?: T;
+                                                        headingAlignment?: T;
+                                                        headingColor?: T;
+                                                        headingSize?: T;
+                                                        subheading?: T;
+                                                        columnRatio?: T;
+                                                        cardHeight?: T;
+                                                        containerWidth?: T;
+                                                        enableScrollbar?: T;
+                                                        leftDefaultTab?: T;
+                                                        leftMaxItems?: T;
+                                                        leftShowMetaBadge?: T;
+                                                        leftTabs?:
+                                                          | T
+                                                          | {
+                                                              label?: T;
+                                                              category?: T;
+                                                              isLink?: T;
+                                                              linkUrl?: T;
+                                                              newTab?: T;
+                                                              id?: T;
+                                                            };
+                                                        leftManualItems?:
+                                                          | T
+                                                          | {
+                                                              title?: T;
+                                                              date?: T;
+                                                              category?: T;
+                                                              metaText?: T;
+                                                              url?: T;
+                                                              newTab?: T;
+                                                              id?: T;
+                                                            };
+                                                        rightDefaultTab?: T;
+                                                        rightMaxItems?: T;
+                                                        rightTabs?:
+                                                          | T
+                                                          | {
+                                                              label?: T;
+                                                              sourceType?: T;
+                                                              category?: T;
+                                                              linkUrl?: T;
+                                                              newTab?: T;
+                                                              id?: T;
+                                                            };
+                                                        rightManualItems?:
+                                                          | T
+                                                          | {
+                                                              title?: T;
+                                                              date?: T;
+                                                              tabLabel?: T;
+                                                              url?: T;
+                                                              newTab?: T;
+                                                              id?: T;
+                                                            };
+                                                        sectionBgColor?: T;
+                                                        cardBgColor?: T;
+                                                        cardBorderColor?: T;
+                                                        activePillBg?: T;
+                                                        activePillTextColor?: T;
+                                                        inactivePillTextColor?: T;
+                                                        dateDayColor?: T;
+                                                        dateMonthColor?: T;
+                                                        itemTitleColor?: T;
+                                                        itemTitleHoverColor?: T;
+                                                        metaBadgeBg?: T;
+                                                        metaBadgeBorder?: T;
+                                                        metaBadgeTextColor?: T;
+                                                        scrollbarColor?: T;
+                                                        cardShadow?: T;
+                                                        cardBorderRadius?: T;
+                                                        sectionPaddingY?: T;
                                                         backgroundColor?: T;
                                                         backgroundColorCustom?: T;
                                                         textColor?: T;
@@ -49713,6 +55133,94 @@ export interface PagesSelect<T extends boolean = true> {
                                                         id?: T;
                                                         blockName?: T;
                                                       };
+                                                  newsUpdates?:
+                                                    | T
+                                                    | {
+                                                        heading?: T;
+                                                        headingAlignment?: T;
+                                                        headingColor?: T;
+                                                        headingSize?: T;
+                                                        subheading?: T;
+                                                        columnRatio?: T;
+                                                        cardHeight?: T;
+                                                        containerWidth?: T;
+                                                        enableScrollbar?: T;
+                                                        leftDefaultTab?: T;
+                                                        leftMaxItems?: T;
+                                                        leftShowMetaBadge?: T;
+                                                        leftTabs?:
+                                                          | T
+                                                          | {
+                                                              label?: T;
+                                                              category?: T;
+                                                              isLink?: T;
+                                                              linkUrl?: T;
+                                                              newTab?: T;
+                                                              id?: T;
+                                                            };
+                                                        leftManualItems?:
+                                                          | T
+                                                          | {
+                                                              title?: T;
+                                                              date?: T;
+                                                              category?: T;
+                                                              metaText?: T;
+                                                              url?: T;
+                                                              newTab?: T;
+                                                              id?: T;
+                                                            };
+                                                        rightDefaultTab?: T;
+                                                        rightMaxItems?: T;
+                                                        rightTabs?:
+                                                          | T
+                                                          | {
+                                                              label?: T;
+                                                              sourceType?: T;
+                                                              category?: T;
+                                                              linkUrl?: T;
+                                                              newTab?: T;
+                                                              id?: T;
+                                                            };
+                                                        rightManualItems?:
+                                                          | T
+                                                          | {
+                                                              title?: T;
+                                                              date?: T;
+                                                              tabLabel?: T;
+                                                              url?: T;
+                                                              newTab?: T;
+                                                              id?: T;
+                                                            };
+                                                        sectionBgColor?: T;
+                                                        cardBgColor?: T;
+                                                        cardBorderColor?: T;
+                                                        activePillBg?: T;
+                                                        activePillTextColor?: T;
+                                                        inactivePillTextColor?: T;
+                                                        dateDayColor?: T;
+                                                        dateMonthColor?: T;
+                                                        itemTitleColor?: T;
+                                                        itemTitleHoverColor?: T;
+                                                        metaBadgeBg?: T;
+                                                        metaBadgeBorder?: T;
+                                                        metaBadgeTextColor?: T;
+                                                        scrollbarColor?: T;
+                                                        cardShadow?: T;
+                                                        cardBorderRadius?: T;
+                                                        sectionPaddingY?: T;
+                                                        backgroundColor?: T;
+                                                        backgroundColorCustom?: T;
+                                                        textColor?: T;
+                                                        textColorCustom?: T;
+                                                        backgroundImage?: T;
+                                                        backgroundOverlay?: T;
+                                                        backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
+                                                        fontStyle?: T;
+                                                        id?: T;
+                                                        blockName?: T;
+                                                      };
                                                   accordion?:
                                                     | T
                                                     | {
@@ -50397,6 +55905,94 @@ export interface PagesSelect<T extends boolean = true> {
                                                                           sectionBgColor?: T;
                                                                           headingColor?: T;
                                                                           subheadingColor?: T;
+                                                                          backgroundColor?: T;
+                                                                          backgroundColorCustom?: T;
+                                                                          textColor?: T;
+                                                                          textColorCustom?: T;
+                                                                          backgroundImage?: T;
+                                                                          backgroundOverlay?: T;
+                                                                          backgroundPattern?: T;
+                                                                          decoration?: T;
+                                                                          decorationColor?: T;
+                                                                          fontStyle?: T;
+                                                                          id?: T;
+                                                                          blockName?: T;
+                                                                        };
+                                                                    newsUpdates?:
+                                                                      | T
+                                                                      | {
+                                                                          heading?: T;
+                                                                          headingAlignment?: T;
+                                                                          headingColor?: T;
+                                                                          headingSize?: T;
+                                                                          subheading?: T;
+                                                                          columnRatio?: T;
+                                                                          cardHeight?: T;
+                                                                          containerWidth?: T;
+                                                                          enableScrollbar?: T;
+                                                                          leftDefaultTab?: T;
+                                                                          leftMaxItems?: T;
+                                                                          leftShowMetaBadge?: T;
+                                                                          leftTabs?:
+                                                                            | T
+                                                                            | {
+                                                                                label?: T;
+                                                                                category?: T;
+                                                                                isLink?: T;
+                                                                                linkUrl?: T;
+                                                                                newTab?: T;
+                                                                                id?: T;
+                                                                              };
+                                                                          leftManualItems?:
+                                                                            | T
+                                                                            | {
+                                                                                title?: T;
+                                                                                date?: T;
+                                                                                category?: T;
+                                                                                metaText?: T;
+                                                                                url?: T;
+                                                                                newTab?: T;
+                                                                                id?: T;
+                                                                              };
+                                                                          rightDefaultTab?: T;
+                                                                          rightMaxItems?: T;
+                                                                          rightTabs?:
+                                                                            | T
+                                                                            | {
+                                                                                label?: T;
+                                                                                sourceType?: T;
+                                                                                category?: T;
+                                                                                linkUrl?: T;
+                                                                                newTab?: T;
+                                                                                id?: T;
+                                                                              };
+                                                                          rightManualItems?:
+                                                                            | T
+                                                                            | {
+                                                                                title?: T;
+                                                                                date?: T;
+                                                                                tabLabel?: T;
+                                                                                url?: T;
+                                                                                newTab?: T;
+                                                                                id?: T;
+                                                                              };
+                                                                          sectionBgColor?: T;
+                                                                          cardBgColor?: T;
+                                                                          cardBorderColor?: T;
+                                                                          activePillBg?: T;
+                                                                          activePillTextColor?: T;
+                                                                          inactivePillTextColor?: T;
+                                                                          dateDayColor?: T;
+                                                                          dateMonthColor?: T;
+                                                                          itemTitleColor?: T;
+                                                                          itemTitleHoverColor?: T;
+                                                                          metaBadgeBg?: T;
+                                                                          metaBadgeBorder?: T;
+                                                                          metaBadgeTextColor?: T;
+                                                                          scrollbarColor?: T;
+                                                                          cardShadow?: T;
+                                                                          cardBorderRadius?: T;
+                                                                          sectionPaddingY?: T;
                                                                           backgroundColor?: T;
                                                                           backgroundColorCustom?: T;
                                                                           textColor?: T;
@@ -51146,6 +56742,94 @@ export interface PagesSelect<T extends boolean = true> {
                           id?: T;
                           blockName?: T;
                         };
+                    newsUpdates?:
+                      | T
+                      | {
+                          heading?: T;
+                          headingAlignment?: T;
+                          headingColor?: T;
+                          headingSize?: T;
+                          subheading?: T;
+                          columnRatio?: T;
+                          cardHeight?: T;
+                          containerWidth?: T;
+                          enableScrollbar?: T;
+                          leftDefaultTab?: T;
+                          leftMaxItems?: T;
+                          leftShowMetaBadge?: T;
+                          leftTabs?:
+                            | T
+                            | {
+                                label?: T;
+                                category?: T;
+                                isLink?: T;
+                                linkUrl?: T;
+                                newTab?: T;
+                                id?: T;
+                              };
+                          leftManualItems?:
+                            | T
+                            | {
+                                title?: T;
+                                date?: T;
+                                category?: T;
+                                metaText?: T;
+                                url?: T;
+                                newTab?: T;
+                                id?: T;
+                              };
+                          rightDefaultTab?: T;
+                          rightMaxItems?: T;
+                          rightTabs?:
+                            | T
+                            | {
+                                label?: T;
+                                sourceType?: T;
+                                category?: T;
+                                linkUrl?: T;
+                                newTab?: T;
+                                id?: T;
+                              };
+                          rightManualItems?:
+                            | T
+                            | {
+                                title?: T;
+                                date?: T;
+                                tabLabel?: T;
+                                url?: T;
+                                newTab?: T;
+                                id?: T;
+                              };
+                          sectionBgColor?: T;
+                          cardBgColor?: T;
+                          cardBorderColor?: T;
+                          activePillBg?: T;
+                          activePillTextColor?: T;
+                          inactivePillTextColor?: T;
+                          dateDayColor?: T;
+                          dateMonthColor?: T;
+                          itemTitleColor?: T;
+                          itemTitleHoverColor?: T;
+                          metaBadgeBg?: T;
+                          metaBadgeBorder?: T;
+                          metaBadgeTextColor?: T;
+                          scrollbarColor?: T;
+                          cardShadow?: T;
+                          cardBorderRadius?: T;
+                          sectionPaddingY?: T;
+                          backgroundColor?: T;
+                          backgroundColorCustom?: T;
+                          textColor?: T;
+                          textColorCustom?: T;
+                          backgroundImage?: T;
+                          backgroundOverlay?: T;
+                          backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
+                          fontStyle?: T;
+                          id?: T;
+                          blockName?: T;
+                        };
                   };
               backgroundColor?: T;
               backgroundColorCustom?: T;
@@ -51853,6 +57537,94 @@ export interface PagesSelect<T extends boolean = true> {
                           id?: T;
                           blockName?: T;
                         };
+                    newsUpdates?:
+                      | T
+                      | {
+                          heading?: T;
+                          headingAlignment?: T;
+                          headingColor?: T;
+                          headingSize?: T;
+                          subheading?: T;
+                          columnRatio?: T;
+                          cardHeight?: T;
+                          containerWidth?: T;
+                          enableScrollbar?: T;
+                          leftDefaultTab?: T;
+                          leftMaxItems?: T;
+                          leftShowMetaBadge?: T;
+                          leftTabs?:
+                            | T
+                            | {
+                                label?: T;
+                                category?: T;
+                                isLink?: T;
+                                linkUrl?: T;
+                                newTab?: T;
+                                id?: T;
+                              };
+                          leftManualItems?:
+                            | T
+                            | {
+                                title?: T;
+                                date?: T;
+                                category?: T;
+                                metaText?: T;
+                                url?: T;
+                                newTab?: T;
+                                id?: T;
+                              };
+                          rightDefaultTab?: T;
+                          rightMaxItems?: T;
+                          rightTabs?:
+                            | T
+                            | {
+                                label?: T;
+                                sourceType?: T;
+                                category?: T;
+                                linkUrl?: T;
+                                newTab?: T;
+                                id?: T;
+                              };
+                          rightManualItems?:
+                            | T
+                            | {
+                                title?: T;
+                                date?: T;
+                                tabLabel?: T;
+                                url?: T;
+                                newTab?: T;
+                                id?: T;
+                              };
+                          sectionBgColor?: T;
+                          cardBgColor?: T;
+                          cardBorderColor?: T;
+                          activePillBg?: T;
+                          activePillTextColor?: T;
+                          inactivePillTextColor?: T;
+                          dateDayColor?: T;
+                          dateMonthColor?: T;
+                          itemTitleColor?: T;
+                          itemTitleHoverColor?: T;
+                          metaBadgeBg?: T;
+                          metaBadgeBorder?: T;
+                          metaBadgeTextColor?: T;
+                          scrollbarColor?: T;
+                          cardShadow?: T;
+                          cardBorderRadius?: T;
+                          sectionPaddingY?: T;
+                          backgroundColor?: T;
+                          backgroundColorCustom?: T;
+                          textColor?: T;
+                          textColorCustom?: T;
+                          backgroundImage?: T;
+                          backgroundOverlay?: T;
+                          backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
+                          fontStyle?: T;
+                          id?: T;
+                          blockName?: T;
+                        };
                     accordion?:
                       | T
                       | {
@@ -52537,6 +58309,94 @@ export interface PagesSelect<T extends boolean = true> {
                                             sectionBgColor?: T;
                                             headingColor?: T;
                                             subheadingColor?: T;
+                                            backgroundColor?: T;
+                                            backgroundColorCustom?: T;
+                                            textColor?: T;
+                                            textColorCustom?: T;
+                                            backgroundImage?: T;
+                                            backgroundOverlay?: T;
+                                            backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
+                                            fontStyle?: T;
+                                            id?: T;
+                                            blockName?: T;
+                                          };
+                                      newsUpdates?:
+                                        | T
+                                        | {
+                                            heading?: T;
+                                            headingAlignment?: T;
+                                            headingColor?: T;
+                                            headingSize?: T;
+                                            subheading?: T;
+                                            columnRatio?: T;
+                                            cardHeight?: T;
+                                            containerWidth?: T;
+                                            enableScrollbar?: T;
+                                            leftDefaultTab?: T;
+                                            leftMaxItems?: T;
+                                            leftShowMetaBadge?: T;
+                                            leftTabs?:
+                                              | T
+                                              | {
+                                                  label?: T;
+                                                  category?: T;
+                                                  isLink?: T;
+                                                  linkUrl?: T;
+                                                  newTab?: T;
+                                                  id?: T;
+                                                };
+                                            leftManualItems?:
+                                              | T
+                                              | {
+                                                  title?: T;
+                                                  date?: T;
+                                                  category?: T;
+                                                  metaText?: T;
+                                                  url?: T;
+                                                  newTab?: T;
+                                                  id?: T;
+                                                };
+                                            rightDefaultTab?: T;
+                                            rightMaxItems?: T;
+                                            rightTabs?:
+                                              | T
+                                              | {
+                                                  label?: T;
+                                                  sourceType?: T;
+                                                  category?: T;
+                                                  linkUrl?: T;
+                                                  newTab?: T;
+                                                  id?: T;
+                                                };
+                                            rightManualItems?:
+                                              | T
+                                              | {
+                                                  title?: T;
+                                                  date?: T;
+                                                  tabLabel?: T;
+                                                  url?: T;
+                                                  newTab?: T;
+                                                  id?: T;
+                                                };
+                                            sectionBgColor?: T;
+                                            cardBgColor?: T;
+                                            cardBorderColor?: T;
+                                            activePillBg?: T;
+                                            activePillTextColor?: T;
+                                            inactivePillTextColor?: T;
+                                            dateDayColor?: T;
+                                            dateMonthColor?: T;
+                                            itemTitleColor?: T;
+                                            itemTitleHoverColor?: T;
+                                            metaBadgeBg?: T;
+                                            metaBadgeBorder?: T;
+                                            metaBadgeTextColor?: T;
+                                            scrollbarColor?: T;
+                                            cardShadow?: T;
+                                            cardBorderRadius?: T;
+                                            sectionPaddingY?: T;
                                             backgroundColor?: T;
                                             backgroundColorCustom?: T;
                                             textColor?: T;
@@ -53263,6 +59123,94 @@ export interface PagesSelect<T extends boolean = true> {
                                             id?: T;
                                             blockName?: T;
                                           };
+                                      newsUpdates?:
+                                        | T
+                                        | {
+                                            heading?: T;
+                                            headingAlignment?: T;
+                                            headingColor?: T;
+                                            headingSize?: T;
+                                            subheading?: T;
+                                            columnRatio?: T;
+                                            cardHeight?: T;
+                                            containerWidth?: T;
+                                            enableScrollbar?: T;
+                                            leftDefaultTab?: T;
+                                            leftMaxItems?: T;
+                                            leftShowMetaBadge?: T;
+                                            leftTabs?:
+                                              | T
+                                              | {
+                                                  label?: T;
+                                                  category?: T;
+                                                  isLink?: T;
+                                                  linkUrl?: T;
+                                                  newTab?: T;
+                                                  id?: T;
+                                                };
+                                            leftManualItems?:
+                                              | T
+                                              | {
+                                                  title?: T;
+                                                  date?: T;
+                                                  category?: T;
+                                                  metaText?: T;
+                                                  url?: T;
+                                                  newTab?: T;
+                                                  id?: T;
+                                                };
+                                            rightDefaultTab?: T;
+                                            rightMaxItems?: T;
+                                            rightTabs?:
+                                              | T
+                                              | {
+                                                  label?: T;
+                                                  sourceType?: T;
+                                                  category?: T;
+                                                  linkUrl?: T;
+                                                  newTab?: T;
+                                                  id?: T;
+                                                };
+                                            rightManualItems?:
+                                              | T
+                                              | {
+                                                  title?: T;
+                                                  date?: T;
+                                                  tabLabel?: T;
+                                                  url?: T;
+                                                  newTab?: T;
+                                                  id?: T;
+                                                };
+                                            sectionBgColor?: T;
+                                            cardBgColor?: T;
+                                            cardBorderColor?: T;
+                                            activePillBg?: T;
+                                            activePillTextColor?: T;
+                                            inactivePillTextColor?: T;
+                                            dateDayColor?: T;
+                                            dateMonthColor?: T;
+                                            itemTitleColor?: T;
+                                            itemTitleHoverColor?: T;
+                                            metaBadgeBg?: T;
+                                            metaBadgeBorder?: T;
+                                            metaBadgeTextColor?: T;
+                                            scrollbarColor?: T;
+                                            cardShadow?: T;
+                                            cardBorderRadius?: T;
+                                            sectionPaddingY?: T;
+                                            backgroundColor?: T;
+                                            backgroundColorCustom?: T;
+                                            textColor?: T;
+                                            textColorCustom?: T;
+                                            backgroundImage?: T;
+                                            backgroundOverlay?: T;
+                                            backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
+                                            fontStyle?: T;
+                                            id?: T;
+                                            blockName?: T;
+                                          };
                                       accordion?:
                                         | T
                                         | {
@@ -53947,6 +59895,94 @@ export interface PagesSelect<T extends boolean = true> {
                                                               sectionBgColor?: T;
                                                               headingColor?: T;
                                                               subheadingColor?: T;
+                                                              backgroundColor?: T;
+                                                              backgroundColorCustom?: T;
+                                                              textColor?: T;
+                                                              textColorCustom?: T;
+                                                              backgroundImage?: T;
+                                                              backgroundOverlay?: T;
+                                                              backgroundPattern?: T;
+                                                              decoration?: T;
+                                                              decorationColor?: T;
+                                                              fontStyle?: T;
+                                                              id?: T;
+                                                              blockName?: T;
+                                                            };
+                                                        newsUpdates?:
+                                                          | T
+                                                          | {
+                                                              heading?: T;
+                                                              headingAlignment?: T;
+                                                              headingColor?: T;
+                                                              headingSize?: T;
+                                                              subheading?: T;
+                                                              columnRatio?: T;
+                                                              cardHeight?: T;
+                                                              containerWidth?: T;
+                                                              enableScrollbar?: T;
+                                                              leftDefaultTab?: T;
+                                                              leftMaxItems?: T;
+                                                              leftShowMetaBadge?: T;
+                                                              leftTabs?:
+                                                                | T
+                                                                | {
+                                                                    label?: T;
+                                                                    category?: T;
+                                                                    isLink?: T;
+                                                                    linkUrl?: T;
+                                                                    newTab?: T;
+                                                                    id?: T;
+                                                                  };
+                                                              leftManualItems?:
+                                                                | T
+                                                                | {
+                                                                    title?: T;
+                                                                    date?: T;
+                                                                    category?: T;
+                                                                    metaText?: T;
+                                                                    url?: T;
+                                                                    newTab?: T;
+                                                                    id?: T;
+                                                                  };
+                                                              rightDefaultTab?: T;
+                                                              rightMaxItems?: T;
+                                                              rightTabs?:
+                                                                | T
+                                                                | {
+                                                                    label?: T;
+                                                                    sourceType?: T;
+                                                                    category?: T;
+                                                                    linkUrl?: T;
+                                                                    newTab?: T;
+                                                                    id?: T;
+                                                                  };
+                                                              rightManualItems?:
+                                                                | T
+                                                                | {
+                                                                    title?: T;
+                                                                    date?: T;
+                                                                    tabLabel?: T;
+                                                                    url?: T;
+                                                                    newTab?: T;
+                                                                    id?: T;
+                                                                  };
+                                                              sectionBgColor?: T;
+                                                              cardBgColor?: T;
+                                                              cardBorderColor?: T;
+                                                              activePillBg?: T;
+                                                              activePillTextColor?: T;
+                                                              inactivePillTextColor?: T;
+                                                              dateDayColor?: T;
+                                                              dateMonthColor?: T;
+                                                              itemTitleColor?: T;
+                                                              itemTitleHoverColor?: T;
+                                                              metaBadgeBg?: T;
+                                                              metaBadgeBorder?: T;
+                                                              metaBadgeTextColor?: T;
+                                                              scrollbarColor?: T;
+                                                              cardShadow?: T;
+                                                              cardBorderRadius?: T;
+                                                              sectionPaddingY?: T;
                                                               backgroundColor?: T;
                                                               backgroundColorCustom?: T;
                                                               textColor?: T;
@@ -54684,6 +60720,94 @@ export interface PagesSelect<T extends boolean = true> {
                                       id?: T;
                                       blockName?: T;
                                     };
+                                newsUpdates?:
+                                  | T
+                                  | {
+                                      heading?: T;
+                                      headingAlignment?: T;
+                                      headingColor?: T;
+                                      headingSize?: T;
+                                      subheading?: T;
+                                      columnRatio?: T;
+                                      cardHeight?: T;
+                                      containerWidth?: T;
+                                      enableScrollbar?: T;
+                                      leftDefaultTab?: T;
+                                      leftMaxItems?: T;
+                                      leftShowMetaBadge?: T;
+                                      leftTabs?:
+                                        | T
+                                        | {
+                                            label?: T;
+                                            category?: T;
+                                            isLink?: T;
+                                            linkUrl?: T;
+                                            newTab?: T;
+                                            id?: T;
+                                          };
+                                      leftManualItems?:
+                                        | T
+                                        | {
+                                            title?: T;
+                                            date?: T;
+                                            category?: T;
+                                            metaText?: T;
+                                            url?: T;
+                                            newTab?: T;
+                                            id?: T;
+                                          };
+                                      rightDefaultTab?: T;
+                                      rightMaxItems?: T;
+                                      rightTabs?:
+                                        | T
+                                        | {
+                                            label?: T;
+                                            sourceType?: T;
+                                            category?: T;
+                                            linkUrl?: T;
+                                            newTab?: T;
+                                            id?: T;
+                                          };
+                                      rightManualItems?:
+                                        | T
+                                        | {
+                                            title?: T;
+                                            date?: T;
+                                            tabLabel?: T;
+                                            url?: T;
+                                            newTab?: T;
+                                            id?: T;
+                                          };
+                                      sectionBgColor?: T;
+                                      cardBgColor?: T;
+                                      cardBorderColor?: T;
+                                      activePillBg?: T;
+                                      activePillTextColor?: T;
+                                      inactivePillTextColor?: T;
+                                      dateDayColor?: T;
+                                      dateMonthColor?: T;
+                                      itemTitleColor?: T;
+                                      itemTitleHoverColor?: T;
+                                      metaBadgeBg?: T;
+                                      metaBadgeBorder?: T;
+                                      metaBadgeTextColor?: T;
+                                      scrollbarColor?: T;
+                                      cardShadow?: T;
+                                      cardBorderRadius?: T;
+                                      sectionPaddingY?: T;
+                                      backgroundColor?: T;
+                                      backgroundColorCustom?: T;
+                                      textColor?: T;
+                                      textColorCustom?: T;
+                                      backgroundImage?: T;
+                                      backgroundOverlay?: T;
+                                      backgroundPattern?: T;
+                                      decoration?: T;
+                                      decorationColor?: T;
+                                      fontStyle?: T;
+                                      id?: T;
+                                      blockName?: T;
+                                    };
                                 accordion?:
                                   | T
                                   | {
@@ -55368,6 +61492,94 @@ export interface PagesSelect<T extends boolean = true> {
                                                         sectionBgColor?: T;
                                                         headingColor?: T;
                                                         subheadingColor?: T;
+                                                        backgroundColor?: T;
+                                                        backgroundColorCustom?: T;
+                                                        textColor?: T;
+                                                        textColorCustom?: T;
+                                                        backgroundImage?: T;
+                                                        backgroundOverlay?: T;
+                                                        backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
+                                                        fontStyle?: T;
+                                                        id?: T;
+                                                        blockName?: T;
+                                                      };
+                                                  newsUpdates?:
+                                                    | T
+                                                    | {
+                                                        heading?: T;
+                                                        headingAlignment?: T;
+                                                        headingColor?: T;
+                                                        headingSize?: T;
+                                                        subheading?: T;
+                                                        columnRatio?: T;
+                                                        cardHeight?: T;
+                                                        containerWidth?: T;
+                                                        enableScrollbar?: T;
+                                                        leftDefaultTab?: T;
+                                                        leftMaxItems?: T;
+                                                        leftShowMetaBadge?: T;
+                                                        leftTabs?:
+                                                          | T
+                                                          | {
+                                                              label?: T;
+                                                              category?: T;
+                                                              isLink?: T;
+                                                              linkUrl?: T;
+                                                              newTab?: T;
+                                                              id?: T;
+                                                            };
+                                                        leftManualItems?:
+                                                          | T
+                                                          | {
+                                                              title?: T;
+                                                              date?: T;
+                                                              category?: T;
+                                                              metaText?: T;
+                                                              url?: T;
+                                                              newTab?: T;
+                                                              id?: T;
+                                                            };
+                                                        rightDefaultTab?: T;
+                                                        rightMaxItems?: T;
+                                                        rightTabs?:
+                                                          | T
+                                                          | {
+                                                              label?: T;
+                                                              sourceType?: T;
+                                                              category?: T;
+                                                              linkUrl?: T;
+                                                              newTab?: T;
+                                                              id?: T;
+                                                            };
+                                                        rightManualItems?:
+                                                          | T
+                                                          | {
+                                                              title?: T;
+                                                              date?: T;
+                                                              tabLabel?: T;
+                                                              url?: T;
+                                                              newTab?: T;
+                                                              id?: T;
+                                                            };
+                                                        sectionBgColor?: T;
+                                                        cardBgColor?: T;
+                                                        cardBorderColor?: T;
+                                                        activePillBg?: T;
+                                                        activePillTextColor?: T;
+                                                        inactivePillTextColor?: T;
+                                                        dateDayColor?: T;
+                                                        dateMonthColor?: T;
+                                                        itemTitleColor?: T;
+                                                        itemTitleHoverColor?: T;
+                                                        metaBadgeBg?: T;
+                                                        metaBadgeBorder?: T;
+                                                        metaBadgeTextColor?: T;
+                                                        scrollbarColor?: T;
+                                                        cardShadow?: T;
+                                                        cardBorderRadius?: T;
+                                                        sectionPaddingY?: T;
                                                         backgroundColor?: T;
                                                         backgroundColorCustom?: T;
                                                         textColor?: T;
@@ -56094,6 +62306,94 @@ export interface PagesSelect<T extends boolean = true> {
                                                         id?: T;
                                                         blockName?: T;
                                                       };
+                                                  newsUpdates?:
+                                                    | T
+                                                    | {
+                                                        heading?: T;
+                                                        headingAlignment?: T;
+                                                        headingColor?: T;
+                                                        headingSize?: T;
+                                                        subheading?: T;
+                                                        columnRatio?: T;
+                                                        cardHeight?: T;
+                                                        containerWidth?: T;
+                                                        enableScrollbar?: T;
+                                                        leftDefaultTab?: T;
+                                                        leftMaxItems?: T;
+                                                        leftShowMetaBadge?: T;
+                                                        leftTabs?:
+                                                          | T
+                                                          | {
+                                                              label?: T;
+                                                              category?: T;
+                                                              isLink?: T;
+                                                              linkUrl?: T;
+                                                              newTab?: T;
+                                                              id?: T;
+                                                            };
+                                                        leftManualItems?:
+                                                          | T
+                                                          | {
+                                                              title?: T;
+                                                              date?: T;
+                                                              category?: T;
+                                                              metaText?: T;
+                                                              url?: T;
+                                                              newTab?: T;
+                                                              id?: T;
+                                                            };
+                                                        rightDefaultTab?: T;
+                                                        rightMaxItems?: T;
+                                                        rightTabs?:
+                                                          | T
+                                                          | {
+                                                              label?: T;
+                                                              sourceType?: T;
+                                                              category?: T;
+                                                              linkUrl?: T;
+                                                              newTab?: T;
+                                                              id?: T;
+                                                            };
+                                                        rightManualItems?:
+                                                          | T
+                                                          | {
+                                                              title?: T;
+                                                              date?: T;
+                                                              tabLabel?: T;
+                                                              url?: T;
+                                                              newTab?: T;
+                                                              id?: T;
+                                                            };
+                                                        sectionBgColor?: T;
+                                                        cardBgColor?: T;
+                                                        cardBorderColor?: T;
+                                                        activePillBg?: T;
+                                                        activePillTextColor?: T;
+                                                        inactivePillTextColor?: T;
+                                                        dateDayColor?: T;
+                                                        dateMonthColor?: T;
+                                                        itemTitleColor?: T;
+                                                        itemTitleHoverColor?: T;
+                                                        metaBadgeBg?: T;
+                                                        metaBadgeBorder?: T;
+                                                        metaBadgeTextColor?: T;
+                                                        scrollbarColor?: T;
+                                                        cardShadow?: T;
+                                                        cardBorderRadius?: T;
+                                                        sectionPaddingY?: T;
+                                                        backgroundColor?: T;
+                                                        backgroundColorCustom?: T;
+                                                        textColor?: T;
+                                                        textColorCustom?: T;
+                                                        backgroundImage?: T;
+                                                        backgroundOverlay?: T;
+                                                        backgroundPattern?: T;
+                                                        decoration?: T;
+                                                        decorationColor?: T;
+                                                        fontStyle?: T;
+                                                        id?: T;
+                                                        blockName?: T;
+                                                      };
                                                   accordion?:
                                                     | T
                                                     | {
@@ -56778,6 +63078,94 @@ export interface PagesSelect<T extends boolean = true> {
                                                                           sectionBgColor?: T;
                                                                           headingColor?: T;
                                                                           subheadingColor?: T;
+                                                                          backgroundColor?: T;
+                                                                          backgroundColorCustom?: T;
+                                                                          textColor?: T;
+                                                                          textColorCustom?: T;
+                                                                          backgroundImage?: T;
+                                                                          backgroundOverlay?: T;
+                                                                          backgroundPattern?: T;
+                                                                          decoration?: T;
+                                                                          decorationColor?: T;
+                                                                          fontStyle?: T;
+                                                                          id?: T;
+                                                                          blockName?: T;
+                                                                        };
+                                                                    newsUpdates?:
+                                                                      | T
+                                                                      | {
+                                                                          heading?: T;
+                                                                          headingAlignment?: T;
+                                                                          headingColor?: T;
+                                                                          headingSize?: T;
+                                                                          subheading?: T;
+                                                                          columnRatio?: T;
+                                                                          cardHeight?: T;
+                                                                          containerWidth?: T;
+                                                                          enableScrollbar?: T;
+                                                                          leftDefaultTab?: T;
+                                                                          leftMaxItems?: T;
+                                                                          leftShowMetaBadge?: T;
+                                                                          leftTabs?:
+                                                                            | T
+                                                                            | {
+                                                                                label?: T;
+                                                                                category?: T;
+                                                                                isLink?: T;
+                                                                                linkUrl?: T;
+                                                                                newTab?: T;
+                                                                                id?: T;
+                                                                              };
+                                                                          leftManualItems?:
+                                                                            | T
+                                                                            | {
+                                                                                title?: T;
+                                                                                date?: T;
+                                                                                category?: T;
+                                                                                metaText?: T;
+                                                                                url?: T;
+                                                                                newTab?: T;
+                                                                                id?: T;
+                                                                              };
+                                                                          rightDefaultTab?: T;
+                                                                          rightMaxItems?: T;
+                                                                          rightTabs?:
+                                                                            | T
+                                                                            | {
+                                                                                label?: T;
+                                                                                sourceType?: T;
+                                                                                category?: T;
+                                                                                linkUrl?: T;
+                                                                                newTab?: T;
+                                                                                id?: T;
+                                                                              };
+                                                                          rightManualItems?:
+                                                                            | T
+                                                                            | {
+                                                                                title?: T;
+                                                                                date?: T;
+                                                                                tabLabel?: T;
+                                                                                url?: T;
+                                                                                newTab?: T;
+                                                                                id?: T;
+                                                                              };
+                                                                          sectionBgColor?: T;
+                                                                          cardBgColor?: T;
+                                                                          cardBorderColor?: T;
+                                                                          activePillBg?: T;
+                                                                          activePillTextColor?: T;
+                                                                          inactivePillTextColor?: T;
+                                                                          dateDayColor?: T;
+                                                                          dateMonthColor?: T;
+                                                                          itemTitleColor?: T;
+                                                                          itemTitleHoverColor?: T;
+                                                                          metaBadgeBg?: T;
+                                                                          metaBadgeBorder?: T;
+                                                                          metaBadgeTextColor?: T;
+                                                                          scrollbarColor?: T;
+                                                                          cardShadow?: T;
+                                                                          cardBorderRadius?: T;
+                                                                          sectionPaddingY?: T;
                                                                           backgroundColor?: T;
                                                                           backgroundColorCustom?: T;
                                                                           textColor?: T;
@@ -57814,6 +64202,94 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        newsUpdates?:
+          | T
+          | {
+              heading?: T;
+              headingAlignment?: T;
+              headingColor?: T;
+              headingSize?: T;
+              subheading?: T;
+              columnRatio?: T;
+              cardHeight?: T;
+              containerWidth?: T;
+              enableScrollbar?: T;
+              leftDefaultTab?: T;
+              leftMaxItems?: T;
+              leftShowMetaBadge?: T;
+              leftTabs?:
+                | T
+                | {
+                    label?: T;
+                    category?: T;
+                    isLink?: T;
+                    linkUrl?: T;
+                    newTab?: T;
+                    id?: T;
+                  };
+              leftManualItems?:
+                | T
+                | {
+                    title?: T;
+                    date?: T;
+                    category?: T;
+                    metaText?: T;
+                    url?: T;
+                    newTab?: T;
+                    id?: T;
+                  };
+              rightDefaultTab?: T;
+              rightMaxItems?: T;
+              rightTabs?:
+                | T
+                | {
+                    label?: T;
+                    sourceType?: T;
+                    category?: T;
+                    linkUrl?: T;
+                    newTab?: T;
+                    id?: T;
+                  };
+              rightManualItems?:
+                | T
+                | {
+                    title?: T;
+                    date?: T;
+                    tabLabel?: T;
+                    url?: T;
+                    newTab?: T;
+                    id?: T;
+                  };
+              sectionBgColor?: T;
+              cardBgColor?: T;
+              cardBorderColor?: T;
+              activePillBg?: T;
+              activePillTextColor?: T;
+              inactivePillTextColor?: T;
+              dateDayColor?: T;
+              dateMonthColor?: T;
+              itemTitleColor?: T;
+              itemTitleHoverColor?: T;
+              metaBadgeBg?: T;
+              metaBadgeBorder?: T;
+              metaBadgeTextColor?: T;
+              scrollbarColor?: T;
+              cardShadow?: T;
+              cardBorderRadius?: T;
+              sectionPaddingY?: T;
+              backgroundColor?: T;
+              backgroundColorCustom?: T;
+              textColor?: T;
+              textColorCustom?: T;
+              backgroundImage?: T;
+              backgroundOverlay?: T;
+              backgroundPattern?: T;
+              decoration?: T;
+              decorationColor?: T;
+              fontStyle?: T;
+              id?: T;
+              blockName?: T;
+            };
         accordion?:
           | T
           | {
@@ -58498,6 +64974,94 @@ export interface PagesSelect<T extends boolean = true> {
                                 sectionBgColor?: T;
                                 headingColor?: T;
                                 subheadingColor?: T;
+                                backgroundColor?: T;
+                                backgroundColorCustom?: T;
+                                textColor?: T;
+                                textColorCustom?: T;
+                                backgroundImage?: T;
+                                backgroundOverlay?: T;
+                                backgroundPattern?: T;
+                                decoration?: T;
+                                decorationColor?: T;
+                                fontStyle?: T;
+                                id?: T;
+                                blockName?: T;
+                              };
+                          newsUpdates?:
+                            | T
+                            | {
+                                heading?: T;
+                                headingAlignment?: T;
+                                headingColor?: T;
+                                headingSize?: T;
+                                subheading?: T;
+                                columnRatio?: T;
+                                cardHeight?: T;
+                                containerWidth?: T;
+                                enableScrollbar?: T;
+                                leftDefaultTab?: T;
+                                leftMaxItems?: T;
+                                leftShowMetaBadge?: T;
+                                leftTabs?:
+                                  | T
+                                  | {
+                                      label?: T;
+                                      category?: T;
+                                      isLink?: T;
+                                      linkUrl?: T;
+                                      newTab?: T;
+                                      id?: T;
+                                    };
+                                leftManualItems?:
+                                  | T
+                                  | {
+                                      title?: T;
+                                      date?: T;
+                                      category?: T;
+                                      metaText?: T;
+                                      url?: T;
+                                      newTab?: T;
+                                      id?: T;
+                                    };
+                                rightDefaultTab?: T;
+                                rightMaxItems?: T;
+                                rightTabs?:
+                                  | T
+                                  | {
+                                      label?: T;
+                                      sourceType?: T;
+                                      category?: T;
+                                      linkUrl?: T;
+                                      newTab?: T;
+                                      id?: T;
+                                    };
+                                rightManualItems?:
+                                  | T
+                                  | {
+                                      title?: T;
+                                      date?: T;
+                                      tabLabel?: T;
+                                      url?: T;
+                                      newTab?: T;
+                                      id?: T;
+                                    };
+                                sectionBgColor?: T;
+                                cardBgColor?: T;
+                                cardBorderColor?: T;
+                                activePillBg?: T;
+                                activePillTextColor?: T;
+                                inactivePillTextColor?: T;
+                                dateDayColor?: T;
+                                dateMonthColor?: T;
+                                itemTitleColor?: T;
+                                itemTitleHoverColor?: T;
+                                metaBadgeBg?: T;
+                                metaBadgeBorder?: T;
+                                metaBadgeTextColor?: T;
+                                scrollbarColor?: T;
+                                cardShadow?: T;
+                                cardBorderRadius?: T;
+                                sectionPaddingY?: T;
                                 backgroundColor?: T;
                                 backgroundColorCustom?: T;
                                 textColor?: T;
@@ -59224,6 +65788,94 @@ export interface PagesSelect<T extends boolean = true> {
                                 id?: T;
                                 blockName?: T;
                               };
+                          newsUpdates?:
+                            | T
+                            | {
+                                heading?: T;
+                                headingAlignment?: T;
+                                headingColor?: T;
+                                headingSize?: T;
+                                subheading?: T;
+                                columnRatio?: T;
+                                cardHeight?: T;
+                                containerWidth?: T;
+                                enableScrollbar?: T;
+                                leftDefaultTab?: T;
+                                leftMaxItems?: T;
+                                leftShowMetaBadge?: T;
+                                leftTabs?:
+                                  | T
+                                  | {
+                                      label?: T;
+                                      category?: T;
+                                      isLink?: T;
+                                      linkUrl?: T;
+                                      newTab?: T;
+                                      id?: T;
+                                    };
+                                leftManualItems?:
+                                  | T
+                                  | {
+                                      title?: T;
+                                      date?: T;
+                                      category?: T;
+                                      metaText?: T;
+                                      url?: T;
+                                      newTab?: T;
+                                      id?: T;
+                                    };
+                                rightDefaultTab?: T;
+                                rightMaxItems?: T;
+                                rightTabs?:
+                                  | T
+                                  | {
+                                      label?: T;
+                                      sourceType?: T;
+                                      category?: T;
+                                      linkUrl?: T;
+                                      newTab?: T;
+                                      id?: T;
+                                    };
+                                rightManualItems?:
+                                  | T
+                                  | {
+                                      title?: T;
+                                      date?: T;
+                                      tabLabel?: T;
+                                      url?: T;
+                                      newTab?: T;
+                                      id?: T;
+                                    };
+                                sectionBgColor?: T;
+                                cardBgColor?: T;
+                                cardBorderColor?: T;
+                                activePillBg?: T;
+                                activePillTextColor?: T;
+                                inactivePillTextColor?: T;
+                                dateDayColor?: T;
+                                dateMonthColor?: T;
+                                itemTitleColor?: T;
+                                itemTitleHoverColor?: T;
+                                metaBadgeBg?: T;
+                                metaBadgeBorder?: T;
+                                metaBadgeTextColor?: T;
+                                scrollbarColor?: T;
+                                cardShadow?: T;
+                                cardBorderRadius?: T;
+                                sectionPaddingY?: T;
+                                backgroundColor?: T;
+                                backgroundColorCustom?: T;
+                                textColor?: T;
+                                textColorCustom?: T;
+                                backgroundImage?: T;
+                                backgroundOverlay?: T;
+                                backgroundPattern?: T;
+                                decoration?: T;
+                                decorationColor?: T;
+                                fontStyle?: T;
+                                id?: T;
+                                blockName?: T;
+                              };
                           accordion?:
                             | T
                             | {
@@ -59908,6 +66560,94 @@ export interface PagesSelect<T extends boolean = true> {
                                                   sectionBgColor?: T;
                                                   headingColor?: T;
                                                   subheadingColor?: T;
+                                                  backgroundColor?: T;
+                                                  backgroundColorCustom?: T;
+                                                  textColor?: T;
+                                                  textColorCustom?: T;
+                                                  backgroundImage?: T;
+                                                  backgroundOverlay?: T;
+                                                  backgroundPattern?: T;
+                                                  decoration?: T;
+                                                  decorationColor?: T;
+                                                  fontStyle?: T;
+                                                  id?: T;
+                                                  blockName?: T;
+                                                };
+                                            newsUpdates?:
+                                              | T
+                                              | {
+                                                  heading?: T;
+                                                  headingAlignment?: T;
+                                                  headingColor?: T;
+                                                  headingSize?: T;
+                                                  subheading?: T;
+                                                  columnRatio?: T;
+                                                  cardHeight?: T;
+                                                  containerWidth?: T;
+                                                  enableScrollbar?: T;
+                                                  leftDefaultTab?: T;
+                                                  leftMaxItems?: T;
+                                                  leftShowMetaBadge?: T;
+                                                  leftTabs?:
+                                                    | T
+                                                    | {
+                                                        label?: T;
+                                                        category?: T;
+                                                        isLink?: T;
+                                                        linkUrl?: T;
+                                                        newTab?: T;
+                                                        id?: T;
+                                                      };
+                                                  leftManualItems?:
+                                                    | T
+                                                    | {
+                                                        title?: T;
+                                                        date?: T;
+                                                        category?: T;
+                                                        metaText?: T;
+                                                        url?: T;
+                                                        newTab?: T;
+                                                        id?: T;
+                                                      };
+                                                  rightDefaultTab?: T;
+                                                  rightMaxItems?: T;
+                                                  rightTabs?:
+                                                    | T
+                                                    | {
+                                                        label?: T;
+                                                        sourceType?: T;
+                                                        category?: T;
+                                                        linkUrl?: T;
+                                                        newTab?: T;
+                                                        id?: T;
+                                                      };
+                                                  rightManualItems?:
+                                                    | T
+                                                    | {
+                                                        title?: T;
+                                                        date?: T;
+                                                        tabLabel?: T;
+                                                        url?: T;
+                                                        newTab?: T;
+                                                        id?: T;
+                                                      };
+                                                  sectionBgColor?: T;
+                                                  cardBgColor?: T;
+                                                  cardBorderColor?: T;
+                                                  activePillBg?: T;
+                                                  activePillTextColor?: T;
+                                                  inactivePillTextColor?: T;
+                                                  dateDayColor?: T;
+                                                  dateMonthColor?: T;
+                                                  itemTitleColor?: T;
+                                                  itemTitleHoverColor?: T;
+                                                  metaBadgeBg?: T;
+                                                  metaBadgeBorder?: T;
+                                                  metaBadgeTextColor?: T;
+                                                  scrollbarColor?: T;
+                                                  cardShadow?: T;
+                                                  cardBorderRadius?: T;
+                                                  sectionPaddingY?: T;
                                                   backgroundColor?: T;
                                                   backgroundColorCustom?: T;
                                                   textColor?: T;
@@ -60645,6 +67385,94 @@ export interface PagesSelect<T extends boolean = true> {
                           id?: T;
                           blockName?: T;
                         };
+                    newsUpdates?:
+                      | T
+                      | {
+                          heading?: T;
+                          headingAlignment?: T;
+                          headingColor?: T;
+                          headingSize?: T;
+                          subheading?: T;
+                          columnRatio?: T;
+                          cardHeight?: T;
+                          containerWidth?: T;
+                          enableScrollbar?: T;
+                          leftDefaultTab?: T;
+                          leftMaxItems?: T;
+                          leftShowMetaBadge?: T;
+                          leftTabs?:
+                            | T
+                            | {
+                                label?: T;
+                                category?: T;
+                                isLink?: T;
+                                linkUrl?: T;
+                                newTab?: T;
+                                id?: T;
+                              };
+                          leftManualItems?:
+                            | T
+                            | {
+                                title?: T;
+                                date?: T;
+                                category?: T;
+                                metaText?: T;
+                                url?: T;
+                                newTab?: T;
+                                id?: T;
+                              };
+                          rightDefaultTab?: T;
+                          rightMaxItems?: T;
+                          rightTabs?:
+                            | T
+                            | {
+                                label?: T;
+                                sourceType?: T;
+                                category?: T;
+                                linkUrl?: T;
+                                newTab?: T;
+                                id?: T;
+                              };
+                          rightManualItems?:
+                            | T
+                            | {
+                                title?: T;
+                                date?: T;
+                                tabLabel?: T;
+                                url?: T;
+                                newTab?: T;
+                                id?: T;
+                              };
+                          sectionBgColor?: T;
+                          cardBgColor?: T;
+                          cardBorderColor?: T;
+                          activePillBg?: T;
+                          activePillTextColor?: T;
+                          inactivePillTextColor?: T;
+                          dateDayColor?: T;
+                          dateMonthColor?: T;
+                          itemTitleColor?: T;
+                          itemTitleHoverColor?: T;
+                          metaBadgeBg?: T;
+                          metaBadgeBorder?: T;
+                          metaBadgeTextColor?: T;
+                          scrollbarColor?: T;
+                          cardShadow?: T;
+                          cardBorderRadius?: T;
+                          sectionPaddingY?: T;
+                          backgroundColor?: T;
+                          backgroundColorCustom?: T;
+                          textColor?: T;
+                          textColorCustom?: T;
+                          backgroundImage?: T;
+                          backgroundOverlay?: T;
+                          backgroundPattern?: T;
+                          decoration?: T;
+                          decorationColor?: T;
+                          fontStyle?: T;
+                          id?: T;
+                          blockName?: T;
+                        };
                     accordion?:
                       | T
                       | {
@@ -61329,6 +68157,94 @@ export interface PagesSelect<T extends boolean = true> {
                                             sectionBgColor?: T;
                                             headingColor?: T;
                                             subheadingColor?: T;
+                                            backgroundColor?: T;
+                                            backgroundColorCustom?: T;
+                                            textColor?: T;
+                                            textColorCustom?: T;
+                                            backgroundImage?: T;
+                                            backgroundOverlay?: T;
+                                            backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
+                                            fontStyle?: T;
+                                            id?: T;
+                                            blockName?: T;
+                                          };
+                                      newsUpdates?:
+                                        | T
+                                        | {
+                                            heading?: T;
+                                            headingAlignment?: T;
+                                            headingColor?: T;
+                                            headingSize?: T;
+                                            subheading?: T;
+                                            columnRatio?: T;
+                                            cardHeight?: T;
+                                            containerWidth?: T;
+                                            enableScrollbar?: T;
+                                            leftDefaultTab?: T;
+                                            leftMaxItems?: T;
+                                            leftShowMetaBadge?: T;
+                                            leftTabs?:
+                                              | T
+                                              | {
+                                                  label?: T;
+                                                  category?: T;
+                                                  isLink?: T;
+                                                  linkUrl?: T;
+                                                  newTab?: T;
+                                                  id?: T;
+                                                };
+                                            leftManualItems?:
+                                              | T
+                                              | {
+                                                  title?: T;
+                                                  date?: T;
+                                                  category?: T;
+                                                  metaText?: T;
+                                                  url?: T;
+                                                  newTab?: T;
+                                                  id?: T;
+                                                };
+                                            rightDefaultTab?: T;
+                                            rightMaxItems?: T;
+                                            rightTabs?:
+                                              | T
+                                              | {
+                                                  label?: T;
+                                                  sourceType?: T;
+                                                  category?: T;
+                                                  linkUrl?: T;
+                                                  newTab?: T;
+                                                  id?: T;
+                                                };
+                                            rightManualItems?:
+                                              | T
+                                              | {
+                                                  title?: T;
+                                                  date?: T;
+                                                  tabLabel?: T;
+                                                  url?: T;
+                                                  newTab?: T;
+                                                  id?: T;
+                                                };
+                                            sectionBgColor?: T;
+                                            cardBgColor?: T;
+                                            cardBorderColor?: T;
+                                            activePillBg?: T;
+                                            activePillTextColor?: T;
+                                            inactivePillTextColor?: T;
+                                            dateDayColor?: T;
+                                            dateMonthColor?: T;
+                                            itemTitleColor?: T;
+                                            itemTitleHoverColor?: T;
+                                            metaBadgeBg?: T;
+                                            metaBadgeBorder?: T;
+                                            metaBadgeTextColor?: T;
+                                            scrollbarColor?: T;
+                                            cardShadow?: T;
+                                            cardBorderRadius?: T;
+                                            sectionPaddingY?: T;
                                             backgroundColor?: T;
                                             backgroundColorCustom?: T;
                                             textColor?: T;
@@ -62055,6 +68971,94 @@ export interface PagesSelect<T extends boolean = true> {
                                             id?: T;
                                             blockName?: T;
                                           };
+                                      newsUpdates?:
+                                        | T
+                                        | {
+                                            heading?: T;
+                                            headingAlignment?: T;
+                                            headingColor?: T;
+                                            headingSize?: T;
+                                            subheading?: T;
+                                            columnRatio?: T;
+                                            cardHeight?: T;
+                                            containerWidth?: T;
+                                            enableScrollbar?: T;
+                                            leftDefaultTab?: T;
+                                            leftMaxItems?: T;
+                                            leftShowMetaBadge?: T;
+                                            leftTabs?:
+                                              | T
+                                              | {
+                                                  label?: T;
+                                                  category?: T;
+                                                  isLink?: T;
+                                                  linkUrl?: T;
+                                                  newTab?: T;
+                                                  id?: T;
+                                                };
+                                            leftManualItems?:
+                                              | T
+                                              | {
+                                                  title?: T;
+                                                  date?: T;
+                                                  category?: T;
+                                                  metaText?: T;
+                                                  url?: T;
+                                                  newTab?: T;
+                                                  id?: T;
+                                                };
+                                            rightDefaultTab?: T;
+                                            rightMaxItems?: T;
+                                            rightTabs?:
+                                              | T
+                                              | {
+                                                  label?: T;
+                                                  sourceType?: T;
+                                                  category?: T;
+                                                  linkUrl?: T;
+                                                  newTab?: T;
+                                                  id?: T;
+                                                };
+                                            rightManualItems?:
+                                              | T
+                                              | {
+                                                  title?: T;
+                                                  date?: T;
+                                                  tabLabel?: T;
+                                                  url?: T;
+                                                  newTab?: T;
+                                                  id?: T;
+                                                };
+                                            sectionBgColor?: T;
+                                            cardBgColor?: T;
+                                            cardBorderColor?: T;
+                                            activePillBg?: T;
+                                            activePillTextColor?: T;
+                                            inactivePillTextColor?: T;
+                                            dateDayColor?: T;
+                                            dateMonthColor?: T;
+                                            itemTitleColor?: T;
+                                            itemTitleHoverColor?: T;
+                                            metaBadgeBg?: T;
+                                            metaBadgeBorder?: T;
+                                            metaBadgeTextColor?: T;
+                                            scrollbarColor?: T;
+                                            cardShadow?: T;
+                                            cardBorderRadius?: T;
+                                            sectionPaddingY?: T;
+                                            backgroundColor?: T;
+                                            backgroundColorCustom?: T;
+                                            textColor?: T;
+                                            textColorCustom?: T;
+                                            backgroundImage?: T;
+                                            backgroundOverlay?: T;
+                                            backgroundPattern?: T;
+                                            decoration?: T;
+                                            decorationColor?: T;
+                                            fontStyle?: T;
+                                            id?: T;
+                                            blockName?: T;
+                                          };
                                       accordion?:
                                         | T
                                         | {
@@ -62739,6 +69743,94 @@ export interface PagesSelect<T extends boolean = true> {
                                                               sectionBgColor?: T;
                                                               headingColor?: T;
                                                               subheadingColor?: T;
+                                                              backgroundColor?: T;
+                                                              backgroundColorCustom?: T;
+                                                              textColor?: T;
+                                                              textColorCustom?: T;
+                                                              backgroundImage?: T;
+                                                              backgroundOverlay?: T;
+                                                              backgroundPattern?: T;
+                                                              decoration?: T;
+                                                              decorationColor?: T;
+                                                              fontStyle?: T;
+                                                              id?: T;
+                                                              blockName?: T;
+                                                            };
+                                                        newsUpdates?:
+                                                          | T
+                                                          | {
+                                                              heading?: T;
+                                                              headingAlignment?: T;
+                                                              headingColor?: T;
+                                                              headingSize?: T;
+                                                              subheading?: T;
+                                                              columnRatio?: T;
+                                                              cardHeight?: T;
+                                                              containerWidth?: T;
+                                                              enableScrollbar?: T;
+                                                              leftDefaultTab?: T;
+                                                              leftMaxItems?: T;
+                                                              leftShowMetaBadge?: T;
+                                                              leftTabs?:
+                                                                | T
+                                                                | {
+                                                                    label?: T;
+                                                                    category?: T;
+                                                                    isLink?: T;
+                                                                    linkUrl?: T;
+                                                                    newTab?: T;
+                                                                    id?: T;
+                                                                  };
+                                                              leftManualItems?:
+                                                                | T
+                                                                | {
+                                                                    title?: T;
+                                                                    date?: T;
+                                                                    category?: T;
+                                                                    metaText?: T;
+                                                                    url?: T;
+                                                                    newTab?: T;
+                                                                    id?: T;
+                                                                  };
+                                                              rightDefaultTab?: T;
+                                                              rightMaxItems?: T;
+                                                              rightTabs?:
+                                                                | T
+                                                                | {
+                                                                    label?: T;
+                                                                    sourceType?: T;
+                                                                    category?: T;
+                                                                    linkUrl?: T;
+                                                                    newTab?: T;
+                                                                    id?: T;
+                                                                  };
+                                                              rightManualItems?:
+                                                                | T
+                                                                | {
+                                                                    title?: T;
+                                                                    date?: T;
+                                                                    tabLabel?: T;
+                                                                    url?: T;
+                                                                    newTab?: T;
+                                                                    id?: T;
+                                                                  };
+                                                              sectionBgColor?: T;
+                                                              cardBgColor?: T;
+                                                              cardBorderColor?: T;
+                                                              activePillBg?: T;
+                                                              activePillTextColor?: T;
+                                                              inactivePillTextColor?: T;
+                                                              dateDayColor?: T;
+                                                              dateMonthColor?: T;
+                                                              itemTitleColor?: T;
+                                                              itemTitleHoverColor?: T;
+                                                              metaBadgeBg?: T;
+                                                              metaBadgeBorder?: T;
+                                                              metaBadgeTextColor?: T;
+                                                              scrollbarColor?: T;
+                                                              cardShadow?: T;
+                                                              cardBorderRadius?: T;
+                                                              sectionPaddingY?: T;
                                                               backgroundColor?: T;
                                                               backgroundColorCustom?: T;
                                                               textColor?: T;
@@ -64431,6 +71523,19 @@ export interface Header {
    * Minimum gap between logo and the navigation links (default: 24)
    */
   logoMarginRight?: number | null;
+  /**
+   * Fix the header at the top of the browser viewport when scrolling down the page.
+   */
+  isSticky?: boolean | null;
+  stickyBehavior?: ('always' | 'scroll-up') | null;
+  /**
+   * Applies blur effect and drop-shadow when scrolled.
+   */
+  stickyBlur?: boolean | null;
+  /**
+   * Hex color, e.g. #006747. Leave empty to keep the default.
+   */
+  stickyBackgroundColor?: string | null;
   skipLinkText?: string | null;
   infoForLabel?: string | null;
   quickAudienceLinks?:
@@ -65268,6 +72373,10 @@ export interface HeaderSelect<T extends boolean = true> {
   logoMarginBottom?: T;
   logoMarginLeft?: T;
   logoMarginRight?: T;
+  isSticky?: T;
+  stickyBehavior?: T;
+  stickyBlur?: T;
+  stickyBackgroundColor?: T;
   skipLinkText?: T;
   infoForLabel?: T;
   quickAudienceLinks?:

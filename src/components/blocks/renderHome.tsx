@@ -1,6 +1,7 @@
 import React from 'react'
 import { AudienceGateway } from '../AudienceGateway'
 import { VideoGrid } from './Interactive'
+import { NewsUpdates } from './NewsUpdates'
 import { Ctx, SmartLink, blockStyle, mediaAlt, mediaUrl } from './util'
 import { HEX_RE } from '@/globals/fields'
 
@@ -491,6 +492,18 @@ export function renderHomeBlock(block: any, _uid: string, ctx: Ctx): React.React
             </div>
           </div>
         </Section>
+      )
+    }
+
+    case 'newsUpdates': {
+      return (
+        <NewsUpdates
+          key={_uid}
+          block={block}
+          uid={_uid}
+          initialNews={ctx.latestNews}
+          initialEvents={ctx.upcomingEvents}
+        />
       )
     }
 

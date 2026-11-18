@@ -237,6 +237,43 @@ export const HeaderNav: React.FC<HeaderProps> = ({ headerData, logo }) => {
   const logoMarginRight = (headerData as any)?.logoMarginRight !== undefined ? (headerData as any)?.logoMarginRight : 24
   const logoVAlign = (headerData as any)?.logoVerticalAlign || 'middle'
 
+  // Sticky Header Configuration
+  const isSticky = Boolean((headerData as any)?.isSticky)
+  const stickyBehavior = ((headerData as any)?.stickyBehavior || 'always') as 'always' | 'scroll-up'
+  const stickyBlur = (headerData as any)?.stickyBlur !== false
+  const stickyBg = (headerData as any)?.stickyBackgroundColor
+
+  const [isScrolled, setIsScrolled] = useState(false)
+  const [scrollDirection, setScrollDirection] = useState<'up' | 'down'>('up')
+  const lastScrollY = useRef(0)
+
+  useEffect(() => {
+    if (!isSticky) return
+
+    let ticking = false
+    const onScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const currentY = window.scrollY
+          setIsScrolled(currentY > 30)
+
+          if (currentY > lastScrollY.current && currentY > 100) {
+            setScrollDirection('down')
+          } else if (currentY < lastScrollY.current) {
+            setScrollDirection('up')
+          }
+          lastScrollY.current = currentY
+          ticking = false
+        })
+        ticking = true
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true })
+    onScroll()
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [isSticky])
+
   const logoLinkStyle: React.CSSProperties = {
     maxWidth: `${logoMaxWidth}px`,
     width: '100%',
@@ -641,11 +678,24 @@ export const HeaderNav: React.FC<HeaderProps> = ({ headerData, logo }) => {
   )
 
   const posClass = `header-logo-pos-${logoPos}`
+  const isMenuOpen = Boolean(activeDesktopMenu || activeUtilityMenu || desktopSearchOpen || mobileDrawerOpen)
+  const isHidden = isSticky && stickyBehavior === 'scroll-up' && scrollDirection === 'down' && isScrolled && !isMenuOpen
+  const stickyClass = isSticky ? 'header--sticky' : ''
+  const scrolledClass = isSticky && isScrolled ? 'header--scrolled' : ''
+  const blurClass = isSticky && stickyBlur ? 'header--sticky-blur' : ''
+  const slideClass = isSticky && stickyBehavior === 'scroll-up'
+    ? (isHidden ? 'header--slide-up' : 'header--slide-down')
+    : ''
+
+  const stickyHeaderClasses = [posClass, stickyClass, scrolledClass, blurClass, slideClass].filter(Boolean).join(' ')
+  const stickyStyle: React.CSSProperties = stickyBg && isScrolled
+    ? ({ '--header-sticky-bg': stickyBg } as React.CSSProperties)
+    : {}
 
   // 1. Homepage Header (Transparent hero video overlay)
   if (isHomepage) {
     return (
-      <header className={`header--overlay ${posClass}`} ref={headerRef}>
+      <header className={`header--overlay ${stickyHeaderClasses}`} ref={headerRef} style={stickyStyle}>
         <div className="header--overlay-inner">
           <div className="header__skip container">
             <a href="#content" className="skip-link button button--primary">
@@ -668,7 +718,7 @@ export const HeaderNav: React.FC<HeaderProps> = ({ headerData, logo }) => {
 
   // 2. Secondary Pages Header (Solid evergreen bar with white dropdowns, in document flow)
   return (
-    <header className={`header--dropdown-white ${posClass}`} ref={headerRef}>
+    <header className={`header--dropdown-white ${stickyHeaderClasses}`} ref={headerRef} style={stickyStyle}>
       <div className="header__skip container">
         <a href="#content" className="skip-link button button--primary">
           {headerData?.skipLinkText}

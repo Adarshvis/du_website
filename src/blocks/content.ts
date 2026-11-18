@@ -586,7 +586,8 @@ export const DateListBlock: Block = {
 import { ProfileCardsBlock } from './profileCards'
 import { DirectoryGridBlock } from './directoryGrid'
 import { EbookCatalogBlock } from './ebookCatalog'
-export { ProfileCardsBlock, DirectoryGridBlock, EbookCatalogBlock }
+import { NewsUpdatesBlock } from './newsUpdates'
+export { ProfileCardsBlock, DirectoryGridBlock, EbookCatalogBlock, NewsUpdatesBlock }
 
 /** Blocks that may sit directly inside a content well / full-width area / column. */
 export const leafBlocks: Block[] = [
@@ -614,6 +615,7 @@ export const leafBlocks: Block[] = [
   ProfileCardsBlock,
   DirectoryGridBlock,
   EbookCatalogBlock,
+  NewsUpdatesBlock,
 ]
 
 export const AccordionBlock: Block = {
