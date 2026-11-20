@@ -4,41 +4,39 @@ import { BlockRenderer } from '@/components/BlockRenderer'
 import { OxPage } from '@/components/ox/OxPage'
 import { notFound } from 'next/navigation'
 import {
-  getPageBySlug,
-  getOxPageBySlug,
   getSiteSettingsData,
   getLatestNews,
   getUpcomingEvents,
+  resolvePage,
 } from '@/lib/payload'
+import { templateOf } from '@/lib/bridge'
 
 export const dynamic = 'force-dynamic'
 
 type HomeProps = { searchParams: Promise<Record<string, string | string[] | undefined>> }
 
 export async function generateMetadata(): Promise<Metadata> {
-  const settings = await getSiteSettingsData()
-  if (settings?.siteTemplate === 'ox') {
-    const oxPage = await getOxPageBySlug('home')
+  const template = templateOf(await getSiteSettingsData())
+  // The active template's own home page, or the other template's home translated (content bridge).
+  const pageDoc = await resolvePage('home', template)
+  if (template === 'ox') {
     // Home keeps the bare site name (layout template default); interior pages get "Title – Site".
-    return oxPage ? { description: oxPage.metaDescription || undefined } : { title: 'Page not found' }
+    return pageDoc ? { description: pageDoc.metaDescription || undefined } : { title: 'Page not found' }
   }
-  const pageDoc = await getPageBySlug('home')
   return pageDoc?.metaDescription ? { description: pageDoc.metaDescription } : {}
 }
 
 export default async function HomePage({ searchParams }: HomeProps) {
-  const settings = await getSiteSettingsData()
-  const isOxford = settings?.siteTemplate === 'ox'
+  const template = templateOf(await getSiteSettingsData())
 
-  if (isOxford) {
-    // Template 2: only ox data. No ox "home" doc yet → the ox 404 / empty state (never Template 1 content).
-    const oxPage = await getOxPageBySlug('home')
+  if (template === 'ox') {
+    const oxPage = await resolvePage('home', 'ox')
     if (!oxPage) notFound()
     return <OxPage page={{ ...oxPage, breadcrumbs: [] }} searchParams={await searchParams} path="/" feedback={false} />
   }
 
   const [pageDoc, latestNews, upcomingEvents] = await Promise.all([
-    getPageBySlug('home'),
+    resolvePage('home', 'usf'),
     getLatestNews(4),
     getUpcomingEvents(3),
   ])

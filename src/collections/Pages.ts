@@ -6,6 +6,11 @@ export const Pages: CollectionConfig = {
   admin: {
     useAsTitle: 'title',
     defaultColumns: ['title', 'slug', 'updatedAt'],
+    description:
+      'Site pages. Content is shared across templates: these pages also appear in Template 2 (translated into its blocks) unless Template 2 Pages has its own page with the same slug. Pages that exist only in Template 2 Pages are shown in Template 1 too — they are listed in the box below.',
+    components: {
+      beforeList: ['/components/admin/SharedPages#SharedIntoUsf'],
+    },
   },
   access: {
     read: () => true,

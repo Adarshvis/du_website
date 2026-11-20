@@ -4,11 +4,13 @@ import type { Metadata } from 'next'
 import { BlockRenderer } from '@/components/BlockRenderer'
 import { OxPage } from '@/components/ox/OxPage'
 import {
-  getPageBySlug,
-  getOxPageBySlug,
+  getLatestNews,
   getSiteSettingsData,
+  getUpcomingEvents,
   mediaOf,
+  resolvePage,
 } from '@/lib/payload'
+import { needsFeeds, templateOf } from '@/lib/bridge'
 
 type PageProps = {
   params: Promise<{
@@ -29,21 +31,18 @@ function cleanSlug(segments: string[]) {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params
   const clean = cleanSlug(slug)
-  const settings = await getSiteSettingsData()
+  const template = templateOf(await getSiteSettingsData())
 
-  if (settings?.siteTemplate === 'ox') {
-    // Template 2 never falls back to Template 1 pages.
-    const oxPage = await getOxPageBySlug(clean)
-    if (!oxPage) return { title: 'Page not found' }
+  // The active template's own page, or the other template's page with this slug (content bridge).
+  const pageDoc = await resolvePage(clean, template)
+  if (!pageDoc) return template === 'ox' ? { title: 'Page not found' } : {}
+  if (template === 'ox') {
     return {
-      title: oxPage.title,
-      description: oxPage.metaDescription || undefined,
+      title: pageDoc.title,
+      description: pageDoc.metaDescription || undefined,
     }
   }
-
-  const pageDoc = await getPageBySlug(clean)
-  if (!pageDoc) return {}
-  const og = mediaOf((pageDoc as any).ogImage)
+  const og = mediaOf(pageDoc.ogImage)
   return {
     title: pageDoc.title,
     description: pageDoc.metaDescription || undefined,
@@ -57,23 +56,24 @@ export default async function DynamicPage({ params, searchParams }: PageProps) {
 
   if (clean !== slug.join('/')) redirect(clean ? `/${clean}` : '/')
 
-  const settings = await getSiteSettingsData()
-  const isOxford = settings?.siteTemplate === 'ox'
+  const template = templateOf(await getSiteSettingsData())
+  const pageDoc = await resolvePage(clean, template)
+  if (!pageDoc) notFound()
 
-  if (isOxford) {
-    // Template 2 renders ONLY ox-pages data; a missing page is the ox 404 (not-found.tsx).
-    const oxPage = await getOxPageBySlug(clean)
-    if (!oxPage) notFound()
-    return <OxPage page={oxPage} searchParams={await searchParams} path={`/${clean}`} feedback={clean !== 'not-found'} />
+  if (template === 'ox') {
+    return <OxPage page={pageDoc} searchParams={await searchParams} path={`/${clean}`} feedback={clean !== 'not-found'} />
   }
 
-  const pageDoc = await getPageBySlug(clean)
-  if (!pageDoc) notFound()
+  // Pages translated from Template 2 may carry live news / events sections.
+  const feeds = pageDoc.bridgedFrom && needsFeeds(pageDoc.layout)
+  const [latestNews, upcomingEvents] = feeds ? await Promise.all([getLatestNews(4), getUpcomingEvents(3)]) : [[], []]
 
   return (
     <BlockRenderer
       blocks={pageDoc.layout || []}
       breadcrumbs={pageDoc.breadcrumbs || []}
+      latestNews={latestNews}
+      upcomingEvents={upcomingEvents}
       wrap
       pageSlug={clean}
     />

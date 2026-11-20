@@ -42,10 +42,24 @@ export function Icon({ name, className }: { name?: string | null; className?: st
  * ---------------------------------------------------------------------------------------- */
 export const mediaDoc = (m: unknown): Any | null => (m && typeof m === 'object' ? (m as Any) : null)
 
+export const isVideo = (m: unknown): boolean => {
+  if (!m) return false
+  if (typeof m === 'string') {
+    return /\.(mp4|webm|ogg|mov)($|\?)/i.test(m)
+  }
+  const d = mediaDoc(m)
+  if (!d) return false
+  const mime = String(d.mimeType || '').toLowerCase()
+  if (mime.startsWith('video/')) return true
+  const filename = String(d.filename || d.url || '')
+  return /\.(mp4|webm|ogg|mov)($|\?)/i.test(filename)
+}
+
 type ImgOpts = { alt?: string | null; decorative?: boolean; className?: string; size?: 'thumbnail' | 'card' | 'hero' }
 
 /** <img> attributes for an upload. Same-aspect generated sizes are offered through srcset. */
 export function imgAttrs(m: unknown, opts: ImgOpts = {}) {
+  if (isVideo(m)) return null // Prevent broken <img> tags for video files
   const d = mediaDoc(m)
   if (!d?.url) return null
   const alt = opts.decorative ? '' : (opts.alt ?? d.alt ?? '')
@@ -74,8 +88,31 @@ export function Img(props: { media: unknown; style?: React.CSSProperties } & Img
   return <img {...a} />
 }
 
-export const mediaUrl = (m: unknown) => mediaDoc(m)?.url || ''
-export const isVideo = (m: unknown) => String(mediaDoc(m)?.mimeType || '').startsWith('video')
+export const mediaUrl = (m: unknown): string => {
+  if (!m) return ''
+  if (typeof m === 'string') return m
+  const d = mediaDoc(m)
+  return d?.url || ''
+}
+
+export const mediaStaticUrl = (m: unknown): string => {
+  if (!m) return ''
+  if (typeof m === 'string') return m
+  const d = mediaDoc(m)
+  if (!d) return ''
+  if (d.filename) {
+    const encoded = encodeURIComponent(d.filename)
+    const url = d.url || ''
+    if (url.includes('/ox-media/') || url.includes('/media-ox/')) {
+      return `/media-ox/${encoded}`
+    }
+    if (url.includes('/media/')) {
+      return `/media/${encoded}`
+    }
+    return `/media-ox/${encoded}`
+  }
+  return d.url || ''
+}
 
 /* ------------------------------------------------------------------------------------------
  * Links

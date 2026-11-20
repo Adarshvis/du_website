@@ -1,6 +1,15 @@
 import { getPayload } from 'payload'
 import configPromise from '@payload-config'
 import { cache } from 'react'
+import {
+  otherLogo,
+  oxFooterWithFallback,
+  oxHeaderWithFallback,
+  translatePage,
+  usfFooterWithFallback,
+  usfHeaderWithFallback,
+  type TemplateKey,
+} from './bridge'
 
 export async function getSafePayload() {
   try {
@@ -157,6 +166,40 @@ export const getOxPageBySlug = cache(async (slug: string) => {
   }
 })
 
+/* ===========================================================================
+ * Shared content across templates (src/lib/bridge). A slug renders the active
+ * template's own page when it exists; otherwise the other template's page with
+ * the same slug is translated into the active template's blocks at render time.
+ * ========================================================================= */
+const getUsfPageCached = cache((slug: string) => getPageBySlug(slug))
+
+export const resolvePage = cache(async (slug: string, template: TemplateKey): Promise<any | null> => {
+  const own = template === 'ox' ? await getOxPageBySlug(slug) : await getUsfPageCached(slug)
+  if (own) return own
+  const from: TemplateKey = template === 'ox' ? 'usf' : 'ox'
+  const other = from === 'ox' ? await getOxPageBySlug(slug) : await getUsfPageCached(slug)
+  return other ? translatePage(other as any, from, template) : null
+})
+
+/** Header / footer data for the active template, empty content filled from the other template. */
+export const getChrome = cache(async (template: TemplateKey) => {
+  const [settings, usfHeader, usfFooter, oxHeader, oxFooter] = await Promise.all([
+    getSiteSettingsData(),
+    getHeaderData(),
+    getFooterData(),
+    getOxHeaderData(),
+    getOxFooterData(),
+  ])
+  if (template === 'ox') {
+    return { header: oxHeaderWithFallback(oxHeader, usfHeader, settings), footer: oxFooterWithFallback(oxFooter, usfFooter, settings), otherLogo: null }
+  }
+  return {
+    header: usfHeaderWithFallback(usfHeader, oxHeader),
+    footer: usfFooterWithFallback(usfFooter, oxFooter),
+    otherLogo: otherLogo.forUsf(oxHeader, oxFooter),
+  }
+})
+
 /** Published news, newest first (Template 2 listings). */
 export const getOxNews = cache(async (limit = 100) => {
   const payload = await getSafePayload()
@@ -239,7 +282,26 @@ export const oxSearch = cache(async (q: string) => {
         depth: 0,
       }),
     ])
-    return { pages: pages.docs, news: news.docs, events: events.docs }
+    // Template 1 pages render in Template 2 too (content bridge) unless an ox page owns the slug.
+    let shared: any[] = []
+    try {
+      const usf = await payload.find({
+        collection: 'pages',
+        where: { or: [{ title: { like: term } }, { metaDescription: { like: term } }] },
+        limit: 200,
+        depth: 0,
+        select: { title: true, slug: true, metaDescription: true },
+      } as any)
+      const slugs = usf.docs.map((d: any) => d.slug).filter(Boolean)
+      if (slugs.length) {
+        const owned = await payload.find({ collection: 'ox-pages', where: { slug: { in: slugs } }, limit: slugs.length, depth: 0, select: { slug: true } } as any)
+        const taken = new Set(owned.docs.map((d: any) => d.slug))
+        shared = usf.docs.filter((d: any) => !taken.has(d.slug))
+      }
+    } catch {
+      shared = []
+    }
+    return { pages: [...pages.docs, ...shared], news: news.docs, events: events.docs }
   } catch (e) {
     return empty
   }

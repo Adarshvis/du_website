@@ -12,12 +12,9 @@ import { HEX_RE } from '@/globals/fields'
 import { FONTS, THEME_ROLES, resolveColor } from '@/globals/palette'
 import { buttonTextFor, contentLinkFor, themeContrastCss } from '@/components/blocks/util'
 import {
-  getHeaderData,
-  getFooterData,
   getAlertsData,
+  getChrome,
   getSiteSettingsData,
-  getOxHeaderData,
-  getOxFooterData,
   getOxThemeSettings,
   mediaOf,
 } from '@/lib/payload'
@@ -28,7 +25,7 @@ const fontKey = (v: unknown): keyof typeof FONTS => (typeof v === 'string' && v 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettingsData()
   if (settings?.siteTemplate === 'ox') {
-    const oxHeader: any = await getOxHeaderData()
+    const oxHeader: any = (await getChrome('ox')).header
     const og = mediaOf(settings?.ogImage)
     const favicon = mediaOf(settings?.favicon)
     const name = oxHeader?.branding?.siteName || 'University Name'
@@ -160,9 +157,9 @@ export default async function FrontendLayout({
   // Template 2 — Oxford-Style (proto-ox)
   // =========================================================================
   if (isOxford) {
-    const [oxHeaderData, oxFooterData, oxThemeSettings] = await Promise.all([
-      getOxHeaderData(),
-      getOxFooterData(),
+    // Header / footer content falls back to the Template 1 globals where the ox globals are empty.
+    const [{ header: oxHeaderData, footer: oxFooterData }, oxThemeSettings] = await Promise.all([
+      getChrome('ox'),
       getOxThemeSettings(),
     ])
     const oxCss = oxThemeCss(oxThemeSettings, oxHeaderData, oxFooterData)
@@ -209,9 +206,9 @@ export default async function FrontendLayout({
   // =========================================================================
   // Template 1 — USF (Default)
   // =========================================================================
-  const [headerData, footerData, alertsData] = await Promise.all([
-    getHeaderData(),
-    getFooterData(),
+  // Header / footer content falls back to the Template 2 globals where these are empty.
+  const [{ header: headerData, footer: footerData, otherLogo }, alertsData] = await Promise.all([
+    getChrome('usf'),
     getAlertsData(),
   ])
   const css = themeCss(settings, headerData, footerData)
@@ -250,12 +247,12 @@ export default async function FrontendLayout({
         <AlertBanner alertData={alertsData || undefined} />
         <HeaderNav
           headerData={headerData || undefined}
-          logo={mediaOf(headerData?.customLogo) || mediaOf(settings?.logo)}
+          logo={mediaOf(headerData?.customLogo) || mediaOf(settings?.logo) || otherLogo}
         />
         {children}
         <Footer
           footerData={footerData || undefined}
-          logo={mediaOf(footerData?.logo) || mediaOf(settings?.logo)}
+          logo={mediaOf(footerData?.logo) || mediaOf(settings?.logo) || otherLogo}
         />
         <ScrollAnimator />
         <script src="/assets/js/jquery.min.js" defer></script>

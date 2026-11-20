@@ -1,9 +1,10 @@
 /** Template 2 hero blocks — oxHero (.c-hero), oxPageHero (.c-page-hero), oxSplitHero (.p-split-hero). */
 import React from 'react'
-import { BtnGroup, Badge, Btn, Icon, Img, MetaList, Tags, arr, cx, str, type Any } from '../lib'
+import { BtnGroup, Badge, Btn, Icon, Img, MetaList, Tags, arr, cx, str, isVideo, mediaStaticUrl, mediaUrl, type Any } from '../lib'
 import { OxRich } from '../OxRichText'
 import { SearchBand, q1, rootAttrs, rv, rvs, type Ctx } from '../parts'
 import { newsBadges, newsUrl } from '../data'
+import { OxHeroMedia } from './OxHeroMedia'
 
 /* ------------------------------------------------------------------------------------------
  * Tiles (.c-tiles > .c-tile) — shared with oxTiles
@@ -52,12 +53,74 @@ export function OxHero({ block: b, ctx }: { block: Any; ctx: Ctx }) {
   const tiles = arr(b.tiles)
   const hasAfter = Boolean(b.showSearch) || tiles.length > 0
 
+  // Blur and overlay adjustments
+  const blurEffect = b.blurEffect || 'default'
+  const customBlur = Number(b.customBlur) || 0
+  const overlayGradient = b.overlayGradient || 'default'
+  const blurPosition = b.blurPosition || 'default'
+
+  let blurPx = 12
+  if (blurEffect === 'none') blurPx = 0
+  else if (blurEffect === 'subtle') blurPx = 4
+  else if (blurEffect === 'medium') blurPx = 8
+  else if (blurEffect === 'default') blurPx = 12
+  else if (blurEffect === 'heavy') blurPx = 20
+  else if (blurEffect === 'custom') blurPx = Math.max(0, customBlur)
+
+  let maskStart = '15%'
+  let maskEnd = '45%'
+  if (blurPosition === 'bottom') {
+    maskStart = '50%'
+    maskEnd = '75%'
+  } else if (blurPosition === 'full') {
+    maskStart = '0%'
+    maskEnd = '15%'
+  }
+
+  let overlayBg: string | undefined = undefined
+  let backdropBg: string | undefined = undefined
+
+  if (overlayGradient === 'none') {
+    overlayBg = 'none'
+    backdropBg = 'transparent'
+  } else if (overlayGradient === 'subtle') {
+    overlayBg = 'linear-gradient(to bottom, transparent 40%, color-mix(in srgb, var(--surface) 25%, transparent) 75%, color-mix(in srgb, var(--surface) 65%, transparent) 100%)'
+    backdropBg = 'color-mix(in srgb, var(--surface) 35%, transparent)'
+  } else if (overlayGradient === 'dark') {
+    overlayBg = 'linear-gradient(to bottom, transparent, color-mix(in srgb, var(--surface) 40%, transparent) 20%, var(--surface))'
+    backdropBg = 'color-mix(in srgb, var(--surface) 80%, transparent)'
+  }
+
+  const fadeStyle: Record<string, string> = {}
+  if (blurPx !== 12 || blurEffect === 'none' || blurEffect === 'custom') {
+    fadeStyle['--hero-blur'] = `${blurPx}px`
+  }
+  if (maskStart !== '15%') {
+    fadeStyle['--hero-mask-start'] = maskStart
+    fadeStyle['--hero-mask-end'] = maskEnd
+  }
+  if (overlayBg) {
+    fadeStyle['--hero-overlay-bg'] = overlayBg
+  }
+  if (backdropBg) {
+    fadeStyle['--hero-backdrop-bg'] = backdropBg
+  }
+
+  const isNoBlur = blurPx === 0
+  const isNoOverlay = overlayGradient === 'none' && isNoBlur
+
   return (
     <div className={cx('c-hero', root.hideClass)} data-theme={root.theme} id={root.id} style={root.style}>
-      <div className="c-hero__fade" aria-hidden="true"></div>
+      {!isNoOverlay && (
+        <div
+          className={cx('c-hero__fade', isNoBlur && 'has-no-blur')}
+          style={fadeStyle as React.CSSProperties}
+          aria-hidden="true"
+        ></div>
+      )}
       <div className="c-hero__stage">
         <div className="c-hero__media">
-          <Img media={image} size="hero" />
+          <OxHeroMedia block={b} defaultImage={image} />
         </div>
         <div className="c-hero__body">
           <div className="l-container">
@@ -91,13 +154,27 @@ export function OxHero({ block: b, ctx }: { block: Any; ctx: Ctx }) {
  * oxPageHero — interior page hero (default / stacked / no-image / error page)
  * ---------------------------------------------------------------------------------------- */
 export function PageHeroImage({ image, caption }: { image: Any; caption?: string | null }) {
+  const isVid = isVideo(image)
+  const vidSrc = isVid ? (mediaStaticUrl(image) || mediaUrl(image)) : ''
+
   return (
     <div className="c-page-hero__media">
       <div className="l-container">
         {caption ? (
           <figure>
-            <div className="c-page-hero__figure">
-              <Img media={image} size="hero" />
+            <div className="c-page-hero__figure" style={{ position: 'relative', overflow: 'hidden' }}>
+              {isVid ? (
+                <video
+                  src={vidSrc}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                />
+              ) : (
+                <Img media={image} size="hero" />
+              )}
             </div>
             <figcaption className="c-hero-caption" data-theme="light">
               <Icon name="info" />
@@ -105,8 +182,19 @@ export function PageHeroImage({ image, caption }: { image: Any; caption?: string
             </figcaption>
           </figure>
         ) : (
-          <figure className="c-page-hero__figure">
-            <Img media={image} size="hero" />
+          <figure className="c-page-hero__figure" style={{ position: 'relative', overflow: 'hidden' }}>
+            {isVid ? (
+              <video
+                src={vidSrc}
+                autoPlay
+                loop
+                muted
+                playsInline
+                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+              />
+            ) : (
+              <Img media={image} size="hero" />
+            )}
           </figure>
         )}
       </div>
