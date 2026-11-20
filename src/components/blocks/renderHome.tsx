@@ -1,6 +1,7 @@
 import React from 'react'
 import { AudienceGateway } from '../AudienceGateway'
 import { VideoGrid } from './Interactive'
+import { NewsUpdates } from './NewsUpdates'
 import { Ctx, SmartLink, blockStyle, mediaAlt, mediaUrl } from './util'
 import { HEX_RE } from '@/globals/fields'
 
@@ -241,7 +242,9 @@ export function renderHomeBlock(block: any, _uid: string, ctx: Ctx): React.React
         },
       ]
       const cards = rawCards.length >= 4 ? rawCards : [...rawCards, ...defaultCards.slice(rawCards.length)]
-      const buttonText = block.buttonText || 'Watch more videos'
+      const hasButton =
+        block.showButton !== false &&
+        Boolean(block.buttonText && String(block.buttonText).trim())
       const buttonUrl = block.buttonUrl || 'https://www.youtube.com/usfchannel'
 
       return (
@@ -255,13 +258,15 @@ export function renderHomeBlock(block: any, _uid: string, ctx: Ctx): React.React
               <VideoGrid closeLabel={block.closeLabel} cards={cards} />
             </div>
           </div>
-          <div className="section__link grid-col-span-4-sm grid-col-start-5-sm text-center">
-            <p>
-              <SmartLink href={buttonUrl} newTab className="button button--primary">
-                {buttonText}
-              </SmartLink>
-            </p>
-          </div>
+          {hasButton && (
+            <div className="section__link grid-col-span-4-sm grid-col-start-5-sm text-center">
+              <p>
+                <SmartLink href={buttonUrl} newTab className="button button--primary">
+                  {block.buttonText}
+                </SmartLink>
+              </p>
+            </div>
+          )}
         </Section>
       )
     }
@@ -408,21 +413,28 @@ export function renderHomeBlock(block: any, _uid: string, ctx: Ctx): React.React
         items = [...items, ...defaultArticles.slice(items.length)]
       }
 
+      const hasViewAll =
+        block.showViewAll !== false &&
+        Boolean(block.viewAllText && String(block.viewAllText).trim())
+      const viewAllUrl = block.viewAllUrl || '/news'
+
       return (
         <Section block={block} fallback="section--white" inner="section__inner section__inner--small grid grid-col-12-sm gap-5 container">
-          <div className="section__text grid-col-span-8-sm">
+          <div className={`section__text ${hasViewAll ? 'grid-col-span-8-sm' : 'grid-col-span-12-sm'}`}>
             <h2 className="section__heading">{block.heading || 'Featured News'}</h2>
           </div>
-          <div className="section__link grid-col-span-4-sm grid-col-start-9-sm align-js-end-sm align-as-end-sm">
-            <p>
-              <SmartLink className="arrow-link" href={block.viewAllUrl || '/news'}>
-                <span className="arrow-link__content">
-                  <span className="arrow-link__text">{block.viewAllText || 'Read more news'}</span>
-                  <span className="arrow-link__icon u-icon">{ARROW}</span>
-                </span>
-              </SmartLink>
-            </p>
-          </div>
+          {hasViewAll && (
+            <div className="section__link grid-col-span-4-sm grid-col-start-9-sm align-js-end-sm align-as-end-sm">
+              <p>
+                <SmartLink className="arrow-link" href={viewAllUrl}>
+                  <span className="arrow-link__content">
+                    <span className="arrow-link__text">{block.viewAllText}</span>
+                    <span className="arrow-link__icon u-icon">{ARROW}</span>
+                  </span>
+                </SmartLink>
+              </p>
+            </div>
+          )}
           <div className="section__columns grid-col-span-12-sm">
             <div className="section__column">
               <div className="card-group card-group--featured animate-group">
@@ -480,6 +492,18 @@ export function renderHomeBlock(block: any, _uid: string, ctx: Ctx): React.React
             </div>
           </div>
         </Section>
+      )
+    }
+
+    case 'newsUpdates': {
+      return (
+        <NewsUpdates
+          key={_uid}
+          block={block}
+          uid={_uid}
+          initialNews={ctx.latestNews}
+          initialEvents={ctx.upcomingEvents}
+        />
       )
     }
 

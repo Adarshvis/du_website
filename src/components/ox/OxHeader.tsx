@@ -97,8 +97,18 @@ export function OxHeader({ data }: { data?: Any }) {
       <header className="c-header" data-theme={theme} data-sticky={styling.sticky ? '' : undefined}>
         <div className="c-header__dim" aria-hidden="true"></div>
         <div className="c-header__bar">
-          <div className="l-container c-header__inner">
-            <A className="c-header__logo" href="/">
+          <div className="l-container c-header__inner" style={branding.logoPosition === 'center' ? { justifyContent: 'space-between' } : undefined}>
+            <A
+              className="c-header__logo"
+              href="/"
+              style={
+                branding.logoPosition === 'center'
+                  ? { order: 2, margin: '0 auto' }
+                  : branding.logoPosition === 'right'
+                  ? { order: 10, marginLeft: 'auto' }
+                  : undefined
+              }
+            >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={logo} alt={`${siteName} — home`} width={Number(branding.logoWidth) || 88} height={Number(branding.logoHeight) || 88} />
             </A>

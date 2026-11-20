@@ -196,6 +196,26 @@ Link List - Alternative
 	top: 1.75rem;
 }
 
+.link-list--alt.square-arrow-list a,
+.link-list--alt.square-arrow-list a:visited {
+	position: relative;
+	display: block;
+	padding: 0 var(--space-2) 0 1.75rem;
+}
+.link-list--alt.square-arrow-list a::before {
+	left: 0;
+	top: 0.75rem;
+	transform: translateY(-50%);
+	width: 1rem;
+	height: 1rem;
+	mask-size: contain;
+	-webkit-mask-size: contain;
+}
+.link-list--alt.square-arrow-list a:hover::before,
+.link-list--alt.square-arrow-list a:focus::before {
+	transform: translate(0.25rem, -50%);
+}
+
 
 /*  ==========================================================================
 Buttons

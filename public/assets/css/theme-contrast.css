@@ -22,6 +22,12 @@ Load after legacy-secondary.css. Keep the exclusion list / heading list in sync 
 (OWN_SURFACE / HEADINGS), which re-uses the same rules for theme-role flips.
 ==========================================================================  */
 
+/* Root defaults for button contrast */
+:root {
+	--theme-button-dark-section-text: var(--color-primary-usfgreen, #006747);
+	--theme-button-dark-section-hover-text: var(--color-text-dark, #1b1b1b);
+}
+
 /* Tone defaults (the --theme-*-on-* fallbacks are emitted by themeCss() only when a theme role would clash) */
 .u-on-dark {
 	--blk-fg: var(--color-text-light, #fff);
@@ -73,6 +79,34 @@ Text, headings, links
 	background-color: transparent;
 	text-decoration-line: underline;
 	text-decoration-color: currentColor;
+}
+
+/*  --------------------------------------------------------------------------
+Buttons on dark sections / surfaces:
+Primary buttons inside .section--dark or .u-on-dark take a white background (#fff)
+and must never have invisible white text when secondary or theme colors are changed.
+Always use high-contrast dark text on the white button surface.
+--------------------------------------------------------------------------  */
+:is(.section--dark, .u-on-dark) :is(.button--primary, .button--primary:visited):not(:hover, :focus, :active) {
+	background-color: #fff;
+	color: var(--theme-button-dark-section-text, var(--theme-link-on-light, var(--color-primary-usfgreen, #006747)));
+}
+
+:is(.section--dark, .u-on-dark) :is(.button--primary, .button--secondary, .button):is(:hover, :focus, :active) {
+	background-color: var(--color-primary-gold, #CFC493);
+	border-color: var(--color-primary-gold, #CFC493);
+	color: var(--theme-button-dark-section-hover-text, var(--color-text-dark, #1b1b1b));
+}
+
+:is(.section--dark, .u-on-dark) :is(.button--secondary, .button--secondary:visited, .button--ghost, .button--ghost:visited):not(:hover, :focus, :active) {
+	border-color: var(--color-text-light, #fff);
+	color: var(--color-text-light, #fff);
+}
+
+/* Outline buttons on light surfaces follow contrasting text/link colour */
+.u-on-light:not(#_) :is(.button--secondary, .button--ghost):not(:hover, :focus, :active) {
+	border-color: var(--theme-link-on-light, var(--color-primary-usfgreen, #006747));
+	color: var(--theme-link-on-light, var(--color-primary-usfgreen, #006747));
 }
 
 /* Outline buttons are transparent: follow the text colour */

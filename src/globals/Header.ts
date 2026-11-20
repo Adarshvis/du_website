@@ -16,6 +16,154 @@ export const Header: GlobalConfig = {
     { name: 'universityName', type: 'text', label: 'University Name (logo alt text)' },
     { name: 'anniversaryLogoTag', type: 'text', label: 'Logo Tag appended to alt text (e.g. 70 Est. 1956)' },
     { name: 'customLogo', type: 'upload', relationTo: 'media', label: 'Header Logo (falls back to Site Settings logo)' },
+    {
+      type: 'collapsible',
+      label: 'Logo Position, Alignment & Sizing',
+      admin: { initCollapsed: false },
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            {
+              name: 'logoPosition',
+              type: 'select',
+              label: 'Logo Position / Header Layout',
+              defaultValue: 'left',
+              options: [
+                { label: 'Left (Standard Inline with Navigation)', value: 'left' },
+                { label: 'Top-Left / Stacked (Full row above navigation - Recommended for wide logos)', value: 'stacked-left' },
+                { label: 'Centered (Above navigation)', value: 'center' },
+                { label: 'Right (Inline with Navigation)', value: 'right' },
+              ],
+              admin: {
+                width: '50%',
+                description: 'Select logo position. "Top-Left / Stacked" places the logo on its own row so long university crests/names never collide with menu items.',
+              },
+            },
+            {
+              name: 'logoVerticalAlign',
+              type: 'select',
+              label: 'Logo Vertical Alignment',
+              defaultValue: 'middle',
+              options: [
+                { label: 'Middle / Center', value: 'middle' },
+                { label: 'Top', value: 'top' },
+                { label: 'Bottom', value: 'bottom' },
+              ],
+              admin: { width: '50%' },
+            },
+          ],
+        },
+        {
+          type: 'row',
+          fields: [
+            {
+              name: 'logoMaxWidth',
+              type: 'number',
+              label: 'Logo Maximum Width (px)',
+              defaultValue: 320,
+              admin: {
+                width: '33%',
+                description: 'e.g. 240 to 450 (default: 320)',
+              },
+            },
+            {
+              name: 'logoMarginTop',
+              type: 'number',
+              label: 'Top Offset / Spacing (px)',
+              defaultValue: 0,
+              admin: {
+                width: '33%',
+                description: 'Fine-tune vertical positioning (e.g. 0, 8, -4)',
+              },
+            },
+            {
+              name: 'logoMarginBottom',
+              type: 'number',
+              label: 'Bottom Spacing (px)',
+              defaultValue: 0,
+              admin: {
+                width: '34%',
+                description: 'Space between logo and navigation (e.g. 0, 8, 16)',
+              },
+            },
+          ],
+        },
+        {
+          type: 'row',
+          fields: [
+            {
+              name: 'logoMarginLeft',
+              type: 'number',
+              label: 'Left Offset / Indent (px)',
+              defaultValue: 0,
+              admin: {
+                width: '50%',
+                description: 'Nudge logo horizontally from the left (e.g. 0, 10, 20)',
+              },
+            },
+            {
+              name: 'logoMarginRight',
+              type: 'number',
+              label: 'Right Spacing / Gap to Nav (px)',
+              defaultValue: 24,
+              admin: {
+                width: '50%',
+                description: 'Minimum gap between logo and the navigation links (default: 24)',
+              },
+            },
+          ],
+        },
+      ],
+    },
+    {
+      type: 'collapsible',
+      label: 'Sticky Header Options',
+      admin: { initCollapsed: false },
+      fields: [
+        {
+          name: 'isSticky',
+          type: 'checkbox',
+          label: 'Enable Sticky Header',
+          defaultValue: false,
+          admin: {
+            description: 'Fix the header at the top of the browser viewport when scrolling down the page.',
+          },
+        },
+        {
+          type: 'row',
+          admin: { condition: (_, s) => Boolean(s?.isSticky) },
+          fields: [
+            {
+              name: 'stickyBehavior',
+              type: 'select',
+              label: 'Sticky Behavior',
+              defaultValue: 'always',
+              options: [
+                { label: 'Always Visible (stays pinned to top while scrolling)', value: 'always' },
+                { label: 'Smart Reveal (hides on scroll down, reveals on scroll up)', value: 'scroll-up' },
+              ],
+              admin: { width: '50%' },
+            },
+            {
+              name: 'stickyBlur',
+              type: 'checkbox',
+              label: 'Frosted Glass / Backdrop Blur',
+              defaultValue: true,
+              admin: {
+                width: '50%',
+                description: 'Applies blur effect and drop-shadow when scrolled.',
+              },
+            },
+          ],
+        },
+        colorField(
+          'stickyBackgroundColor',
+          'Sticky Background Color (when scrolled)',
+          (_, s) => Boolean(s?.isSticky),
+        ),
+      ],
+    },
     { name: 'skipLinkText', type: 'text', label: 'Skip Link Text' },
     {
       type: 'collapsible',

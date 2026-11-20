@@ -408,11 +408,16 @@ export function themeContrastCss(color: Record<string, string | null>): string {
           ? color.secondary
           : ON_LIGHT
         : null
+  const btnDarkSecText = buttonOnLightSurfaceText(color)
+  const btnDarkSecHoverText = buttonOnAccentHoverText(color)
+
   const rootVars: [string, string | null][] = [
     ['--theme-link-on-light', linkOnLight],
     ['--theme-heading-on-light', secondaryLight ? ON_LIGHT : null],
     ['--theme-accent-on-light', primaryLight ? ON_LIGHT : null],
     ['--theme-accent-on-dark', toneOf(color.accentAlt) === 'dark' ? ON_DARK : null],
+    ['--theme-button-dark-section-text', btnDarkSecText],
+    ['--theme-button-dark-section-hover-text', btnDarkSecHoverText],
   ]
   const decl = rootVars.filter(([, v]) => v).map(([k, v]) => `${k}:${v}`)
   if (decl.length) out.push(`:root{${decl.join(';')}}`)
@@ -438,7 +443,58 @@ export function themeContrastCss(color: Record<string, string | null>): string {
     const S = ':is(.audience-gateway__button,.card__category):not(#_)'
     out.push(`${S},${S} *{color:${ON_DARK}}`)
   }
+
+  // Buttons inside dark sections/surfaces or headers must never have invisible white-on-white text
+  const darkBtnSel = ':is(.section--dark,.u-on-dark,header,.header--dark,.header--slate)'
+  out.push(
+    `${darkBtnSel} :is(.button--primary,.button--primary:visited):not(:hover,:focus,:active){background-color:#fff;color:${btnDarkSecText}}`,
+  )
+  out.push(
+    `${darkBtnSel} :is(.button--primary,.button--secondary,.button):is(:hover,:focus,:active){color:${btnDarkSecHoverText}}`,
+  )
+
   return out.join('')
+}
+
+/**
+ * Text colour for primary buttons on dark surfaces (where the button takes a white/light surface).
+ * Guarantees high contrast (>= 4.5:1) against white (#FFFFFF):
+ * 1. Theme primary colour if dark enough (preserves brand identity, e.g. DU purple on white).
+ * 2. Theme secondary colour if dark enough.
+ * 3. Theme button background colour if set and dark enough.
+ * 4. Fallback to dark body text (#1b1b1b).
+ */
+export function buttonOnLightSurfaceText(color: Record<string, string | null>): string {
+  if (color.primary && contrastRatio(color.primary, '#FFFFFF') >= 4.5) {
+    return color.primary
+  }
+  if (color.secondary && contrastRatio(color.secondary, '#FFFFFF') >= 4.5) {
+    return color.secondary
+  }
+  if (color.buttonBackground && contrastRatio(color.buttonBackground, '#FFFFFF') >= 4.5) {
+    return color.buttonBackground
+  }
+  return '#1b1b1b'
+}
+
+/**
+ * Text colour for button hover states on dark sections/headers (where hover background is var(--color-primary-gold) / accent).
+ * - If accent colour is dark (tone === 'dark'), text MUST be white (#FFFFFF).
+ * - If accent colour is light (tone === 'light'), text MUST be dark (contrast >= 4.5 against accent, fallback #1b1b1b).
+ */
+export function buttonOnAccentHoverText(color: Record<string, string | null>): string {
+  const accent = color.accent || '#CFC493'
+  const tone = toneOf(accent)
+  if (tone === 'dark') {
+    return '#FFFFFF'
+  }
+  if (color.secondary && contrastRatio(color.secondary, accent) >= 4.5) {
+    return color.secondary
+  }
+  if (color.primary && contrastRatio(color.primary, accent) >= 4.5) {
+    return color.primary
+  }
+  return '#1b1b1b'
 }
 
 /**

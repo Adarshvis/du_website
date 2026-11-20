@@ -1,6 +1,9 @@
 import React from 'react'
 import { ctaIcons, miscIcons } from './icons'
 import { LandingHeroMedia, Rotator, SectionNav, Toggle } from './Interactive'
+import { DirectoryGrid } from './DirectoryGrid'
+import { EbookCatalog } from './EbookCatalog'
+import { NewsUpdates } from './NewsUpdates'
 import {
   Ctx,
   Lines,
@@ -72,6 +75,35 @@ const RegionHeading: React.FC<{ text?: string; hidden?: boolean }> = ({ text, hi
       <span>{text}</span>
     </h2>
   ) : null
+
+const PROFILE_ARROW = (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    width="16"
+    height="16"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className="profile-card__link-icon"
+    aria-hidden="true"
+  >
+    <line x1="5" y1="12" x2="19" y2="12" />
+    <polyline points="12 5 19 12 12 19" />
+  </svg>
+)
+
+function getCardInitials(name?: string, customInitials?: string): string {
+  if (customInitials && customInitials.trim()) return customInitials.trim().toUpperCase()
+  if (!name || !name.trim()) return 'DU'
+  const parts = name.trim().split(/\s+/).filter(Boolean)
+  if (parts.length === 1) {
+    return parts[0].length >= 2 ? parts[0].slice(0, 2).toUpperCase() : parts[0].toUpperCase()
+  }
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase()
+}
 
 /** Returns null for block types this file does not know. */
 export function renderContentBlock(block: any, uid: string, ctx: Ctx): React.ReactNode {
@@ -240,11 +272,34 @@ export function renderContentBlock(block: any, uid: string, ctx: Ctx): React.Rea
       const { className, style } = blockStyle(block, { className: 'mainContent u-flex--large u-wrapper u-clearfix' })
       const hasNav = block.sidebarLinks?.length > 0
       const hasSide = block.sidebar?.length > 0
+      const isSticky = Boolean(block.stickySidebar)
+      const isCard = Boolean(block.sidebarCardStyle)
+      const topOffset = typeof block.stickyTopOffset === 'number' ? block.stickyTopOffset : 100
+
+      const asideStyle: React.CSSProperties = isSticky
+        ? ({ '--sidebar-sticky-top': `${topOffset}px` } as React.CSSProperties)
+        : {}
+
       return (
         <div id="mainContent" className={className} style={style}>
           {(hasNav || hasSide) && (
-            <aside className="mainContent_aside u-flexItem--largeExtra">
-              {hasNav && <SectionNav title={block.sidebarTitle} links={block.sidebarLinks} />}
+            <aside
+              className={`mainContent_aside u-flexItem--largeExtra ${isSticky ? 'mainContent_aside--sticky' : ''}`}
+              style={asideStyle}
+            >
+              {hasNav && (
+                <SectionNav
+                  title={block.sidebarTitle}
+                  links={block.sidebarLinks}
+                  isCard={isCard}
+                  cardBg={block.sidebarCardBg}
+                  cardBorderColor={block.sidebarCardBorderColor}
+                  cardActiveColor={block.sidebarCardActiveColor}
+                  cardLinkColor={block.sidebarCardLinkColor}
+                  cardHoverBg={block.sidebarCardHoverBg}
+                  cardShadow={block.sidebarCardShadow}
+                />
+              )}
               {ctx.renderChildren(block.sidebar)}
             </aside>
           )}
@@ -806,43 +861,74 @@ export function renderContentBlock(block: any, uid: string, ctx: Ctx): React.Rea
         </Styled>
       )
 
-    case 'dataTable':
+    case 'dataTable': {
+      const defaultVAlign = block.verticalAlign && block.verticalAlign !== 'default' ? block.verticalAlign : 'top'
+      const defaultHAlign = block.align && block.align !== 'default' ? block.align : undefined
+
       return (
         <Styled block={block}>
           <table className={block.striped === false ? undefined : 'table-bordered-striped'}>
             {block.headers?.length > 0 && (
               <thead>
                 <tr>
-                  {block.headers.map((h: any, i: number) => (
-                    <th key={i} scope="col" style={h.shaded ? { backgroundColor: '#dce7e4' } : undefined}>
-                      {h.text}
-                    </th>
-                  ))}
+                  {block.headers.map((h: any, i: number) => {
+                    const hVAlign = h.verticalAlign && h.verticalAlign !== 'default' ? h.verticalAlign : defaultVAlign
+                    const hHAlign = h.align && h.align !== 'default' ? h.align : undefined
+                    const hStyle: React.CSSProperties = {
+                      ...(h.shaded ? { backgroundColor: '#dce7e4' } : {}),
+                      ...(hVAlign ? { verticalAlign: hVAlign } : {}),
+                      ...(hHAlign ? { textAlign: hHAlign } : {}),
+                    }
+                    return (
+                      <th
+                        key={i}
+                        scope="col"
+                        style={Object.keys(hStyle).length ? hStyle : undefined}
+                      >
+                        {h.text}
+                      </th>
+                    )
+                  })}
                 </tr>
               </thead>
             )}
             <tbody>
-              {block.rows?.map((r: any, i: number) => (
-                <tr key={i}>
-                  {r.cells?.map((c: any, k: number) => {
-                    const Cell = (c.isHeader ? 'th' : 'td') as 'th' | 'td'
-                    const t = c.url ? <SmartLink href={c.url}>{c.text}</SmartLink> : <Lines text={c.text} />
-                    return (
-                      <Cell
-                        key={k}
-                        scope={c.isHeader ? 'row' : undefined}
-                        style={c.shaded ? { backgroundColor: '#dce7e4' } : undefined}
-                      >
-                        {c.bold ? <strong>{t}</strong> : t}
-                      </Cell>
-                    )
-                  })}
-                </tr>
-              ))}
+              {block.rows?.map((r: any, i: number) => {
+                const rowVAlign = r.verticalAlign && r.verticalAlign !== 'default' ? r.verticalAlign : defaultVAlign
+                const rowHAlign = r.align && r.align !== 'default' ? r.align : defaultHAlign
+
+                return (
+                  <tr key={i}>
+                    {r.cells?.map((c: any, k: number) => {
+                      const Cell = (c.isHeader ? 'th' : 'td') as 'th' | 'td'
+                      const cellVAlign = c.verticalAlign && c.verticalAlign !== 'default' ? c.verticalAlign : rowVAlign
+                      const cellHAlign = c.align && c.align !== 'default' ? c.align : rowHAlign
+
+                      const cellStyle: React.CSSProperties = {
+                        ...(c.shaded ? { backgroundColor: '#dce7e4' } : {}),
+                        ...(cellVAlign ? { verticalAlign: cellVAlign } : {}),
+                        ...(cellHAlign ? { textAlign: cellHAlign } : {}),
+                      }
+
+                      const t = c.url ? <SmartLink href={c.url}>{c.text}</SmartLink> : <Lines text={c.text} />
+                      return (
+                        <Cell
+                          key={k}
+                          scope={c.isHeader ? 'row' : undefined}
+                          style={Object.keys(cellStyle).length ? cellStyle : undefined}
+                        >
+                          {c.bold ? <strong>{t}</strong> : t}
+                        </Cell>
+                      )
+                    })}
+                  </tr>
+                )
+              })}
             </tbody>
           </table>
         </Styled>
       )
+    }
 
     case 'dateList':
       return (
@@ -890,6 +976,202 @@ export function renderContentBlock(block: any, uid: string, ctx: Ctx): React.Rea
           ))}
         </Styled>
       )
+
+    case 'profileCards': {
+      const s = blockStyle(block, {
+        section: true,
+        fallback: 'section--white',
+        className: 'section profile-cards-section',
+      })
+      const alignClass = `text-${block.headingAlignment || 'left'}`
+      const colsClass = `cols-${block.columns || '3'}`
+
+      const accentColor =
+        block.accentLineColor === 'custom' && block.accentLineColorCustom
+          ? block.accentLineColorCustom
+          : block.accentLineColor === 'primary'
+          ? 'var(--color-primary-usfgreen, #652B7C)'
+          : block.accentLineColor === 'secondary'
+          ? 'var(--color-secondary-evergreen, #005432)'
+          : block.accentLineColor === 'gold'
+          ? 'var(--color-primary-gold, #CFC493)'
+          : block.accentLineColor === 'apple'
+          ? 'var(--color-accent-apple, #9CCB3B)'
+          : block.accentLineColor === 'slate'
+          ? '#102A43'
+          : 'var(--color-accent-sky, #29AFCE)'
+
+      const avatarBg =
+        block.avatarBgColor === 'custom' && block.avatarBgColorCustom
+          ? block.avatarBgColorCustom
+          : block.avatarBgColor === 'light-slate'
+          ? '#EEF2F6'
+          : block.avatarBgColor === 'sand'
+          ? 'var(--color-secondary-sand, #F5EFF8)'
+          : block.avatarBgColor === 'primary'
+          ? 'var(--color-primary-usfgreen, #652B7C)'
+          : block.avatarBgColor === 'white'
+          ? '#FFFFFF'
+          : 'linear-gradient(180deg, #F0F4F8 0%, #E2E8F0 75%, #CBD5E1 100%)'
+
+      const avatarTextColor =
+        block.avatarTextColor === 'custom' && block.avatarTextColorCustom
+          ? block.avatarTextColorCustom
+          : block.avatarTextColor === 'primary'
+          ? 'var(--color-primary-usfgreen, #652B7C)'
+          : block.avatarTextColor === 'secondary'
+          ? 'var(--color-secondary-evergreen, #005432)'
+          : block.avatarTextColor === 'white'
+          ? '#FFFFFF'
+          : '#102A43'
+
+      const customStyles: React.CSSProperties = {
+        ...s.style,
+        ['--pc-accent-color' as any]: accentColor,
+        ['--pc-avatar-bg' as any]: avatarBg,
+        ['--pc-avatar-color' as any]: avatarTextColor,
+      }
+
+      const defaultProfiles = [
+        {
+          name: 'Priyal Gupta',
+          initials: 'PG',
+          role: 'SOFTWARE DEVELOPER @SAMARTH EGOV',
+          subtitle: 'M.Sc., University of Delhi',
+          linkUrl: '#',
+          linkLabel: 'View Profile',
+        },
+        {
+          name: 'Rahul Chawla',
+          initials: 'RC',
+          role: 'SOFTWARE ENGINEER @TRUMINDS SOFTWARE SYSTEMS',
+          subtitle: 'M.Sc., University of Delhi',
+          linkUrl: '#',
+          linkLabel: 'View Profile',
+        },
+        {
+          name: 'Shilpi',
+          initials: 'S',
+          role: 'RESEARCH INTERN',
+          subtitle: 'B.Sc., University of Delhi',
+          linkUrl: '#',
+          linkLabel: 'View Profile',
+        },
+      ]
+
+      const cardsList = Array.isArray(block.cards) && block.cards.length > 0 ? block.cards : defaultProfiles
+      const hasViewAll =
+        block.showViewAll && Boolean(block.viewAllText && String(block.viewAllText).trim() && block.viewAllUrl)
+
+      return (
+        <section key={uid} className={s.className} style={customStyles}>
+          <div className="section__inner container">
+            {(block.eyebrow || block.heading || block.subtitle || hasViewAll) && (
+              <div className={`profile-cards-header ${alignClass}`}>
+                {block.eyebrow && <span className="profile-cards-eyebrow">{block.eyebrow}</span>}
+                {block.heading && <h2 className="profile-cards-heading">{block.heading}</h2>}
+                {block.subtitle && <p className="profile-cards-subtitle">{block.subtitle}</p>}
+                {hasViewAll && (
+                  <div className="profile-cards-header-action">
+                    <SmartLink href={block.viewAllUrl} className="arrow-link">
+                      <span className="arrow-link__content">
+                        <span className="arrow-link__text">{block.viewAllText}</span>
+                        <span className="arrow-link__icon u-icon">{PROFILE_ARROW}</span>
+                      </span>
+                    </SmartLink>
+                  </div>
+                )}
+              </div>
+            )}
+            <div className={`profile-cards-grid ${colsClass}`}>
+              {cardsList.map((card: any, i: number) => {
+                const imgSrc = mediaUrl(card.image)
+                const initials = getCardInitials(card.name, card.initials)
+                const showLink = card.showLink !== false && Boolean(card.linkLabel && card.linkUrl)
+
+                return (
+                  <article key={card.id || i} className="profile-card">
+                    <div className="profile-card__media">
+                      {imgSrc ? (
+                        <img
+                          src={imgSrc}
+                          alt={card.imageAlt || card.name || 'Profile photo'}
+                          className="profile-card__image"
+                          loading="lazy"
+                        />
+                      ) : (
+                        <span className="profile-card__initials">{initials}</span>
+                      )}
+                      {card.badge && <span className="profile-card__badge">{card.badge}</span>}
+                    </div>
+                    <div className="profile-card__body">
+                      {card.role && <p className="profile-card__role">{card.role}</p>}
+                      <h3 className="profile-card__name">{card.name}</h3>
+                      <div className="profile-card__accent-bar" />
+                      {card.subtitle && <p className="profile-card__subtitle">{card.subtitle}</p>}
+                      {card.bio && <p className="profile-card__bio">{card.bio}</p>}
+                      {showLink && (
+                        <div className="profile-card__footer">
+                          <SmartLink
+                            href={card.linkUrl}
+                            newTab={card.isExternal}
+                            className="profile-card__link"
+                          >
+                            <span>{card.linkLabel}</span>
+                            {PROFILE_ARROW}
+                          </SmartLink>
+                        </div>
+                      )}
+                    </div>
+                  </article>
+                )
+              })}
+            </div>
+          </div>
+        </section>
+      )
+    }
+
+    case 'directoryGrid': {
+      const { className, style } = blockStyle(block, {
+        section: false,
+        contrast: 'auto',
+      })
+      return (
+        <div key={uid} className={className} style={style}>
+          <DirectoryGrid {...block} />
+        </div>
+      )
+    }
+
+    case 'ebookCatalog': {
+      const { className, style } = blockStyle(block, {
+        section: false,
+        contrast: 'auto',
+      })
+      return (
+        <div key={uid} className={className} style={style}>
+          <EbookCatalog {...block} />
+        </div>
+      )
+    }
+
+    case 'newsUpdates': {
+      const { className, style } = blockStyle(block, {
+        section: false,
+        contrast: 'auto',
+      })
+      return (
+        <div key={uid} className={className} style={style}>
+          <NewsUpdates
+            block={block}
+            uid={uid}
+            initialNews={ctx.latestNews}
+            initialEvents={ctx.upcomingEvents}
+          />
+        </div>
+      )
+    }
 
     default:
       return null

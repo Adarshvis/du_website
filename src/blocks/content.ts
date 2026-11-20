@@ -447,18 +447,68 @@ export const CalloutTextBlock: Block = {
   ],
 }
 
+const tableVAlignOptions = [
+  { label: 'Inherit / Default', value: 'default' },
+  { label: 'Top', value: 'top' },
+  { label: 'Middle / Center', value: 'middle' },
+  { label: 'Bottom', value: 'bottom' },
+]
+
+const tableHAlignOptions = [
+  { label: 'Inherit / Default', value: 'default' },
+  { label: 'Left', value: 'left' },
+  { label: 'Center', value: 'center' },
+  { label: 'Right', value: 'right' },
+]
+
 export const DataTableBlock: Block = {
   slug: 'dataTable',
   labels: { singular: 'Table', plural: 'Tables' },
   fields: [
     { name: 'striped', type: 'checkbox', label: 'Bordered + striped (.table-bordered-striped)', defaultValue: true },
     {
+      type: 'row',
+      fields: [
+        {
+          name: 'verticalAlign',
+          type: 'select',
+          label: 'Default Row Vertical Alignment',
+          defaultValue: 'top',
+          admin: { width: '50%' },
+          options: [
+            { label: 'Top', value: 'top' },
+            { label: 'Middle / Center', value: 'middle' },
+            { label: 'Bottom', value: 'bottom' },
+          ],
+        },
+        {
+          name: 'align',
+          type: 'select',
+          label: 'Default Text Alignment',
+          defaultValue: 'left',
+          admin: { width: '50%' },
+          options: [
+            { label: 'Left', value: 'left' },
+            { label: 'Center', value: 'center' },
+            { label: 'Right', value: 'right' },
+          ],
+        },
+      ],
+    },
+    {
       name: 'headers',
       type: 'array',
       label: 'Header cells',
       fields: [
-        { name: 'text', type: 'text' },
-        { name: 'shaded', type: 'checkbox', label: 'Shaded (#dce7e4)' },
+        { name: 'text', type: 'text', label: 'Header text' },
+        {
+          type: 'row',
+          fields: [
+            { name: 'align', type: 'select', label: 'Text Align', options: tableHAlignOptions, defaultValue: 'default', admin: { width: '33%' } },
+            { name: 'verticalAlign', type: 'select', label: 'Vertical Align', options: tableVAlignOptions, defaultValue: 'default', admin: { width: '33%' } },
+            { name: 'shaded', type: 'checkbox', label: 'Shaded (#dce7e4)', admin: { width: '34%' } },
+          ],
+        },
       ],
     },
     {
@@ -467,12 +517,40 @@ export const DataTableBlock: Block = {
       label: 'Rows',
       fields: [
         {
+          type: 'row',
+          fields: [
+            {
+              name: 'verticalAlign',
+              type: 'select',
+              label: 'Row Vertical Alignment',
+              defaultValue: 'default',
+              options: tableVAlignOptions,
+              admin: { width: '50%' },
+            },
+            {
+              name: 'align',
+              type: 'select',
+              label: 'Row Text Alignment',
+              defaultValue: 'default',
+              options: tableHAlignOptions,
+              admin: { width: '50%' },
+            },
+          ],
+        },
+        {
           name: 'cells',
           type: 'array',
           label: 'Cells',
           fields: [
             { name: 'text', type: 'textarea' },
             { name: 'url', type: 'text', label: 'Link URL (optional)' },
+            {
+              type: 'row',
+              fields: [
+                { name: 'verticalAlign', type: 'select', label: 'Cell Vertical Align (override)', defaultValue: 'default', options: tableVAlignOptions, admin: { width: '50%' } },
+                { name: 'align', type: 'select', label: 'Cell Text Align (override)', defaultValue: 'default', options: tableHAlignOptions, admin: { width: '50%' } },
+              ],
+            },
             { name: 'bold', type: 'checkbox' },
             { name: 'isHeader', type: 'checkbox', label: 'Row header (th)' },
             { name: 'shaded', type: 'checkbox', label: 'Shaded cell (#dce7e4)' },
@@ -505,6 +583,12 @@ export const DateListBlock: Block = {
   ],
 }
 
+import { ProfileCardsBlock } from './profileCards'
+import { DirectoryGridBlock } from './directoryGrid'
+import { EbookCatalogBlock } from './ebookCatalog'
+import { NewsUpdatesBlock } from './newsUpdates'
+export { ProfileCardsBlock, DirectoryGridBlock, EbookCatalogBlock, NewsUpdatesBlock }
+
 /** Blocks that may sit directly inside a content well / full-width area / column. */
 export const leafBlocks: Block[] = [
   RichTextBlock,
@@ -528,6 +612,10 @@ export const leafBlocks: Block[] = [
   DataTableBlock,
   DateListBlock,
   DividerBlock,
+  ProfileCardsBlock,
+  DirectoryGridBlock,
+  EbookCatalogBlock,
+  NewsUpdatesBlock,
 ]
 
 export const AccordionBlock: Block = {
