@@ -167,7 +167,7 @@ function Intro({ b, ctx }: { b: Any; ctx: UbCtx }) {
   const at = em ? text.indexOf(em) : -1
   const prompts = arr(b.prompts).filter((p: Any) => p.text)
   return (
-    <section className="ub-sec ub-intro">
+    <section className="ub-sec ub-intro" data-ub-reveal>
       <Wrap ctx={ctx}>
         {b.heading && <h2 className="ub-intro__h">{b.heading}</h2>}
         <div className={cx('ub-intro__grid', !prompts.length && 'ub-intro__grid--single')}>
@@ -236,7 +236,7 @@ function Stats({ b, ctx }: { b: Any; ctx: UbCtx }) {
   const bg = ['net', 'navy', 'photo', 'white'].includes(b.bg) ? b.bg : 'net'
   const photo = bg === 'photo' ? mediaDoc(b.image)?.url : null
   return (
-    <section className={cx('ub-stats', `ub-stats--${bg}`)} style={photo ? { backgroundImage: `linear-gradient(rgba(0,20,45,.55),rgba(0,20,45,.55)), url("${photo}")` } : undefined}>
+    <section className={cx('ub-stats', `ub-stats--${bg}`)} data-ub-reveal style={photo ? { backgroundImage: `linear-gradient(rgba(0,20,45,.55),rgba(0,20,45,.55)), url("${photo}")` } : undefined}>
       <Wrap ctx={ctx}>
         <H className="ub-stats__h">{b.heading}</H>
         <ul className="ub-stats__list">
@@ -287,7 +287,7 @@ function IconGrid({ b, ctx }: { b: Any; ctx: UbCtx }) {
     </ul>
   )
   return (
-    <section className={cx('ub-icons', `ub-icons--${bg}`)}>
+    <section className={cx('ub-icons', `ub-icons--${bg}`)} data-ub-reveal>
       <Wrap ctx={ctx}>
         <H className="ub-icons__h">{b.heading}</H>
         {b.carousel ? (
@@ -317,7 +317,7 @@ function Quotes({ b, ctx }: { b: Any; ctx: UbCtx }) {
   const items = arr(b.items).filter((q: Any) => q.quote)
   if (!items.length) return null
   return (
-    <section className="ub-voices" data-ub-slider={items.length > 1 ? 'manual' : undefined} aria-roledescription="carousel" aria-label={str(b.heading) || 'Quotes'}>
+    <section className="ub-voices" data-ub-reveal data-ub-slider={items.length > 1 ? 'manual' : undefined} aria-roledescription="carousel" aria-label={str(b.heading) || 'Quotes'}>
       <Wrap ctx={ctx}>
         {items.map((q: Any, i) => (
           <figure key={q.id || i} className={cx('ub-slide', 'ub-voice', i === 0 && 'is-active', !mediaDoc(q.image) && 'ub-voice--text')} data-ub-slide>
@@ -507,13 +507,15 @@ async function NewsCards({ b, ctx }: { b: Any; ctx: UbCtx }) {
           .map((n: Any) => ({ title: n.title, image: n.listingImage || n.featuredImage, url: newsHref(n) }))
   if (!items.length) return null
   return (
-    <section className="ub-stories">
+    <section className="ub-stories" data-ub-reveal>
       <div className="ub-stripe" aria-hidden="true" />
       <ul className={cx('ub-stories__list', `ub-stories__list--${Math.min(items.length, 3)}`)}>
         {items.map((c, i) => (
           <li key={i}>
             <A href={c.url} className="ub-story">
-              {mediaDoc(c.image) ? <Img media={c.image} className="ub-story__img" decorative /> : <span className="ub-story__img ub-ph" />}
+              <span className="ub-story__media">
+                {mediaDoc(c.image) ? <Img media={c.image} className="ub-story__img" decorative /> : <span className="ub-story__img ub-ph" />}
+              </span>
               <span className="ub-story__cap">{c.title}</span>
             </A>
           </li>
@@ -614,7 +616,7 @@ async function Events({ b, ctx }: { b: Any; ctx: UbCtx }) {
     </p>
   )
   return (
-    <section className="ub-events">
+    <section className="ub-events" data-ub-reveal>
       <Wrap ctx={ctx}>
         <H>{b.heading}</H>
         <div className={cx('ub-events__grid', !first && 'ub-events__grid--list')}>

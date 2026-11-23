@@ -75017,7 +75017,26 @@ export interface SiteSetting {
    * Site-wide color overrides. "Original" keeps the original USF colors; pick a palette color or "Custom hex…" to override a role.
    */
   theme?: {
-    font?: 'default' | null;
+    /**
+     * Applies to every template (body and headings). "Original" keeps each template’s own fonts, including the Template 2 / Template 3 Theme font settings.
+     */
+    font?:
+      | (
+          | 'default'
+          | 'poppins'
+          | 'inter'
+          | 'roboto'
+          | 'lato'
+          | 'montserrat'
+          | 'sourcesans'
+          | 'nunito'
+          | 'worksans'
+          | 'raleway'
+          | 'dmsans'
+          | 'merriweather'
+          | 'sourceserif'
+        )
+      | null;
     primary?:
       | (
           | 'original'

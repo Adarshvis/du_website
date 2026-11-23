@@ -229,7 +229,10 @@
   text-align: center;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.15s, color 0.15s;
+  transition: background-color 0.5s linear, color 0.5s linear, border-color 0.5s linear;
+}
+.ub-body a {
+  transition: color 0.5s linear, background-color 0.5s linear;
 }
 .ub-body .ub-btn--blue {
   background: var(--ub-blue);
@@ -843,6 +846,22 @@ html:not(.ub-js) .ub-newsfeat .ub-slide {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+/* hero + caption carousels crossfade (reference: 2 s ease, a slide every 10 s); hidden slides stay
+   out of the tab order via visibility */
+.ub-slider .ub-slide,
+.ub-caphero .ub-slide {
+  display: block;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 2s ease, visibility 0s 2s;
+}
+.ub-slider .ub-slide.is-active,
+.ub-caphero .ub-slide.is-active {
+  z-index: 1;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 2s ease, visibility 0s;
 }
 .ub-slider .ub-slide::after {
   content: '';
@@ -1590,8 +1609,16 @@ html:not(.ub-js) .ub-voices__thumbs {
   object-fit: cover;
   transition: opacity 0.2s;
 }
-.ub-story:hover .ub-story__img {
-  opacity: 0.88;
+.ub-story__media {
+  display: block;
+  overflow: hidden;
+}
+.ub-story__img {
+  transition: transform 0.2s ease-in;
+}
+.ub-story:hover .ub-story__img,
+.ub-story:focus-visible .ub-story__img {
+  transform: scale(1.1);
 }
 .ub-story__cap {
   flex: 1;
@@ -2387,6 +2414,254 @@ html.ub-js .ub-tabs__panel:not(.is-active) {
   content: '|';
   margin-right: 10px;
   color: #fff;
+}
+
+/* =========================================================================================
+   Motion — recorded from the reference (docs/ub-template/ANIMATIONS.md). Hidden "before" states
+   only apply with JS (html.ub-js) and when the visitor has not asked for reduced motion, so the
+   page is always readable without them. ub.js adds .is-in to [data-ub-reveal] once on scroll-in.
+   ========================================================================================= */
+@keyframes ub-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ub-drop {
+  from {
+    transform: translateY(-100%);
+  }
+}
+/* sliding-in items must not widen the page before they arrive */
+.ub-events,
+.ub-voices,
+.ub-intro {
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* hero: slow zoom 1 → 1.2 over 15 s, a different anchor per slide. A keyframe animation (not a
+     transition) so it also runs for the slide that is active on page load; an outgoing slide holds
+     its zoom while it fades out. */
+  @keyframes ub-kenburns {
+    from {
+      transform: scale(1);
+    }
+    to {
+      transform: scale(1.2);
+    }
+  }
+  .ub-slider .ub-slide__media {
+    transform: scale(1.2);
+  }
+  .ub-slider .ub-slide.is-active .ub-slide__media {
+    animation: ub-kenburns 15s ease-out both;
+  }
+  .ub-slider .ub-slide:nth-of-type(4n + 1) .ub-slide__media {
+    transform-origin: top right;
+  }
+  .ub-slider .ub-slide:nth-of-type(4n + 2) .ub-slide__media {
+    transform-origin: bottom left;
+  }
+  .ub-slider .ub-slide:nth-of-type(4n + 3) .ub-slide__media {
+    transform-origin: center;
+  }
+  .ub-slider .ub-slide:nth-of-type(4n + 4) .ub-slide__media {
+    transform-origin: left;
+  }
+
+  /* quote and news-feature carousels: 0.4 s fade between items */
+  .ub-voices .ub-slide.is-active,
+  .ub-newsfeat .ub-slide.is-active {
+    animation: ub-fade 0.4s ease;
+  }
+
+  /* story cards: rise 10% + fade, 1 s, 0.25 s stagger */
+  html.ub-js .ub-stories:not(.is-in) .ub-stories__list > li {
+    opacity: 0.01;
+    transform: translateY(10%);
+  }
+  .ub-stories.is-in .ub-stories__list > li {
+    transition: opacity 1s, transform 1s;
+  }
+  .ub-stories.is-in .ub-stories__list > li:nth-child(2) {
+    transition-delay: 0.25s;
+  }
+  .ub-stories.is-in .ub-stories__list > li:nth-child(3) {
+    transition-delay: 0.5s;
+  }
+
+  /* stats: rise 50% + fade, 0.8 s, 0.15 s stagger */
+  html.ub-js .ub-stats:not(.is-in) .ub-stat,
+  html.ub-js .ub-stats:not(.is-in) .ub-center {
+    opacity: 0.01;
+    transform: translateY(50%);
+  }
+  .ub-stats.is-in .ub-stat,
+  .ub-stats.is-in .ub-center {
+    transition: opacity 0.8s, transform 0.8s;
+  }
+  .ub-stats.is-in .ub-stat:nth-child(2) {
+    transition-delay: 0.15s;
+  }
+  .ub-stats.is-in .ub-stat:nth-child(3) {
+    transition-delay: 0.3s;
+  }
+  .ub-stats.is-in .ub-stat:nth-child(4) {
+    transition-delay: 0.45s;
+  }
+  .ub-stats.is-in .ub-stat:nth-child(5) {
+    transition-delay: 0.6s;
+  }
+  .ub-stats.is-in .ub-stat:nth-child(n + 6),
+  .ub-stats.is-in .ub-center {
+    transition-delay: 0.75s;
+  }
+
+  /* intro prompts: slide in from the left + fade, staggered */
+  html.ub-js .ub-intro:not(.is-in) .ub-intro__prompts li {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  .ub-intro.is-in .ub-intro__prompts li {
+    transition: opacity 1s, transform 1s;
+  }
+  .ub-intro.is-in .ub-intro__prompts li:nth-child(2) {
+    transition-delay: 0.15s;
+  }
+  .ub-intro.is-in .ub-intro__prompts li:nth-child(3) {
+    transition-delay: 0.3s;
+  }
+  .ub-intro.is-in .ub-intro__prompts li:nth-child(n + 4) {
+    transition-delay: 0.45s;
+  }
+
+  /* events list: slide in from the right (50%) + fade, 1 s, 0.3 s stagger */
+  html.ub-js .ub-events:not(.is-in) .ub-event {
+    opacity: 0;
+    transform: translateX(50%);
+  }
+  .ub-events.is-in .ub-event {
+    transition: opacity 1s, transform 1s;
+  }
+  .ub-events.is-in .ub-event:nth-child(2) {
+    transition-delay: 0.3s;
+  }
+  .ub-events.is-in .ub-event:nth-child(n + 3) {
+    transition-delay: 0.6s;
+  }
+
+  /* faces & voices: block rises 200px, text slides 100px + fades, orbs drift in (0.5 / 1 / 1.5 s) */
+  html.ub-js .ub-voices:not(.is-in) > .ub-wrap {
+    transform: translateY(200px);
+  }
+  .ub-voices.is-in > .ub-wrap {
+    transition: transform 1s;
+  }
+  html.ub-js .ub-voices:not(.is-in) .ub-voice__body {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  .ub-voices.is-in .ub-voice__body {
+    transition: opacity 1s, transform 1s;
+  }
+  html.ub-js .ub-voices:not(.is-in) .ub-dotdeco--teal {
+    transform: translate(-80px, 60px);
+  }
+  html.ub-js .ub-voices:not(.is-in) .ub-dotdeco--gold {
+    transform: translate(60px, -60px);
+  }
+  html.ub-js .ub-voices:not(.is-in) .ub-dotdeco--coral {
+    transform: translate(80px, 80px);
+  }
+  .ub-voices.is-in .ub-dotdeco--teal {
+    transition: transform 1s;
+  }
+  .ub-voices.is-in .ub-dotdeco--gold {
+    transition: transform 0.5s;
+  }
+  .ub-voices.is-in .ub-dotdeco--coral {
+    transition: transform 1.5s;
+  }
+
+  /* points of pride / icon grid: fade up 0.4 s, staggered */
+  html.ub-js .ub-icons:not(.is-in) .ub-icon {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  .ub-icons.is-in .ub-icon {
+    transition: opacity 0.4s, transform 0.4s;
+  }
+  .ub-icons.is-in .ub-icon:nth-child(2) {
+    transition-delay: 0.1s;
+  }
+  .ub-icons.is-in .ub-icon:nth-child(3) {
+    transition-delay: 0.2s;
+  }
+  .ub-icons.is-in .ub-icon:nth-child(4) {
+    transition-delay: 0.3s;
+  }
+  .ub-icons.is-in .ub-icon:nth-child(n + 5) {
+    transition-delay: 0.4s;
+  }
+
+  /* sticky header slides down; flag tucks into the bar */
+  .ub-hd.is-sticky .ub-hd__bar {
+    animation: ub-drop 0.4s ease-in-out;
+  }
+}
+
+/* sticky header (after scrolling past the flag): fixed bar, compact flag (mark only) */
+.ub-flag,
+.ub-flag__mark,
+.ub-flag__logo {
+  transition: padding 0.4s ease-in-out, width 0.4s ease-in-out, clip-path 0.4s ease-in-out;
+}
+.ub-flag__name,
+.ub-flag__tag {
+  max-height: 60px;
+  overflow: hidden;
+  transition: max-height 0.4s ease-in-out, opacity 0.2s ease-in-out;
+}
+.ub-hd.is-sticky {
+  padding-top: var(--ub-bar);
+}
+.ub-hd.is-sticky .ub-hd__bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+.ub-hd.is-sticky .ub-flag {
+  height: var(--ub-bar);
+  padding: 7px 10px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 100%, 0 100%);
+}
+.ub-hd.is-sticky .ub-flag__mark {
+  width: 46px;
+  margin: 0 auto;
+}
+/* an uploaded (often wide) logo fills the compact flag instead of shrinking to the mark size */
+.ub-hd.is-sticky .ub-flag__logo {
+  width: 100%;
+  height: 36px;
+  margin: 0 auto;
+  object-fit: contain;
+}
+.ub-hd.is-sticky .ub-flag__name,
+.ub-hd.is-sticky .ub-flag__tag {
+  max-height: 0;
+  opacity: 0;
+}
+.ub-hd.is-sticky .ub-searchbox,
+.ub-hd.is-sticky .ub-drawer {
+  position: fixed;
+  top: var(--ub-bar);
+  left: 0;
+  right: 0;
+  z-index: 59;
+  padding-top: 16px;
 }
 
 @media print {

@@ -20,10 +20,22 @@ import {
   mediaOf,
 } from '@/lib/payload'
 import { UbFooter, UbHeader } from '@/components/ub/UbChrome'
+import { UbReady } from '@/components/ub/UbReady'
 import { ubThemeCss } from '@/components/ub/theme'
 
 const hex = (v?: string | null) => (v && HEX_RE.test(v) ? v : null)
 const fontKey = (v: unknown): keyof typeof FONTS => (typeof v === 'string' && v in FONTS ? (v as keyof typeof FONTS) : 'default')
+
+/**
+ * Site Settings → Font applies to every template. "Original" (default) leaves each template's own fonts.
+ * Older stylesheets hard-code families on many elements (and form controls never inherit), so a chosen
+ * font must win everywhere; code keeps its monospace face. Values come from the fixed FONTS map only.
+ */
+const SITE_FONT_SEL = 'body :where(:not(code, pre, kbd, samp, code *, pre *))'
+function siteFont(settings: any) {
+  const f = FONTS[fontKey(settings?.theme?.font)]
+  return { href: f.href, family: f.family, css: f.family ? `${SITE_FONT_SEL}{font-family:${f.family} !important}` : '' }
+}
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettingsData()
@@ -137,6 +149,7 @@ function themeCss(settings: any, header: any, footer: any) {
     ['--font-family-secondary', family],
   ])
   rule('body', [['background-color', color.background], ['font-family', family]])
+  if (family) rule(SITE_FONT_SEL, [['font-family', `${family} !important`]])
   const plain = ':where(:not(.section--dark *,.u-contrast *,[class*="button"],[class*="btn"]))'
   rule(
     [
@@ -173,6 +186,7 @@ export default async function FrontendLayout({
     // Header / footer content falls back to the Template 2, then Template 1 globals where empty.
     const [{ header, footer }, theme] = await Promise.all([getChrome('ub'), getUbThemeSettings()])
     const { fontsHref, css } = ubThemeCss(theme)
+    const site = siteFont(settings)
     return (
       <html lang="en" data-template="ub" suppressHydrationWarning>
         <head>
@@ -182,12 +196,15 @@ export default async function FrontendLayout({
           <link rel="stylesheet" href="/ub-assets/ub.css" precedence="ub" />
           {/* generated from validated hex values / a fixed font map only (components/ub/theme.ts) */}
           {css && <style href={`ub-theme-${css.length}`} precedence="ub-theme" dangerouslySetInnerHTML={{ __html: css }} />}
+          {site.href && <link rel="stylesheet" href={site.href} precedence="site-font" />}
+          {site.css && <style href={`site-font-${fontKey(settings?.theme?.font)}`} precedence="site-font" dangerouslySetInnerHTML={{ __html: site.css }} />}
           <script src="/ub-assets/ub.js" defer />
         </head>
         <body className="ub-body">
           <UbHeader h={header} />
           {children}
           <UbFooter f={footer} h={header} />
+          <UbReady />
         </body>
       </html>
     )
@@ -203,6 +220,7 @@ export default async function FrontendLayout({
       getOxThemeSettings(),
     ])
     const oxCss = oxThemeCss(oxThemeSettings, oxHeaderData, oxFooterData)
+    const site = siteFont(settings)
 
     return (
       <html lang="en-GB" className="no-js" data-template="ox" suppressHydrationWarning>
@@ -232,6 +250,8 @@ export default async function FrontendLayout({
             // generated from validated hex values / fixed font maps only (see components/ox/theme.ts)
             <style href={`ox-theme-${oxCss.length}-${[...oxCss].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 0)}`} precedence="ox-theme" dangerouslySetInnerHTML={{ __html: oxCss }} />
           )}
+          {site.href && <link rel="stylesheet" href={site.href} precedence="site-font" />}
+          {site.css && <style href={`site-font-${fontKey(settings?.theme?.font)}`} precedence="site-font" dangerouslySetInnerHTML={{ __html: site.css }} />}
         </head>
         <body>
           <OxHeader data={oxHeaderData} />

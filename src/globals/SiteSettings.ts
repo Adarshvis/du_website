@@ -79,6 +79,10 @@ export const SiteSettings: GlobalConfig = {
           type: 'select',
           label: 'Font',
           defaultValue: 'default',
+          admin: {
+            description:
+              'Applies to every template (body and headings). "Original" keeps each template’s own fonts, including the Template 2 / Template 3 Theme font settings.',
+          },
           options: Object.entries(FONTS).map(([value, f]) => ({ label: f.label, value })),
         },
         ...THEME_ROLES.flatMap((r) => themeColorFields(r.name, r.label)),

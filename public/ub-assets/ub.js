@@ -54,7 +54,68 @@
       if (root.matches(':hover') || root.contains(document.activeElement)) return
       go(root, current(root) + 1)
     })
-  }, 7000)
+  }, 10000) // reference: 10 s per slide (2 s crossfade in CSS)
+
+  /* ---------------------------------------------------------------- scroll reveal (once per section) */
+  var io =
+    'IntersectionObserver' in window
+      ? new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (e) {
+              if (!e.isIntersecting) return
+              e.target.classList.add('is-in')
+              io.unobserve(e.target)
+            })
+          },
+          { rootMargin: '0px 0px -15% 0px' },
+        )
+      : null
+  // Only after React has hydrated (window.__ubReady, set by components/ub/UbReady.tsx): marking
+  // sections earlier would change attributes React is about to hydrate.
+  var watched = new WeakSet()
+  function watchReveals() {
+    if (!window.__ubReady) return
+    document.querySelectorAll('[data-ub-reveal]:not(.is-in)').forEach(function (el) {
+      if (watched.has(el)) return
+      watched.add(el)
+      if (io) io.observe(el)
+      else el.classList.add('is-in')
+    })
+  }
+  window.ubWatch = function () {
+    watchReveals()
+    updateSticky()
+  }
+  // sections arrive with client-side navigation too: re-scan when the DOM changes
+  var scanQueued = false
+  new MutationObserver(function () {
+    if (scanQueued) return
+    scanQueued = true
+    requestAnimationFrame(function () {
+      scanQueued = false
+      watchReveals()
+    })
+  }).observe(document.documentElement, { childList: true, subtree: true })
+  watchReveals() // no-op until hydrated; UbReady calls window.ubWatch() then
+
+  /* ---------------------------------------------------------------- sticky header after the flag */
+  var stickyQueued = false
+  function updateSticky() {
+    stickyQueued = false
+    if (!window.__ubReady) return
+    var hd = document.querySelector('.ub-hd')
+    if (hd) hd.classList.toggle('is-sticky', window.scrollY > 160)
+  }
+  window.addEventListener(
+    'scroll',
+    function () {
+      if (stickyQueued) return
+      stickyQueued = true
+      requestAnimationFrame(updateSticky)
+    },
+    { passive: true },
+  )
+  updateSticky()
 
   /* ---------------------------------------------------------------- tabs */
   function selectTab(btn) {
