@@ -110,7 +110,14 @@ export function OxHeader({ data }: { data?: Any }) {
               }
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={logo} alt={`${siteName} — home`} width={Number(branding.logoWidth) || 88} height={Number(branding.logoHeight) || 88} />
+              {/* No width/height unless an admin set a custom size (88 = CMS default = original size),
+                  so any uploaded logo keeps its intrinsic dimensions and aspect ratio. */}
+              <img
+                src={logo}
+                alt={`${siteName} — home`}
+                width={Number(branding.logoWidth) > 0 && Number(branding.logoWidth) !== 88 ? Number(branding.logoWidth) : undefined}
+                height={Number(branding.logoHeight) > 0 && Number(branding.logoHeight) !== 88 ? Number(branding.logoHeight) : undefined}
+              />
             </A>
             {utility.length > 0 && (
               <nav className="c-header__utility" aria-label="Quick links">

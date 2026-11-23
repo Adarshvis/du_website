@@ -22,7 +22,8 @@ export const SiteSettings: GlobalConfig = {
         { label: 'Template 2 — Oxford-style (proto-ox)', value: 'ox' },
       ],
       admin: {
-        description: 'Switches the active website design template. Template 1 uses USF styling and layout blocks; Template 2 uses Oxford-style (proto-ox) blocks and settings. Both maintain independent content in each page.',
+        description:
+          'Switches the active website design. Content is shared: write a page once in either template (Pages or Template 2 Pages) and the other template shows it automatically, re-built from its own blocks — images, text, links, cards, stats, accordions, news/events feeds. A page that exists in the active template with the same slug always wins, so create one only where you want that template to look different. Header/Footer menus, logo, social and legal links also fill in from the other template when left empty.',
       },
     },
     { name: 'siteTitle', type: 'text', label: 'Default Site Title' },

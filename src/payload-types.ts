@@ -358,6 +358,8 @@ export interface UserAuthOperations {
   };
 }
 /**
+ * Site pages. Content is shared across templates: these pages also appear in Template 2 (translated into its blocks) unless Template 2 Pages has its own page with the same slug. Pages that exist only in Template 2 Pages are shown in Template 1 too — they are listed in the box below.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "pages".
  */
@@ -47308,7 +47310,7 @@ export interface Media {
   };
 }
 /**
- * Pages for Template 2 (Oxford-style / proto-ox). Each page is independently managed here.
+ * Pages built with Template 2 blocks. Every page in Pages (Template 1) is also shown on the Template 2 site, translated into Template 2 blocks — those shared pages are listed in the box below. Create a page here only to give Template 2 its own version of a slug; it then replaces the shared one.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "ox-pages".
@@ -47379,10 +47381,45 @@ export interface OxPage {
 export interface OxHeroBlock {
   source?: ('manual' | 'news') | null;
   newsItem?: (number | null) | News;
+  mediaType?: ('image' | 'video' | 'external_video' | 'carousel') | null;
   /**
-   * With source = News this overrides the article image when set.
+   * Primary image, or video / poster image. Videos uploaded here will play automatically in the hero.
    */
   image?: (number | null) | OxMedia;
+  /**
+   * Optional alternative image for mobile screens (< 768px).
+   */
+  mobileImage?: (number | null) | OxMedia;
+  /**
+   * Upload an MP4 (H.264) or WebM video file. Recommended 1920×1080.
+   */
+  videoFile?: (number | null) | OxMedia;
+  /**
+   * Direct link to an external MP4/WebM file (e.g. from CDN or streaming server).
+   */
+  videoUrl?: string | null;
+  videoAutoplay?: boolean | null;
+  videoLoop?: boolean | null;
+  videoMuted?: boolean | null;
+  videoControls?: boolean | null;
+  /**
+   * e.g. https://www.youtube.com/watch?v=... or https://vimeo.com/... Plays as ambient background video.
+   */
+  embedUrl?: string | null;
+  carouselSlides?:
+    | {
+        slideImage: number | OxMedia;
+        slideTitle?: string | null;
+        slideCaption?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  slideInterval?: number | null;
+  carouselTransition?: ('fade' | 'slide') | null;
+  blurEffect?: ('none' | 'subtle' | 'medium' | 'default' | 'heavy' | 'custom') | null;
+  customBlur?: number | null;
+  overlayGradient?: ('none' | 'subtle' | 'default' | 'dark') | null;
+  blurPosition?: ('bottom' | 'default' | 'full') | null;
   /**
    * proto: <h1 class="u-sr-only">University Name</h1>. Empty = page title.
    */
@@ -69960,7 +69997,30 @@ export interface OxPagesSelect<T extends boolean = true> {
 export interface OxHeroBlockSelect<T extends boolean = true> {
   source?: T;
   newsItem?: T;
+  mediaType?: T;
   image?: T;
+  mobileImage?: T;
+  videoFile?: T;
+  videoUrl?: T;
+  videoAutoplay?: T;
+  videoLoop?: T;
+  videoMuted?: T;
+  videoControls?: T;
+  embedUrl?: T;
+  carouselSlides?:
+    | T
+    | {
+        slideImage?: T;
+        slideTitle?: T;
+        slideCaption?: T;
+        id?: T;
+      };
+  slideInterval?: T;
+  carouselTransition?: T;
+  blurEffect?: T;
+  customBlur?: T;
+  overlayGradient?: T;
+  blurPosition?: T;
   srTitle?: T;
   badges?: T | OxBadgesSelect<T>;
   title?: T;
@@ -71720,7 +71780,7 @@ export interface Footer {
 export interface SiteSetting {
   id: number;
   /**
-   * Switches the active website design template. Template 1 uses USF styling and layout blocks; Template 2 uses Oxford-style (proto-ox) blocks and settings. Both maintain independent content in each page.
+   * Switches the active website design. Content is shared: write a page once in either template (Pages or Template 2 Pages) and the other template shows it automatically, re-built from its own blocks — images, text, links, cards, stats, accordions, news/events feeds. A page that exists in the active template with the same slug always wins, so create one only where you want that template to look different. Header/Footer menus, logo, social and legal links also fill in from the other template when left empty.
    */
   siteTemplate: 'usf' | 'ox';
   siteTitle?: string | null;
@@ -72182,7 +72242,13 @@ export interface OxHeader {
      * e.g. assets/images/logo.svg
      */
     logoFilled?: (number | null) | OxMedia;
+    /**
+     * Leave at 88 to keep the logo’s original proportions (fit to header height).
+     */
     logoWidth?: number | null;
+    /**
+     * Leave at 88 to keep the logo’s original proportions (fit to header height).
+     */
     logoHeight?: number | null;
     logoPosition?: ('left' | 'center' | 'right') | null;
   };

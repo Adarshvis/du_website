@@ -9,6 +9,7 @@ import {
   oxLinkGroup,
   oxMetaArray,
   oxTagsArray,
+  subTable,
 } from './shared'
 
 /** `.c-search-band` form fields (course search / job search). Used by oxHero.search and oxSearchBand. */
@@ -96,7 +97,179 @@ export const OxHero: Block = {
         ],
       },
       { name: 'newsItem', type: 'relationship', relationTo: 'news', label: 'News article', admin: { condition: (_: any, s: any) => s?.source === 'news' } },
-      oxImage('image', 'Background image (16:9 cover, .c-hero__media)', { admin: { description: 'With source = News this overrides the article image when set.' } }),
+      {
+        type: 'collapsible',
+        label: 'Background Media (Image, Video, Carousel)',
+        admin: { initCollapsed: false },
+        fields: [
+          {
+            name: 'mediaType',
+            type: 'select',
+            label: 'Media Type',
+            defaultValue: 'image',
+            options: [
+              { label: 'Image (Standard 16:9 cover)', value: 'image' },
+              { label: 'Video (Uploaded MP4/WebM or file URL)', value: 'video' },
+              { label: 'External Video (YouTube / Vimeo embed)', value: 'external_video' },
+              { label: 'Image Carousel / Slideshow', value: 'carousel' },
+            ],
+          },
+          oxImage('image', 'Background image / Video poster (16:9 cover, .c-hero__media)', {
+            admin: {
+              condition: (_: any, s: any) => !s?.mediaType || s?.mediaType === 'image' || s?.mediaType === 'video' || s?.mediaType === 'external_video',
+              description: 'Primary image, or video / poster image. Videos uploaded here will play automatically in the hero.',
+            },
+          }),
+          oxImage('mobileImage', 'Mobile image override (optional portrait/compact crop)', {
+            admin: {
+              condition: (_: any, s: any) => !s?.mediaType || s?.mediaType === 'image',
+              description: 'Optional alternative image for mobile screens (< 768px).',
+            },
+          }),
+          oxImage('videoFile', 'Video file upload (MP4/WebM from Template 2 Media)', {
+            admin: {
+              condition: (_: any, s: any) => s?.mediaType === 'video',
+              description: 'Upload an MP4 (H.264) or WebM video file. Recommended 1920×1080.',
+            },
+          }),
+          {
+            name: 'videoUrl',
+            type: 'text',
+            label: 'Or direct video file URL (.mp4 / .webm)',
+            admin: {
+              condition: (_: any, s: any) => s?.mediaType === 'video',
+              description: 'Direct link to an external MP4/WebM file (e.g. from CDN or streaming server).',
+            },
+          },
+          {
+            type: 'row',
+            admin: { condition: (_: any, s: any) => s?.mediaType === 'video' },
+            fields: [
+              { name: 'videoAutoplay', type: 'checkbox', label: 'Autoplay (muted)', defaultValue: true, admin: { width: '25%' } },
+              { name: 'videoLoop', type: 'checkbox', label: 'Loop continuously', defaultValue: true, admin: { width: '25%' } },
+              { name: 'videoMuted', type: 'checkbox', label: 'Muted (required for autoplay)', defaultValue: true, admin: { width: '25%' } },
+              { name: 'videoControls', type: 'checkbox', label: 'Show player controls', defaultValue: false, admin: { width: '25%' } },
+            ],
+          },
+          {
+            name: 'embedUrl',
+            type: 'text',
+            label: 'YouTube or Vimeo URL',
+            admin: {
+              condition: (_: any, s: any) => s?.mediaType === 'external_video',
+              description: 'e.g. https://www.youtube.com/watch?v=... or https://vimeo.com/... Plays as ambient background video.',
+            },
+          },
+          {
+            name: 'carouselSlides',
+            type: 'array',
+            label: 'Carousel Background Slides',
+            dbName: subTable('slides'),
+            admin: {
+              condition: (_: any, s: any) => s?.mediaType === 'carousel',
+              initCollapsed: false,
+            },
+            fields: [
+              oxImage('slideImage', 'Slide Image (16:9)', { required: true }),
+              { name: 'slideTitle', type: 'text', label: 'Slide Title (optional caption)' },
+              { name: 'slideCaption', type: 'text', label: 'Slide Subtitle / Caption (optional)' },
+            ],
+          },
+          {
+            type: 'row',
+            admin: { condition: (_: any, s: any) => s?.mediaType === 'carousel' },
+            fields: [
+              {
+                name: 'slideInterval',
+                type: 'number',
+                label: 'Slide duration (seconds)',
+                defaultValue: 6,
+                admin: { width: '50%' },
+              },
+              {
+                name: 'carouselTransition',
+                type: 'select',
+                label: 'Transition Effect',
+                defaultValue: 'fade',
+                admin: { width: '50%' },
+                options: [
+                  { label: 'Smooth Crossfade', value: 'fade' },
+                  { label: 'Slide Horizontal', value: 'slide' },
+                ],
+              },
+            ],
+          },
+          {
+            type: 'collapsible',
+            label: 'Hero Blur & Overlay Effects (Adjust video/image clarity & text readability)',
+            admin: { initCollapsed: false },
+            fields: [
+              {
+                type: 'row',
+                fields: [
+                  {
+                    name: 'blurEffect',
+                    type: 'select',
+                    label: 'Background Blur Effect',
+                    defaultValue: 'default',
+                    admin: { width: '50%' },
+                    options: [
+                      { label: 'None (Crystal clear — 0px blur)', value: 'none' },
+                      { label: 'Subtle Blur (4px)', value: 'subtle' },
+                      { label: 'Medium Blur (8px)', value: 'medium' },
+                      { label: 'Standard Oxford Blur (12px)', value: 'default' },
+                      { label: 'Heavy Blur (20px)', value: 'heavy' },
+                      { label: 'Custom Blur Amount', value: 'custom' },
+                    ],
+                  },
+                  {
+                    name: 'customBlur',
+                    type: 'number',
+                    label: 'Custom Blur Radius (px)',
+                    min: 0,
+                    max: 50,
+                    defaultValue: 12,
+                    admin: {
+                      width: '50%',
+                      condition: (_: any, s: any) => s?.blurEffect === 'custom',
+                    },
+                  },
+                ],
+              },
+              {
+                type: 'row',
+                fields: [
+                  {
+                    name: 'overlayGradient',
+                    type: 'select',
+                    label: 'Dark Gradient Overlay',
+                    defaultValue: 'default',
+                    admin: { width: '50%' },
+                    options: [
+                      { label: 'None (100% video/image clarity, no dark overlay)', value: 'none' },
+                      { label: 'Subtle (Gentle bottom shade, high video visibility)', value: 'subtle' },
+                      { label: 'Standard Oxford (Default dark melt)', value: 'default' },
+                      { label: 'Dark (Deep contrast for white text)', value: 'dark' },
+                    ],
+                  },
+                  {
+                    name: 'blurPosition',
+                    type: 'select',
+                    label: 'Blur / Fade Start Position',
+                    defaultValue: 'default',
+                    admin: { width: '50%' },
+                    options: [
+                      { label: 'Bottom Area Only (Keeps upper 60-70% sharp)', value: 'bottom' },
+                      { label: 'Standard Oxford (Starts around middle)', value: 'default' },
+                      { label: 'Full Height (Subtle vignette across entire hero)', value: 'full' },
+                    ],
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+      },
       { name: 'srTitle', type: 'text', label: 'Page <h1> (visually hidden)', defaultValue: 'University Name', admin: { description: 'proto: <h1 class="u-sr-only">University Name</h1>. Empty = page title.' } },
       { ...oxBadgesArray('badges', 'Badge (Published / Reading time…)'), admin: { condition: isManual, initCollapsed: true } } as ArrayField,
       { name: 'title', type: 'text', label: 'Headline (h2.c-hero__title)', admin: { condition: isManual } },

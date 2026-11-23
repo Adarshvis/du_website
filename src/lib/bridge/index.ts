@@ -1,0 +1,51 @@
+/**
+ * Content bridge: write content once, in either template, and every other template renders it.
+ *
+ *   resolve order for a slug (see src/lib/payload.ts → resolvePage):
+ *     1. the active template's own page (always wins — that is the per-template override)
+ *     2. the same slug in another template, translated block-by-block through canonical sections
+ *
+ * Nothing is copied or saved: translation happens at render time, so edits to the source page show
+ * up in every template immediately and media is shared (both renderers accept any upload doc).
+ */
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import { oxToSections, sectionsToOx } from './ox'
+import { sectionsToUsf, usfToSections } from './usf'
+import type { Section, TemplateKey } from './types'
+
+export type { Section, TemplateKey } from './types'
+export { TEMPLATES } from './types'
+export * from './globals'
+
+const READ: Record<TemplateKey, (blocks: unknown) => Section[]> = { usf: usfToSections, ox: oxToSections }
+const WRITE: Record<TemplateKey, (sections: Section[]) => any[]> = { usf: (s) => sectionsToUsf(s), ox: (s) => sectionsToOx(s) }
+
+export const templateOf = (settings: any): TemplateKey => (settings?.siteTemplate === 'ox' ? 'ox' : 'usf')
+
+/** A template's blocks → the template-neutral sections. */
+export const toSections = (blocks: unknown, from: TemplateKey) => READ[from](blocks)
+
+/** Re-express one template's layout blocks with another template's blocks. */
+export function translateLayout(blocks: unknown, from: TemplateKey, to: TemplateKey): any[] {
+  if (from === to) return Array.isArray(blocks) ? blocks : []
+  const sections = READ[from](blocks)
+  // Template 2 interior pages always open with a page hero (proto-ox); add one from the page title.
+  if (to === 'ox' && !sections.some((x) => x.kind === 'hero')) sections.unshift({ kind: 'hero', style: 'page' })
+  return WRITE[to](sections)
+}
+
+/**
+ * A page document from template `from`, presented as a page of template `to`.
+ * `bridgedFrom` marks it so routes can tell a translated page from a native one.
+ */
+export function translatePage<T extends Record<string, any>>(doc: T, from: TemplateKey, to: TemplateKey): T & { bridgedFrom: TemplateKey } {
+  return {
+    ...doc,
+    layout: translateLayout(doc.layout, from, to),
+    breadcrumbs: Array.isArray(doc.breadcrumbs) ? doc.breadcrumbs : [],
+    bridgedFrom: from,
+  }
+}
+
+/** True when a (translated) Template 1 layout contains blocks that need the live news / events lists. */
+export const needsFeeds = (blocks: unknown) => /"blockType":"(featuredNews|eventsFeed)"/.test(JSON.stringify(blocks ?? []))
