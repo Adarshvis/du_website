@@ -20,10 +20,11 @@ export const SiteSettings: GlobalConfig = {
       options: [
         { label: 'Template 1 — USF (default)', value: 'usf' },
         { label: 'Template 2 — Oxford-style (proto-ox)', value: 'ox' },
+        { label: 'Template 3 — Buffalo-style', value: 'ub' },
       ],
       admin: {
         description:
-          'Switches the active website design. Content is shared: write a page once in either template (Pages or Template 2 Pages) and the other template shows it automatically, re-built from its own blocks — images, text, links, cards, stats, accordions, news/events feeds. A page that exists in the active template with the same slug always wins, so create one only where you want that template to look different. Header/Footer menus, logo, social and legal links also fill in from the other template when left empty.',
+          'Switches the active website design. Content is shared: write a page once in any template (Pages, Template 2 Pages or Template 3 Pages) and the other templates show it automatically, re-built from its own blocks — images, text, links, cards, stats, accordions, news/events feeds. A page that exists in the active template with the same slug always wins, so create one only where you want that template to look different. Header/Footer menus, logo, social and legal links also fill in from the other template when left empty.',
       },
     },
     { name: 'siteTitle', type: 'text', label: 'Default Site Title' },

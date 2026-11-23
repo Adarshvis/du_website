@@ -4,6 +4,7 @@ import type { Metadata } from 'next'
 import { getEventBySlug, getOxPageBySlug, getSiteSettingsData } from '@/lib/payload'
 import { OxPage } from '@/components/ox/OxPage'
 import { OxEventDetail } from '@/components/ox/OxEventDetail'
+import { UbEventDetail } from '@/components/ub/UbDetail'
 import CatchAllPage, { generateMetadata as catchAllMetadata } from '../../[...slug]/page'
 
 export const dynamic = 'force-dynamic'
@@ -22,6 +23,11 @@ const asCatchAll = async (props: EventProps) => ({
 
 export async function generateMetadata(props: EventProps): Promise<Metadata> {
   const settings = await getSiteSettingsData()
+  if (settings?.siteTemplate === 'ub') {
+    const event = await getEventBySlug(cleanSlug((await props.params).slug))
+    if (event) return { title: event.title, description: event.description || undefined }
+    return catchAllMetadata(await asCatchAll(props))
+  }
   if (settings?.siteTemplate !== 'ox') return catchAllMetadata(await asCatchAll(props))
   const slug = cleanSlug((await props.params).slug)
   const event = await getEventBySlug(slug)
@@ -32,6 +38,12 @@ export async function generateMetadata(props: EventProps): Promise<Metadata> {
 
 export default async function EventPage(props: EventProps) {
   const settings = await getSiteSettingsData()
+  if (settings?.siteTemplate === 'ub') {
+    // Template 3: Events doc → event detail; else the catch-all (a page at events/<slug>, any template).
+    const event = await getEventBySlug(cleanSlug((await props.params).slug))
+    if (event) return <UbEventDetail event={event} />
+    return CatchAllPage(await asCatchAll(props))
+  }
   if (settings?.siteTemplate !== 'ox') return CatchAllPage(await asCatchAll(props))
   // Template 2: Events doc → proto-ox event-detail design; else an ox-pages doc at events/<slug>; else ox 404.
   const slug = cleanSlug((await props.params).slug)

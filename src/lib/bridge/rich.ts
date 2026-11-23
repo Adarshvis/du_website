@@ -93,7 +93,7 @@ export const hasContent = (data: unknown) => plainText(data).trim().length > 0 |
  *  - OX-only Lexical blocks (oxLead / oxBreakout) become plain paragraphs for Template 1;
  *  - unknown custom blocks are dropped instead of rendering as "unknown node".
  */
-export function portableRich(data: unknown, to: 'usf' | 'ox'): Rich | undefined {
+export function portableRich(data: unknown, to: 'usf' | 'ox' | 'ub'): Rich | undefined {
   if (!isRich(data)) return undefined
   const fix = (nodes: any[]): any[] =>
     nodes.flatMap((n) => {

@@ -16,14 +16,27 @@ import {
   getChrome,
   getSiteSettingsData,
   getOxThemeSettings,
+  getUbThemeSettings,
   mediaOf,
 } from '@/lib/payload'
+import { UbFooter, UbHeader } from '@/components/ub/UbChrome'
+import { ubThemeCss } from '@/components/ub/theme'
 
 const hex = (v?: string | null) => (v && HEX_RE.test(v) ? v : null)
 const fontKey = (v: unknown): keyof typeof FONTS => (typeof v === 'string' && v in FONTS ? (v as keyof typeof FONTS) : 'default')
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettingsData()
+  if (settings?.siteTemplate === 'ub') {
+    const name = (await getChrome('ub')).header?.siteName || 'University Name'
+    const og = mediaOf(settings?.ogImage)
+    return {
+      title: { default: name, template: `%s – ${name}` },
+      description: settings?.metaDescription || undefined,
+      icons: { icon: mediaOf(settings?.favicon)?.url || '/ub-assets/favicon.svg' },
+      openGraph: og?.url ? { images: [og.url] } : undefined,
+    }
+  }
   if (settings?.siteTemplate === 'ox') {
     const oxHeader: any = (await getChrome('ox')).header
     const og = mediaOf(settings?.ogImage)
@@ -152,6 +165,33 @@ export default async function FrontendLayout({
 }) {
   const settings = await getSiteSettingsData()
   const isOxford = settings?.siteTemplate === 'ox'
+
+  // =========================================================================
+  // Template 3 — Buffalo-style
+  // =========================================================================
+  if (settings?.siteTemplate === 'ub') {
+    // Header / footer content falls back to the Template 2, then Template 1 globals where empty.
+    const [{ header, footer }, theme] = await Promise.all([getChrome('ub'), getUbThemeSettings()])
+    const { fontsHref, css } = ubThemeCss(theme)
+    return (
+      <html lang="en" data-template="ub" suppressHydrationWarning>
+        <head>
+          <link rel="preconnect" href="https://fonts.googleapis.com" />
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+          <link rel="stylesheet" href={fontsHref} precedence="ub-fonts" />
+          <link rel="stylesheet" href="/ub-assets/ub.css" precedence="ub" />
+          {/* generated from validated hex values / a fixed font map only (components/ub/theme.ts) */}
+          {css && <style href={`ub-theme-${css.length}`} precedence="ub-theme" dangerouslySetInnerHTML={{ __html: css }} />}
+          <script src="/ub-assets/ub.js" defer />
+        </head>
+        <body className="ub-body">
+          <UbHeader h={header} />
+          {children}
+          <UbFooter f={footer} h={header} />
+        </body>
+      </html>
+    )
+  }
 
   // =========================================================================
   // Template 2 — Oxford-Style (proto-ox)

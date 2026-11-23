@@ -2,8 +2,9 @@ import React from 'react'
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { getLatestNews, getOxPageBySlug, getSiteSettingsData, mediaOf } from '@/lib/payload'
+import { getLatestNews, getOxPageBySlug, getSiteSettingsData, mediaOf, resolvePage } from '@/lib/payload'
 import { OxPage } from '@/components/ox/OxPage'
+import { UbPage } from '@/components/ub/UbPage'
 
 type ListingProps = { searchParams: Promise<Record<string, string | string[] | undefined>> }
 
@@ -11,6 +12,10 @@ export const dynamic = 'force-dynamic'
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSiteSettingsData()
+  if (s?.siteTemplate === 'ub') {
+    const page = await resolvePage('news', 'ub')
+    return page ? { title: page.title, description: page.metaDescription || undefined } : { title: 'News' }
+  }
   if (s?.siteTemplate === 'ox') {
     const oxPage = await getOxPageBySlug('news')
     return oxPage ? { title: oxPage.title, description: oxPage.metaDescription || undefined } : { title: 'Page not found' }
@@ -23,6 +28,17 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function NewsListingPage({ searchParams }: ListingProps) {
   const siteSettings = await getSiteSettingsData()
+  if (siteSettings?.siteTemplate === 'ub') {
+    // Template 3: a "news" page (own or translated); else a built-in news grid.
+    const page = (await resolvePage('news', 'ub')) || {
+      title: 'News',
+      layout: [
+        { id: 'h', blockType: 'ubPageHeader', heading: 'News' },
+        { id: 'g', blockType: 'ubNewsGrid', feature: 3, pageSize: 8 },
+      ],
+    }
+    return <UbPage page={page} path="/news" searchParams={await searchParams} />
+  }
   if (siteSettings?.siteTemplate === 'ox') {
     // Template 2: the news landing is the ox-pages "news" doc (feature hero, lists, filters…).
     const oxPage = await getOxPageBySlug('news')

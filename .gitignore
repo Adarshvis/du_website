@@ -39,6 +39,10 @@ tsconfig.tsbuildinfo
 
 # Template 2 (Oxford-style) media: explicitly tracked in git so media travels with the repo
 !public/media-ox/**
+# Template 3 (Buffalo-style) media, tracked the same way
+!public/media-ub/**
+# Template 3 design reference captures (third-party images: keep local, never commit)
+reference-ub/
 
 # =========================================================================
 # Logs & Process Artifacts

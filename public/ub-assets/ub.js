@@ -1,0 +1,172 @@
+/* Template 3 behaviours. Everything is event delegation on `document`, so content swapped in by
+   client-side navigation works without re-initialising. No dependencies. */
+(function () {
+  var html = document.documentElement
+  html.classList.add('ub-js')
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  /* ---------------------------------------------------------------- menus (mega panels, Info for) */
+  function closeMenus(except) {
+    document.querySelectorAll('[data-ub-menu].is-open').forEach(function (m) {
+      if (m === except) return
+      m.classList.remove('is-open')
+      var b = m.querySelector('[data-ub-toggle]')
+      if (b) b.setAttribute('aria-expanded', 'false')
+    })
+  }
+  function closeOverlay(id) {
+    var el = document.getElementById(id)
+    if (!el || el.hidden) return
+    el.hidden = true
+    document.querySelectorAll('[data-ub-open="' + id + '"]').forEach(function (b) {
+      b.setAttribute('aria-expanded', 'false')
+    })
+  }
+
+  /* ---------------------------------------------------------------- sliders */
+  function slides(root) {
+    return Array.prototype.filter.call(root.querySelectorAll('[data-ub-slide]'), function (s) {
+      return s.closest('[data-ub-slider]') === root
+    })
+  }
+  function go(root, i) {
+    var list = slides(root)
+    if (!list.length) return
+    var n = (i + list.length) % list.length
+    list.forEach(function (s, k) {
+      s.classList.toggle('is-active', k === n)
+      s.setAttribute('aria-hidden', k === n ? 'false' : 'true')
+    })
+    root.querySelectorAll('[data-ub-go]').forEach(function (d) {
+      var on = Number(d.getAttribute('data-ub-go')) === n
+      d.classList.toggle('is-active', on)
+      if (on) d.setAttribute('aria-current', 'true')
+      else d.removeAttribute('aria-current')
+    })
+    root.setAttribute('data-ub-index', String(n))
+  }
+  function current(root) {
+    return Number(root.getAttribute('data-ub-index') || 0)
+  }
+  setInterval(function () {
+    if (reduced || document.hidden) return
+    document.querySelectorAll('[data-ub-slider="auto"]:not([data-ub-paused])').forEach(function (root) {
+      if (root.matches(':hover') || root.contains(document.activeElement)) return
+      go(root, current(root) + 1)
+    })
+  }, 7000)
+
+  /* ---------------------------------------------------------------- tabs */
+  function selectTab(btn) {
+    var root = btn.closest('[data-ub-tabs]')
+    var i = Number(btn.getAttribute('data-ub-tab'))
+    root.querySelectorAll('[data-ub-tab]').forEach(function (t, k) {
+      if (t.closest('[data-ub-tabs]') !== root) return
+      var on = k === i
+      t.classList.toggle('is-active', on)
+      t.setAttribute('aria-selected', on ? 'true' : 'false')
+      t.tabIndex = on ? 0 : -1
+    })
+    Array.prototype.forEach.call(root.children, function (p) {
+      if (p.getAttribute('role') === 'tabpanel') p.classList.toggle('is-active', p.id === btn.getAttribute('aria-controls'))
+    })
+  }
+
+  /* ---------------------------------------------------------------- clicks */
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest
+      ? e.target.closest('[data-ub-toggle],[data-ub-open],[data-ub-go],[data-ub-prev],[data-ub-next],[data-ub-pause],[data-ub-tab],[data-ub-scroll],[data-ub-video-toggle],[data-ub-print]')
+      : null
+    if (!t) {
+      if (!e.target.closest || !e.target.closest('[data-ub-menu]')) closeMenus()
+      return
+    }
+    if (t.hasAttribute('data-ub-toggle')) {
+      var m = t.closest('[data-ub-menu]')
+      var open = !m.classList.contains('is-open')
+      closeMenus(m)
+      m.classList.toggle('is-open', open)
+      m.classList.toggle('is-closed', !open)
+      t.setAttribute('aria-expanded', open ? 'true' : 'false')
+      return
+    }
+    if (t.hasAttribute('data-ub-open')) {
+      var id = t.getAttribute('data-ub-open')
+      var el = document.getElementById(id)
+      if (!el) return
+      var show = el.hidden
+      ;['ub-search', 'ub-drawer'].forEach(closeOverlay)
+      el.hidden = !show
+      t.setAttribute('aria-expanded', show ? 'true' : 'false')
+      if (show) {
+        var inp = el.querySelector('input')
+        if (inp) inp.focus()
+      }
+      return
+    }
+    var slider = t.closest('[data-ub-slider]')
+    if (slider) {
+      if (t.hasAttribute('data-ub-go')) return go(slider, Number(t.getAttribute('data-ub-go')))
+      if (t.hasAttribute('data-ub-prev')) return go(slider, current(slider) - 1)
+      if (t.hasAttribute('data-ub-next')) return go(slider, current(slider) + 1)
+      if (t.hasAttribute('data-ub-pause')) {
+        var paused = slider.toggleAttribute('data-ub-paused')
+        t.setAttribute('aria-pressed', paused ? 'true' : 'false')
+        t.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow')
+        return
+      }
+    }
+    if (t.hasAttribute('data-ub-tab')) return selectTab(t)
+    if (t.hasAttribute('data-ub-scroll')) {
+      var row = t.parentElement.querySelector('[data-ub-scroller]')
+      if (row) row.scrollBy({ left: Number(t.getAttribute('data-ub-scroll')) * row.clientWidth * 0.8, behavior: reduced ? 'auto' : 'smooth' })
+      return
+    }
+    if (t.hasAttribute('data-ub-video-toggle')) {
+      var v = t.parentElement.querySelector('video')
+      if (!v) return
+      if (v.paused) v.play()
+      else v.pause()
+      t.setAttribute('aria-pressed', v.paused ? 'true' : 'false')
+      t.setAttribute('aria-label', v.paused ? 'Play background video' : 'Pause background video')
+      return
+    }
+    if (t.hasAttribute('data-ub-print')) window.print()
+  })
+
+  /* hover leaves a click-opened menu? the CSS :hover rule takes over again */
+  document.addEventListener('mouseover', function (e) {
+    var m = e.target.closest && e.target.closest('[data-ub-menu].is-closed')
+    if (m) m.classList.remove('is-closed')
+  })
+
+  /* ---------------------------------------------------------------- keyboard */
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      var openMenu = document.querySelector('[data-ub-menu].is-open [data-ub-toggle]')
+      closeMenus()
+      ;['ub-search', 'ub-drawer'].forEach(closeOverlay)
+      if (openMenu) openMenu.focus()
+      return
+    }
+    var tab = e.target.closest && e.target.closest('[data-ub-tab]')
+    if (tab && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+      var list = Array.prototype.slice.call(tab.parentElement.querySelectorAll('[data-ub-tab]'))
+      var next = list[(list.indexOf(tab) + (e.key === 'ArrowRight' ? 1 : list.length - 1)) % list.length]
+      next.focus()
+      selectTab(next)
+      e.preventDefault()
+    }
+  })
+
+  /* respect reduced motion for autoplaying background videos */
+  if (reduced) {
+    var stop = function () {
+      document.querySelectorAll('video[autoplay]').forEach(function (v) {
+        v.pause()
+      })
+    }
+    document.addEventListener('DOMContentLoaded', stop)
+    stop()
+  }
+})()

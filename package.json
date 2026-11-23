@@ -13,6 +13,7 @@
     "sync:import": "tsx --env-file=.env src/scripts/sync-missing.ts import",
     "import:proto": "tsx --env-file=.env src/scripts/import-proto.ts",
     "import:proto-ox": "tsx --env-file=.env src/scripts/import-proto-ox.ts",
+    "seed:ub": "tsx --env-file=.env src/scripts/seed-ub.ts",
     "verify:proto": "node --env-file-if-exists=.env src/scripts/verify-proto.mjs",
     "lint": "next lint",
     "generate:importmap": "payload generate:importmap",

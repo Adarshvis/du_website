@@ -2,6 +2,9 @@ import { getPayload } from 'payload'
 import configPromise from '@payload-config'
 import { cache } from 'react'
 import {
+  FALLBACK_ORDER,
+  ubFooterWithFallback,
+  ubHeaderWithFallback,
   otherLogo,
   oxFooterWithFallback,
   oxHeaderWithFallback,
@@ -173,13 +176,40 @@ export const getOxPageBySlug = cache(async (slug: string) => {
  * ========================================================================= */
 const getUsfPageCached = cache((slug: string) => getPageBySlug(slug))
 
-export const resolvePage = cache(async (slug: string, template: TemplateKey): Promise<any | null> => {
-  const own = template === 'ox' ? await getOxPageBySlug(slug) : await getUsfPageCached(slug)
-  if (own) return own
-  const from: TemplateKey = template === 'ox' ? 'usf' : 'ox'
-  const other = from === 'ox' ? await getOxPageBySlug(slug) : await getUsfPageCached(slug)
-  return other ? translatePage(other as any, from, template) : null
+export const getUbPageBySlug = cache(async (slug: string) => {
+  const payload = await getSafePayload()
+  if (!payload) return null
+  try {
+    const res = await payload.find({ collection: 'ub-pages', where: { slug: { equals: slug } }, limit: 1, depth: 2 })
+    return res.docs[0] || null
+  } catch (e) {
+    return null
+  }
 })
+
+const PAGE_OF: Record<TemplateKey, (slug: string) => Promise<any>> = { usf: getUsfPageCached, ox: getOxPageBySlug, ub: getUbPageBySlug }
+
+export const resolvePage = cache(async (slug: string, template: TemplateKey): Promise<any | null> => {
+  const own = await PAGE_OF[template](slug)
+  if (own) return own
+  for (const from of FALLBACK_ORDER[template]) {
+    const other = await PAGE_OF[from](slug)
+    if (other) return translatePage(other as any, from, template)
+  }
+  return null
+})
+
+/* Template 3 (ub) globals */
+const findUbGlobal = cache(async (slug: 'ub-theme-settings' | 'ub-header' | 'ub-footer') => {
+  const payload = await getSafePayload()
+  if (!payload) return null
+  try {
+    return await payload.findGlobal({ slug, depth: 2 })
+  } catch (e) {
+    return null
+  }
+})
+export const getUbThemeSettings = () => findUbGlobal('ub-theme-settings')
 
 /** Header / footer data for the active template, empty content filled from the other template. */
 export const getChrome = cache(async (template: TemplateKey) => {
@@ -192,6 +222,14 @@ export const getChrome = cache(async (template: TemplateKey) => {
   ])
   if (template === 'ox') {
     return { header: oxHeaderWithFallback(oxHeader, usfHeader, settings), footer: oxFooterWithFallback(oxFooter, usfFooter, settings), otherLogo: null }
+  }
+  if (template === 'ub') {
+    const [ubHeader, ubFooter] = await Promise.all([findUbGlobal('ub-header'), findUbGlobal('ub-footer')])
+    return {
+      header: ubHeaderWithFallback(ubHeader, oxHeaderWithFallback(oxHeader, usfHeader, settings)),
+      footer: ubFooterWithFallback(ubFooter, oxFooterWithFallback(oxFooter, usfFooter, settings)),
+      otherLogo: null,
+    }
   }
   return {
     header: usfHeaderWithFallback(usfHeader, oxHeader),

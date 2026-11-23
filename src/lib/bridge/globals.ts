@@ -148,3 +148,58 @@ export const otherLogo = {
   /** Template 1 header/footer logo taken from the Template 2 globals */
   forUsf: (oxHeader: any, oxFooter: any) => m(oxHeader?.branding?.logoFilled) || m(oxFooter?.branding?.logo) || null,
 }
+
+/* ------------------------------------------------------------------ Template 3 (ub) chrome */
+
+const UB_SOCIAL = new Set(['facebook', 'instagram', 'linkedin', 'tiktok', 'x', 'youtube'])
+
+/**
+ * `ub-header` with gaps filled from the (already filled) Template 2 header: name, logo, menu, red
+ * buttons, search target. Template 2 sub-items become one link group per menu item.
+ */
+export function ubHeaderWithFallback(ub: any, ox: any): any {
+  const out = { ...(ub || {}), infoFor: { ...(ub?.infoFor || {}) }, search: { ...(ub?.search || {}) } }
+  if (!named(out.siteName) && named(ox?.branding?.siteName)) out.siteName = s(ox.branding.siteName)
+  if (!m(out.logo) && m(ox?.branding?.logoReverse)) out.logo = m(ox.branding.logoReverse)
+  if (!a(out.nav).length && a(ox?.megaMenu?.items).length) {
+    out.nav = a(ox.megaMenu.items)
+      .filter((n: any) => s(n?.label))
+      .map((n: any) => {
+        const subs = validRows(n.subItems)
+        return {
+          id: id(),
+          label: s(n.label),
+          url: s(n.url) || s(subs[0]?.url),
+          headline: subs.length ? s(n.label) : '',
+          groups: subs.length ? [{ id: id(), title: '', links: subs.map((l: any) => row(l.label, l.url, l.newTab)) }] : [],
+          more: [],
+        }
+      })
+  }
+  if (!a(out.ctas).length && validRows(ox?.utilityLinks).length) out.ctas = validRows(ox.utilityLinks).slice(0, 2).map((l: any) => row(l.label, l.url, l.newTab))
+  if (!validRows(out.infoFor.links).length && validRows(ox?.searchPanel?.quickLinks).length) {
+    out.infoFor.links = validRows(ox.searchPanel.quickLinks).map((l: any) => row(l.label, l.url))
+  }
+  if (!s(out.search.actionUrl) && s(ox?.searchPanel?.actionUrl)) out.search.actionUrl = s(ox.searchPanel.actionUrl)
+  if (!s(out.search.param) && s(ox?.searchPanel?.queryParam)) out.search.param = s(ox.searchPanel.queryParam)
+  return out
+}
+
+/** `ub-footer` with gaps filled from the (already filled) Template 2 footer. */
+export function ubFooterWithFallback(ub: any, ox: any): any {
+  const out = { ...(ub || {}), social: { ...(ub?.social || {}) } }
+  if (!a(out.columns).length && a(ox?.columns).length) {
+    // Template 2 columns → up to 2 Template 3 columns of groups
+    const groups = a(ox.columns).map((c: any) => ({ id: id(), heading: s(c.heading), url: '', links: validRows(c.links).map((l: any) => row(l.label, l.url, l.newTab)) }))
+    const half = Math.ceil(groups.length / 2)
+    out.columns = [groups.slice(0, half), groups.slice(half)].filter((g) => g.length).map((g) => ({ id: id(), groups: g }))
+  }
+  if (!a(out.social.links).length && a(ox?.social?.links).length) {
+    out.social.links = a(ox.social.links)
+      .filter((l: any) => s(l?.url) && UB_SOCIAL.has(s(l.platform)))
+      .map((l: any) => ({ id: id(), network: s(l.platform), url: s(l.url) }))
+  }
+  if (!named(out.copyright) && named(ox?.bottomBar?.copyrightText)) out.copyright = s(ox.bottomBar.copyrightText)
+  if (!validRows(out.legal).length && validRows(ox?.bottomBar?.legalLinks).length) out.legal = validRows(ox.bottomBar.legalLinks).map((l: any) => row(l.label, l.url, l.newTab))
+  return out
+}

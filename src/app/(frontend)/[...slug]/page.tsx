@@ -3,6 +3,7 @@ import { notFound, redirect } from 'next/navigation'
 import type { Metadata } from 'next'
 import { BlockRenderer } from '@/components/BlockRenderer'
 import { OxPage } from '@/components/ox/OxPage'
+import { UbPage } from '@/components/ub/UbPage'
 import {
   getLatestNews,
   getSiteSettingsData,
@@ -35,8 +36,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   // The active template's own page, or the other template's page with this slug (content bridge).
   const pageDoc = await resolvePage(clean, template)
-  if (!pageDoc) return template === 'ox' ? { title: 'Page not found' } : {}
-  if (template === 'ox') {
+  if (!pageDoc) return template === 'usf' ? {} : { title: 'Page not found' }
+  if (template !== 'usf') {
     return {
       title: pageDoc.title,
       description: pageDoc.metaDescription || undefined,
@@ -57,9 +58,17 @@ export default async function DynamicPage({ params, searchParams }: PageProps) {
   if (clean !== slug.join('/')) redirect(clean ? `/${clean}` : '/')
 
   const template = templateOf(await getSiteSettingsData())
-  const pageDoc = await resolvePage(clean, template)
+  // Template 3 has a built-in search page when no template defines one.
+  const pageDoc =
+    (await resolvePage(clean, template)) ||
+    (template === 'ub' && clean === 'search'
+      ? { title: 'Search', layout: [{ id: 'h', blockType: 'ubPageHeader' }, { id: 'r', blockType: 'ubSearchResults' }] }
+      : null)
   if (!pageDoc) notFound()
 
+  if (template === 'ub') {
+    return <UbPage page={pageDoc} path={`/${clean}`} searchParams={await searchParams} />
+  }
   if (template === 'ox') {
     return <OxPage page={pageDoc} searchParams={await searchParams} path={`/${clean}`} feedback={clean !== 'not-found'} />
   }

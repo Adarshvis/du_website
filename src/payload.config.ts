@@ -13,6 +13,8 @@ import { Events } from './collections/Events'
 import { Locations } from './collections/Locations'
 import { Pages } from './collections/Pages'
 import { OxPages } from './collections/OxPages'
+import { UbPages } from './collections/UbPages'
+import { UbMedia } from './collections/UbMedia'
 
 import { Alerts } from './globals/Alerts'
 import { Header } from './globals/Header'
@@ -21,6 +23,7 @@ import { SiteSettings } from './globals/SiteSettings'
 import { OxThemeSettings } from './globals/OxThemeSettings'
 import { OxHeader } from './globals/OxHeader'
 import { OxFooter } from './globals/OxFooter'
+import { UbHeader, UbFooter, UbThemeSettings } from './globals/UbChrome'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -43,8 +46,8 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Pages, OxPages, News, Events, Locations, Media, OxMedia, Users],
-  globals: [Alerts, Header, Footer, SiteSettings, OxThemeSettings, OxHeader, OxFooter],
+  collections: [Pages, OxPages, UbPages, News, Events, Locations, Media, OxMedia, UbMedia, Users],
+  globals: [Alerts, Header, Footer, SiteSettings, OxThemeSettings, OxHeader, OxFooter, UbThemeSettings, UbHeader, UbFooter],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || 'du_cms_super_secret_payload_encryption_key_2026_usf_portal!',
   typescript: {

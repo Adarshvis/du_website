@@ -3,7 +3,9 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { RichText } from '@payloadcms/richtext-lexical/react'
-import { getNewsBySlug, getOxPageBySlug, getSiteSettingsData, mediaOf } from '@/lib/payload'
+import { getNewsBySlug, getOxPageBySlug, getSiteSettingsData, mediaOf, resolvePage } from '@/lib/payload'
+import { UbPage } from '@/components/ub/UbPage'
+import { UbNewsArticle } from '@/components/ub/UbDetail'
 import { OxPage } from '@/components/ox/OxPage'
 import { OxNewsArticle } from '@/components/ox/OxNewsArticle'
 
@@ -19,6 +21,10 @@ export async function generateMetadata({ params }: ArticleProps): Promise<Metada
   const article = await getNewsBySlug(slug)
   if (!article) {
     const settings = await getSiteSettingsData()
+    if (settings?.siteTemplate === 'ub') {
+      const page = await resolvePage(`news/${slug}`, 'ub')
+      return page ? { title: page.title, description: page.metaDescription || undefined } : { title: 'Page not found' }
+    }
     if (settings?.siteTemplate === 'ox') {
       const oxPage = await getOxPageBySlug(`news/${slug}`)
       return oxPage ? { title: oxPage.title, description: oxPage.metaDescription || undefined } : { title: 'Page not found' }
@@ -36,6 +42,12 @@ export async function generateMetadata({ params }: ArticleProps): Promise<Metada
 export default async function NewsArticlePage({ params, searchParams }: ArticleProps) {
   const slug = cleanSlug((await params).slug)
   const [article, settings] = await Promise.all([getNewsBySlug(slug), getSiteSettingsData()])
+  if (settings?.siteTemplate === 'ub') {
+    if (article) return <UbNewsArticle article={article} />
+    const page = await resolvePage(`news/${slug}`, 'ub')
+    if (!page) notFound()
+    return <UbPage page={page} path={`/news/${slug}`} searchParams={await searchParams} />
+  }
   if (settings?.siteTemplate === 'ox') {
     // Template 2: News doc → proto-ox news-article design; else an ox-pages doc at news/<slug>; else ox 404.
     if (article) return <OxNewsArticle article={article} searchParams={await searchParams} />

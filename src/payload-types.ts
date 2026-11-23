@@ -281,11 +281,13 @@ export interface Config {
   collections: {
     pages: Page;
     'ox-pages': OxPage;
+    'ub-pages': UbPage;
     news: News;
     events: Event;
     locations: Location;
     media: Media;
     'ox-media': OxMedia;
+    'ub-media': UbMedia;
     users: User;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -296,11 +298,13 @@ export interface Config {
   collectionsSelect: {
     pages: PagesSelect<false> | PagesSelect<true>;
     'ox-pages': OxPagesSelect<false> | OxPagesSelect<true>;
+    'ub-pages': UbPagesSelect<false> | UbPagesSelect<true>;
     news: NewsSelect<false> | NewsSelect<true>;
     events: EventsSelect<false> | EventsSelect<true>;
     locations: LocationsSelect<false> | LocationsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     'ox-media': OxMediaSelect<false> | OxMediaSelect<true>;
+    'ub-media': UbMediaSelect<false> | UbMediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -319,6 +323,9 @@ export interface Config {
     'ox-theme-settings': OxThemeSetting;
     'ox-header': OxHeader;
     'ox-footer': OxFooter;
+    'ub-theme-settings': UbThemeSetting;
+    'ub-header': UbHeader;
+    'ub-footer': UbFooter;
   };
   globalsSelect: {
     alerts: AlertsSelect<false> | AlertsSelect<true>;
@@ -328,6 +335,9 @@ export interface Config {
     'ox-theme-settings': OxThemeSettingsSelect<false> | OxThemeSettingsSelect<true>;
     'ox-header': OxHeaderSelect<false> | OxHeaderSelect<true>;
     'ox-footer': OxFooterSelect<false> | OxFooterSelect<true>;
+    'ub-theme-settings': UbThemeSettingsSelect<false> | UbThemeSettingsSelect<true>;
+    'ub-header': UbHeaderSelect<false> | UbHeaderSelect<true>;
+    'ub-footer': UbFooterSelect<false> | UbFooterSelect<true>;
   };
   locale: null;
   widgets: {
@@ -49366,6 +49376,1726 @@ export interface OxSplitHeroBlock {
   blockType: 'oxSplitHero';
 }
 /**
+ * Pages built with Template 3 (Buffalo-style) blocks. Pages from Template 2 and Template 1 are also shown on the Template 3 site, translated into these blocks. Create a page here only to give Template 3 its own version of a slug; it then replaces the shared one.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ub-pages".
+ */
+export interface UbPage {
+  id: number;
+  title: string;
+  slug: string;
+  metaDescription?: string | null;
+  breadcrumbs?:
+    | {
+        label: string;
+        url?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  layout?:
+    | (
+        | {
+            height?: ('full' | 'tall') | null;
+            srTitle?: string | null;
+            slides?:
+              | {
+                  image?: (number | null) | UbMedia;
+                  video?: (number | null) | UbMedia;
+                  heading?: string | null;
+                  link?: UbLink;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ubHeroSlider';
+          }
+        | {
+            slides?:
+              | {
+                  image?: (number | null) | UbMedia;
+                  heading?: string | null;
+                  text?: string | null;
+                  link?: UbLink;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ubCaptionHero';
+          }
+        | {
+            heading?: string | null;
+            lead?: string | null;
+            image?: (number | null) | UbMedia;
+            highlight?: string | null;
+            share?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ubPageHeader';
+          }
+        | {
+            heading?: string | null;
+            body?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            width?: ('normal' | 'narrow') | null;
+            buttons?:
+              | {
+                  label: string;
+                  /**
+                   * Internal path (/news) or full URL.
+                   */
+                  url: string;
+                  newTab?: boolean | null;
+                  style?: ('blue' | 'green' | 'red' | 'outline' | 'white') | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ubRichText';
+          }
+        | {
+            heading?: string | null;
+            prompts?:
+              | {
+                  text: string;
+                  id?: string | null;
+                }[]
+              | null;
+            text?: string | null;
+            emphasis?: string | null;
+            buttons?:
+              | {
+                  label: string;
+                  /**
+                   * Internal path (/news) or full URL.
+                   */
+                  url: string;
+                  newTab?: boolean | null;
+                  style?: ('blue' | 'green' | 'red' | 'outline' | 'white') | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ubIntro';
+          }
+        | {
+            buttons?:
+              | {
+                  label: string;
+                  /**
+                   * Internal path (/news) or full URL.
+                   */
+                  url: string;
+                  newTab?: boolean | null;
+                  style?: ('blue' | 'green' | 'red' | 'outline' | 'white') | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ubButtonRow';
+          }
+        | {
+            heading?: string | null;
+            text?: string | null;
+            style?: ('plain' | 'bar' | 'centered') | null;
+            link?: UbLink;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ubSectionBar';
+          }
+        | {
+            heading?: string | null;
+            bg?: ('net' | 'navy' | 'photo' | 'white') | null;
+            image?: (number | null) | UbMedia;
+            items?:
+              | {
+                  prefix?: string | null;
+                  value: string;
+                  suffix?: string | null;
+                  source?: string | null;
+                  label?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            cta?: UbLink;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ubStats';
+          }
+        | {
+            heading?: string | null;
+            bg?: ('blue' | 'navy' | 'white') | null;
+            carousel?: boolean | null;
+            items?:
+              | {
+                  icon?:
+                    | (
+                        | 'star'
+                        | 'book'
+                        | 'globe'
+                        | 'people'
+                        | 'flask'
+                        | 'trophy'
+                        | 'building'
+                        | 'heart'
+                        | 'chat'
+                        | 'cap'
+                        | 'map'
+                        | 'bulb'
+                      )
+                    | null;
+                  value: string;
+                  label?: string | null;
+                  text?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            cta?: UbLink;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ubIconGrid';
+          }
+        | {
+            heading?: string | null;
+            items?:
+              | {
+                  image?: (number | null) | UbMedia;
+                  quote: string;
+                  name?: string | null;
+                  role?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ubQuotes';
+          }
+        | {
+            heading?: string | null;
+            text?: string | null;
+            image?: (number | null) | UbMedia;
+            video?: (number | null) | UbMedia;
+            buttons?:
+              | {
+                  label: string;
+                  /**
+                   * Internal path (/news) or full URL.
+                   */
+                  url: string;
+                  newTab?: boolean | null;
+                  style?: ('blue' | 'green' | 'red' | 'outline' | 'white') | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ubCtaBand';
+          }
+        | {
+            rows?:
+              | {
+                  image?: (number | null) | UbMedia;
+                  heading: string;
+                  url?: string | null;
+                  text?: {
+                    root: {
+                      type: string;
+                      children: {
+                        type: any;
+                        version: number;
+                        [k: string]: unknown;
+                      }[];
+                      direction: ('ltr' | 'rtl') | null;
+                      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                      indent: number;
+                      version: number;
+                    };
+                    [k: string]: unknown;
+                  } | null;
+                  links?:
+                    | {
+                        label: string;
+                        /**
+                         * Internal path (/news) or full URL.
+                         */
+                        url: string;
+                        newTab?: boolean | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ubFeatureStack';
+          }
+        | {
+            image: number | UbMedia;
+            caption?: string | null;
+            url?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ubFigure';
+          }
+        | {
+            heading?: string | null;
+            embedUrl?: string | null;
+            file?: (number | null) | UbMedia;
+            poster?: (number | null) | UbMedia;
+            caption?: string | null;
+            height?: number | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ubVideo';
+          }
+        | {
+            heading?: string | null;
+            body?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            tone?: ('gold' | 'blue' | 'red') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ubNotice';
+          }
+        | {
+            heading?: string | null;
+            files?:
+              | {
+                  label: string;
+                  file?: (number | null) | UbMedia;
+                  url?: string | null;
+                  size?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ubFileList';
+          }
+        | {
+            caption?: string | null;
+            columns: string;
+            rows?:
+              | {
+                  cells: string;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ubTable';
+          }
+        | {
+            source?: ('latest' | 'manual') | null;
+            limit?: number | null;
+            category?: string | null;
+            items?:
+              | {
+                  image?: (number | null) | UbMedia;
+                  title: string;
+                  url?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            more?: UbLink;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ubNewsCards';
+          }
+        | {
+            heading?: string | null;
+            feature?: number | null;
+            pageSize?: number | null;
+            category?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ubNewsGrid';
+          }
+        | {
+            heading?: string | null;
+            limit?: number | null;
+            featureFirst?: boolean | null;
+            more?: UbLink;
+            items?:
+              | {
+                  title: string;
+                  url?: string | null;
+                  date?: string | null;
+                  time?: string | null;
+                  place?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ubEvents';
+          }
+        | {
+            heading?: string | null;
+            intro?: string | null;
+            columns?: ('3' | '4' | '5' | '6') | null;
+            style?: ('cards' | 'banner' | 'text') | null;
+            items?:
+              | {
+                  image?: (number | null) | UbMedia;
+                  title: string;
+                  text?: string | null;
+                  url?: string | null;
+                  kicker?: string | null;
+                  buttons?:
+                    | {
+                        label: string;
+                        /**
+                         * Internal path (/news) or full URL.
+                         */
+                        url: string;
+                        newTab?: boolean | null;
+                        style?: ('blue' | 'green' | 'red' | 'outline' | 'white') | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            more?: UbLink;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ubCardRow';
+          }
+        | {
+            groups?:
+              | {
+                  heading?: string | null;
+                  people?:
+                    | {
+                        image?: (number | null) | UbMedia;
+                        name: string;
+                        role?: string | null;
+                        text?: string | null;
+                        links?:
+                          | {
+                              label: string;
+                              /**
+                               * Internal path (/news) or full URL.
+                               */
+                              url: string;
+                              newTab?: boolean | null;
+                              id?: string | null;
+                            }[]
+                          | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ubPeople';
+          }
+        | {
+            tabs?:
+              | {
+                  label: string;
+                  links?:
+                    | {
+                        label: string;
+                        /**
+                         * Internal path (/news) or full URL.
+                         */
+                        url: string;
+                        newTab?: boolean | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ubAzList';
+          }
+        | {
+            heading?: string | null;
+            intro?: string | null;
+            columns?: ('1' | '2' | '3') | null;
+            links?:
+              | {
+                  label: string;
+                  /**
+                   * Internal path (/news) or full URL.
+                   */
+                  url: string;
+                  newTab?: boolean | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ubLinkColumns';
+          }
+        | {
+            heading?: string | null;
+            items?:
+              | {
+                  title: string;
+                  body?: {
+                    root: {
+                      type: string;
+                      children: {
+                        type: any;
+                        version: number;
+                        [k: string]: unknown;
+                      }[];
+                      direction: ('ltr' | 'rtl') | null;
+                      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                      indent: number;
+                      version: number;
+                    };
+                    [k: string]: unknown;
+                  } | null;
+                  open?: boolean | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ubAccordion';
+          }
+        | {
+            heading?: string | null;
+            style?: ('strip' | 'panel') | null;
+            items?:
+              | {
+                  label: string;
+                  image?: (number | null) | UbMedia;
+                  body?: {
+                    root: {
+                      type: string;
+                      children: {
+                        type: any;
+                        version: number;
+                        [k: string]: unknown;
+                      }[];
+                      direction: ('ltr' | 'rtl') | null;
+                      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                      indent: number;
+                      version: number;
+                    };
+                    [k: string]: unknown;
+                  } | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ubTabs';
+          }
+        | {
+            heading?: string | null;
+            intro?: string | null;
+            selectLabel?: string | null;
+            topics?:
+              | {
+                  label: string;
+                  id?: string | null;
+                }[]
+              | null;
+            action?: string | null;
+            email?: string | null;
+            submitLabel?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ubContactForm';
+          }
+        | {
+            heading?: string | null;
+            param?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ubSearchResults';
+          }
+        | {
+            nav?: {
+              title?: string | null;
+              url?: string | null;
+              links?:
+                | {
+                    label: string;
+                    /**
+                     * Internal path (/news) or full URL.
+                     */
+                    url: string;
+                    newTab?: boolean | null;
+                    id?: string | null;
+                  }[]
+                | null;
+              related?:
+                | {
+                    label: string;
+                    /**
+                     * Internal path (/news) or full URL.
+                     */
+                    url: string;
+                    newTab?: boolean | null;
+                    id?: string | null;
+                  }[]
+                | null;
+            };
+            main?:
+              | (
+                  | {
+                      heading?: string | null;
+                      lead?: string | null;
+                      image?: (number | null) | UbMedia;
+                      highlight?: string | null;
+                      share?: boolean | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'ubPageHeader';
+                    }
+                  | {
+                      heading?: string | null;
+                      body?: {
+                        root: {
+                          type: string;
+                          children: {
+                            type: any;
+                            version: number;
+                            [k: string]: unknown;
+                          }[];
+                          direction: ('ltr' | 'rtl') | null;
+                          format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                          indent: number;
+                          version: number;
+                        };
+                        [k: string]: unknown;
+                      } | null;
+                      width?: ('normal' | 'narrow') | null;
+                      buttons?:
+                        | {
+                            label: string;
+                            /**
+                             * Internal path (/news) or full URL.
+                             */
+                            url: string;
+                            newTab?: boolean | null;
+                            style?: ('blue' | 'green' | 'red' | 'outline' | 'white') | null;
+                            id?: string | null;
+                          }[]
+                        | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'ubRichText';
+                    }
+                  | {
+                      heading?: string | null;
+                      prompts?:
+                        | {
+                            text: string;
+                            id?: string | null;
+                          }[]
+                        | null;
+                      text?: string | null;
+                      emphasis?: string | null;
+                      buttons?:
+                        | {
+                            label: string;
+                            /**
+                             * Internal path (/news) or full URL.
+                             */
+                            url: string;
+                            newTab?: boolean | null;
+                            style?: ('blue' | 'green' | 'red' | 'outline' | 'white') | null;
+                            id?: string | null;
+                          }[]
+                        | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'ubIntro';
+                    }
+                  | {
+                      buttons?:
+                        | {
+                            label: string;
+                            /**
+                             * Internal path (/news) or full URL.
+                             */
+                            url: string;
+                            newTab?: boolean | null;
+                            style?: ('blue' | 'green' | 'red' | 'outline' | 'white') | null;
+                            id?: string | null;
+                          }[]
+                        | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'ubButtonRow';
+                    }
+                  | {
+                      heading?: string | null;
+                      text?: string | null;
+                      style?: ('plain' | 'bar' | 'centered') | null;
+                      link?: UbLink;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'ubSectionBar';
+                    }
+                  | {
+                      heading?: string | null;
+                      bg?: ('net' | 'navy' | 'photo' | 'white') | null;
+                      image?: (number | null) | UbMedia;
+                      items?:
+                        | {
+                            prefix?: string | null;
+                            value: string;
+                            suffix?: string | null;
+                            source?: string | null;
+                            label?: string | null;
+                            id?: string | null;
+                          }[]
+                        | null;
+                      cta?: UbLink;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'ubStats';
+                    }
+                  | {
+                      heading?: string | null;
+                      bg?: ('blue' | 'navy' | 'white') | null;
+                      carousel?: boolean | null;
+                      items?:
+                        | {
+                            icon?:
+                              | (
+                                  | 'star'
+                                  | 'book'
+                                  | 'globe'
+                                  | 'people'
+                                  | 'flask'
+                                  | 'trophy'
+                                  | 'building'
+                                  | 'heart'
+                                  | 'chat'
+                                  | 'cap'
+                                  | 'map'
+                                  | 'bulb'
+                                )
+                              | null;
+                            value: string;
+                            label?: string | null;
+                            text?: string | null;
+                            id?: string | null;
+                          }[]
+                        | null;
+                      cta?: UbLink;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'ubIconGrid';
+                    }
+                  | {
+                      heading?: string | null;
+                      items?:
+                        | {
+                            image?: (number | null) | UbMedia;
+                            quote: string;
+                            name?: string | null;
+                            role?: string | null;
+                            id?: string | null;
+                          }[]
+                        | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'ubQuotes';
+                    }
+                  | {
+                      heading?: string | null;
+                      text?: string | null;
+                      image?: (number | null) | UbMedia;
+                      video?: (number | null) | UbMedia;
+                      buttons?:
+                        | {
+                            label: string;
+                            /**
+                             * Internal path (/news) or full URL.
+                             */
+                            url: string;
+                            newTab?: boolean | null;
+                            style?: ('blue' | 'green' | 'red' | 'outline' | 'white') | null;
+                            id?: string | null;
+                          }[]
+                        | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'ubCtaBand';
+                    }
+                  | {
+                      rows?:
+                        | {
+                            image?: (number | null) | UbMedia;
+                            heading: string;
+                            url?: string | null;
+                            text?: {
+                              root: {
+                                type: string;
+                                children: {
+                                  type: any;
+                                  version: number;
+                                  [k: string]: unknown;
+                                }[];
+                                direction: ('ltr' | 'rtl') | null;
+                                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                                indent: number;
+                                version: number;
+                              };
+                              [k: string]: unknown;
+                            } | null;
+                            links?:
+                              | {
+                                  label: string;
+                                  /**
+                                   * Internal path (/news) or full URL.
+                                   */
+                                  url: string;
+                                  newTab?: boolean | null;
+                                  id?: string | null;
+                                }[]
+                              | null;
+                            id?: string | null;
+                          }[]
+                        | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'ubFeatureStack';
+                    }
+                  | {
+                      image: number | UbMedia;
+                      caption?: string | null;
+                      url?: string | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'ubFigure';
+                    }
+                  | {
+                      heading?: string | null;
+                      embedUrl?: string | null;
+                      file?: (number | null) | UbMedia;
+                      poster?: (number | null) | UbMedia;
+                      caption?: string | null;
+                      height?: number | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'ubVideo';
+                    }
+                  | {
+                      heading?: string | null;
+                      body?: {
+                        root: {
+                          type: string;
+                          children: {
+                            type: any;
+                            version: number;
+                            [k: string]: unknown;
+                          }[];
+                          direction: ('ltr' | 'rtl') | null;
+                          format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                          indent: number;
+                          version: number;
+                        };
+                        [k: string]: unknown;
+                      } | null;
+                      tone?: ('gold' | 'blue' | 'red') | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'ubNotice';
+                    }
+                  | {
+                      heading?: string | null;
+                      files?:
+                        | {
+                            label: string;
+                            file?: (number | null) | UbMedia;
+                            url?: string | null;
+                            size?: string | null;
+                            id?: string | null;
+                          }[]
+                        | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'ubFileList';
+                    }
+                  | {
+                      caption?: string | null;
+                      columns: string;
+                      rows?:
+                        | {
+                            cells: string;
+                            id?: string | null;
+                          }[]
+                        | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'ubTable';
+                    }
+                  | {
+                      source?: ('latest' | 'manual') | null;
+                      limit?: number | null;
+                      category?: string | null;
+                      items?:
+                        | {
+                            image?: (number | null) | UbMedia;
+                            title: string;
+                            url?: string | null;
+                            id?: string | null;
+                          }[]
+                        | null;
+                      more?: UbLink;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'ubNewsCards';
+                    }
+                  | {
+                      heading?: string | null;
+                      feature?: number | null;
+                      pageSize?: number | null;
+                      category?: string | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'ubNewsGrid';
+                    }
+                  | {
+                      heading?: string | null;
+                      limit?: number | null;
+                      featureFirst?: boolean | null;
+                      more?: UbLink;
+                      items?:
+                        | {
+                            title: string;
+                            url?: string | null;
+                            date?: string | null;
+                            time?: string | null;
+                            place?: string | null;
+                            id?: string | null;
+                          }[]
+                        | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'ubEvents';
+                    }
+                  | {
+                      heading?: string | null;
+                      intro?: string | null;
+                      columns?: ('3' | '4' | '5' | '6') | null;
+                      style?: ('cards' | 'banner' | 'text') | null;
+                      items?:
+                        | {
+                            image?: (number | null) | UbMedia;
+                            title: string;
+                            text?: string | null;
+                            url?: string | null;
+                            kicker?: string | null;
+                            buttons?:
+                              | {
+                                  label: string;
+                                  /**
+                                   * Internal path (/news) or full URL.
+                                   */
+                                  url: string;
+                                  newTab?: boolean | null;
+                                  style?: ('blue' | 'green' | 'red' | 'outline' | 'white') | null;
+                                  id?: string | null;
+                                }[]
+                              | null;
+                            id?: string | null;
+                          }[]
+                        | null;
+                      more?: UbLink;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'ubCardRow';
+                    }
+                  | {
+                      groups?:
+                        | {
+                            heading?: string | null;
+                            people?:
+                              | {
+                                  image?: (number | null) | UbMedia;
+                                  name: string;
+                                  role?: string | null;
+                                  text?: string | null;
+                                  links?:
+                                    | {
+                                        label: string;
+                                        /**
+                                         * Internal path (/news) or full URL.
+                                         */
+                                        url: string;
+                                        newTab?: boolean | null;
+                                        id?: string | null;
+                                      }[]
+                                    | null;
+                                  id?: string | null;
+                                }[]
+                              | null;
+                            id?: string | null;
+                          }[]
+                        | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'ubPeople';
+                    }
+                  | {
+                      tabs?:
+                        | {
+                            label: string;
+                            links?:
+                              | {
+                                  label: string;
+                                  /**
+                                   * Internal path (/news) or full URL.
+                                   */
+                                  url: string;
+                                  newTab?: boolean | null;
+                                  id?: string | null;
+                                }[]
+                              | null;
+                            id?: string | null;
+                          }[]
+                        | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'ubAzList';
+                    }
+                  | {
+                      heading?: string | null;
+                      intro?: string | null;
+                      columns?: ('1' | '2' | '3') | null;
+                      links?:
+                        | {
+                            label: string;
+                            /**
+                             * Internal path (/news) or full URL.
+                             */
+                            url: string;
+                            newTab?: boolean | null;
+                            id?: string | null;
+                          }[]
+                        | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'ubLinkColumns';
+                    }
+                  | {
+                      heading?: string | null;
+                      items?:
+                        | {
+                            title: string;
+                            body?: {
+                              root: {
+                                type: string;
+                                children: {
+                                  type: any;
+                                  version: number;
+                                  [k: string]: unknown;
+                                }[];
+                                direction: ('ltr' | 'rtl') | null;
+                                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                                indent: number;
+                                version: number;
+                              };
+                              [k: string]: unknown;
+                            } | null;
+                            open?: boolean | null;
+                            id?: string | null;
+                          }[]
+                        | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'ubAccordion';
+                    }
+                  | {
+                      heading?: string | null;
+                      style?: ('strip' | 'panel') | null;
+                      items?:
+                        | {
+                            label: string;
+                            image?: (number | null) | UbMedia;
+                            body?: {
+                              root: {
+                                type: string;
+                                children: {
+                                  type: any;
+                                  version: number;
+                                  [k: string]: unknown;
+                                }[];
+                                direction: ('ltr' | 'rtl') | null;
+                                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                                indent: number;
+                                version: number;
+                              };
+                              [k: string]: unknown;
+                            } | null;
+                            id?: string | null;
+                          }[]
+                        | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'ubTabs';
+                    }
+                  | {
+                      heading?: string | null;
+                      intro?: string | null;
+                      selectLabel?: string | null;
+                      topics?:
+                        | {
+                            label: string;
+                            id?: string | null;
+                          }[]
+                        | null;
+                      action?: string | null;
+                      email?: string | null;
+                      submitLabel?: string | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'ubContactForm';
+                    }
+                  | {
+                      heading?: string | null;
+                      param?: string | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'ubSearchResults';
+                    }
+                )[]
+              | null;
+            aside?:
+              | (
+                  | {
+                      heading?: string | null;
+                      lead?: string | null;
+                      image?: (number | null) | UbMedia;
+                      highlight?: string | null;
+                      share?: boolean | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'ubPageHeader';
+                    }
+                  | {
+                      heading?: string | null;
+                      body?: {
+                        root: {
+                          type: string;
+                          children: {
+                            type: any;
+                            version: number;
+                            [k: string]: unknown;
+                          }[];
+                          direction: ('ltr' | 'rtl') | null;
+                          format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                          indent: number;
+                          version: number;
+                        };
+                        [k: string]: unknown;
+                      } | null;
+                      width?: ('normal' | 'narrow') | null;
+                      buttons?:
+                        | {
+                            label: string;
+                            /**
+                             * Internal path (/news) or full URL.
+                             */
+                            url: string;
+                            newTab?: boolean | null;
+                            style?: ('blue' | 'green' | 'red' | 'outline' | 'white') | null;
+                            id?: string | null;
+                          }[]
+                        | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'ubRichText';
+                    }
+                  | {
+                      heading?: string | null;
+                      prompts?:
+                        | {
+                            text: string;
+                            id?: string | null;
+                          }[]
+                        | null;
+                      text?: string | null;
+                      emphasis?: string | null;
+                      buttons?:
+                        | {
+                            label: string;
+                            /**
+                             * Internal path (/news) or full URL.
+                             */
+                            url: string;
+                            newTab?: boolean | null;
+                            style?: ('blue' | 'green' | 'red' | 'outline' | 'white') | null;
+                            id?: string | null;
+                          }[]
+                        | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'ubIntro';
+                    }
+                  | {
+                      buttons?:
+                        | {
+                            label: string;
+                            /**
+                             * Internal path (/news) or full URL.
+                             */
+                            url: string;
+                            newTab?: boolean | null;
+                            style?: ('blue' | 'green' | 'red' | 'outline' | 'white') | null;
+                            id?: string | null;
+                          }[]
+                        | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'ubButtonRow';
+                    }
+                  | {
+                      heading?: string | null;
+                      text?: string | null;
+                      style?: ('plain' | 'bar' | 'centered') | null;
+                      link?: UbLink;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'ubSectionBar';
+                    }
+                  | {
+                      heading?: string | null;
+                      bg?: ('net' | 'navy' | 'photo' | 'white') | null;
+                      image?: (number | null) | UbMedia;
+                      items?:
+                        | {
+                            prefix?: string | null;
+                            value: string;
+                            suffix?: string | null;
+                            source?: string | null;
+                            label?: string | null;
+                            id?: string | null;
+                          }[]
+                        | null;
+                      cta?: UbLink;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'ubStats';
+                    }
+                  | {
+                      heading?: string | null;
+                      bg?: ('blue' | 'navy' | 'white') | null;
+                      carousel?: boolean | null;
+                      items?:
+                        | {
+                            icon?:
+                              | (
+                                  | 'star'
+                                  | 'book'
+                                  | 'globe'
+                                  | 'people'
+                                  | 'flask'
+                                  | 'trophy'
+                                  | 'building'
+                                  | 'heart'
+                                  | 'chat'
+                                  | 'cap'
+                                  | 'map'
+                                  | 'bulb'
+                                )
+                              | null;
+                            value: string;
+                            label?: string | null;
+                            text?: string | null;
+                            id?: string | null;
+                          }[]
+                        | null;
+                      cta?: UbLink;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'ubIconGrid';
+                    }
+                  | {
+                      heading?: string | null;
+                      items?:
+                        | {
+                            image?: (number | null) | UbMedia;
+                            quote: string;
+                            name?: string | null;
+                            role?: string | null;
+                            id?: string | null;
+                          }[]
+                        | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'ubQuotes';
+                    }
+                  | {
+                      heading?: string | null;
+                      text?: string | null;
+                      image?: (number | null) | UbMedia;
+                      video?: (number | null) | UbMedia;
+                      buttons?:
+                        | {
+                            label: string;
+                            /**
+                             * Internal path (/news) or full URL.
+                             */
+                            url: string;
+                            newTab?: boolean | null;
+                            style?: ('blue' | 'green' | 'red' | 'outline' | 'white') | null;
+                            id?: string | null;
+                          }[]
+                        | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'ubCtaBand';
+                    }
+                  | {
+                      rows?:
+                        | {
+                            image?: (number | null) | UbMedia;
+                            heading: string;
+                            url?: string | null;
+                            text?: {
+                              root: {
+                                type: string;
+                                children: {
+                                  type: any;
+                                  version: number;
+                                  [k: string]: unknown;
+                                }[];
+                                direction: ('ltr' | 'rtl') | null;
+                                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                                indent: number;
+                                version: number;
+                              };
+                              [k: string]: unknown;
+                            } | null;
+                            links?:
+                              | {
+                                  label: string;
+                                  /**
+                                   * Internal path (/news) or full URL.
+                                   */
+                                  url: string;
+                                  newTab?: boolean | null;
+                                  id?: string | null;
+                                }[]
+                              | null;
+                            id?: string | null;
+                          }[]
+                        | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'ubFeatureStack';
+                    }
+                  | {
+                      image: number | UbMedia;
+                      caption?: string | null;
+                      url?: string | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'ubFigure';
+                    }
+                  | {
+                      heading?: string | null;
+                      embedUrl?: string | null;
+                      file?: (number | null) | UbMedia;
+                      poster?: (number | null) | UbMedia;
+                      caption?: string | null;
+                      height?: number | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'ubVideo';
+                    }
+                  | {
+                      heading?: string | null;
+                      body?: {
+                        root: {
+                          type: string;
+                          children: {
+                            type: any;
+                            version: number;
+                            [k: string]: unknown;
+                          }[];
+                          direction: ('ltr' | 'rtl') | null;
+                          format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                          indent: number;
+                          version: number;
+                        };
+                        [k: string]: unknown;
+                      } | null;
+                      tone?: ('gold' | 'blue' | 'red') | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'ubNotice';
+                    }
+                  | {
+                      heading?: string | null;
+                      files?:
+                        | {
+                            label: string;
+                            file?: (number | null) | UbMedia;
+                            url?: string | null;
+                            size?: string | null;
+                            id?: string | null;
+                          }[]
+                        | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'ubFileList';
+                    }
+                  | {
+                      caption?: string | null;
+                      columns: string;
+                      rows?:
+                        | {
+                            cells: string;
+                            id?: string | null;
+                          }[]
+                        | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'ubTable';
+                    }
+                  | {
+                      source?: ('latest' | 'manual') | null;
+                      limit?: number | null;
+                      category?: string | null;
+                      items?:
+                        | {
+                            image?: (number | null) | UbMedia;
+                            title: string;
+                            url?: string | null;
+                            id?: string | null;
+                          }[]
+                        | null;
+                      more?: UbLink;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'ubNewsCards';
+                    }
+                  | {
+                      heading?: string | null;
+                      feature?: number | null;
+                      pageSize?: number | null;
+                      category?: string | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'ubNewsGrid';
+                    }
+                  | {
+                      heading?: string | null;
+                      limit?: number | null;
+                      featureFirst?: boolean | null;
+                      more?: UbLink;
+                      items?:
+                        | {
+                            title: string;
+                            url?: string | null;
+                            date?: string | null;
+                            time?: string | null;
+                            place?: string | null;
+                            id?: string | null;
+                          }[]
+                        | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'ubEvents';
+                    }
+                  | {
+                      heading?: string | null;
+                      intro?: string | null;
+                      columns?: ('3' | '4' | '5' | '6') | null;
+                      style?: ('cards' | 'banner' | 'text') | null;
+                      items?:
+                        | {
+                            image?: (number | null) | UbMedia;
+                            title: string;
+                            text?: string | null;
+                            url?: string | null;
+                            kicker?: string | null;
+                            buttons?:
+                              | {
+                                  label: string;
+                                  /**
+                                   * Internal path (/news) or full URL.
+                                   */
+                                  url: string;
+                                  newTab?: boolean | null;
+                                  style?: ('blue' | 'green' | 'red' | 'outline' | 'white') | null;
+                                  id?: string | null;
+                                }[]
+                              | null;
+                            id?: string | null;
+                          }[]
+                        | null;
+                      more?: UbLink;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'ubCardRow';
+                    }
+                  | {
+                      groups?:
+                        | {
+                            heading?: string | null;
+                            people?:
+                              | {
+                                  image?: (number | null) | UbMedia;
+                                  name: string;
+                                  role?: string | null;
+                                  text?: string | null;
+                                  links?:
+                                    | {
+                                        label: string;
+                                        /**
+                                         * Internal path (/news) or full URL.
+                                         */
+                                        url: string;
+                                        newTab?: boolean | null;
+                                        id?: string | null;
+                                      }[]
+                                    | null;
+                                  id?: string | null;
+                                }[]
+                              | null;
+                            id?: string | null;
+                          }[]
+                        | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'ubPeople';
+                    }
+                  | {
+                      tabs?:
+                        | {
+                            label: string;
+                            links?:
+                              | {
+                                  label: string;
+                                  /**
+                                   * Internal path (/news) or full URL.
+                                   */
+                                  url: string;
+                                  newTab?: boolean | null;
+                                  id?: string | null;
+                                }[]
+                              | null;
+                            id?: string | null;
+                          }[]
+                        | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'ubAzList';
+                    }
+                  | {
+                      heading?: string | null;
+                      intro?: string | null;
+                      columns?: ('1' | '2' | '3') | null;
+                      links?:
+                        | {
+                            label: string;
+                            /**
+                             * Internal path (/news) or full URL.
+                             */
+                            url: string;
+                            newTab?: boolean | null;
+                            id?: string | null;
+                          }[]
+                        | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'ubLinkColumns';
+                    }
+                  | {
+                      heading?: string | null;
+                      items?:
+                        | {
+                            title: string;
+                            body?: {
+                              root: {
+                                type: string;
+                                children: {
+                                  type: any;
+                                  version: number;
+                                  [k: string]: unknown;
+                                }[];
+                                direction: ('ltr' | 'rtl') | null;
+                                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                                indent: number;
+                                version: number;
+                              };
+                              [k: string]: unknown;
+                            } | null;
+                            open?: boolean | null;
+                            id?: string | null;
+                          }[]
+                        | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'ubAccordion';
+                    }
+                  | {
+                      heading?: string | null;
+                      style?: ('strip' | 'panel') | null;
+                      items?:
+                        | {
+                            label: string;
+                            image?: (number | null) | UbMedia;
+                            body?: {
+                              root: {
+                                type: string;
+                                children: {
+                                  type: any;
+                                  version: number;
+                                  [k: string]: unknown;
+                                }[];
+                                direction: ('ltr' | 'rtl') | null;
+                                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                                indent: number;
+                                version: number;
+                              };
+                              [k: string]: unknown;
+                            } | null;
+                            id?: string | null;
+                          }[]
+                        | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'ubTabs';
+                    }
+                  | {
+                      heading?: string | null;
+                      intro?: string | null;
+                      selectLabel?: string | null;
+                      topics?:
+                        | {
+                            label: string;
+                            id?: string | null;
+                          }[]
+                        | null;
+                      action?: string | null;
+                      email?: string | null;
+                      submitLabel?: string | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'ubContactForm';
+                    }
+                  | {
+                      heading?: string | null;
+                      param?: string | null;
+                      id?: string | null;
+                      blockName?: string | null;
+                      blockType: 'ubSearchResults';
+                    }
+                )[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'ubColumns';
+          }
+      )[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Media library for Template 3 (Buffalo-style). Files are saved to public/media-ub/ and tracked in git. Same size limits as the other libraries (Site Settings → Uploads).
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ub-media".
+ */
+export interface UbMedia {
+  id: number;
+  alt?: string | null;
+  caption?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+  sizes?: {
+    thumbnail?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    card?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    hero?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+  };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UbLink".
+ */
+export interface UbLink {
+  label?: string | null;
+  /**
+   * Internal path (/news) or full URL.
+   */
+  url?: string | null;
+  newTab?: boolean | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "events".
  */
@@ -49512,6 +51242,10 @@ export interface PayloadLockedDocument {
         value: number | OxPage;
       } | null)
     | ({
+        relationTo: 'ub-pages';
+        value: number | UbPage;
+      } | null)
+    | ({
         relationTo: 'news';
         value: number | News;
       } | null)
@@ -49530,6 +51264,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'ox-media';
         value: number | OxMedia;
+      } | null)
+    | ({
+        relationTo: 'ub-media';
+        value: number | UbMedia;
       } | null)
     | ({
         relationTo: 'users';
@@ -71176,6 +72914,1413 @@ export interface OxTabsBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ub-pages_select".
+ */
+export interface UbPagesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  metaDescription?: T;
+  breadcrumbs?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        id?: T;
+      };
+  layout?:
+    | T
+    | {
+        ubHeroSlider?:
+          | T
+          | {
+              height?: T;
+              srTitle?: T;
+              slides?:
+                | T
+                | {
+                    image?: T;
+                    video?: T;
+                    heading?: T;
+                    link?: T | UbLinkSelect<T>;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        ubCaptionHero?:
+          | T
+          | {
+              slides?:
+                | T
+                | {
+                    image?: T;
+                    heading?: T;
+                    text?: T;
+                    link?: T | UbLinkSelect<T>;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        ubPageHeader?:
+          | T
+          | {
+              heading?: T;
+              lead?: T;
+              image?: T;
+              highlight?: T;
+              share?: T;
+              id?: T;
+              blockName?: T;
+            };
+        ubRichText?:
+          | T
+          | {
+              heading?: T;
+              body?: T;
+              width?: T;
+              buttons?:
+                | T
+                | {
+                    label?: T;
+                    url?: T;
+                    newTab?: T;
+                    style?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        ubIntro?:
+          | T
+          | {
+              heading?: T;
+              prompts?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              text?: T;
+              emphasis?: T;
+              buttons?:
+                | T
+                | {
+                    label?: T;
+                    url?: T;
+                    newTab?: T;
+                    style?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        ubButtonRow?:
+          | T
+          | {
+              buttons?:
+                | T
+                | {
+                    label?: T;
+                    url?: T;
+                    newTab?: T;
+                    style?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        ubSectionBar?:
+          | T
+          | {
+              heading?: T;
+              text?: T;
+              style?: T;
+              link?: T | UbLinkSelect<T>;
+              id?: T;
+              blockName?: T;
+            };
+        ubStats?:
+          | T
+          | {
+              heading?: T;
+              bg?: T;
+              image?: T;
+              items?:
+                | T
+                | {
+                    prefix?: T;
+                    value?: T;
+                    suffix?: T;
+                    source?: T;
+                    label?: T;
+                    id?: T;
+                  };
+              cta?: T | UbLinkSelect<T>;
+              id?: T;
+              blockName?: T;
+            };
+        ubIconGrid?:
+          | T
+          | {
+              heading?: T;
+              bg?: T;
+              carousel?: T;
+              items?:
+                | T
+                | {
+                    icon?: T;
+                    value?: T;
+                    label?: T;
+                    text?: T;
+                    id?: T;
+                  };
+              cta?: T | UbLinkSelect<T>;
+              id?: T;
+              blockName?: T;
+            };
+        ubQuotes?:
+          | T
+          | {
+              heading?: T;
+              items?:
+                | T
+                | {
+                    image?: T;
+                    quote?: T;
+                    name?: T;
+                    role?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        ubCtaBand?:
+          | T
+          | {
+              heading?: T;
+              text?: T;
+              image?: T;
+              video?: T;
+              buttons?:
+                | T
+                | {
+                    label?: T;
+                    url?: T;
+                    newTab?: T;
+                    style?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        ubFeatureStack?:
+          | T
+          | {
+              rows?:
+                | T
+                | {
+                    image?: T;
+                    heading?: T;
+                    url?: T;
+                    text?: T;
+                    links?:
+                      | T
+                      | {
+                          label?: T;
+                          url?: T;
+                          newTab?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        ubFigure?:
+          | T
+          | {
+              image?: T;
+              caption?: T;
+              url?: T;
+              id?: T;
+              blockName?: T;
+            };
+        ubVideo?:
+          | T
+          | {
+              heading?: T;
+              embedUrl?: T;
+              file?: T;
+              poster?: T;
+              caption?: T;
+              height?: T;
+              id?: T;
+              blockName?: T;
+            };
+        ubNotice?:
+          | T
+          | {
+              heading?: T;
+              body?: T;
+              tone?: T;
+              id?: T;
+              blockName?: T;
+            };
+        ubFileList?:
+          | T
+          | {
+              heading?: T;
+              files?:
+                | T
+                | {
+                    label?: T;
+                    file?: T;
+                    url?: T;
+                    size?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        ubTable?:
+          | T
+          | {
+              caption?: T;
+              columns?: T;
+              rows?:
+                | T
+                | {
+                    cells?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        ubNewsCards?:
+          | T
+          | {
+              source?: T;
+              limit?: T;
+              category?: T;
+              items?:
+                | T
+                | {
+                    image?: T;
+                    title?: T;
+                    url?: T;
+                    id?: T;
+                  };
+              more?: T | UbLinkSelect<T>;
+              id?: T;
+              blockName?: T;
+            };
+        ubNewsGrid?:
+          | T
+          | {
+              heading?: T;
+              feature?: T;
+              pageSize?: T;
+              category?: T;
+              id?: T;
+              blockName?: T;
+            };
+        ubEvents?:
+          | T
+          | {
+              heading?: T;
+              limit?: T;
+              featureFirst?: T;
+              more?: T | UbLinkSelect<T>;
+              items?:
+                | T
+                | {
+                    title?: T;
+                    url?: T;
+                    date?: T;
+                    time?: T;
+                    place?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        ubCardRow?:
+          | T
+          | {
+              heading?: T;
+              intro?: T;
+              columns?: T;
+              style?: T;
+              items?:
+                | T
+                | {
+                    image?: T;
+                    title?: T;
+                    text?: T;
+                    url?: T;
+                    kicker?: T;
+                    buttons?:
+                      | T
+                      | {
+                          label?: T;
+                          url?: T;
+                          newTab?: T;
+                          style?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              more?: T | UbLinkSelect<T>;
+              id?: T;
+              blockName?: T;
+            };
+        ubPeople?:
+          | T
+          | {
+              groups?:
+                | T
+                | {
+                    heading?: T;
+                    people?:
+                      | T
+                      | {
+                          image?: T;
+                          name?: T;
+                          role?: T;
+                          text?: T;
+                          links?:
+                            | T
+                            | {
+                                label?: T;
+                                url?: T;
+                                newTab?: T;
+                                id?: T;
+                              };
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        ubAzList?:
+          | T
+          | {
+              tabs?:
+                | T
+                | {
+                    label?: T;
+                    links?:
+                      | T
+                      | {
+                          label?: T;
+                          url?: T;
+                          newTab?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        ubLinkColumns?:
+          | T
+          | {
+              heading?: T;
+              intro?: T;
+              columns?: T;
+              links?:
+                | T
+                | {
+                    label?: T;
+                    url?: T;
+                    newTab?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        ubAccordion?:
+          | T
+          | {
+              heading?: T;
+              items?:
+                | T
+                | {
+                    title?: T;
+                    body?: T;
+                    open?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        ubTabs?:
+          | T
+          | {
+              heading?: T;
+              style?: T;
+              items?:
+                | T
+                | {
+                    label?: T;
+                    image?: T;
+                    body?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        ubContactForm?:
+          | T
+          | {
+              heading?: T;
+              intro?: T;
+              selectLabel?: T;
+              topics?:
+                | T
+                | {
+                    label?: T;
+                    id?: T;
+                  };
+              action?: T;
+              email?: T;
+              submitLabel?: T;
+              id?: T;
+              blockName?: T;
+            };
+        ubSearchResults?:
+          | T
+          | {
+              heading?: T;
+              param?: T;
+              id?: T;
+              blockName?: T;
+            };
+        ubColumns?:
+          | T
+          | {
+              nav?:
+                | T
+                | {
+                    title?: T;
+                    url?: T;
+                    links?:
+                      | T
+                      | {
+                          label?: T;
+                          url?: T;
+                          newTab?: T;
+                          id?: T;
+                        };
+                    related?:
+                      | T
+                      | {
+                          label?: T;
+                          url?: T;
+                          newTab?: T;
+                          id?: T;
+                        };
+                  };
+              main?:
+                | T
+                | {
+                    ubPageHeader?:
+                      | T
+                      | {
+                          heading?: T;
+                          lead?: T;
+                          image?: T;
+                          highlight?: T;
+                          share?: T;
+                          id?: T;
+                          blockName?: T;
+                        };
+                    ubRichText?:
+                      | T
+                      | {
+                          heading?: T;
+                          body?: T;
+                          width?: T;
+                          buttons?:
+                            | T
+                            | {
+                                label?: T;
+                                url?: T;
+                                newTab?: T;
+                                style?: T;
+                                id?: T;
+                              };
+                          id?: T;
+                          blockName?: T;
+                        };
+                    ubIntro?:
+                      | T
+                      | {
+                          heading?: T;
+                          prompts?:
+                            | T
+                            | {
+                                text?: T;
+                                id?: T;
+                              };
+                          text?: T;
+                          emphasis?: T;
+                          buttons?:
+                            | T
+                            | {
+                                label?: T;
+                                url?: T;
+                                newTab?: T;
+                                style?: T;
+                                id?: T;
+                              };
+                          id?: T;
+                          blockName?: T;
+                        };
+                    ubButtonRow?:
+                      | T
+                      | {
+                          buttons?:
+                            | T
+                            | {
+                                label?: T;
+                                url?: T;
+                                newTab?: T;
+                                style?: T;
+                                id?: T;
+                              };
+                          id?: T;
+                          blockName?: T;
+                        };
+                    ubSectionBar?:
+                      | T
+                      | {
+                          heading?: T;
+                          text?: T;
+                          style?: T;
+                          link?: T | UbLinkSelect<T>;
+                          id?: T;
+                          blockName?: T;
+                        };
+                    ubStats?:
+                      | T
+                      | {
+                          heading?: T;
+                          bg?: T;
+                          image?: T;
+                          items?:
+                            | T
+                            | {
+                                prefix?: T;
+                                value?: T;
+                                suffix?: T;
+                                source?: T;
+                                label?: T;
+                                id?: T;
+                              };
+                          cta?: T | UbLinkSelect<T>;
+                          id?: T;
+                          blockName?: T;
+                        };
+                    ubIconGrid?:
+                      | T
+                      | {
+                          heading?: T;
+                          bg?: T;
+                          carousel?: T;
+                          items?:
+                            | T
+                            | {
+                                icon?: T;
+                                value?: T;
+                                label?: T;
+                                text?: T;
+                                id?: T;
+                              };
+                          cta?: T | UbLinkSelect<T>;
+                          id?: T;
+                          blockName?: T;
+                        };
+                    ubQuotes?:
+                      | T
+                      | {
+                          heading?: T;
+                          items?:
+                            | T
+                            | {
+                                image?: T;
+                                quote?: T;
+                                name?: T;
+                                role?: T;
+                                id?: T;
+                              };
+                          id?: T;
+                          blockName?: T;
+                        };
+                    ubCtaBand?:
+                      | T
+                      | {
+                          heading?: T;
+                          text?: T;
+                          image?: T;
+                          video?: T;
+                          buttons?:
+                            | T
+                            | {
+                                label?: T;
+                                url?: T;
+                                newTab?: T;
+                                style?: T;
+                                id?: T;
+                              };
+                          id?: T;
+                          blockName?: T;
+                        };
+                    ubFeatureStack?:
+                      | T
+                      | {
+                          rows?:
+                            | T
+                            | {
+                                image?: T;
+                                heading?: T;
+                                url?: T;
+                                text?: T;
+                                links?:
+                                  | T
+                                  | {
+                                      label?: T;
+                                      url?: T;
+                                      newTab?: T;
+                                      id?: T;
+                                    };
+                                id?: T;
+                              };
+                          id?: T;
+                          blockName?: T;
+                        };
+                    ubFigure?:
+                      | T
+                      | {
+                          image?: T;
+                          caption?: T;
+                          url?: T;
+                          id?: T;
+                          blockName?: T;
+                        };
+                    ubVideo?:
+                      | T
+                      | {
+                          heading?: T;
+                          embedUrl?: T;
+                          file?: T;
+                          poster?: T;
+                          caption?: T;
+                          height?: T;
+                          id?: T;
+                          blockName?: T;
+                        };
+                    ubNotice?:
+                      | T
+                      | {
+                          heading?: T;
+                          body?: T;
+                          tone?: T;
+                          id?: T;
+                          blockName?: T;
+                        };
+                    ubFileList?:
+                      | T
+                      | {
+                          heading?: T;
+                          files?:
+                            | T
+                            | {
+                                label?: T;
+                                file?: T;
+                                url?: T;
+                                size?: T;
+                                id?: T;
+                              };
+                          id?: T;
+                          blockName?: T;
+                        };
+                    ubTable?:
+                      | T
+                      | {
+                          caption?: T;
+                          columns?: T;
+                          rows?:
+                            | T
+                            | {
+                                cells?: T;
+                                id?: T;
+                              };
+                          id?: T;
+                          blockName?: T;
+                        };
+                    ubNewsCards?:
+                      | T
+                      | {
+                          source?: T;
+                          limit?: T;
+                          category?: T;
+                          items?:
+                            | T
+                            | {
+                                image?: T;
+                                title?: T;
+                                url?: T;
+                                id?: T;
+                              };
+                          more?: T | UbLinkSelect<T>;
+                          id?: T;
+                          blockName?: T;
+                        };
+                    ubNewsGrid?:
+                      | T
+                      | {
+                          heading?: T;
+                          feature?: T;
+                          pageSize?: T;
+                          category?: T;
+                          id?: T;
+                          blockName?: T;
+                        };
+                    ubEvents?:
+                      | T
+                      | {
+                          heading?: T;
+                          limit?: T;
+                          featureFirst?: T;
+                          more?: T | UbLinkSelect<T>;
+                          items?:
+                            | T
+                            | {
+                                title?: T;
+                                url?: T;
+                                date?: T;
+                                time?: T;
+                                place?: T;
+                                id?: T;
+                              };
+                          id?: T;
+                          blockName?: T;
+                        };
+                    ubCardRow?:
+                      | T
+                      | {
+                          heading?: T;
+                          intro?: T;
+                          columns?: T;
+                          style?: T;
+                          items?:
+                            | T
+                            | {
+                                image?: T;
+                                title?: T;
+                                text?: T;
+                                url?: T;
+                                kicker?: T;
+                                buttons?:
+                                  | T
+                                  | {
+                                      label?: T;
+                                      url?: T;
+                                      newTab?: T;
+                                      style?: T;
+                                      id?: T;
+                                    };
+                                id?: T;
+                              };
+                          more?: T | UbLinkSelect<T>;
+                          id?: T;
+                          blockName?: T;
+                        };
+                    ubPeople?:
+                      | T
+                      | {
+                          groups?:
+                            | T
+                            | {
+                                heading?: T;
+                                people?:
+                                  | T
+                                  | {
+                                      image?: T;
+                                      name?: T;
+                                      role?: T;
+                                      text?: T;
+                                      links?:
+                                        | T
+                                        | {
+                                            label?: T;
+                                            url?: T;
+                                            newTab?: T;
+                                            id?: T;
+                                          };
+                                      id?: T;
+                                    };
+                                id?: T;
+                              };
+                          id?: T;
+                          blockName?: T;
+                        };
+                    ubAzList?:
+                      | T
+                      | {
+                          tabs?:
+                            | T
+                            | {
+                                label?: T;
+                                links?:
+                                  | T
+                                  | {
+                                      label?: T;
+                                      url?: T;
+                                      newTab?: T;
+                                      id?: T;
+                                    };
+                                id?: T;
+                              };
+                          id?: T;
+                          blockName?: T;
+                        };
+                    ubLinkColumns?:
+                      | T
+                      | {
+                          heading?: T;
+                          intro?: T;
+                          columns?: T;
+                          links?:
+                            | T
+                            | {
+                                label?: T;
+                                url?: T;
+                                newTab?: T;
+                                id?: T;
+                              };
+                          id?: T;
+                          blockName?: T;
+                        };
+                    ubAccordion?:
+                      | T
+                      | {
+                          heading?: T;
+                          items?:
+                            | T
+                            | {
+                                title?: T;
+                                body?: T;
+                                open?: T;
+                                id?: T;
+                              };
+                          id?: T;
+                          blockName?: T;
+                        };
+                    ubTabs?:
+                      | T
+                      | {
+                          heading?: T;
+                          style?: T;
+                          items?:
+                            | T
+                            | {
+                                label?: T;
+                                image?: T;
+                                body?: T;
+                                id?: T;
+                              };
+                          id?: T;
+                          blockName?: T;
+                        };
+                    ubContactForm?:
+                      | T
+                      | {
+                          heading?: T;
+                          intro?: T;
+                          selectLabel?: T;
+                          topics?:
+                            | T
+                            | {
+                                label?: T;
+                                id?: T;
+                              };
+                          action?: T;
+                          email?: T;
+                          submitLabel?: T;
+                          id?: T;
+                          blockName?: T;
+                        };
+                    ubSearchResults?:
+                      | T
+                      | {
+                          heading?: T;
+                          param?: T;
+                          id?: T;
+                          blockName?: T;
+                        };
+                  };
+              aside?:
+                | T
+                | {
+                    ubPageHeader?:
+                      | T
+                      | {
+                          heading?: T;
+                          lead?: T;
+                          image?: T;
+                          highlight?: T;
+                          share?: T;
+                          id?: T;
+                          blockName?: T;
+                        };
+                    ubRichText?:
+                      | T
+                      | {
+                          heading?: T;
+                          body?: T;
+                          width?: T;
+                          buttons?:
+                            | T
+                            | {
+                                label?: T;
+                                url?: T;
+                                newTab?: T;
+                                style?: T;
+                                id?: T;
+                              };
+                          id?: T;
+                          blockName?: T;
+                        };
+                    ubIntro?:
+                      | T
+                      | {
+                          heading?: T;
+                          prompts?:
+                            | T
+                            | {
+                                text?: T;
+                                id?: T;
+                              };
+                          text?: T;
+                          emphasis?: T;
+                          buttons?:
+                            | T
+                            | {
+                                label?: T;
+                                url?: T;
+                                newTab?: T;
+                                style?: T;
+                                id?: T;
+                              };
+                          id?: T;
+                          blockName?: T;
+                        };
+                    ubButtonRow?:
+                      | T
+                      | {
+                          buttons?:
+                            | T
+                            | {
+                                label?: T;
+                                url?: T;
+                                newTab?: T;
+                                style?: T;
+                                id?: T;
+                              };
+                          id?: T;
+                          blockName?: T;
+                        };
+                    ubSectionBar?:
+                      | T
+                      | {
+                          heading?: T;
+                          text?: T;
+                          style?: T;
+                          link?: T | UbLinkSelect<T>;
+                          id?: T;
+                          blockName?: T;
+                        };
+                    ubStats?:
+                      | T
+                      | {
+                          heading?: T;
+                          bg?: T;
+                          image?: T;
+                          items?:
+                            | T
+                            | {
+                                prefix?: T;
+                                value?: T;
+                                suffix?: T;
+                                source?: T;
+                                label?: T;
+                                id?: T;
+                              };
+                          cta?: T | UbLinkSelect<T>;
+                          id?: T;
+                          blockName?: T;
+                        };
+                    ubIconGrid?:
+                      | T
+                      | {
+                          heading?: T;
+                          bg?: T;
+                          carousel?: T;
+                          items?:
+                            | T
+                            | {
+                                icon?: T;
+                                value?: T;
+                                label?: T;
+                                text?: T;
+                                id?: T;
+                              };
+                          cta?: T | UbLinkSelect<T>;
+                          id?: T;
+                          blockName?: T;
+                        };
+                    ubQuotes?:
+                      | T
+                      | {
+                          heading?: T;
+                          items?:
+                            | T
+                            | {
+                                image?: T;
+                                quote?: T;
+                                name?: T;
+                                role?: T;
+                                id?: T;
+                              };
+                          id?: T;
+                          blockName?: T;
+                        };
+                    ubCtaBand?:
+                      | T
+                      | {
+                          heading?: T;
+                          text?: T;
+                          image?: T;
+                          video?: T;
+                          buttons?:
+                            | T
+                            | {
+                                label?: T;
+                                url?: T;
+                                newTab?: T;
+                                style?: T;
+                                id?: T;
+                              };
+                          id?: T;
+                          blockName?: T;
+                        };
+                    ubFeatureStack?:
+                      | T
+                      | {
+                          rows?:
+                            | T
+                            | {
+                                image?: T;
+                                heading?: T;
+                                url?: T;
+                                text?: T;
+                                links?:
+                                  | T
+                                  | {
+                                      label?: T;
+                                      url?: T;
+                                      newTab?: T;
+                                      id?: T;
+                                    };
+                                id?: T;
+                              };
+                          id?: T;
+                          blockName?: T;
+                        };
+                    ubFigure?:
+                      | T
+                      | {
+                          image?: T;
+                          caption?: T;
+                          url?: T;
+                          id?: T;
+                          blockName?: T;
+                        };
+                    ubVideo?:
+                      | T
+                      | {
+                          heading?: T;
+                          embedUrl?: T;
+                          file?: T;
+                          poster?: T;
+                          caption?: T;
+                          height?: T;
+                          id?: T;
+                          blockName?: T;
+                        };
+                    ubNotice?:
+                      | T
+                      | {
+                          heading?: T;
+                          body?: T;
+                          tone?: T;
+                          id?: T;
+                          blockName?: T;
+                        };
+                    ubFileList?:
+                      | T
+                      | {
+                          heading?: T;
+                          files?:
+                            | T
+                            | {
+                                label?: T;
+                                file?: T;
+                                url?: T;
+                                size?: T;
+                                id?: T;
+                              };
+                          id?: T;
+                          blockName?: T;
+                        };
+                    ubTable?:
+                      | T
+                      | {
+                          caption?: T;
+                          columns?: T;
+                          rows?:
+                            | T
+                            | {
+                                cells?: T;
+                                id?: T;
+                              };
+                          id?: T;
+                          blockName?: T;
+                        };
+                    ubNewsCards?:
+                      | T
+                      | {
+                          source?: T;
+                          limit?: T;
+                          category?: T;
+                          items?:
+                            | T
+                            | {
+                                image?: T;
+                                title?: T;
+                                url?: T;
+                                id?: T;
+                              };
+                          more?: T | UbLinkSelect<T>;
+                          id?: T;
+                          blockName?: T;
+                        };
+                    ubNewsGrid?:
+                      | T
+                      | {
+                          heading?: T;
+                          feature?: T;
+                          pageSize?: T;
+                          category?: T;
+                          id?: T;
+                          blockName?: T;
+                        };
+                    ubEvents?:
+                      | T
+                      | {
+                          heading?: T;
+                          limit?: T;
+                          featureFirst?: T;
+                          more?: T | UbLinkSelect<T>;
+                          items?:
+                            | T
+                            | {
+                                title?: T;
+                                url?: T;
+                                date?: T;
+                                time?: T;
+                                place?: T;
+                                id?: T;
+                              };
+                          id?: T;
+                          blockName?: T;
+                        };
+                    ubCardRow?:
+                      | T
+                      | {
+                          heading?: T;
+                          intro?: T;
+                          columns?: T;
+                          style?: T;
+                          items?:
+                            | T
+                            | {
+                                image?: T;
+                                title?: T;
+                                text?: T;
+                                url?: T;
+                                kicker?: T;
+                                buttons?:
+                                  | T
+                                  | {
+                                      label?: T;
+                                      url?: T;
+                                      newTab?: T;
+                                      style?: T;
+                                      id?: T;
+                                    };
+                                id?: T;
+                              };
+                          more?: T | UbLinkSelect<T>;
+                          id?: T;
+                          blockName?: T;
+                        };
+                    ubPeople?:
+                      | T
+                      | {
+                          groups?:
+                            | T
+                            | {
+                                heading?: T;
+                                people?:
+                                  | T
+                                  | {
+                                      image?: T;
+                                      name?: T;
+                                      role?: T;
+                                      text?: T;
+                                      links?:
+                                        | T
+                                        | {
+                                            label?: T;
+                                            url?: T;
+                                            newTab?: T;
+                                            id?: T;
+                                          };
+                                      id?: T;
+                                    };
+                                id?: T;
+                              };
+                          id?: T;
+                          blockName?: T;
+                        };
+                    ubAzList?:
+                      | T
+                      | {
+                          tabs?:
+                            | T
+                            | {
+                                label?: T;
+                                links?:
+                                  | T
+                                  | {
+                                      label?: T;
+                                      url?: T;
+                                      newTab?: T;
+                                      id?: T;
+                                    };
+                                id?: T;
+                              };
+                          id?: T;
+                          blockName?: T;
+                        };
+                    ubLinkColumns?:
+                      | T
+                      | {
+                          heading?: T;
+                          intro?: T;
+                          columns?: T;
+                          links?:
+                            | T
+                            | {
+                                label?: T;
+                                url?: T;
+                                newTab?: T;
+                                id?: T;
+                              };
+                          id?: T;
+                          blockName?: T;
+                        };
+                    ubAccordion?:
+                      | T
+                      | {
+                          heading?: T;
+                          items?:
+                            | T
+                            | {
+                                title?: T;
+                                body?: T;
+                                open?: T;
+                                id?: T;
+                              };
+                          id?: T;
+                          blockName?: T;
+                        };
+                    ubTabs?:
+                      | T
+                      | {
+                          heading?: T;
+                          style?: T;
+                          items?:
+                            | T
+                            | {
+                                label?: T;
+                                image?: T;
+                                body?: T;
+                                id?: T;
+                              };
+                          id?: T;
+                          blockName?: T;
+                        };
+                    ubContactForm?:
+                      | T
+                      | {
+                          heading?: T;
+                          intro?: T;
+                          selectLabel?: T;
+                          topics?:
+                            | T
+                            | {
+                                label?: T;
+                                id?: T;
+                              };
+                          action?: T;
+                          email?: T;
+                          submitLabel?: T;
+                          id?: T;
+                          blockName?: T;
+                        };
+                    ubSearchResults?:
+                      | T
+                      | {
+                          heading?: T;
+                          param?: T;
+                          id?: T;
+                          blockName?: T;
+                        };
+                  };
+              id?: T;
+              blockName?: T;
+            };
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UbLink_select".
+ */
+export interface UbLinkSelect<T extends boolean = true> {
+  label?: T;
+  url?: T;
+  newTab?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "news_select".
  */
 export interface NewsSelect<T extends boolean = true> {
@@ -71388,6 +74533,59 @@ export interface MediaSelect<T extends boolean = true> {
  * via the `definition` "ox-media_select".
  */
 export interface OxMediaSelect<T extends boolean = true> {
+  alt?: T;
+  caption?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+  sizes?:
+    | T
+    | {
+        thumbnail?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        card?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        hero?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+      };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ub-media_select".
+ */
+export interface UbMediaSelect<T extends boolean = true> {
   alt?: T;
   caption?: T;
   updatedAt?: T;
@@ -71780,9 +74978,9 @@ export interface Footer {
 export interface SiteSetting {
   id: number;
   /**
-   * Switches the active website design. Content is shared: write a page once in either template (Pages or Template 2 Pages) and the other template shows it automatically, re-built from its own blocks — images, text, links, cards, stats, accordions, news/events feeds. A page that exists in the active template with the same slug always wins, so create one only where you want that template to look different. Header/Footer menus, logo, social and legal links also fill in from the other template when left empty.
+   * Switches the active website design. Content is shared: write a page once in any template (Pages, Template 2 Pages or Template 3 Pages) and the other templates show it automatically, re-built from its own blocks — images, text, links, cards, stats, accordions, news/events feeds. A page that exists in the active template with the same slug always wins, so create one only where you want that template to look different. Header/Footer menus, logo, social and legal links also fill in from the other template when left empty.
    */
-  siteTemplate: 'usf' | 'ox';
+  siteTemplate: 'usf' | 'ox' | 'ub';
   siteTitle?: string | null;
   metaDescription?: string | null;
   keywords?: string | null;
@@ -72404,6 +75602,195 @@ export interface OxFooter {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ub-theme-settings".
+ */
+export interface UbThemeSetting {
+  id: number;
+  fonts?: ('figtree' | 'outfit' | 'dmsans') | null;
+  /**
+   * Hex color, e.g. #002147. Leave empty for default.
+   */
+  blue?: string | null;
+  /**
+   * Hex color, e.g. #002147. Leave empty for default.
+   */
+  navy?: string | null;
+  /**
+   * Hex color, e.g. #002147. Leave empty for default.
+   */
+  sky?: string | null;
+  /**
+   * Hex color, e.g. #002147. Leave empty for default.
+   */
+  gold?: string | null;
+  /**
+   * Hex color, e.g. #002147. Leave empty for default.
+   */
+  red?: string | null;
+  /**
+   * Hex color, e.g. #002147. Leave empty for default.
+   */
+  green?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ub-header".
+ */
+export interface UbHeader {
+  id: number;
+  siteName?: string | null;
+  tagline?: string | null;
+  logo?: (number | null) | UbMedia;
+  nav?:
+    | {
+        label: string;
+        url?: string | null;
+        headline?: string | null;
+        image?: (number | null) | UbMedia;
+        intro?: string | null;
+        groups?:
+          | {
+              title?: string | null;
+              links?:
+                | {
+                    label: string;
+                    /**
+                     * Internal path (/news) or full URL.
+                     */
+                    url: string;
+                    newTab?: boolean | null;
+                    id?: string | null;
+                  }[]
+                | null;
+              id?: string | null;
+            }[]
+          | null;
+        more?:
+          | {
+              label: string;
+              /**
+               * Internal path (/news) or full URL.
+               */
+              url: string;
+              newTab?: boolean | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  infoFor?: {
+    label?: string | null;
+    links?:
+      | {
+          label: string;
+          /**
+           * Internal path (/news) or full URL.
+           */
+          url: string;
+          newTab?: boolean | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  ctas?:
+    | {
+        label: string;
+        /**
+         * Internal path (/news) or full URL.
+         */
+        url: string;
+        newTab?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  search?: {
+    actionUrl?: string | null;
+    param?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ub-footer".
+ */
+export interface UbFooter {
+  id: number;
+  columns?:
+    | {
+        groups?:
+          | {
+              heading?: string | null;
+              url?: string | null;
+              links?:
+                | {
+                    label: string;
+                    /**
+                     * Internal path (/news) or full URL.
+                     */
+                    url: string;
+                    newTab?: boolean | null;
+                    id?: string | null;
+                  }[]
+                | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  social?: {
+    heading?: string | null;
+    links?:
+      | {
+          network: 'facebook' | 'instagram' | 'linkedin' | 'tiktok' | 'x' | 'youtube';
+          url: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  map?: {
+    heading?: string | null;
+    image?: (number | null) | UbMedia;
+    url?: string | null;
+  };
+  extra?: {
+    heading?: string | null;
+    links?:
+      | {
+          label: string;
+          /**
+           * Internal path (/news) or full URL.
+           */
+          url: string;
+          newTab?: boolean | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  address?: string | null;
+  phone?: string | null;
+  contact?: UbLink;
+  copyright?: string | null;
+  legal?:
+    | {
+        label: string;
+        /**
+         * Internal path (/news) or full URL.
+         */
+        url: string;
+        newTab?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "alerts_select".
  */
 export interface AlertsSelect<T extends boolean = true> {
@@ -72855,6 +76242,166 @@ export interface OxFooterSelect<T extends boolean = true> {
               newTab?: T;
               id?: T;
             };
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ub-theme-settings_select".
+ */
+export interface UbThemeSettingsSelect<T extends boolean = true> {
+  fonts?: T;
+  blue?: T;
+  navy?: T;
+  sky?: T;
+  gold?: T;
+  red?: T;
+  green?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ub-header_select".
+ */
+export interface UbHeaderSelect<T extends boolean = true> {
+  siteName?: T;
+  tagline?: T;
+  logo?: T;
+  nav?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        headline?: T;
+        image?: T;
+        intro?: T;
+        groups?:
+          | T
+          | {
+              title?: T;
+              links?:
+                | T
+                | {
+                    label?: T;
+                    url?: T;
+                    newTab?: T;
+                    id?: T;
+                  };
+              id?: T;
+            };
+        more?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+              newTab?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  infoFor?:
+    | T
+    | {
+        label?: T;
+        links?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+              newTab?: T;
+              id?: T;
+            };
+      };
+  ctas?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        newTab?: T;
+        id?: T;
+      };
+  search?:
+    | T
+    | {
+        actionUrl?: T;
+        param?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ub-footer_select".
+ */
+export interface UbFooterSelect<T extends boolean = true> {
+  columns?:
+    | T
+    | {
+        groups?:
+          | T
+          | {
+              heading?: T;
+              url?: T;
+              links?:
+                | T
+                | {
+                    label?: T;
+                    url?: T;
+                    newTab?: T;
+                    id?: T;
+                  };
+              id?: T;
+            };
+        id?: T;
+      };
+  social?:
+    | T
+    | {
+        heading?: T;
+        links?:
+          | T
+          | {
+              network?: T;
+              url?: T;
+              id?: T;
+            };
+      };
+  map?:
+    | T
+    | {
+        heading?: T;
+        image?: T;
+        url?: T;
+      };
+  extra?:
+    | T
+    | {
+        heading?: T;
+        links?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+              newTab?: T;
+              id?: T;
+            };
+      };
+  address?: T;
+  phone?: T;
+  contact?: T | UbLinkSelect<T>;
+  copyright?: T;
+  legal?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        newTab?: T;
+        id?: T;
       };
   updatedAt?: T;
   createdAt?: T;

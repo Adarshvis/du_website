@@ -11,16 +11,20 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { oxToSections, sectionsToOx } from './ox'
 import { sectionsToUsf, usfToSections } from './usf'
+import { sectionsToUb, ubToSections } from './ub'
 import type { Section, TemplateKey } from './types'
 
 export type { Section, TemplateKey } from './types'
 export { TEMPLATES } from './types'
 export * from './globals'
 
-const READ: Record<TemplateKey, (blocks: unknown) => Section[]> = { usf: usfToSections, ox: oxToSections }
-const WRITE: Record<TemplateKey, (sections: Section[]) => any[]> = { usf: (s) => sectionsToUsf(s), ox: (s) => sectionsToOx(s) }
+const READ: Record<TemplateKey, (blocks: unknown) => Section[]> = { usf: usfToSections, ox: oxToSections, ub: ubToSections }
+const WRITE: Record<TemplateKey, (sections: Section[]) => any[]> = { usf: (s) => sectionsToUsf(s), ox: (s) => sectionsToOx(s), ub: (s) => sectionsToUb(s) }
 
-export const templateOf = (settings: any): TemplateKey => (settings?.siteTemplate === 'ox' ? 'ox' : 'usf')
+export const templateOf = (settings: any): TemplateKey => (settings?.siteTemplate === 'ox' || settings?.siteTemplate === 'ub' ? settings.siteTemplate : 'usf')
+
+/** Where a template looks for a slug it does not own, in order (closest design first). */
+export const FALLBACK_ORDER: Record<TemplateKey, TemplateKey[]> = { usf: ['ox', 'ub'], ox: ['usf', 'ub'], ub: ['ox', 'usf'] }
 
 /** A template's blocks → the template-neutral sections. */
 export const toSections = (blocks: unknown, from: TemplateKey) => READ[from](blocks)
@@ -30,7 +34,8 @@ export function translateLayout(blocks: unknown, from: TemplateKey, to: Template
   if (from === to) return Array.isArray(blocks) ? blocks : []
   const sections = READ[from](blocks)
   // Template 2 interior pages always open with a page hero (proto-ox); add one from the page title.
-  if (to === 'ox' && !sections.some((x) => x.kind === 'hero')) sections.unshift({ kind: 'hero', style: 'page' })
+  // Template 3 interior pages open with the serif title + lead header the same way.
+  if ((to === 'ox' || to === 'ub') && !sections.some((x) => x.kind === 'hero')) sections.unshift({ kind: 'hero', style: 'page' })
   return WRITE[to](sections)
 }
 
