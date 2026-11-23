@@ -1,4 +1,5 @@
 import { HeroVideoFieldDescription as HeroVideoFieldDescription_91dbc3f632299104bcd028a0b917a41d } from '../../../components/admin/UploadLimitDescription'
+import { ColorPicker as ColorPicker_ac8d8918ba8653d4240c4de6aececaba } from '../../../components/admin/ColorPicker'
 import { RscEntryLexicalCell as RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
 import { RscEntryLexicalField as RscEntryLexicalField_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
 import { LexicalDiffComponent as LexicalDiffComponent_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
@@ -32,6 +33,7 @@ import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } f
 /** @type import('payload').ImportMap */
 export const importMap = {
   "/components/admin/UploadLimitDescription#HeroVideoFieldDescription": HeroVideoFieldDescription_91dbc3f632299104bcd028a0b917a41d,
+  "/components/admin/ColorPicker#ColorPicker": ColorPicker_ac8d8918ba8653d4240c4de6aececaba,
   "@payloadcms/richtext-lexical/rsc#RscEntryLexicalCell": RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e,
   "@payloadcms/richtext-lexical/rsc#RscEntryLexicalField": RscEntryLexicalField_44fe37237e0ebf4470c9990d8cb7b07e,
   "@payloadcms/richtext-lexical/rsc#LexicalDiffComponent": LexicalDiffComponent_44fe37237e0ebf4470c9990d8cb7b07e,

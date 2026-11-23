@@ -9,7 +9,7 @@
  * are deliberately short (`sec`, `head`, `pager`, …).
  */
 import type { ArrayField, Field, GroupField, SelectField } from 'payload'
-import { colorField } from '../../globals/fields'
+import { COLOR_PICKER, colorField } from '../../globals/fields'
 
 export const OX_MEDIA = 'ox-media' as const
 
@@ -74,8 +74,9 @@ export const oxColorField = (name: string, label: string, width?: string): Field
     type: 'text',
     label,
     admin: {
-      description: 'Hex color, e.g. #002147. Leave empty for default.',
+      description: 'Pick a colour or paste a hex value. Leave empty for default.',
       ...(width ? { width } : {}),
+      ...COLOR_PICKER,
     },
     validate: (v: unknown) =>
       !v || (typeof v === 'string' && /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(v))
