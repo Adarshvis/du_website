@@ -93,8 +93,10 @@ export const hasContent = (data: unknown) => plainText(data).trim().length > 0 |
  *  - OX-only Lexical blocks (oxLead / oxBreakout) become plain paragraphs for Template 1;
  *  - unknown custom blocks are dropped instead of rendering as "unknown node".
  */
-export function portableRich(data: unknown, to: 'usf' | 'ox' | 'ub'): Rich | undefined {
+export function portableRich(data: unknown, to: 'usf' | 'ox' | 'ub' | 'unique'): Rich | undefined {
   if (!isRich(data)) return undefined
+  // Template 4 (unique) uses the Template 2 rich-text model with its own block / media names.
+  if (to === 'unique') return uniqueRich(portableRich(data, 'ox'))
   const fix = (nodes: any[]): any[] =>
     nodes.flatMap((n) => {
       if (!n || typeof n !== 'object') return []
@@ -127,6 +129,22 @@ export function portableRich(data: unknown, to: 'usf' | 'ox' | 'ub'): Rich | und
         }]
       }
       return Array.isArray(n.children) ? [{ ...n, children: fix(n.children) }] : [n]
+    })
+  return { ...data, root: { ...(data as any).root, children: fix((data as any).root.children || []) } }
+}
+
+/** Template 2 rich text → Template 4 names (inline blocks `ox*` → `uq*`, uploads → `uq-media`). */
+function uniqueRich(data: Rich | undefined): Rich | undefined {
+  if (!isRich(data)) return data
+  const fix = (nodes: any[]): any[] =>
+    nodes.map((n) => {
+      if (!n || typeof n !== 'object') return n
+      let out = n
+      if (n.type === 'block' && typeof n.fields?.blockType === 'string' && /^ox[A-Z]/.test(n.fields.blockType)) {
+        out = { ...n, fields: { ...n.fields, blockType: `uq${n.fields.blockType.slice(2)}` } }
+      }
+      if (n.type === 'upload') out = { ...out, relationTo: 'uq-media' }
+      return Array.isArray(out.children) ? { ...out, children: fix(out.children) } : out
     })
   return { ...data, root: { ...(data as any).root, children: fix((data as any).root.children || []) } }
 }

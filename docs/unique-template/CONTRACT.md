@@ -1,0 +1,69 @@
+# Template 4 ("Unique") — Schema & Rendering Contract
+
+Selected with **Site Settings → Site template = "Template 4 — Unique (best of 1–3)"** (`siteTemplate: 'unique'`).
+Unique is built only from the best blocks of Template 1 (usf), Template 2 (ox) and Template 3 (ub): the
+Template 2 stack is the base (design system, block schemas, runtime), and the winning Template 1 / 3
+blocks and features are ported onto its tokens. Nothing in Templates 1–3 is imported at runtime.
+
+## 1. Where things live
+
+| Piece | File |
+|---|---|
+| Blocks (schema) | `src/blocks/unique/*` (`uq*` slugs, `Uq*` interface names, admin groups "Template 4 · …") |
+| Pages collection `uq-pages` | `src/collections/UqPages.ts` |
+| Media collection `uq-media` → `public/media-unique/` (git-tracked) | `src/collections/UqMedia.ts` |
+| Globals `uq-header`, `uq-footer`, `uq-theme-settings` | `src/globals/Uq*.ts` |
+| Renderers / page shell / header / footer / article, event, 404 | `src/components/unique/*` |
+| Behaviour | `components/unique/runtime.ts` (Template 2 base) + `runtime-extras.ts` (borrowed blocks) |
+| Data getters | `src/lib/unique.ts` |
+| Content-bridge adapter | `src/lib/bridge/unique.ts` |
+| Styles | `public/unique-assets/css/` — `tokens.css`, `base.css`, `components.css`, `pages/*` (Template 2) + `unique.css` (borrowed components, tokens only) |
+| Demo content | `src/scripts/seed-unique.ts` (`npm run seed:unique`) |
+| Schema push (Template 4 tables only) | `src/scripts/push-schema-unique.ts` (`npm run db:push:unique`) |
+| Static prototype | `proto-unique/` (`node proto-unique/build.mjs`, `styleguide.html`) |
+
+Table names: the header menu arrays use `uq_items`, `uq_h_l2`, `uq_h_l3` (a plain `dbName` is a whole
+table name — never reuse another template's).
+
+## 2. Content bridge (one-way)
+
+`FALLBACK_ORDER.unique = ['usf', 'ox', 'ub']`: a slug without a `uq-pages` doc renders the first match in
+Template 1 (the default template, where a site's own content lives) → 2 → 3, translated into `uq*` blocks. No other template reads Unique, so adding it changed
+nothing for Templates 1–3. Header / footer: empty `uq-header` / `uq-footer` content is filled from the
+(already filled) Template 2 globals, plus the Template 1 call-to-action buttons, audience links, address
+and phone (`uqHeaderWithFallback`, `uqFooterWithFallback`). The seed leaves their content empty on purpose.
+Built-ins when nothing exists: `/news` (news list with filters + pager), `/search` (search results), 404.
+Template 2 body blocks stored on shared News / Events (`ox.layout`) render via `fromOxBlocks()`.
+
+## 3. Blocks
+
+All Template 2 blocks except Map, Share and the watermark, plus:
+
+| Block | Source | Notes |
+|---|---|---|
+| `uqHeroSlider` | Template 3 slider + Template 1 height / image focus + Template 2 button pair | image / MP4 slides, dots, prev / pause / next, sr-only H1 |
+| `uqQuotes` | Template 3 "Faces & voices" | portrait quotes, avatar switcher |
+| `uqFileList` | Template 3 | file icon, label, size; new tab |
+| `uqDivider` | Template 1 | `<hr>` |
+| `uqStats` `style: band`, `prefix`/`suffix`/`source`, `cta` | Template 3 stats band | dark band with optional photo |
+| `uqCtaBand` `image` / `video` / `secondary` | Template 3 CTA band | video pause button |
+| `uqFeature` `links` | Template 1 chevron links / Template 3 feature stack | 2-column chevron list |
+| `uqEventList` `featureFirst` | Template 3 events | framed first event |
+| `uqAzIndex` `links` (flat) + `filter` | Template 3 auto-grouping + Template 1 directory search | |
+| `uqSidenav` `sticky` | Template 1 side navbar | |
+| Person cards / profile without photo | Template 1 profile cards | initials avatar |
+
+Header (`uq-header`): Template 2 header + `ctas` (Apply / Give pills) + `infoFor` (audience `<details>`
+menu) from Template 3 + `alert` banner from Template 1. Footer (`uq-footer`): Template 2 footer +
+colour stripe and `contact` row (address / phone / button) from Template 3.
+
+## 4. Demo content and missing files
+
+* `npm run seed:unique` puts the demo pages under **/demo** (`/demo`, `/demo/about`, …) so they never
+  replace a real page; only the editable 404 (`not-found`) is a real Unique page.
+* Uploads whose file is missing on disk (a database copied without `public/media*`) are removed from the
+  data before rendering (`src/lib/unique-media.ts`): no broken images or empty frames. Without media the
+  home hero becomes a compact banner, a feature box becomes a title / text split, a card becomes a panel,
+  an empty gallery disappears, and the header / footer logo becomes a text wordmark of the site name.
+* Header: quick links sit in a slim bar above the main bar (Template 1 global bar), so long labels never
+  crowd the logo, "Info for", the call-to-action buttons and Search / Menu.

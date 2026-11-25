@@ -22,6 +22,12 @@ import {
 import { UbFooter, UbHeader } from '@/components/ub/UbChrome'
 import { UbReady } from '@/components/ub/UbReady'
 import { ubThemeCss } from '@/components/ub/theme'
+import { UqHeader } from '@/components/unique/UqHeader'
+import { UqFooter } from '@/components/unique/UqFooter'
+import { UqHeaderRuntime } from '@/components/unique/UqRuntime'
+import { uqFontLinks, uqThemeCss } from '@/components/unique/theme'
+import { getUqThemeSettings } from '@/lib/unique'
+import { withoutMissingMedia } from '@/lib/unique-media'
 
 const hex = (v?: string | null) => (v && HEX_RE.test(v) ? v : null)
 const fontKey = (v: unknown): keyof typeof FONTS => (typeof v === 'string' && v in FONTS ? (v as keyof typeof FONTS) : 'default')
@@ -39,6 +45,17 @@ function siteFont(settings: any) {
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettingsData()
+  if (settings?.siteTemplate === 'unique') {
+    const header: any = (await getChrome('unique')).header
+    const og = mediaOf(settings?.ogImage)
+    const name = header?.branding?.siteName || 'University Name'
+    return {
+      title: { default: name, template: `%s – ${name}` },
+      description: settings?.metaDescription || undefined,
+      icons: { icon: mediaOf(settings?.favicon)?.url || '/unique-assets/images/logo.svg' },
+      openGraph: og?.url ? { images: [og.url] } : undefined,
+    }
+  }
   if (settings?.siteTemplate === 'ub') {
     const name = (await getChrome('ub')).header?.siteName || 'University Name'
     const og = mediaOf(settings?.ogImage)
@@ -178,6 +195,56 @@ export default async function FrontendLayout({
 }) {
   const settings = await getSiteSettingsData()
   const isOxford = settings?.siteTemplate === 'ox'
+
+  // =========================================================================
+  // Template 4 — Unique (best of Templates 1–3 on the Template 2 design system)
+  // =========================================================================
+  if (settings?.siteTemplate === 'unique') {
+    // Header / footer content falls back to the Template 2 (then Template 1) globals where empty.
+    const [chrome, theme] = await Promise.all([getChrome('unique'), getUqThemeSettings()])
+    // uploads whose file is missing on disk are dropped, so the logo falls back to the site name
+    const { header, footer } = withoutMissingMedia({ header: chrome.header, footer: chrome.footer })
+    const css = uqThemeCss(theme, header, footer)
+    const site = siteFont(settings)
+    return (
+      <html lang="en" className="no-js" data-template="unique" suppressHydrationWarning>
+        <head>
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `document.documentElement.className = document.documentElement.className.replace('no-js', 'js');`,
+            }}
+          />
+          <link rel="preconnect" href="https://fonts.googleapis.com" />
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+          <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400;1,9..40,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..500;1,8..60,300..500&display=swap"
+            precedence="uq-fonts"
+          />
+          {uqFontLinks(theme).map((href) => (
+            <link key={href} rel="stylesheet" href={href} precedence="uq-fonts" />
+          ))}
+          <link rel="stylesheet" href="/unique-assets/css/tokens.css" precedence="uq" />
+          <link rel="stylesheet" href="/unique-assets/css/base.css" precedence="uq" />
+          <link rel="stylesheet" href="/unique-assets/css/components.css" precedence="uq" />
+          <link rel="stylesheet" href="/unique-assets/css/pages/sections.css" precedence="uq" />
+          <link rel="stylesheet" href="/unique-assets/css/pages/news-events.css" precedence="uq" />
+          <link rel="stylesheet" href="/unique-assets/css/pages/utility.css" precedence="uq" />
+          <link rel="stylesheet" href="/unique-assets/css/unique.css" precedence="uq" />
+          {/* generated from validated hex values / fixed font maps only (components/unique/theme.ts) */}
+          {css && <style href={`uq-theme-${css.length}-${[...css].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 0)}`} precedence="uq-theme" dangerouslySetInnerHTML={{ __html: css }} />}
+          {site.href && <link rel="stylesheet" href={site.href} precedence="site-font" />}
+          {site.css && <style href={`site-font-${fontKey(settings?.theme?.font)}`} precedence="site-font" dangerouslySetInnerHTML={{ __html: site.css }} />}
+        </head>
+        <body>
+          <UqHeader data={header} />
+          {children}
+          <UqFooter data={footer} />
+          <UqHeaderRuntime />
+        </body>
+      </html>
+    )
+  }
 
   // =========================================================================
   // Template 3 — Buffalo-style

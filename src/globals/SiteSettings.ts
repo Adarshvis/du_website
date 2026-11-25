@@ -21,6 +21,7 @@ export const SiteSettings: GlobalConfig = {
         { label: 'Template 1 — USF (default)', value: 'usf' },
         { label: 'Template 2 — Oxford-style (proto-ox)', value: 'ox' },
         { label: 'Template 3 — Buffalo-style', value: 'ub' },
+        { label: 'Template 4 — Unique (best of 1–3)', value: 'unique' },
       ],
       admin: {
         description:

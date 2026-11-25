@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { BlockRenderer } from '@/components/BlockRenderer'
 import { OxPage } from '@/components/ox/OxPage'
 import { UbPage } from '@/components/ub/UbPage'
+import { UqPage } from '@/components/unique/UqPage'
 import { notFound } from 'next/navigation'
 import {
   getSiteSettingsData,
@@ -20,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const template = templateOf(await getSiteSettingsData())
   // The active template's own home page, or the other template's home translated (content bridge).
   const pageDoc = await resolvePage('home', template)
-  if (template === 'ox' || template === 'ub') {
+  if (template === 'ox' || template === 'ub' || template === 'unique') {
     // Home keeps the bare site name (layout template default); interior pages get "Title – Site".
     return pageDoc ? { description: pageDoc.metaDescription || undefined } : { title: 'Page not found' }
   }
@@ -29,6 +30,12 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function HomePage({ searchParams }: HomeProps) {
   const template = templateOf(await getSiteSettingsData())
+
+  if (template === 'unique') {
+    const uqPage = await resolvePage('home', 'unique')
+    if (!uqPage) notFound()
+    return <UqPage page={{ ...uqPage, breadcrumbs: [] }} searchParams={await searchParams} path="/" feedback={false} />
+  }
 
   if (template === 'ub') {
     const ubPage = await resolvePage('home', 'ub')

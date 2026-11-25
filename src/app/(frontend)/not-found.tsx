@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import NextNotFound from 'next/dist/client/components/builtin/not-found'
 import { OxNotFound } from '@/components/ox/OxNotFound'
 import { UbNotFound } from '@/components/ub/UbDetail'
+import { UqNotFound } from '@/components/unique/UqNotFound'
 import { getOxPageBySlug, getSiteSettingsData } from '@/lib/payload'
 
 /**
@@ -11,7 +12,7 @@ import { getOxPageBySlug, getSiteSettingsData } from '@/lib/payload'
  */
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettingsData()
-  if (settings?.siteTemplate === 'ub') return { title: 'Page not found' }
+  if (settings?.siteTemplate === 'ub' || settings?.siteTemplate === 'unique') return { title: 'Page not found' }
   if (settings?.siteTemplate !== 'ox') return {}
   const doc = await getOxPageBySlug('not-found')
   return { title: doc?.title || 'Page not found' }
@@ -19,6 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function NotFound() {
   const settings = await getSiteSettingsData()
+  if (settings?.siteTemplate === 'unique') return <UqNotFound />
   if (settings?.siteTemplate === 'ub') return <UbNotFound />
   if (settings?.siteTemplate === 'ox') return <OxNotFound />
   return <NextNotFound />

@@ -14,6 +14,8 @@
     "import:proto": "tsx --env-file=.env src/scripts/import-proto.ts",
     "import:proto-ox": "tsx --env-file=.env src/scripts/import-proto-ox.ts",
     "seed:ub": "tsx --env-file=.env src/scripts/seed-ub.ts",
+    "seed:unique": "tsx --env-file=.env src/scripts/seed-unique.ts",
+    "db:push:unique": "tsx --env-file=.env src/scripts/push-schema-unique.ts",
     "verify:proto": "node --env-file-if-exists=.env src/scripts/verify-proto.mjs",
     "lint": "next lint",
     "generate:importmap": "payload generate:importmap",

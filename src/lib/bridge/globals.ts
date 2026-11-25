@@ -203,3 +203,64 @@ export function ubFooterWithFallback(ub: any, ox: any): any {
   if (!validRows(out.legal).length && validRows(ox?.bottomBar?.legalLinks).length) out.legal = validRows(ox.bottomBar.legalLinks).map((l: any) => row(l.label, l.url, l.newTab))
   return out
 }
+
+/* ------------------------------------------------------------------ Template 4 (unique) chrome */
+
+/**
+ * `uq-header` (Template 2 header shape + "Info for" audience menu, call-to-action pills and an alert
+ * banner) with empty content filled from the (already filled) Template 2 header.
+ */
+export function uqHeaderWithFallback(uq: any, ox: any, usf?: any): any {
+  const out = {
+    ...(uq || {}),
+    branding: { ...(uq?.branding || {}) },
+    searchPanel: { ...(uq?.searchPanel || {}) },
+    megaMenu: { ...(uq?.megaMenu || {}) },
+    infoFor: { ...(uq?.infoFor || {}) },
+  }
+  if (!ox) return out
+  const ob = ox.branding || {}
+  if (!named(out.branding.siteName) && named(ob.siteName)) out.branding.siteName = s(ob.siteName)
+  if (!m(out.branding.logoReverse) && !m(out.branding.logoFilled) && (m(ob.logoReverse) || m(ob.logoFilled))) {
+    out.branding.logoReverse = m(ob.logoReverse) || m(ob.logoFilled)
+    out.branding.logoFilled = m(ob.logoFilled) || m(ob.logoReverse)
+  }
+  if (!a(out.megaMenu.items).length && a(ox.megaMenu?.items).length) out.megaMenu.items = a(ox.megaMenu.items)
+  if (!a(out.utilityLinks).length && validRows(ox.utilityLinks).length) out.utilityLinks = validRows(ox.utilityLinks).map((l: any) => row(l.label, l.url, l.newTab))
+  const sp = ox.searchPanel || {}
+  if (!a(out.searchPanel.quickLinks).length && validRows(sp.quickLinks).length) out.searchPanel.quickLinks = validRows(sp.quickLinks).map((l: any) => row(l.label, l.url))
+  if (!s(out.searchPanel.actionUrl) && s(sp.actionUrl)) out.searchPanel.actionUrl = s(sp.actionUrl)
+  if (!s(out.searchPanel.queryParam) && s(sp.queryParam)) out.searchPanel.queryParam = s(sp.queryParam)
+  if (!named(s(out.searchPanel.heading).replace(/^Search\s+/, '')) && named(out.branding.siteName)) out.searchPanel.heading = `Search ${out.branding.siteName}`
+  // "Info for" audience menu (Template 3 idea): the Template 2 search quick links are audience links too.
+  if (!validRows(out.infoFor.links).length && validRows(sp.quickLinks).length) out.infoFor.links = validRows(sp.quickLinks).map((l: any) => row(l.label, l.url))
+  // Template 1 extras the Template 2 header has no place for: call-to-action buttons, audience links.
+  if (!validRows(out.ctas).length && validRows(usf?.ctaButtons).length) out.ctas = validRows(usf.ctaButtons).slice(0, 2).map((l: any) => row(l.label, l.url, l.newTab))
+  if (!validRows(out.infoFor.links).length && validRows(usf?.quickAudienceLinks).length) out.infoFor.links = validRows(usf.quickAudienceLinks).map((l: any) => row(l.label, l.url))
+  return out
+}
+
+/** `uq-footer` (Template 2 footer shape + address / phone / contact button) filled from the Template 2 footer. */
+export function uqFooterWithFallback(uq: any, ox: any, usf?: any): any {
+  const out = {
+    ...(uq || {}),
+    branding: { ...(uq?.branding || {}) },
+    social: { ...(uq?.social || {}) },
+    bottomBar: { ...(uq?.bottomBar || {}) },
+    contact: { ...(uq?.contact || {}) },
+  }
+  // Template 1 address / phone fill the identity row (the Template 2 footer has neither).
+  if (!s(out.contact.address) && s(usf?.address)) out.contact.address = s(usf.address)
+  if (!s(out.contact.phone) && s(usf?.phone)) out.contact.phone = s(usf.phone)
+  if (!ox) return out
+  if (!m(out.branding.logo) && m(ox.branding?.logo)) out.branding.logo = m(ox.branding.logo)
+  if (!named(s(out.branding.logoAlt).replace(/\s+—\s+home$/, '')) && s(ox.branding?.logoAlt)) out.branding.logoAlt = s(ox.branding.logoAlt)
+  if (!a(out.columns).length && a(ox.columns).length) out.columns = a(ox.columns)
+  if (!a(out.social.links).length && a(ox.social?.links).length) {
+    out.social.links = a(ox.social.links)
+    if (!s(out.social.title) && s(ox.social?.title)) out.social.title = s(ox.social.title)
+  }
+  if (!named(out.bottomBar.copyrightText) && named(ox.bottomBar?.copyrightText)) out.bottomBar.copyrightText = s(ox.bottomBar.copyrightText)
+  if (!validRows(out.bottomBar.legalLinks).length && validRows(ox.bottomBar?.legalLinks).length) out.bottomBar.legalLinks = validRows(ox.bottomBar.legalLinks).map((l: any) => row(l.label, l.url, l.newTab))
+  return out
+}

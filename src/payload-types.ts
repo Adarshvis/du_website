@@ -219,6 +219,218 @@ export type OxShareLinks =
     }[]
   | null;
 /**
+ * Each item renders as one "|"-separated part of dl.c-badge, e.g. Published → 04 November 2026, Reading time → 6 minutes.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqBadges".
+ */
+export type UqBadges =
+  | {
+      label?: string | null;
+      /**
+       * Leave empty to format the date below.
+       */
+      value?: string | null;
+      date?: string | null;
+      id?: string | null;
+    }[]
+  | null;
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqTileItems".
+ */
+export type UqTileItems =
+  | {
+      image?: (number | null) | UqMedia;
+      title: string;
+      url: string;
+      newTab?: boolean | null;
+      id?: string | null;
+    }[]
+  | null;
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqMetaRows".
+ */
+export type UqMetaRows =
+  | {
+      icon?:
+        | (
+            | 'chevron-right'
+            | 'chevron-left'
+            | 'chevron-down'
+            | 'chevron-up'
+            | 'chevron-circle-right'
+            | 'chevron-circle-down'
+            | 'arrow-right'
+            | 'arrow-up'
+            | 'search'
+            | 'menu'
+            | 'close'
+            | 'plus'
+            | 'minus'
+            | 'check'
+            | 'external'
+            | 'calendar'
+            | 'clock'
+            | 'map-pin'
+            | 'user'
+            | 'mail'
+            | 'phone'
+            | 'download'
+            | 'document'
+            | 'filter'
+            | 'play'
+            | 'pause'
+            | 'quote'
+            | 'info'
+            | 'alert'
+            | 'globe'
+            | 'youtube'
+            | 'x'
+            | 'facebook'
+            | 'linkedin'
+            | 'instagram'
+            | 'tiktok'
+            | 'rss'
+            | 'podcast'
+          )
+        | null;
+      text: string;
+      url?: string | null;
+      datetime?: string | null;
+      label?: string | null;
+      id?: string | null;
+    }[]
+  | null;
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqTags".
+ */
+export type UqTags =
+  | {
+      label: string;
+      url?: string | null;
+      id?: string | null;
+    }[]
+  | null;
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqButtons".
+ */
+export type UqButtons =
+  | {
+      label: string;
+      /**
+       * Internal path (/news) or full URL.
+       */
+      url: string;
+      newTab?: boolean | null;
+      style?: ('primary' | 'secondary') | null;
+      /**
+       * Icon from the Template 4 icon set (leave empty for none / the component default).
+       */
+      icon?:
+        | (
+            | 'chevron-right'
+            | 'chevron-left'
+            | 'chevron-down'
+            | 'chevron-up'
+            | 'chevron-circle-right'
+            | 'chevron-circle-down'
+            | 'arrow-right'
+            | 'arrow-up'
+            | 'search'
+            | 'menu'
+            | 'close'
+            | 'plus'
+            | 'minus'
+            | 'check'
+            | 'external'
+            | 'calendar'
+            | 'clock'
+            | 'map-pin'
+            | 'user'
+            | 'mail'
+            | 'phone'
+            | 'download'
+            | 'document'
+            | 'filter'
+            | 'play'
+            | 'pause'
+            | 'quote'
+            | 'info'
+            | 'alert'
+            | 'globe'
+            | 'youtube'
+            | 'x'
+            | 'facebook'
+            | 'linkedin'
+            | 'instagram'
+            | 'tiktok'
+            | 'rss'
+            | 'podcast'
+          )
+        | null;
+      id?: string | null;
+    }[]
+  | null;
+/**
+ * Round social buttons. Icon = platform; label = aria-label (e.g. "Share on X").
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqShareLinks".
+ */
+export type UqShareLinks =
+  | {
+      icon?:
+        | (
+            | 'chevron-right'
+            | 'chevron-left'
+            | 'chevron-down'
+            | 'chevron-up'
+            | 'chevron-circle-right'
+            | 'chevron-circle-down'
+            | 'arrow-right'
+            | 'arrow-up'
+            | 'search'
+            | 'menu'
+            | 'close'
+            | 'plus'
+            | 'minus'
+            | 'check'
+            | 'external'
+            | 'calendar'
+            | 'clock'
+            | 'map-pin'
+            | 'user'
+            | 'mail'
+            | 'phone'
+            | 'download'
+            | 'document'
+            | 'filter'
+            | 'play'
+            | 'pause'
+            | 'quote'
+            | 'info'
+            | 'alert'
+            | 'globe'
+            | 'youtube'
+            | 'x'
+            | 'facebook'
+            | 'linkedin'
+            | 'instagram'
+            | 'tiktok'
+            | 'rss'
+            | 'podcast'
+          )
+        | null;
+      label: string;
+      url: string;
+      id?: string | null;
+    }[]
+  | null;
+/**
  * Supported timezones in IANA format.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -282,12 +494,14 @@ export interface Config {
     pages: Page;
     'ox-pages': OxPage;
     'ub-pages': UbPage;
+    'uq-pages': UqPage;
     news: News;
     events: Event;
     locations: Location;
     media: Media;
     'ox-media': OxMedia;
     'ub-media': UbMedia;
+    'uq-media': UqMedia;
     users: User;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -299,12 +513,14 @@ export interface Config {
     pages: PagesSelect<false> | PagesSelect<true>;
     'ox-pages': OxPagesSelect<false> | OxPagesSelect<true>;
     'ub-pages': UbPagesSelect<false> | UbPagesSelect<true>;
+    'uq-pages': UqPagesSelect<false> | UqPagesSelect<true>;
     news: NewsSelect<false> | NewsSelect<true>;
     events: EventsSelect<false> | EventsSelect<true>;
     locations: LocationsSelect<false> | LocationsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     'ox-media': OxMediaSelect<false> | OxMediaSelect<true>;
     'ub-media': UbMediaSelect<false> | UbMediaSelect<true>;
+    'uq-media': UqMediaSelect<false> | UqMediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -326,6 +542,9 @@ export interface Config {
     'ub-theme-settings': UbThemeSetting;
     'ub-header': UbHeader;
     'ub-footer': UbFooter;
+    'uq-theme-settings': UqThemeSetting;
+    'uq-header': UqHeader;
+    'uq-footer': UqFooter;
   };
   globalsSelect: {
     alerts: AlertsSelect<false> | AlertsSelect<true>;
@@ -338,6 +557,9 @@ export interface Config {
     'ub-theme-settings': UbThemeSettingsSelect<false> | UbThemeSettingsSelect<true>;
     'ub-header': UbHeaderSelect<false> | UbHeaderSelect<true>;
     'ub-footer': UbFooterSelect<false> | UbFooterSelect<true>;
+    'uq-theme-settings': UqThemeSettingsSelect<false> | UqThemeSettingsSelect<true>;
+    'uq-header': UqHeaderSelect<false> | UqHeaderSelect<true>;
+    'uq-footer': UqFooterSelect<false> | UqFooterSelect<true>;
   };
   locale: null;
   widgets: {
@@ -51096,6 +51318,1993 @@ export interface UbLink {
   newTab?: boolean | null;
 }
 /**
+ * Pages built with Template 4 blocks. Every page in Pages (Template 1) is also shown on the Template 4 site, translated into Template 4 blocks — those shared pages are listed in the box below. Create a page here only to give Template 4 its own version of a slug; it then replaces the shared one.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "uq-pages".
+ */
+export interface UqPage {
+  id: number;
+  title: string;
+  slug: string;
+  metaDescription?: string | null;
+  /**
+   * proto-ox omits it on the home page and the 404 page.
+   */
+  hideFeedback?: boolean | null;
+  breadcrumbs?:
+    | {
+        label: string;
+        url?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  layout?:
+    | (
+        | UqHeroSliderBlock
+        | UqHeroBlock
+        | UqPageHeroBlock
+        | UqSplitHeroBlock
+        | UqQuotesBlock
+        | UqDividerBlock
+        | UqRichTextBlock
+        | UqHeadingBlock
+        | UqFigureBlock
+        | UqQuoteBlock
+        | UqStatsBlock
+        | UqKeyFactsBlock
+        | UqNoticeBlock
+        | UqVideoBlock
+        | UqTableBlock
+        | UqTextSplitBlock
+        | UqFeatureBlock
+        | UqCtaBandBlock
+        | UqSearchBandBlock
+        | UqFileListBlock
+        | UqTilesBlock
+        | UqCardGridBlock
+        | UqCarouselBlock
+        | UqLinkGridBlock
+        | UqLinkListBlock
+        | UqNewsListBlock
+        | UqEventListBlock
+        | UqSearchResultsBlock
+        | UqAzIndexBlock
+        | UqGalleryBlock
+        | UqContactCardsBlock
+        | UqProfileBlock
+        | UqAccordionBlock
+        | UqContactFormBlock
+        | UqSidenavBlock
+        | UqColumnsBlock
+        | UqTabsBlock
+        | UqPanelBlock
+      )[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqHeroSliderBlock".
+ */
+export interface UqHeroSliderBlock {
+  height?: ('full' | 'tall' | 'medium') | null;
+  interval?: number | null;
+  srTitle?: string | null;
+  slides?:
+    | {
+        image?: (number | null) | UqMedia;
+        video?: (number | null) | UqMedia;
+        focus?: ('center' | 'top' | 'bottom' | 'left' | 'right') | null;
+        kicker?: string | null;
+        heading?: string | null;
+        text?: string | null;
+        cta?: UqLink;
+        secondary?: UqLink;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'uqHeroSlider';
+}
+/**
+ * Media library for Template 4 (Unique). Files are saved to public/media-unique/ and tracked in git. Videos must be MP4 (H.264) or WebM. Max sizes follow Site Settings → Uploads (defaults: video 50 MB, image 20 MB).
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "uq-media".
+ */
+export interface UqMedia {
+  id: number;
+  alt?: string | null;
+  caption?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+  sizes?: {
+    thumbnail?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    card?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    hero?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+  };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqLink".
+ */
+export interface UqLink {
+  label?: string | null;
+  /**
+   * Internal path (/news) or full URL.
+   */
+  url?: string | null;
+  newTab?: boolean | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqHeroBlock".
+ */
+export interface UqHeroBlock {
+  source?: ('manual' | 'news') | null;
+  newsItem?: (number | null) | News;
+  mediaType?: ('image' | 'video' | 'external_video' | 'carousel') | null;
+  /**
+   * Primary image, or video / poster image. Videos uploaded here will play automatically in the hero.
+   */
+  image?: (number | null) | UqMedia;
+  /**
+   * Optional alternative image for mobile screens (< 768px).
+   */
+  mobileImage?: (number | null) | UqMedia;
+  /**
+   * Upload an MP4 (H.264) or WebM video file. Recommended 1920×1080.
+   */
+  videoFile?: (number | null) | UqMedia;
+  /**
+   * Direct link to an external MP4/WebM file (e.g. from CDN or streaming server).
+   */
+  videoUrl?: string | null;
+  videoAutoplay?: boolean | null;
+  videoLoop?: boolean | null;
+  videoMuted?: boolean | null;
+  videoControls?: boolean | null;
+  /**
+   * e.g. https://www.youtube.com/watch?v=... or https://vimeo.com/... Plays as ambient background video.
+   */
+  embedUrl?: string | null;
+  carouselSlides?:
+    | {
+        slideImage: number | UqMedia;
+        slideTitle?: string | null;
+        slideCaption?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  slideInterval?: number | null;
+  carouselTransition?: ('fade' | 'slide') | null;
+  blurEffect?: ('none' | 'subtle' | 'medium' | 'default' | 'heavy' | 'custom') | null;
+  customBlur?: number | null;
+  overlayGradient?: ('none' | 'subtle' | 'default' | 'dark') | null;
+  blurPosition?: ('bottom' | 'default' | 'full') | null;
+  /**
+   * proto: <h1 class="u-sr-only">University Name</h1>. Empty = page title.
+   */
+  srTitle?: string | null;
+  badges?: UqBadges;
+  title?: string | null;
+  text?: string | null;
+  button?: UqLink;
+  showSearch?: boolean | null;
+  search?: UqSearchBandFields;
+  tiles?: UqTileItems;
+  sec?: UqSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'uqHero';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqSearchBandFields".
+ */
+export interface UqSearchBandFields {
+  title?: string | null;
+  action?: string | null;
+  formLabel?: string | null;
+  /**
+   * Unique per page (proto: course / job).
+   */
+  idPrefix?: string | null;
+  radioLegend?: string | null;
+  radioName?: string | null;
+  radios?:
+    | {
+        label: string;
+        value: string;
+        checked?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  inputName?: string | null;
+  inputLabel?: string | null;
+  placeholder?: string | null;
+  buttonLabel?: string | null;
+}
+/**
+ * Band/background, theme and spacing of the <section class="l-section"> wrapper. When this block is nested (inside tabs, a sidebar layout or a panel) only anchor, reveal and visibility apply.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqSection".
+ */
+export interface UqSection {
+  band?: ('page' | 'white' | 'sky' | 'navy' | 'custom') | null;
+  /**
+   * Auto = dark on navy, light otherwise.
+   */
+  theme?: ('auto' | 'light' | 'dark') | null;
+  /**
+   * Hex, e.g. #002147.
+   */
+  bg?: string | null;
+  /**
+   * Hex; sets --text and --text-strong.
+   */
+  text?: string | null;
+  /**
+   * Hex; sets --heading.
+   */
+  heading?: string | null;
+  padding?: ('none' | 'sm' | 'md' | 'lg') | null;
+  /**
+   * Removes top padding so this block continues the previous section.
+   */
+  flushTop?: boolean | null;
+  hideOn?: ('none' | 'mobile' | 'tablet' | 'desktop') | null;
+  /**
+   * Optional id for in-page links (e.g. "news-all" → #news-all). Letters, digits and dashes.
+   */
+  anchor?: string | null;
+  reveal?: boolean | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqPageHeroBlock".
+ */
+export interface UqPageHeroBlock {
+  variant?: ('default' | 'stacked') | null;
+  /**
+   * Empty = the page title.
+   */
+  title?: string | null;
+  intro?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * Leave empty for the no-image variant (.c-page-hero--no-image).
+   */
+  image?: (number | null) | UqMedia;
+  caption?: string | null;
+  badges?: UqBadges;
+  meta?: UqMetaRows;
+  byline?: UqByline;
+  tags?: UqTags;
+  tagsLabel?: string | null;
+  searchForm?: UqHeroSearch;
+  /**
+   * Set only on the 404 page; adds .c-error-page.
+   */
+  errorCode?: string | null;
+  errorLabel?: string | null;
+  sec?: UqSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'uqPageHero';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqByline".
+ */
+export interface UqByline {
+  image?: (number | null) | UqMedia;
+  name?: string | null;
+  role?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqHeroSearch".
+ */
+export interface UqHeroSearch {
+  enabled?: boolean | null;
+  action?: string | null;
+  param?: string | null;
+  label?: string | null;
+  placeholder?: string | null;
+  buttonLabel?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqSplitHeroBlock".
+ */
+export interface UqSplitHeroBlock {
+  title: string;
+  intro?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  buttons?: UqButtons;
+  image?: (number | null) | UqMedia;
+  sec?: UqSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'uqSplitHero';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqQuotesBlock".
+ */
+export interface UqQuotesBlock {
+  items?:
+    | {
+        image?: (number | null) | UqMedia;
+        quote: string;
+        name?: string | null;
+        role?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  head?: UqSectionHead;
+  sec?: UqSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'uqQuotes';
+}
+/**
+ * Optional .c-section-head above the block content. Leave the title empty for none.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqSectionHead".
+ */
+export interface UqSectionHead {
+  title?: string | null;
+  intro?: string | null;
+  /**
+   * Keeps the heading for screen readers only (proto card bands without a visible head).
+   */
+  srOnly?: boolean | null;
+  stretch?: boolean | null;
+  link?: UqLink;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqDividerBlock".
+ */
+export interface UqDividerBlock {
+  sec?: UqSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'uqDivider';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqRichTextBlock".
+ */
+export interface UqRichTextBlock {
+  body?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  size?: ('base' | 'small') | null;
+  width?: ('full' | 'measure' | 'col8') | null;
+  head?: UqSectionHead;
+  sec?: UqSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'uqRichText';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqHeadingBlock".
+ */
+export interface UqHeadingBlock {
+  text: string;
+  level?: ('h2' | 'h3' | 'h4') | null;
+  size?: ('auto' | 'h2' | 'h3' | 'h4' | 'h5') | null;
+  spaceAbove?: ('none' | 'lg' | 'xl') | null;
+  sec?: UqSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'uqHeading';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqFigureBlock".
+ */
+export interface UqFigureBlock {
+  image: number | UqMedia;
+  caption?: string | null;
+  captionStyle?: ('plain' | 'bar') | null;
+  rounded?: boolean | null;
+  sec?: UqSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'uqFigure';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqQuoteBlock".
+ */
+export interface UqQuoteBlock {
+  variant?: ('inline' | 'feature') | null;
+  theme?: ('dark' | 'light') | null;
+  quote: string;
+  cite?: string | null;
+  sec?: UqSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'uqQuote';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqStatsBlock".
+ */
+export interface UqStatsBlock {
+  items?:
+    | {
+        prefix?: string | null;
+        value: string;
+        suffix?: string | null;
+        label: string;
+        source?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  style?: ('grid' | 'band') | null;
+  image?: (number | null) | UqMedia;
+  cta?: UqLink;
+  head?: UqSectionHead;
+  sec?: UqSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'uqStats';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqKeyFactsBlock".
+ */
+export interface UqKeyFactsBlock {
+  srTitle?: string | null;
+  items?:
+    | {
+        icon?:
+          | (
+              | 'chevron-right'
+              | 'chevron-left'
+              | 'chevron-down'
+              | 'chevron-up'
+              | 'chevron-circle-right'
+              | 'chevron-circle-down'
+              | 'arrow-right'
+              | 'arrow-up'
+              | 'search'
+              | 'menu'
+              | 'close'
+              | 'plus'
+              | 'minus'
+              | 'check'
+              | 'external'
+              | 'calendar'
+              | 'clock'
+              | 'map-pin'
+              | 'user'
+              | 'mail'
+              | 'phone'
+              | 'download'
+              | 'document'
+              | 'filter'
+              | 'play'
+              | 'pause'
+              | 'quote'
+              | 'info'
+              | 'alert'
+              | 'globe'
+              | 'youtube'
+              | 'x'
+              | 'facebook'
+              | 'linkedin'
+              | 'instagram'
+              | 'tiktok'
+              | 'rss'
+              | 'podcast'
+            )
+          | null;
+        label: string;
+        value: string;
+        note?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  head?: UqSectionHead;
+  sec?: UqSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'uqKeyFacts';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqNoticeBlock".
+ */
+export interface UqNoticeBlock {
+  variant?: ('info' | 'warning' | 'error' | 'success') | null;
+  title?: string | null;
+  text: string;
+  /**
+   * Empty = variant default (info / alert / check).
+   */
+  icon?:
+    | (
+        | 'chevron-right'
+        | 'chevron-left'
+        | 'chevron-down'
+        | 'chevron-up'
+        | 'chevron-circle-right'
+        | 'chevron-circle-down'
+        | 'arrow-right'
+        | 'arrow-up'
+        | 'search'
+        | 'menu'
+        | 'close'
+        | 'plus'
+        | 'minus'
+        | 'check'
+        | 'external'
+        | 'calendar'
+        | 'clock'
+        | 'map-pin'
+        | 'user'
+        | 'mail'
+        | 'phone'
+        | 'download'
+        | 'document'
+        | 'filter'
+        | 'play'
+        | 'pause'
+        | 'quote'
+        | 'info'
+        | 'alert'
+        | 'globe'
+        | 'youtube'
+        | 'x'
+        | 'facebook'
+        | 'linkedin'
+        | 'instagram'
+        | 'tiktok'
+        | 'rss'
+        | 'podcast'
+      )
+    | null;
+  sec?: UqSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'uqNotice';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqVideoBlock".
+ */
+export interface UqVideoBlock {
+  poster?: (number | null) | UqMedia;
+  sourceType?: ('embed' | 'file') | null;
+  embedUrl?: string | null;
+  file?: (number | null) | UqMedia;
+  playLabel?: string | null;
+  caption?: string | null;
+  transcript?: UqLink;
+  layout?: ('full' | 'withText') | null;
+  sideTitle?: string | null;
+  sideBody?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  sideTags?: UqTags;
+  head?: UqSectionHead;
+  sec?: UqSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'uqVideo';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqTableBlock".
+ */
+export interface UqTableBlock {
+  caption?: string | null;
+  rowHeaders?: boolean | null;
+  verticalAlign?: ('top' | 'middle' | 'bottom') | null;
+  align?: ('left' | 'center' | 'right') | null;
+  columns?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  rows?:
+    | {
+        verticalAlign?: ('default' | 'top' | 'middle' | 'bottom') | null;
+        align?: ('default' | 'left' | 'center' | 'right') | null;
+        cells?:
+          | {
+              text?: string | null;
+              url?: string | null;
+              verticalAlign?: ('default' | 'top' | 'middle' | 'bottom') | null;
+              align?: ('default' | 'left' | 'center' | 'right') | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  head?: UqSectionHead;
+  sec?: UqSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'uqTable';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqTextSplitBlock".
+ */
+export interface UqTextSplitBlock {
+  title: string;
+  body?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  buttons?: UqButtons;
+  sec?: UqSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'uqTextSplit';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqFeatureBlock".
+ */
+export interface UqFeatureBlock {
+  theme?: ('dark' | 'light') | null;
+  reverse?: boolean | null;
+  image?: (number | null) | UqMedia;
+  title: string;
+  body?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  contact?: UqMetaRows;
+  links?:
+    | {
+        label: string;
+        url: string;
+        newTab?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  cta?: UqLink;
+  sec?: UqSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'uqFeature';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqCtaBandBlock".
+ */
+export interface UqCtaBandBlock {
+  theme?: ('dark' | 'light') | null;
+  title: string;
+  text?: string | null;
+  button?: UqLink;
+  secondary?: UqLink;
+  image?: (number | null) | UqMedia;
+  video?: (number | null) | UqMedia;
+  sec?: UqSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'uqCtaBand';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqSearchBandBlock".
+ */
+export interface UqSearchBandBlock {
+  title?: string | null;
+  action?: string | null;
+  formLabel?: string | null;
+  /**
+   * Unique per page (proto: course / job).
+   */
+  idPrefix?: string | null;
+  radioLegend?: string | null;
+  radioName?: string | null;
+  radios?:
+    | {
+        label: string;
+        value: string;
+        checked?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  inputName?: string | null;
+  inputLabel?: string | null;
+  placeholder?: string | null;
+  buttonLabel?: string | null;
+  sec?: UqSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'uqSearchBand';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqFileListBlock".
+ */
+export interface UqFileListBlock {
+  files?:
+    | {
+        label: string;
+        file?: (number | null) | UqMedia;
+        url?: string | null;
+        size?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  head?: UqSectionHead;
+  sec?: UqSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'uqFileList';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqTilesBlock".
+ */
+export interface UqTilesBlock {
+  items?: UqTileItems;
+  head?: UqSectionHead;
+  sec?: UqSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'uqTiles';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqCardGridBlock".
+ */
+export interface UqCardGridBlock {
+  source?: ('manual' | 'news' | 'events') | null;
+  limit?: number | null;
+  /**
+   * Matches News category / uqTags or Events category / uqTags (case-insensitive). Empty = all.
+   */
+  category?: string | null;
+  columns?: ('4' | '3' | '2') | null;
+  variant?: ('default' | 'person') | null;
+  tight?: boolean | null;
+  rules?: boolean | null;
+  items?:
+    | {
+        image?: (number | null) | UqMedia;
+        title: string;
+        url?: string | null;
+        newTab?: boolean | null;
+        kicker?: string | null;
+        text?: string | null;
+        role?: string | null;
+        badges?: UqBadges;
+        tags?: UqTags;
+        meta?: UqMetaRows;
+        play?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  filters?: UqFilters;
+  azFilter?: UqAzFilter;
+  pager?: UqPager;
+  emptyText?: string | null;
+  head?: UqSectionHead;
+  sec?: UqSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'uqCardGrid';
+}
+/**
+ * Keyword search + checkbox drop-downs + sort select + active-filter chips. Submits as GET to the current page.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqFilters".
+ */
+export interface UqFilters {
+  enabled?: boolean | null;
+  ariaLabel?: string | null;
+  keywordParam?: string | null;
+  keywordLabel?: string | null;
+  keywordPlaceholder?: string | null;
+  submitLabel?: string | null;
+  dropdowns?:
+    | {
+        label: string;
+        legend?: string | null;
+        /**
+         * News: "tag" or "type"; Events: "type", "date" or "audience"; any name for static lists.
+         */
+        param: string;
+        options?:
+          | {
+              label: string;
+              value: string;
+              checked?: boolean | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  sortParam?: string | null;
+  sortLabel?: string | null;
+  sortOptions?:
+    | {
+        label: string;
+        /**
+         * Live lists understand: newest, oldest, az, soonest.
+         */
+        value: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * {count} is replaced with the number of results (.c-filters__count).
+   */
+  countText?: string | null;
+  clearLabel?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqAzFilter".
+ */
+export interface UqAzFilter {
+  enabled?: boolean | null;
+  label?: string | null;
+  param?: string | null;
+  /**
+   * Other letters render as .is-empty. Empty = derive from card titles.
+   */
+  letters?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqPager".
+ */
+export interface UqPager {
+  enabled?: boolean | null;
+  pageSize?: number | null;
+  param?: string | null;
+  ariaLabel?: string | null;
+  prevLabel?: string | null;
+  nextLabel?: string | null;
+  /**
+   * Tokens: {from} {to} {total}. Empty = no summary.
+   */
+  summary?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqCarouselBlock".
+ */
+export interface UqCarouselBlock {
+  source?: ('manual' | 'news') | null;
+  limit?: number | null;
+  /**
+   * data-carousel-autoplay
+   */
+  autoplay?: number | null;
+  prevLabel?: string | null;
+  nextLabel?: string | null;
+  items?:
+    | {
+        image?: (number | null) | UqMedia;
+        kicker?: string | null;
+        title: string;
+        url?: string | null;
+        newTab?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  head?: UqSectionHead;
+  sec?: UqSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'uqCarousel';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqLinkGridBlock".
+ */
+export interface UqLinkGridBlock {
+  title?: string | null;
+  links?:
+    | {
+        label: string;
+        /**
+         * Internal path (/news) or full URL.
+         */
+        url: string;
+        newTab?: boolean | null;
+        /**
+         * Icon from the Template 4 icon set (leave empty for none / the component default).
+         */
+        icon?:
+          | (
+              | 'chevron-right'
+              | 'chevron-left'
+              | 'chevron-down'
+              | 'chevron-up'
+              | 'chevron-circle-right'
+              | 'chevron-circle-down'
+              | 'arrow-right'
+              | 'arrow-up'
+              | 'search'
+              | 'menu'
+              | 'close'
+              | 'plus'
+              | 'minus'
+              | 'check'
+              | 'external'
+              | 'calendar'
+              | 'clock'
+              | 'map-pin'
+              | 'user'
+              | 'mail'
+              | 'phone'
+              | 'download'
+              | 'document'
+              | 'filter'
+              | 'play'
+              | 'pause'
+              | 'quote'
+              | 'info'
+              | 'alert'
+              | 'globe'
+              | 'youtube'
+              | 'x'
+              | 'facebook'
+              | 'linkedin'
+              | 'instagram'
+              | 'tiktok'
+              | 'rss'
+              | 'podcast'
+            )
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  sec?: UqSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'uqLinkGrid';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqLinkListBlock".
+ */
+export interface UqLinkListBlock {
+  title?: string | null;
+  titleStyle?: ('h2' | 'h3small' | 'panel') | null;
+  style?: ('rules' | 'plain' | 'textLinks') | null;
+  items?:
+    | {
+        label: string;
+        url: string;
+        newTab?: boolean | null;
+        em?: string | null;
+        suffix?: string | null;
+        icon?:
+          | (
+              | 'chevron-right'
+              | 'chevron-left'
+              | 'chevron-down'
+              | 'chevron-up'
+              | 'chevron-circle-right'
+              | 'chevron-circle-down'
+              | 'arrow-right'
+              | 'arrow-up'
+              | 'search'
+              | 'menu'
+              | 'close'
+              | 'plus'
+              | 'minus'
+              | 'check'
+              | 'external'
+              | 'calendar'
+              | 'clock'
+              | 'map-pin'
+              | 'user'
+              | 'mail'
+              | 'phone'
+              | 'download'
+              | 'document'
+              | 'filter'
+              | 'play'
+              | 'pause'
+              | 'quote'
+              | 'info'
+              | 'alert'
+              | 'globe'
+              | 'youtube'
+              | 'x'
+              | 'facebook'
+              | 'linkedin'
+              | 'instagram'
+              | 'tiktok'
+              | 'rss'
+              | 'podcast'
+            )
+          | null;
+        emInside?: boolean | null;
+        download?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  more?: UqLink;
+  sec?: UqSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'uqLinkList';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqNewsListBlock".
+ */
+export interface UqNewsListBlock {
+  source?: ('latest' | 'manual') | null;
+  limit?: number | null;
+  category?: string | null;
+  showImages?: boolean | null;
+  titleLevel?: ('h2' | 'h3') | null;
+  items?:
+    | {
+        image?: (number | null) | UqMedia;
+        badges?: UqBadges;
+        title: string;
+        url?: string | null;
+        text?: string | null;
+        tags?: UqTags;
+        id?: string | null;
+      }[]
+    | null;
+  filters?: UqFilters;
+  pager?: UqPager;
+  emptyText?: string | null;
+  head?: UqSectionHead;
+  sec?: UqSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'uqNewsList';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqEventListBlock".
+ */
+export interface UqEventListBlock {
+  source?: ('upcoming' | 'past' | 'manual') | null;
+  limit?: number | null;
+  category?: string | null;
+  showImages?: boolean | null;
+  featureFirst?: boolean | null;
+  items?:
+    | {
+        day: string;
+        month: string;
+        inlineMeta?: boolean | null;
+        title: string;
+        url?: string | null;
+        newTab?: boolean | null;
+        meta?: UqMetaRows;
+        text?: string | null;
+        tags?: UqTags;
+        image?: (number | null) | UqMedia;
+        id?: string | null;
+      }[]
+    | null;
+  filters?: UqFilters;
+  pager?: UqPager;
+  emptyText?: string | null;
+  head?: UqSectionHead;
+  sec?: UqSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'uqEventList';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqSearchResultsBlock".
+ */
+export interface UqSearchResultsBlock {
+  param?: string | null;
+  /**
+   * p.c-results-summary; tokens {count} {q} ({q} rendered in <strong>).
+   */
+  summary?: string | null;
+  tabsLabel?: string | null;
+  tabs?:
+    | {
+        label: string;
+        source?: ('all' | 'pages' | 'news' | 'events' | 'manual') | null;
+        slugPrefix?: string | null;
+        display?: ('results' | 'news' | 'people') | null;
+        showCount?: boolean | null;
+        summary?: string | null;
+        footerLink?: UqLink;
+        id?: string | null;
+      }[]
+    | null;
+  typeLabels?: {
+    page?: string | null;
+    news?: string | null;
+    event?: string | null;
+  };
+  displayHost?: string | null;
+  manual?:
+    | {
+        tab?: string | null;
+        type?: string | null;
+        displayUrl?: string | null;
+        title: string;
+        url: string;
+        text?: string | null;
+        image?: (number | null) | UqMedia;
+        badges?: UqBadges;
+        id?: string | null;
+      }[]
+    | null;
+  pager?: UqPager;
+  noResults?: UqNoResults;
+  promptText?: string | null;
+  sec?: UqSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'uqSearchResults';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqNoResults".
+ */
+export interface UqNoResults {
+  title?: string | null;
+  text?: string | null;
+  notice?: string | null;
+  tips?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  popularTitle?: string | null;
+  popular?: UqTags;
+  preview?: boolean | null;
+  previewBadge?: string | null;
+  previewQuery?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqAzIndexBlock".
+ */
+export interface UqAzIndexBlock {
+  sticky?: boolean | null;
+  navLabel?: string | null;
+  backLabel?: string | null;
+  filter?: boolean | null;
+  filterLabel?: string | null;
+  links?:
+    | {
+        label: string;
+        /**
+         * Internal path (/news) or full URL.
+         */
+        url: string;
+        newTab?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  groups?:
+    | {
+        letter: string;
+        links?:
+          | {
+              label: string;
+              /**
+               * Internal path (/news) or full URL.
+               */
+              url: string;
+              newTab?: boolean | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  sec?: UqSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'uqAzIndex';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqGalleryBlock".
+ */
+export interface UqGalleryBlock {
+  group?: string | null;
+  items?:
+    | {
+        image: number | UqMedia;
+        large?: (number | null) | UqMedia;
+        caption?: string | null;
+        wide?: boolean | null;
+        videoUrl?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  pager?: UqPager;
+  head?: UqSectionHead;
+  sec?: UqSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'uqGallery';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqContactCardsBlock".
+ */
+export interface UqContactCardsBlock {
+  variant?: ('contact' | 'feature') | null;
+  columns?: ('3' | '4') | null;
+  items?:
+    | {
+        icon?:
+          | (
+              | 'chevron-right'
+              | 'chevron-left'
+              | 'chevron-down'
+              | 'chevron-up'
+              | 'chevron-circle-right'
+              | 'chevron-circle-down'
+              | 'arrow-right'
+              | 'arrow-up'
+              | 'search'
+              | 'menu'
+              | 'close'
+              | 'plus'
+              | 'minus'
+              | 'check'
+              | 'external'
+              | 'calendar'
+              | 'clock'
+              | 'map-pin'
+              | 'user'
+              | 'mail'
+              | 'phone'
+              | 'download'
+              | 'document'
+              | 'filter'
+              | 'play'
+              | 'pause'
+              | 'quote'
+              | 'info'
+              | 'alert'
+              | 'globe'
+              | 'youtube'
+              | 'x'
+              | 'facebook'
+              | 'linkedin'
+              | 'instagram'
+              | 'tiktok'
+              | 'rss'
+              | 'podcast'
+            )
+          | null;
+        title: string;
+        value?: string | null;
+        valueUrl?: string | null;
+        address?: boolean | null;
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  head?: UqSectionHead;
+  sec?: UqSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'uqContactCards';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqProfileBlock".
+ */
+export interface UqProfileBlock {
+  image?: (number | null) | UqMedia;
+  name: string;
+  nameLevel?: ('h1' | 'h2') | null;
+  role?: string | null;
+  tags?: UqTags;
+  contact?: UqMetaRows;
+  bio?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  buttons?: UqButtons;
+  sec?: UqSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'uqProfile';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqAccordionBlock".
+ */
+export interface UqAccordionBlock {
+  variant?: ('block' | 'plain') | null;
+  itemLevel?: ('h3' | 'h4') | null;
+  title?: string | null;
+  showExpandAll?: boolean | null;
+  /**
+   * Appears in the left intro column below the title.
+   */
+  intro?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  items: {
+    heading: string;
+    openByDefault?: boolean | null;
+    content: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    };
+    id?: string | null;
+  }[];
+  head?: UqSectionHead;
+  sec?: UqSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'uqAccordion';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqContactFormBlock".
+ */
+export interface UqContactFormBlock {
+  panel?: boolean | null;
+  panelTitle?: string | null;
+  idPrefix?: string | null;
+  requiredNote?: string | null;
+  intro?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  action?: string | null;
+  method?: ('post' | 'get') | null;
+  fields: {
+    name: string;
+    label: string;
+    fieldType?:
+      ('text' | 'email' | 'tel' | 'select' | 'radio' | 'textarea' | 'checkbox' | 'checkboxes' | 'file') | null;
+    required?: boolean | null;
+    halfWidth?: boolean | null;
+    placeholder?: string | null;
+    hint?: string | null;
+    error?: string | null;
+    autocomplete?: string | null;
+    rows?: number | null;
+    maxLength?: number | null;
+    accept?: string | null;
+    emptyOption?: string | null;
+    linkLabel?: string | null;
+    linkUrl?: string | null;
+    options?:
+      | {
+          label: string;
+          value: string;
+          checked?: boolean | null;
+          id?: string | null;
+        }[]
+      | null;
+    id?: string | null;
+  }[];
+  submitLabel?: string | null;
+  submitIcon?:
+    | (
+        | 'chevron-right'
+        | 'chevron-left'
+        | 'chevron-down'
+        | 'chevron-up'
+        | 'chevron-circle-right'
+        | 'chevron-circle-down'
+        | 'arrow-right'
+        | 'arrow-up'
+        | 'search'
+        | 'menu'
+        | 'close'
+        | 'plus'
+        | 'minus'
+        | 'check'
+        | 'external'
+        | 'calendar'
+        | 'clock'
+        | 'map-pin'
+        | 'user'
+        | 'mail'
+        | 'phone'
+        | 'download'
+        | 'document'
+        | 'filter'
+        | 'play'
+        | 'pause'
+        | 'quote'
+        | 'info'
+        | 'alert'
+        | 'globe'
+        | 'youtube'
+        | 'x'
+        | 'facebook'
+        | 'linkedin'
+        | 'instagram'
+        | 'tiktok'
+        | 'rss'
+        | 'podcast'
+      )
+    | null;
+  showReset?: boolean | null;
+  resetLabel?: string | null;
+  successMessage?: string | null;
+  errorMessage?: string | null;
+  errorTitle?: string | null;
+  successTitle?: string | null;
+  successBody?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  restartLabel?: string | null;
+  head?: UqSectionHead;
+  sec?: UqSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'uqContactForm';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqSidenavBlock".
+ */
+export interface UqSidenavBlock {
+  sectionTitle: string;
+  sectionUrl?: string | null;
+  mobileToggle?: string | null;
+  sticky?: boolean | null;
+  navItems: {
+    label: string;
+    url: string;
+    isCurrent?: boolean | null;
+    subItems?:
+      | {
+          label: string;
+          url: string;
+          isCurrent?: boolean | null;
+          id?: string | null;
+        }[]
+      | null;
+    id?: string | null;
+  }[];
+  showToc?: boolean | null;
+  tocTitle?: string | null;
+  tocItems?:
+    | {
+        label: string;
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  head?: UqSectionHead;
+  sec?: UqSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'uqSidenav';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqColumnsBlock".
+ */
+export interface UqColumnsBlock {
+  layout?: ('sidebar' | 'sidebarRight' | 'article' | 'wide' | 'split') | null;
+  mainTag?: ('div' | 'article') | null;
+  asideFirst?: boolean | null;
+  asideLabel?: string | null;
+  main?:
+    | (
+        | UqQuotesBlock
+        | UqDividerBlock
+        | UqRichTextBlock
+        | UqHeadingBlock
+        | UqFigureBlock
+        | UqQuoteBlock
+        | UqStatsBlock
+        | UqKeyFactsBlock
+        | UqNoticeBlock
+        | UqVideoBlock
+        | UqTableBlock
+        | UqTextSplitBlock
+        | UqFeatureBlock
+        | UqCtaBandBlock
+        | UqSearchBandBlock
+        | UqFileListBlock
+        | UqTilesBlock
+        | UqCardGridBlock
+        | UqCarouselBlock
+        | UqLinkGridBlock
+        | UqLinkListBlock
+        | UqNewsListBlock
+        | UqEventListBlock
+        | UqSearchResultsBlock
+        | UqAzIndexBlock
+        | UqGalleryBlock
+        | UqContactCardsBlock
+        | UqProfileBlock
+        | UqAccordionBlock
+        | UqContactFormBlock
+        | UqSidenavBlock
+        | UqPanelBlock
+        | UqTabsBlock
+      )[]
+    | null;
+  aside?:
+    | (
+        | UqQuotesBlock
+        | UqDividerBlock
+        | UqRichTextBlock
+        | UqHeadingBlock
+        | UqFigureBlock
+        | UqQuoteBlock
+        | UqStatsBlock
+        | UqKeyFactsBlock
+        | UqNoticeBlock
+        | UqVideoBlock
+        | UqTableBlock
+        | UqTextSplitBlock
+        | UqFeatureBlock
+        | UqCtaBandBlock
+        | UqSearchBandBlock
+        | UqFileListBlock
+        | UqTilesBlock
+        | UqCardGridBlock
+        | UqCarouselBlock
+        | UqLinkGridBlock
+        | UqLinkListBlock
+        | UqNewsListBlock
+        | UqEventListBlock
+        | UqSearchResultsBlock
+        | UqAzIndexBlock
+        | UqGalleryBlock
+        | UqContactCardsBlock
+        | UqProfileBlock
+        | UqAccordionBlock
+        | UqContactFormBlock
+        | UqSidenavBlock
+        | UqPanelBlock
+        | UqTabsBlock
+      )[]
+    | null;
+  head?: UqSectionHead;
+  sec?: UqSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'uqColumns';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqPanelBlock".
+ */
+export interface UqPanelBlock {
+  style?: ('info' | 'panel' | 'panelRule') | null;
+  sticky?: boolean | null;
+  title?: string | null;
+  facts?:
+    | {
+        icon?:
+          | (
+              | 'chevron-right'
+              | 'chevron-left'
+              | 'chevron-down'
+              | 'chevron-up'
+              | 'chevron-circle-right'
+              | 'chevron-circle-down'
+              | 'arrow-right'
+              | 'arrow-up'
+              | 'search'
+              | 'menu'
+              | 'close'
+              | 'plus'
+              | 'minus'
+              | 'check'
+              | 'external'
+              | 'calendar'
+              | 'clock'
+              | 'map-pin'
+              | 'user'
+              | 'mail'
+              | 'phone'
+              | 'download'
+              | 'document'
+              | 'filter'
+              | 'play'
+              | 'pause'
+              | 'quote'
+              | 'info'
+              | 'alert'
+              | 'globe'
+              | 'youtube'
+              | 'x'
+              | 'facebook'
+              | 'linkedin'
+              | 'instagram'
+              | 'tiktok'
+              | 'rss'
+              | 'podcast'
+            )
+          | null;
+        label: string;
+        value: string;
+        datetime?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  buttonStyle?: ('block' | 'secondary') | null;
+  buttonPosition?: ('afterFacts' | 'end') | null;
+  button?: UqLink;
+  sections?:
+    | {
+        heading?: string | null;
+        level?: ('h2' | 'h3') | null;
+        hideOn?: ('none' | 'mobile' | 'tablet' | 'desktop') | null;
+        meta?: UqMetaRows;
+        linksStyle?: ('rules' | 'textLinks') | null;
+        links?:
+          | {
+              label: string;
+              url: string;
+              icon?:
+                | (
+                    | 'chevron-right'
+                    | 'chevron-left'
+                    | 'chevron-down'
+                    | 'chevron-up'
+                    | 'chevron-circle-right'
+                    | 'chevron-circle-down'
+                    | 'arrow-right'
+                    | 'arrow-up'
+                    | 'search'
+                    | 'menu'
+                    | 'close'
+                    | 'plus'
+                    | 'minus'
+                    | 'check'
+                    | 'external'
+                    | 'calendar'
+                    | 'clock'
+                    | 'map-pin'
+                    | 'user'
+                    | 'mail'
+                    | 'phone'
+                    | 'download'
+                    | 'document'
+                    | 'filter'
+                    | 'play'
+                    | 'pause'
+                    | 'quote'
+                    | 'info'
+                    | 'alert'
+                    | 'globe'
+                    | 'youtube'
+                    | 'x'
+                    | 'facebook'
+                    | 'linkedin'
+                    | 'instagram'
+                    | 'tiktok'
+                    | 'rss'
+                    | 'podcast'
+                  )
+                | null;
+              newTab?: boolean | null;
+              download?: boolean | null;
+              id?: string | null;
+            }[]
+          | null;
+        tags?: UqTags;
+        share?: UqShareLinks;
+        id?: string | null;
+      }[]
+    | null;
+  sec?: UqSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'uqPanel';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqTabsBlock".
+ */
+export interface UqTabsBlock {
+  /**
+   * Read by screen readers when navigating the tablist.
+   */
+  ariaLabel?: string | null;
+  filters?: UqFilters;
+  items: {
+    label: string;
+    icon?:
+      | (
+          | 'chevron-right'
+          | 'chevron-left'
+          | 'chevron-down'
+          | 'chevron-up'
+          | 'chevron-circle-right'
+          | 'chevron-circle-down'
+          | 'arrow-right'
+          | 'arrow-up'
+          | 'search'
+          | 'menu'
+          | 'close'
+          | 'plus'
+          | 'minus'
+          | 'check'
+          | 'external'
+          | 'calendar'
+          | 'clock'
+          | 'map-pin'
+          | 'user'
+          | 'mail'
+          | 'phone'
+          | 'download'
+          | 'document'
+          | 'filter'
+          | 'play'
+          | 'pause'
+          | 'quote'
+          | 'info'
+          | 'alert'
+          | 'globe'
+          | 'youtube'
+          | 'x'
+          | 'facebook'
+          | 'linkedin'
+          | 'instagram'
+          | 'tiktok'
+          | 'rss'
+          | 'podcast'
+        )
+      | null;
+    content?: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    } | null;
+    blocks?:
+      | (
+          | UqQuotesBlock
+          | UqDividerBlock
+          | UqRichTextBlock
+          | UqHeadingBlock
+          | UqFigureBlock
+          | UqQuoteBlock
+          | UqStatsBlock
+          | UqKeyFactsBlock
+          | UqNoticeBlock
+          | UqVideoBlock
+          | UqTableBlock
+          | UqTextSplitBlock
+          | UqFeatureBlock
+          | UqCtaBandBlock
+          | UqSearchBandBlock
+          | UqFileListBlock
+          | UqTilesBlock
+          | UqCardGridBlock
+          | UqCarouselBlock
+          | UqLinkGridBlock
+          | UqLinkListBlock
+          | UqNewsListBlock
+          | UqEventListBlock
+          | UqSearchResultsBlock
+          | UqAzIndexBlock
+          | UqGalleryBlock
+          | UqContactCardsBlock
+          | UqProfileBlock
+          | UqAccordionBlock
+          | UqContactFormBlock
+          | UqSidenavBlock
+          | UqPanelBlock
+        )[]
+      | null;
+    id?: string | null;
+  }[];
+  head?: UqSectionHead;
+  sec?: UqSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'uqTabs';
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "events".
  */
@@ -51246,6 +53455,10 @@ export interface PayloadLockedDocument {
         value: number | UbPage;
       } | null)
     | ({
+        relationTo: 'uq-pages';
+        value: number | UqPage;
+      } | null)
+    | ({
         relationTo: 'news';
         value: number | News;
       } | null)
@@ -51268,6 +53481,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'ub-media';
         value: number | UbMedia;
+      } | null)
+    | ({
+        relationTo: 'uq-media';
+        value: number | UqMedia;
       } | null)
     | ({
         relationTo: 'users';
@@ -74321,6 +76538,1315 @@ export interface UbLinkSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "uq-pages_select".
+ */
+export interface UqPagesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  metaDescription?: T;
+  hideFeedback?: T;
+  breadcrumbs?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        id?: T;
+      };
+  layout?:
+    | T
+    | {
+        uqHeroSlider?: T | UqHeroSliderBlockSelect<T>;
+        uqHero?: T | UqHeroBlockSelect<T>;
+        uqPageHero?: T | UqPageHeroBlockSelect<T>;
+        uqSplitHero?: T | UqSplitHeroBlockSelect<T>;
+        uqQuotes?: T | UqQuotesBlockSelect<T>;
+        uqDivider?: T | UqDividerBlockSelect<T>;
+        uqRichText?: T | UqRichTextBlockSelect<T>;
+        uqHeading?: T | UqHeadingBlockSelect<T>;
+        uqFigure?: T | UqFigureBlockSelect<T>;
+        uqQuote?: T | UqQuoteBlockSelect<T>;
+        uqStats?: T | UqStatsBlockSelect<T>;
+        uqKeyFacts?: T | UqKeyFactsBlockSelect<T>;
+        uqNotice?: T | UqNoticeBlockSelect<T>;
+        uqVideo?: T | UqVideoBlockSelect<T>;
+        uqTable?: T | UqTableBlockSelect<T>;
+        uqTextSplit?: T | UqTextSplitBlockSelect<T>;
+        uqFeature?: T | UqFeatureBlockSelect<T>;
+        uqCtaBand?: T | UqCtaBandBlockSelect<T>;
+        uqSearchBand?: T | UqSearchBandBlockSelect<T>;
+        uqFileList?: T | UqFileListBlockSelect<T>;
+        uqTiles?: T | UqTilesBlockSelect<T>;
+        uqCardGrid?: T | UqCardGridBlockSelect<T>;
+        uqCarousel?: T | UqCarouselBlockSelect<T>;
+        uqLinkGrid?: T | UqLinkGridBlockSelect<T>;
+        uqLinkList?: T | UqLinkListBlockSelect<T>;
+        uqNewsList?: T | UqNewsListBlockSelect<T>;
+        uqEventList?: T | UqEventListBlockSelect<T>;
+        uqSearchResults?: T | UqSearchResultsBlockSelect<T>;
+        uqAzIndex?: T | UqAzIndexBlockSelect<T>;
+        uqGallery?: T | UqGalleryBlockSelect<T>;
+        uqContactCards?: T | UqContactCardsBlockSelect<T>;
+        uqProfile?: T | UqProfileBlockSelect<T>;
+        uqAccordion?: T | UqAccordionBlockSelect<T>;
+        uqContactForm?: T | UqContactFormBlockSelect<T>;
+        uqSidenav?: T | UqSidenavBlockSelect<T>;
+        uqColumns?: T | UqColumnsBlockSelect<T>;
+        uqTabs?: T | UqTabsBlockSelect<T>;
+        uqPanel?: T | UqPanelBlockSelect<T>;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqHeroSliderBlock_select".
+ */
+export interface UqHeroSliderBlockSelect<T extends boolean = true> {
+  height?: T;
+  interval?: T;
+  srTitle?: T;
+  slides?:
+    | T
+    | {
+        image?: T;
+        video?: T;
+        focus?: T;
+        kicker?: T;
+        heading?: T;
+        text?: T;
+        cta?: T | UqLinkSelect<T>;
+        secondary?: T | UqLinkSelect<T>;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqLink_select".
+ */
+export interface UqLinkSelect<T extends boolean = true> {
+  label?: T;
+  url?: T;
+  newTab?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqHeroBlock_select".
+ */
+export interface UqHeroBlockSelect<T extends boolean = true> {
+  source?: T;
+  newsItem?: T;
+  mediaType?: T;
+  image?: T;
+  mobileImage?: T;
+  videoFile?: T;
+  videoUrl?: T;
+  videoAutoplay?: T;
+  videoLoop?: T;
+  videoMuted?: T;
+  videoControls?: T;
+  embedUrl?: T;
+  carouselSlides?:
+    | T
+    | {
+        slideImage?: T;
+        slideTitle?: T;
+        slideCaption?: T;
+        id?: T;
+      };
+  slideInterval?: T;
+  carouselTransition?: T;
+  blurEffect?: T;
+  customBlur?: T;
+  overlayGradient?: T;
+  blurPosition?: T;
+  srTitle?: T;
+  badges?: T | UqBadgesSelect<T>;
+  title?: T;
+  text?: T;
+  button?: T | UqLinkSelect<T>;
+  showSearch?: T;
+  search?: T | UqSearchBandFieldsSelect<T>;
+  tiles?: T | UqTileItemsSelect<T>;
+  sec?: T | UqSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqBadges_select".
+ */
+export interface UqBadgesSelect<T extends boolean = true> {
+  label?: T;
+  value?: T;
+  date?: T;
+  id?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqSearchBandFields_select".
+ */
+export interface UqSearchBandFieldsSelect<T extends boolean = true> {
+  title?: T;
+  action?: T;
+  formLabel?: T;
+  idPrefix?: T;
+  radioLegend?: T;
+  radioName?: T;
+  radios?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        checked?: T;
+        id?: T;
+      };
+  inputName?: T;
+  inputLabel?: T;
+  placeholder?: T;
+  buttonLabel?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqTileItems_select".
+ */
+export interface UqTileItemsSelect<T extends boolean = true> {
+  image?: T;
+  title?: T;
+  url?: T;
+  newTab?: T;
+  id?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqSection_select".
+ */
+export interface UqSectionSelect<T extends boolean = true> {
+  band?: T;
+  theme?: T;
+  bg?: T;
+  text?: T;
+  heading?: T;
+  padding?: T;
+  flushTop?: T;
+  hideOn?: T;
+  anchor?: T;
+  reveal?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqPageHeroBlock_select".
+ */
+export interface UqPageHeroBlockSelect<T extends boolean = true> {
+  variant?: T;
+  title?: T;
+  intro?: T;
+  image?: T;
+  caption?: T;
+  badges?: T | UqBadgesSelect<T>;
+  meta?: T | UqMetaRowsSelect<T>;
+  byline?: T | UqBylineSelect<T>;
+  tags?: T | UqTagsSelect<T>;
+  tagsLabel?: T;
+  searchForm?: T | UqHeroSearchSelect<T>;
+  errorCode?: T;
+  errorLabel?: T;
+  sec?: T | UqSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqMetaRows_select".
+ */
+export interface UqMetaRowsSelect<T extends boolean = true> {
+  icon?: T;
+  text?: T;
+  url?: T;
+  datetime?: T;
+  label?: T;
+  id?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqByline_select".
+ */
+export interface UqBylineSelect<T extends boolean = true> {
+  image?: T;
+  name?: T;
+  role?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqTags_select".
+ */
+export interface UqTagsSelect<T extends boolean = true> {
+  label?: T;
+  url?: T;
+  id?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqHeroSearch_select".
+ */
+export interface UqHeroSearchSelect<T extends boolean = true> {
+  enabled?: T;
+  action?: T;
+  param?: T;
+  label?: T;
+  placeholder?: T;
+  buttonLabel?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqSplitHeroBlock_select".
+ */
+export interface UqSplitHeroBlockSelect<T extends boolean = true> {
+  title?: T;
+  intro?: T;
+  buttons?: T | UqButtonsSelect<T>;
+  image?: T;
+  sec?: T | UqSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqButtons_select".
+ */
+export interface UqButtonsSelect<T extends boolean = true> {
+  label?: T;
+  url?: T;
+  newTab?: T;
+  style?: T;
+  icon?: T;
+  id?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqQuotesBlock_select".
+ */
+export interface UqQuotesBlockSelect<T extends boolean = true> {
+  items?:
+    | T
+    | {
+        image?: T;
+        quote?: T;
+        name?: T;
+        role?: T;
+        id?: T;
+      };
+  head?: T | UqSectionHeadSelect<T>;
+  sec?: T | UqSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqSectionHead_select".
+ */
+export interface UqSectionHeadSelect<T extends boolean = true> {
+  title?: T;
+  intro?: T;
+  srOnly?: T;
+  stretch?: T;
+  link?: T | UqLinkSelect<T>;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqDividerBlock_select".
+ */
+export interface UqDividerBlockSelect<T extends boolean = true> {
+  sec?: T | UqSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqRichTextBlock_select".
+ */
+export interface UqRichTextBlockSelect<T extends boolean = true> {
+  body?: T;
+  size?: T;
+  width?: T;
+  head?: T | UqSectionHeadSelect<T>;
+  sec?: T | UqSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqHeadingBlock_select".
+ */
+export interface UqHeadingBlockSelect<T extends boolean = true> {
+  text?: T;
+  level?: T;
+  size?: T;
+  spaceAbove?: T;
+  sec?: T | UqSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqFigureBlock_select".
+ */
+export interface UqFigureBlockSelect<T extends boolean = true> {
+  image?: T;
+  caption?: T;
+  captionStyle?: T;
+  rounded?: T;
+  sec?: T | UqSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqQuoteBlock_select".
+ */
+export interface UqQuoteBlockSelect<T extends boolean = true> {
+  variant?: T;
+  theme?: T;
+  quote?: T;
+  cite?: T;
+  sec?: T | UqSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqStatsBlock_select".
+ */
+export interface UqStatsBlockSelect<T extends boolean = true> {
+  items?:
+    | T
+    | {
+        prefix?: T;
+        value?: T;
+        suffix?: T;
+        label?: T;
+        source?: T;
+        id?: T;
+      };
+  style?: T;
+  image?: T;
+  cta?: T | UqLinkSelect<T>;
+  head?: T | UqSectionHeadSelect<T>;
+  sec?: T | UqSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqKeyFactsBlock_select".
+ */
+export interface UqKeyFactsBlockSelect<T extends boolean = true> {
+  srTitle?: T;
+  items?:
+    | T
+    | {
+        icon?: T;
+        label?: T;
+        value?: T;
+        note?: T;
+        id?: T;
+      };
+  head?: T | UqSectionHeadSelect<T>;
+  sec?: T | UqSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqNoticeBlock_select".
+ */
+export interface UqNoticeBlockSelect<T extends boolean = true> {
+  variant?: T;
+  title?: T;
+  text?: T;
+  icon?: T;
+  sec?: T | UqSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqVideoBlock_select".
+ */
+export interface UqVideoBlockSelect<T extends boolean = true> {
+  poster?: T;
+  sourceType?: T;
+  embedUrl?: T;
+  file?: T;
+  playLabel?: T;
+  caption?: T;
+  transcript?: T | UqLinkSelect<T>;
+  layout?: T;
+  sideTitle?: T;
+  sideBody?: T;
+  sideTags?: T | UqTagsSelect<T>;
+  head?: T | UqSectionHeadSelect<T>;
+  sec?: T | UqSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqTableBlock_select".
+ */
+export interface UqTableBlockSelect<T extends boolean = true> {
+  caption?: T;
+  rowHeaders?: T;
+  verticalAlign?: T;
+  align?: T;
+  columns?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  rows?:
+    | T
+    | {
+        verticalAlign?: T;
+        align?: T;
+        cells?:
+          | T
+          | {
+              text?: T;
+              url?: T;
+              verticalAlign?: T;
+              align?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  head?: T | UqSectionHeadSelect<T>;
+  sec?: T | UqSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqTextSplitBlock_select".
+ */
+export interface UqTextSplitBlockSelect<T extends boolean = true> {
+  title?: T;
+  body?: T;
+  buttons?: T | UqButtonsSelect<T>;
+  sec?: T | UqSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqFeatureBlock_select".
+ */
+export interface UqFeatureBlockSelect<T extends boolean = true> {
+  theme?: T;
+  reverse?: T;
+  image?: T;
+  title?: T;
+  body?: T;
+  contact?: T | UqMetaRowsSelect<T>;
+  links?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        newTab?: T;
+        id?: T;
+      };
+  cta?: T | UqLinkSelect<T>;
+  sec?: T | UqSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqCtaBandBlock_select".
+ */
+export interface UqCtaBandBlockSelect<T extends boolean = true> {
+  theme?: T;
+  title?: T;
+  text?: T;
+  button?: T | UqLinkSelect<T>;
+  secondary?: T | UqLinkSelect<T>;
+  image?: T;
+  video?: T;
+  sec?: T | UqSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqSearchBandBlock_select".
+ */
+export interface UqSearchBandBlockSelect<T extends boolean = true> {
+  title?: T;
+  action?: T;
+  formLabel?: T;
+  idPrefix?: T;
+  radioLegend?: T;
+  radioName?: T;
+  radios?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        checked?: T;
+        id?: T;
+      };
+  inputName?: T;
+  inputLabel?: T;
+  placeholder?: T;
+  buttonLabel?: T;
+  sec?: T | UqSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqFileListBlock_select".
+ */
+export interface UqFileListBlockSelect<T extends boolean = true> {
+  files?:
+    | T
+    | {
+        label?: T;
+        file?: T;
+        url?: T;
+        size?: T;
+        id?: T;
+      };
+  head?: T | UqSectionHeadSelect<T>;
+  sec?: T | UqSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqTilesBlock_select".
+ */
+export interface UqTilesBlockSelect<T extends boolean = true> {
+  items?: T | UqTileItemsSelect<T>;
+  head?: T | UqSectionHeadSelect<T>;
+  sec?: T | UqSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqCardGridBlock_select".
+ */
+export interface UqCardGridBlockSelect<T extends boolean = true> {
+  source?: T;
+  limit?: T;
+  category?: T;
+  columns?: T;
+  variant?: T;
+  tight?: T;
+  rules?: T;
+  items?:
+    | T
+    | {
+        image?: T;
+        title?: T;
+        url?: T;
+        newTab?: T;
+        kicker?: T;
+        text?: T;
+        role?: T;
+        badges?: T | UqBadgesSelect<T>;
+        tags?: T | UqTagsSelect<T>;
+        meta?: T | UqMetaRowsSelect<T>;
+        play?: T;
+        id?: T;
+      };
+  filters?: T | UqFiltersSelect<T>;
+  azFilter?: T | UqAzFilterSelect<T>;
+  pager?: T | UqPagerSelect<T>;
+  emptyText?: T;
+  head?: T | UqSectionHeadSelect<T>;
+  sec?: T | UqSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqFilters_select".
+ */
+export interface UqFiltersSelect<T extends boolean = true> {
+  enabled?: T;
+  ariaLabel?: T;
+  keywordParam?: T;
+  keywordLabel?: T;
+  keywordPlaceholder?: T;
+  submitLabel?: T;
+  dropdowns?:
+    | T
+    | {
+        label?: T;
+        legend?: T;
+        param?: T;
+        options?:
+          | T
+          | {
+              label?: T;
+              value?: T;
+              checked?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  sortParam?: T;
+  sortLabel?: T;
+  sortOptions?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        id?: T;
+      };
+  countText?: T;
+  clearLabel?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqAzFilter_select".
+ */
+export interface UqAzFilterSelect<T extends boolean = true> {
+  enabled?: T;
+  label?: T;
+  param?: T;
+  letters?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqPager_select".
+ */
+export interface UqPagerSelect<T extends boolean = true> {
+  enabled?: T;
+  pageSize?: T;
+  param?: T;
+  ariaLabel?: T;
+  prevLabel?: T;
+  nextLabel?: T;
+  summary?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqCarouselBlock_select".
+ */
+export interface UqCarouselBlockSelect<T extends boolean = true> {
+  source?: T;
+  limit?: T;
+  autoplay?: T;
+  prevLabel?: T;
+  nextLabel?: T;
+  items?:
+    | T
+    | {
+        image?: T;
+        kicker?: T;
+        title?: T;
+        url?: T;
+        newTab?: T;
+        id?: T;
+      };
+  head?: T | UqSectionHeadSelect<T>;
+  sec?: T | UqSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqLinkGridBlock_select".
+ */
+export interface UqLinkGridBlockSelect<T extends boolean = true> {
+  title?: T;
+  links?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        newTab?: T;
+        icon?: T;
+        id?: T;
+      };
+  sec?: T | UqSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqLinkListBlock_select".
+ */
+export interface UqLinkListBlockSelect<T extends boolean = true> {
+  title?: T;
+  titleStyle?: T;
+  style?: T;
+  items?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        newTab?: T;
+        em?: T;
+        suffix?: T;
+        icon?: T;
+        emInside?: T;
+        download?: T;
+        id?: T;
+      };
+  more?: T | UqLinkSelect<T>;
+  sec?: T | UqSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqNewsListBlock_select".
+ */
+export interface UqNewsListBlockSelect<T extends boolean = true> {
+  source?: T;
+  limit?: T;
+  category?: T;
+  showImages?: T;
+  titleLevel?: T;
+  items?:
+    | T
+    | {
+        image?: T;
+        badges?: T | UqBadgesSelect<T>;
+        title?: T;
+        url?: T;
+        text?: T;
+        tags?: T | UqTagsSelect<T>;
+        id?: T;
+      };
+  filters?: T | UqFiltersSelect<T>;
+  pager?: T | UqPagerSelect<T>;
+  emptyText?: T;
+  head?: T | UqSectionHeadSelect<T>;
+  sec?: T | UqSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqEventListBlock_select".
+ */
+export interface UqEventListBlockSelect<T extends boolean = true> {
+  source?: T;
+  limit?: T;
+  category?: T;
+  showImages?: T;
+  featureFirst?: T;
+  items?:
+    | T
+    | {
+        day?: T;
+        month?: T;
+        inlineMeta?: T;
+        title?: T;
+        url?: T;
+        newTab?: T;
+        meta?: T | UqMetaRowsSelect<T>;
+        text?: T;
+        tags?: T | UqTagsSelect<T>;
+        image?: T;
+        id?: T;
+      };
+  filters?: T | UqFiltersSelect<T>;
+  pager?: T | UqPagerSelect<T>;
+  emptyText?: T;
+  head?: T | UqSectionHeadSelect<T>;
+  sec?: T | UqSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqSearchResultsBlock_select".
+ */
+export interface UqSearchResultsBlockSelect<T extends boolean = true> {
+  param?: T;
+  summary?: T;
+  tabsLabel?: T;
+  tabs?:
+    | T
+    | {
+        label?: T;
+        source?: T;
+        slugPrefix?: T;
+        display?: T;
+        showCount?: T;
+        summary?: T;
+        footerLink?: T | UqLinkSelect<T>;
+        id?: T;
+      };
+  typeLabels?:
+    | T
+    | {
+        page?: T;
+        news?: T;
+        event?: T;
+      };
+  displayHost?: T;
+  manual?:
+    | T
+    | {
+        tab?: T;
+        type?: T;
+        displayUrl?: T;
+        title?: T;
+        url?: T;
+        text?: T;
+        image?: T;
+        badges?: T | UqBadgesSelect<T>;
+        id?: T;
+      };
+  pager?: T | UqPagerSelect<T>;
+  noResults?: T | UqNoResultsSelect<T>;
+  promptText?: T;
+  sec?: T | UqSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqNoResults_select".
+ */
+export interface UqNoResultsSelect<T extends boolean = true> {
+  title?: T;
+  text?: T;
+  notice?: T;
+  tips?: T;
+  popularTitle?: T;
+  popular?: T | UqTagsSelect<T>;
+  preview?: T;
+  previewBadge?: T;
+  previewQuery?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqAzIndexBlock_select".
+ */
+export interface UqAzIndexBlockSelect<T extends boolean = true> {
+  sticky?: T;
+  navLabel?: T;
+  backLabel?: T;
+  filter?: T;
+  filterLabel?: T;
+  links?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        newTab?: T;
+        id?: T;
+      };
+  groups?:
+    | T
+    | {
+        letter?: T;
+        links?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+              newTab?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  sec?: T | UqSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqGalleryBlock_select".
+ */
+export interface UqGalleryBlockSelect<T extends boolean = true> {
+  group?: T;
+  items?:
+    | T
+    | {
+        image?: T;
+        large?: T;
+        caption?: T;
+        wide?: T;
+        videoUrl?: T;
+        id?: T;
+      };
+  pager?: T | UqPagerSelect<T>;
+  head?: T | UqSectionHeadSelect<T>;
+  sec?: T | UqSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqContactCardsBlock_select".
+ */
+export interface UqContactCardsBlockSelect<T extends boolean = true> {
+  variant?: T;
+  columns?: T;
+  items?:
+    | T
+    | {
+        icon?: T;
+        title?: T;
+        value?: T;
+        valueUrl?: T;
+        address?: T;
+        text?: T;
+        id?: T;
+      };
+  head?: T | UqSectionHeadSelect<T>;
+  sec?: T | UqSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqProfileBlock_select".
+ */
+export interface UqProfileBlockSelect<T extends boolean = true> {
+  image?: T;
+  name?: T;
+  nameLevel?: T;
+  role?: T;
+  tags?: T | UqTagsSelect<T>;
+  contact?: T | UqMetaRowsSelect<T>;
+  bio?: T;
+  buttons?: T | UqButtonsSelect<T>;
+  sec?: T | UqSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqAccordionBlock_select".
+ */
+export interface UqAccordionBlockSelect<T extends boolean = true> {
+  variant?: T;
+  itemLevel?: T;
+  title?: T;
+  showExpandAll?: T;
+  intro?: T;
+  items?:
+    | T
+    | {
+        heading?: T;
+        openByDefault?: T;
+        content?: T;
+        id?: T;
+      };
+  head?: T | UqSectionHeadSelect<T>;
+  sec?: T | UqSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqContactFormBlock_select".
+ */
+export interface UqContactFormBlockSelect<T extends boolean = true> {
+  panel?: T;
+  panelTitle?: T;
+  idPrefix?: T;
+  requiredNote?: T;
+  intro?: T;
+  action?: T;
+  method?: T;
+  fields?:
+    | T
+    | {
+        name?: T;
+        label?: T;
+        fieldType?: T;
+        required?: T;
+        halfWidth?: T;
+        placeholder?: T;
+        hint?: T;
+        error?: T;
+        autocomplete?: T;
+        rows?: T;
+        maxLength?: T;
+        accept?: T;
+        emptyOption?: T;
+        linkLabel?: T;
+        linkUrl?: T;
+        options?:
+          | T
+          | {
+              label?: T;
+              value?: T;
+              checked?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  submitLabel?: T;
+  submitIcon?: T;
+  showReset?: T;
+  resetLabel?: T;
+  successMessage?: T;
+  errorMessage?: T;
+  errorTitle?: T;
+  successTitle?: T;
+  successBody?: T;
+  restartLabel?: T;
+  head?: T | UqSectionHeadSelect<T>;
+  sec?: T | UqSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqSidenavBlock_select".
+ */
+export interface UqSidenavBlockSelect<T extends boolean = true> {
+  sectionTitle?: T;
+  sectionUrl?: T;
+  mobileToggle?: T;
+  sticky?: T;
+  navItems?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        isCurrent?: T;
+        subItems?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+              isCurrent?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  showToc?: T;
+  tocTitle?: T;
+  tocItems?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        id?: T;
+      };
+  head?: T | UqSectionHeadSelect<T>;
+  sec?: T | UqSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqColumnsBlock_select".
+ */
+export interface UqColumnsBlockSelect<T extends boolean = true> {
+  layout?: T;
+  mainTag?: T;
+  asideFirst?: T;
+  asideLabel?: T;
+  main?:
+    | T
+    | {
+        uqQuotes?: T | UqQuotesBlockSelect<T>;
+        uqDivider?: T | UqDividerBlockSelect<T>;
+        uqRichText?: T | UqRichTextBlockSelect<T>;
+        uqHeading?: T | UqHeadingBlockSelect<T>;
+        uqFigure?: T | UqFigureBlockSelect<T>;
+        uqQuote?: T | UqQuoteBlockSelect<T>;
+        uqStats?: T | UqStatsBlockSelect<T>;
+        uqKeyFacts?: T | UqKeyFactsBlockSelect<T>;
+        uqNotice?: T | UqNoticeBlockSelect<T>;
+        uqVideo?: T | UqVideoBlockSelect<T>;
+        uqTable?: T | UqTableBlockSelect<T>;
+        uqTextSplit?: T | UqTextSplitBlockSelect<T>;
+        uqFeature?: T | UqFeatureBlockSelect<T>;
+        uqCtaBand?: T | UqCtaBandBlockSelect<T>;
+        uqSearchBand?: T | UqSearchBandBlockSelect<T>;
+        uqFileList?: T | UqFileListBlockSelect<T>;
+        uqTiles?: T | UqTilesBlockSelect<T>;
+        uqCardGrid?: T | UqCardGridBlockSelect<T>;
+        uqCarousel?: T | UqCarouselBlockSelect<T>;
+        uqLinkGrid?: T | UqLinkGridBlockSelect<T>;
+        uqLinkList?: T | UqLinkListBlockSelect<T>;
+        uqNewsList?: T | UqNewsListBlockSelect<T>;
+        uqEventList?: T | UqEventListBlockSelect<T>;
+        uqSearchResults?: T | UqSearchResultsBlockSelect<T>;
+        uqAzIndex?: T | UqAzIndexBlockSelect<T>;
+        uqGallery?: T | UqGalleryBlockSelect<T>;
+        uqContactCards?: T | UqContactCardsBlockSelect<T>;
+        uqProfile?: T | UqProfileBlockSelect<T>;
+        uqAccordion?: T | UqAccordionBlockSelect<T>;
+        uqContactForm?: T | UqContactFormBlockSelect<T>;
+        uqSidenav?: T | UqSidenavBlockSelect<T>;
+        uqPanel?: T | UqPanelBlockSelect<T>;
+        uqTabs?: T | UqTabsBlockSelect<T>;
+      };
+  aside?:
+    | T
+    | {
+        uqQuotes?: T | UqQuotesBlockSelect<T>;
+        uqDivider?: T | UqDividerBlockSelect<T>;
+        uqRichText?: T | UqRichTextBlockSelect<T>;
+        uqHeading?: T | UqHeadingBlockSelect<T>;
+        uqFigure?: T | UqFigureBlockSelect<T>;
+        uqQuote?: T | UqQuoteBlockSelect<T>;
+        uqStats?: T | UqStatsBlockSelect<T>;
+        uqKeyFacts?: T | UqKeyFactsBlockSelect<T>;
+        uqNotice?: T | UqNoticeBlockSelect<T>;
+        uqVideo?: T | UqVideoBlockSelect<T>;
+        uqTable?: T | UqTableBlockSelect<T>;
+        uqTextSplit?: T | UqTextSplitBlockSelect<T>;
+        uqFeature?: T | UqFeatureBlockSelect<T>;
+        uqCtaBand?: T | UqCtaBandBlockSelect<T>;
+        uqSearchBand?: T | UqSearchBandBlockSelect<T>;
+        uqFileList?: T | UqFileListBlockSelect<T>;
+        uqTiles?: T | UqTilesBlockSelect<T>;
+        uqCardGrid?: T | UqCardGridBlockSelect<T>;
+        uqCarousel?: T | UqCarouselBlockSelect<T>;
+        uqLinkGrid?: T | UqLinkGridBlockSelect<T>;
+        uqLinkList?: T | UqLinkListBlockSelect<T>;
+        uqNewsList?: T | UqNewsListBlockSelect<T>;
+        uqEventList?: T | UqEventListBlockSelect<T>;
+        uqSearchResults?: T | UqSearchResultsBlockSelect<T>;
+        uqAzIndex?: T | UqAzIndexBlockSelect<T>;
+        uqGallery?: T | UqGalleryBlockSelect<T>;
+        uqContactCards?: T | UqContactCardsBlockSelect<T>;
+        uqProfile?: T | UqProfileBlockSelect<T>;
+        uqAccordion?: T | UqAccordionBlockSelect<T>;
+        uqContactForm?: T | UqContactFormBlockSelect<T>;
+        uqSidenav?: T | UqSidenavBlockSelect<T>;
+        uqPanel?: T | UqPanelBlockSelect<T>;
+        uqTabs?: T | UqTabsBlockSelect<T>;
+      };
+  head?: T | UqSectionHeadSelect<T>;
+  sec?: T | UqSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqPanelBlock_select".
+ */
+export interface UqPanelBlockSelect<T extends boolean = true> {
+  style?: T;
+  sticky?: T;
+  title?: T;
+  facts?:
+    | T
+    | {
+        icon?: T;
+        label?: T;
+        value?: T;
+        datetime?: T;
+        id?: T;
+      };
+  buttonStyle?: T;
+  buttonPosition?: T;
+  button?: T | UqLinkSelect<T>;
+  sections?:
+    | T
+    | {
+        heading?: T;
+        level?: T;
+        hideOn?: T;
+        meta?: T | UqMetaRowsSelect<T>;
+        linksStyle?: T;
+        links?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+              icon?: T;
+              newTab?: T;
+              download?: T;
+              id?: T;
+            };
+        tags?: T | UqTagsSelect<T>;
+        share?: T | UqShareLinksSelect<T>;
+        id?: T;
+      };
+  sec?: T | UqSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqShareLinks_select".
+ */
+export interface UqShareLinksSelect<T extends boolean = true> {
+  icon?: T;
+  label?: T;
+  url?: T;
+  id?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqTabsBlock_select".
+ */
+export interface UqTabsBlockSelect<T extends boolean = true> {
+  ariaLabel?: T;
+  filters?: T | UqFiltersSelect<T>;
+  items?:
+    | T
+    | {
+        label?: T;
+        icon?: T;
+        content?: T;
+        blocks?:
+          | T
+          | {
+              uqQuotes?: T | UqQuotesBlockSelect<T>;
+              uqDivider?: T | UqDividerBlockSelect<T>;
+              uqRichText?: T | UqRichTextBlockSelect<T>;
+              uqHeading?: T | UqHeadingBlockSelect<T>;
+              uqFigure?: T | UqFigureBlockSelect<T>;
+              uqQuote?: T | UqQuoteBlockSelect<T>;
+              uqStats?: T | UqStatsBlockSelect<T>;
+              uqKeyFacts?: T | UqKeyFactsBlockSelect<T>;
+              uqNotice?: T | UqNoticeBlockSelect<T>;
+              uqVideo?: T | UqVideoBlockSelect<T>;
+              uqTable?: T | UqTableBlockSelect<T>;
+              uqTextSplit?: T | UqTextSplitBlockSelect<T>;
+              uqFeature?: T | UqFeatureBlockSelect<T>;
+              uqCtaBand?: T | UqCtaBandBlockSelect<T>;
+              uqSearchBand?: T | UqSearchBandBlockSelect<T>;
+              uqFileList?: T | UqFileListBlockSelect<T>;
+              uqTiles?: T | UqTilesBlockSelect<T>;
+              uqCardGrid?: T | UqCardGridBlockSelect<T>;
+              uqCarousel?: T | UqCarouselBlockSelect<T>;
+              uqLinkGrid?: T | UqLinkGridBlockSelect<T>;
+              uqLinkList?: T | UqLinkListBlockSelect<T>;
+              uqNewsList?: T | UqNewsListBlockSelect<T>;
+              uqEventList?: T | UqEventListBlockSelect<T>;
+              uqSearchResults?: T | UqSearchResultsBlockSelect<T>;
+              uqAzIndex?: T | UqAzIndexBlockSelect<T>;
+              uqGallery?: T | UqGalleryBlockSelect<T>;
+              uqContactCards?: T | UqContactCardsBlockSelect<T>;
+              uqProfile?: T | UqProfileBlockSelect<T>;
+              uqAccordion?: T | UqAccordionBlockSelect<T>;
+              uqContactForm?: T | UqContactFormBlockSelect<T>;
+              uqSidenav?: T | UqSidenavBlockSelect<T>;
+              uqPanel?: T | UqPanelBlockSelect<T>;
+            };
+        id?: T;
+      };
+  head?: T | UqSectionHeadSelect<T>;
+  sec?: T | UqSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "news_select".
  */
 export interface NewsSelect<T extends boolean = true> {
@@ -74586,6 +78112,59 @@ export interface OxMediaSelect<T extends boolean = true> {
  * via the `definition` "ub-media_select".
  */
 export interface UbMediaSelect<T extends boolean = true> {
+  alt?: T;
+  caption?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+  sizes?:
+    | T
+    | {
+        thumbnail?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        card?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        hero?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+      };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "uq-media_select".
+ */
+export interface UqMediaSelect<T extends boolean = true> {
   alt?: T;
   caption?: T;
   updatedAt?: T;
@@ -74980,7 +78559,7 @@ export interface SiteSetting {
   /**
    * Switches the active website design. Content is shared: write a page once in any template (Pages, Template 2 Pages or Template 3 Pages) and the other templates show it automatically, re-built from its own blocks — images, text, links, cards, stats, accordions, news/events feeds. A page that exists in the active template with the same slug always wins, so create one only where you want that template to look different. Header/Footer menus, logo, social and legal links also fill in from the other template when left empty.
    */
-  siteTemplate: 'usf' | 'ox' | 'ub';
+  siteTemplate: 'usf' | 'ox' | 'ub' | 'unique';
   siteTitle?: string | null;
   metaDescription?: string | null;
   keywords?: string | null;
@@ -75809,6 +79388,341 @@ export interface UbFooter {
   createdAt?: string | null;
 }
 /**
+ * Theme tokens, fonts and feedback widget for Template 4 (Unique).
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "uq-theme-settings".
+ */
+export interface UqThemeSetting {
+  id: number;
+  /**
+   * Raw palette tokens for Template 4. Leave any field empty to use the stylesheet defaults.
+   */
+  palette?: {
+    /**
+     * Pick a colour or paste a hex value. Leave empty for default.
+     */
+    navy950?: string | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for default.
+     */
+    navy900?: string | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for default.
+     */
+    cyan400?: string | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for default.
+     */
+    azure800?: string | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for default.
+     */
+    sky100?: string | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for default.
+     */
+    offwhite100?: string | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for default.
+     */
+    ash600?: string | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for default.
+     */
+    yellow300?: string | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for default.
+     */
+    teal800?: string | null;
+  };
+  /**
+   * CSS custom property role overrides. Leave empty to inherit from palette tokens above.
+   */
+  roles?: {
+    /**
+     * Pick a colour or paste a hex value. Leave empty for default.
+     */
+    surfaceLight?: string | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for default.
+     */
+    surfaceDark?: string | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for default.
+     */
+    headingLight?: string | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for default.
+     */
+    headingDark?: string | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for default.
+     */
+    textLight?: string | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for default.
+     */
+    textDark?: string | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for default.
+     */
+    linkUnderline?: string | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for default.
+     */
+    btnPrimaryBg?: string | null;
+  };
+  /**
+   * Body and heading font choices for Template 4.
+   */
+  typography?: {
+    bodyFont?: ('dm-sans' | 'inter' | 'roboto' | 'open-sans' | 'system') | null;
+    headingFont?: ('source-serif-4' | 'merriweather' | 'playfair' | 'georgia' | 'system-serif') | null;
+    /**
+     * proto-ox uses 350 for light editorial serif headings.
+     */
+    headingWeight?: number | null;
+    baseFontSize?: number | null;
+  };
+  /**
+   * Configurable interactive feedback banner displayed right before the footer on interior pages.
+   */
+  feedback?: {
+    enabled?: boolean | null;
+    heading?: string | null;
+    yesLabel?: string | null;
+    noLabel?: string | null;
+    thanksMessage?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Header logo, styling, quick navigation, search panel and multi-level mega menu for Template 4.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "uq-header".
+ */
+export interface UqHeader {
+  id: number;
+  branding: {
+    siteName: string;
+    /**
+     * e.g. assets/images/logo-reverse.svg
+     */
+    logoReverse?: (number | null) | UqMedia;
+    /**
+     * e.g. assets/images/logo.svg
+     */
+    logoFilled?: (number | null) | UqMedia;
+    /**
+     * Leave at 88 to keep the logo’s original proportions (fit to header height).
+     */
+    logoWidth?: number | null;
+    /**
+     * Leave at 88 to keep the logo’s original proportions (fit to header height).
+     */
+    logoHeight?: number | null;
+    logoPosition?: ('left' | 'center' | 'right') | null;
+  };
+  styling?: {
+    theme?: ('dark' | 'light') | null;
+    overlayOnHero?: boolean | null;
+    sticky?: boolean | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for default.
+     */
+    customBg?: string | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for default.
+     */
+    customText?: string | null;
+  };
+  /**
+   * Short list of links shown in the header pill (e.g. Admissions, News, Research).
+   */
+  utilityLinks?:
+    | {
+        label: string;
+        url: string;
+        newTab?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Up to two filled buttons at the right of the header bar (Template 3 idea). Also shown at the top of the mobile menu.
+   */
+  ctas?:
+    | {
+        label: string;
+        url: string;
+        newTab?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Dropdown of audience links in the header bar (Template 3 idea). Empty = taken from the search panel quick links.
+   */
+  infoFor?: {
+    label?: string | null;
+    links?:
+      | {
+          label: string;
+          url: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  /**
+   * Site-wide banner above the header for emergencies and advisories (Template 1 idea).
+   */
+  alert?: {
+    enabled?: boolean | null;
+    level?: ('info' | 'warning' | 'error') | null;
+    label?: string | null;
+    date?: string | null;
+    text?: string | null;
+    linkLabel?: string | null;
+    linkUrl?: string | null;
+  };
+  /**
+   * Full-screen slide-down search overlay triggered by the Search button.
+   */
+  searchPanel?: {
+    enabled?: boolean | null;
+    toggleLabel?: string | null;
+    heading?: string | null;
+    actionUrl?: string | null;
+    intro?: string | null;
+    queryParam?: string | null;
+    placeholder?: string | null;
+    quickLinks?:
+      | {
+          label: string;
+          url: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  /**
+   * Slide-out multi-level navigation panel triggered by the Menu button.
+   */
+  megaMenu?: {
+    enabled?: boolean | null;
+    toggleLabel?: string | null;
+    items?:
+      | {
+          label: string;
+          url?: string | null;
+          subItems?:
+            | {
+                label: string;
+                url: string;
+                sublinks?:
+                  | {
+                      label: string;
+                      url: string;
+                      newTab?: boolean | null;
+                      id?: string | null;
+                    }[]
+                  | null;
+                id?: string | null;
+              }[]
+            | null;
+          id?: string | null;
+        }[]
+      | null;
+    promo?: {
+      enabled?: boolean | null;
+      image?: (number | null) | UqMedia;
+      heading?: string | null;
+      text?: string | null;
+      linkLabel?: string | null;
+      linkUrl?: string | null;
+    };
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Footer logo, navigation columns, social links and copyright bar for Template 4.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "uq-footer".
+ */
+export interface UqFooter {
+  id: number;
+  branding?: {
+    /**
+     * e.g. assets/images/logo.svg
+     */
+    logo?: (number | null) | UqMedia;
+    logoAlt?: string | null;
+    logoUrl?: string | null;
+    logoWidth?: number | null;
+    logoHeight?: number | null;
+  };
+  styling?: {
+    theme?: ('light' | 'dark') | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for default.
+     */
+    customBg?: string | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for default.
+     */
+    customText?: string | null;
+    stripe?: boolean | null;
+  };
+  /**
+   * Identity row under the link columns: address, phone and a contact button (Template 3 idea).
+   */
+  contact?: {
+    address?: string | null;
+    phone?: string | null;
+    linkLabel?: string | null;
+    linkUrl?: string | null;
+  };
+  columns?:
+    | {
+        heading: string;
+        links: {
+          label: string;
+          url: string;
+          newTab?: boolean | null;
+          id?: string | null;
+        }[];
+        id?: string | null;
+      }[]
+    | null;
+  social?: {
+    title?: string | null;
+    links?:
+      | {
+          platform: 'youtube' | 'x' | 'facebook' | 'tiktok' | 'linkedin' | 'instagram' | 'podcast' | 'rss' | 'globe';
+          label: string;
+          url: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  bottomBar?: {
+    copyrightText?: string | null;
+    showDynamicYear?: boolean | null;
+    legalLinks?:
+      | {
+          label: string;
+          url: string;
+          newTab?: boolean | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "alerts_select".
  */
@@ -76428,6 +80342,255 @@ export interface UbFooterSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "uq-theme-settings_select".
+ */
+export interface UqThemeSettingsSelect<T extends boolean = true> {
+  palette?:
+    | T
+    | {
+        navy950?: T;
+        navy900?: T;
+        cyan400?: T;
+        azure800?: T;
+        sky100?: T;
+        offwhite100?: T;
+        ash600?: T;
+        yellow300?: T;
+        teal800?: T;
+      };
+  roles?:
+    | T
+    | {
+        surfaceLight?: T;
+        surfaceDark?: T;
+        headingLight?: T;
+        headingDark?: T;
+        textLight?: T;
+        textDark?: T;
+        linkUnderline?: T;
+        btnPrimaryBg?: T;
+      };
+  typography?:
+    | T
+    | {
+        bodyFont?: T;
+        headingFont?: T;
+        headingWeight?: T;
+        baseFontSize?: T;
+      };
+  feedback?:
+    | T
+    | {
+        enabled?: T;
+        heading?: T;
+        yesLabel?: T;
+        noLabel?: T;
+        thanksMessage?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "uq-header_select".
+ */
+export interface UqHeaderSelect<T extends boolean = true> {
+  branding?:
+    | T
+    | {
+        siteName?: T;
+        logoReverse?: T;
+        logoFilled?: T;
+        logoWidth?: T;
+        logoHeight?: T;
+        logoPosition?: T;
+      };
+  styling?:
+    | T
+    | {
+        theme?: T;
+        overlayOnHero?: T;
+        sticky?: T;
+        customBg?: T;
+        customText?: T;
+      };
+  utilityLinks?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        newTab?: T;
+        id?: T;
+      };
+  ctas?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        newTab?: T;
+        id?: T;
+      };
+  infoFor?:
+    | T
+    | {
+        label?: T;
+        links?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+              id?: T;
+            };
+      };
+  alert?:
+    | T
+    | {
+        enabled?: T;
+        level?: T;
+        label?: T;
+        date?: T;
+        text?: T;
+        linkLabel?: T;
+        linkUrl?: T;
+      };
+  searchPanel?:
+    | T
+    | {
+        enabled?: T;
+        toggleLabel?: T;
+        heading?: T;
+        actionUrl?: T;
+        intro?: T;
+        queryParam?: T;
+        placeholder?: T;
+        quickLinks?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+              id?: T;
+            };
+      };
+  megaMenu?:
+    | T
+    | {
+        enabled?: T;
+        toggleLabel?: T;
+        items?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+              subItems?:
+                | T
+                | {
+                    label?: T;
+                    url?: T;
+                    sublinks?:
+                      | T
+                      | {
+                          label?: T;
+                          url?: T;
+                          newTab?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+            };
+        promo?:
+          | T
+          | {
+              enabled?: T;
+              image?: T;
+              heading?: T;
+              text?: T;
+              linkLabel?: T;
+              linkUrl?: T;
+            };
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "uq-footer_select".
+ */
+export interface UqFooterSelect<T extends boolean = true> {
+  branding?:
+    | T
+    | {
+        logo?: T;
+        logoAlt?: T;
+        logoUrl?: T;
+        logoWidth?: T;
+        logoHeight?: T;
+      };
+  styling?:
+    | T
+    | {
+        theme?: T;
+        customBg?: T;
+        customText?: T;
+        stripe?: T;
+      };
+  contact?:
+    | T
+    | {
+        address?: T;
+        phone?: T;
+        linkLabel?: T;
+        linkUrl?: T;
+      };
+  columns?:
+    | T
+    | {
+        heading?: T;
+        links?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+              newTab?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  social?:
+    | T
+    | {
+        title?: T;
+        links?:
+          | T
+          | {
+              platform?: T;
+              label?: T;
+              url?: T;
+              id?: T;
+            };
+      };
+  bottomBar?:
+    | T
+    | {
+        copyrightText?: T;
+        showDynamicYear?: T;
+        legalLinks?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+              newTab?: T;
+              id?: T;
+            };
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "collections_widget".
  */
 export interface CollectionsWidget {
@@ -76455,6 +80618,26 @@ export interface OxBreakoutNode {
   id?: string | null;
   blockName?: string | null;
   blockType: 'oxBreakout';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqLeadNode".
+ */
+export interface UqLeadNode {
+  text: string;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'uqLead';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqBreakoutNode".
+ */
+export interface UqBreakoutNode {
+  text: string;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'uqBreakout';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

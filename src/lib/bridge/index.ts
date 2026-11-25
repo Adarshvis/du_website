@@ -12,19 +12,26 @@
 import { oxToSections, sectionsToOx } from './ox'
 import { sectionsToUsf, usfToSections } from './usf'
 import { sectionsToUb, ubToSections } from './ub'
+import { sectionsToUq, uqToSections } from './unique'
 import type { Section, TemplateKey } from './types'
 
 export type { Section, TemplateKey } from './types'
 export { TEMPLATES } from './types'
 export * from './globals'
 
-const READ: Record<TemplateKey, (blocks: unknown) => Section[]> = { usf: usfToSections, ox: oxToSections, ub: ubToSections }
-const WRITE: Record<TemplateKey, (sections: Section[]) => any[]> = { usf: (s) => sectionsToUsf(s), ox: (s) => sectionsToOx(s), ub: (s) => sectionsToUb(s) }
+const READ: Record<TemplateKey, (blocks: unknown) => Section[]> = { usf: usfToSections, ox: oxToSections, ub: ubToSections, unique: uqToSections }
+const WRITE: Record<TemplateKey, (sections: Section[]) => any[]> = { usf: (s) => sectionsToUsf(s), ox: (s) => sectionsToOx(s), ub: (s) => sectionsToUb(s), unique: (s) => sectionsToUq(s) }
 
-export const templateOf = (settings: any): TemplateKey => (settings?.siteTemplate === 'ox' || settings?.siteTemplate === 'ub' ? settings.siteTemplate : 'usf')
+const KNOWN = new Set<string>(['ox', 'ub', 'unique'])
+export const templateOf = (settings: any): TemplateKey => (KNOWN.has(settings?.siteTemplate) ? settings.siteTemplate : 'usf')
 
-/** Where a template looks for a slug it does not own, in order (closest design first). */
-export const FALLBACK_ORDER: Record<TemplateKey, TemplateKey[]> = { usf: ['ox', 'ub'], ox: ['usf', 'ub'], ub: ['ox', 'usf'] }
+/**
+ * Where a template looks for a slug it does not own, in order (closest design first).
+ * Template 4 (unique) reads every other template but is read by none, so adding it changed nothing
+ * for usf / ox / ub. It reads the default template (usf) first: that is where a site's own content
+ * lives, while Template 2 / 3 pages are often their prototype demo pages.
+ */
+export const FALLBACK_ORDER: Record<TemplateKey, TemplateKey[]> = { usf: ['ox', 'ub'], ox: ['usf', 'ub'], ub: ['ox', 'usf'], unique: ['usf', 'ox', 'ub'] }
 
 /** A template's blocks → the template-neutral sections. */
 export const toSections = (blocks: unknown, from: TemplateKey) => READ[from](blocks)
@@ -35,7 +42,7 @@ export function translateLayout(blocks: unknown, from: TemplateKey, to: Template
   const sections = READ[from](blocks)
   // Template 2 interior pages always open with a page hero (proto-ox); add one from the page title.
   // Template 3 interior pages open with the serif title + lead header the same way.
-  if ((to === 'ox' || to === 'ub') && !sections.some((x) => x.kind === 'hero')) sections.unshift({ kind: 'hero', style: 'page' })
+  if ((to === 'ox' || to === 'ub' || to === 'unique') && !sections.some((x) => x.kind === 'hero')) sections.unshift({ kind: 'hero', style: 'page' })
   return WRITE[to](sections)
 }
 

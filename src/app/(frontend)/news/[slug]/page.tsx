@@ -8,6 +8,8 @@ import { UbPage } from '@/components/ub/UbPage'
 import { UbNewsArticle } from '@/components/ub/UbDetail'
 import { OxPage } from '@/components/ox/OxPage'
 import { OxNewsArticle } from '@/components/ox/OxNewsArticle'
+import { UqPage } from '@/components/unique/UqPage'
+import { UqNewsArticle } from '@/components/unique/UqNewsArticle'
 
 type ArticleProps = {
   params: Promise<{ slug: string }>
@@ -21,6 +23,10 @@ export async function generateMetadata({ params }: ArticleProps): Promise<Metada
   const article = await getNewsBySlug(slug)
   if (!article) {
     const settings = await getSiteSettingsData()
+    if (settings?.siteTemplate === 'unique') {
+      const page = await resolvePage(`news/${slug}`, 'unique')
+      return page ? { title: page.title, description: page.metaDescription || undefined } : { title: 'Page not found' }
+    }
     if (settings?.siteTemplate === 'ub') {
       const page = await resolvePage(`news/${slug}`, 'ub')
       return page ? { title: page.title, description: page.metaDescription || undefined } : { title: 'Page not found' }
@@ -42,6 +48,12 @@ export async function generateMetadata({ params }: ArticleProps): Promise<Metada
 export default async function NewsArticlePage({ params, searchParams }: ArticleProps) {
   const slug = cleanSlug((await params).slug)
   const [article, settings] = await Promise.all([getNewsBySlug(slug), getSiteSettingsData()])
+  if (settings?.siteTemplate === 'unique') {
+    if (article) return <UqNewsArticle article={article} searchParams={await searchParams} />
+    const page = await resolvePage(`news/${slug}`, 'unique')
+    if (!page) notFound()
+    return <UqPage page={page} searchParams={await searchParams} path={`/news/${slug}`} />
+  }
   if (settings?.siteTemplate === 'ub') {
     if (article) return <UbNewsArticle article={article} />
     const page = await resolvePage(`news/${slug}`, 'ub')

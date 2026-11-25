@@ -10,8 +10,8 @@
  */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
-export type TemplateKey = 'usf' | 'ox' | 'ub'
-export const TEMPLATES: TemplateKey[] = ['usf', 'ox', 'ub']
+export type TemplateKey = 'usf' | 'ox' | 'ub' | 'unique'
+export const TEMPLATES: TemplateKey[] = ['usf', 'ox', 'ub', 'unique']
 
 export type Media = any
 /** Lexical editor state ({ root: … }). */

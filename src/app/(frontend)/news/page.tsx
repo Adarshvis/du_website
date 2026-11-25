@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation'
 import { getLatestNews, getOxPageBySlug, getSiteSettingsData, mediaOf, resolvePage } from '@/lib/payload'
 import { OxPage } from '@/components/ox/OxPage'
 import { UbPage } from '@/components/ub/UbPage'
+import { UqPage } from '@/components/unique/UqPage'
 
 type ListingProps = { searchParams: Promise<Record<string, string | string[] | undefined>> }
 
@@ -12,6 +13,10 @@ export const dynamic = 'force-dynamic'
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSiteSettingsData()
+  if (s?.siteTemplate === 'unique') {
+    const page = await resolvePage('news', 'unique')
+    return page ? { title: page.title, description: page.metaDescription || undefined } : { title: 'News' }
+  }
   if (s?.siteTemplate === 'ub') {
     const page = await resolvePage('news', 'ub')
     return page ? { title: page.title, description: page.metaDescription || undefined } : { title: 'News' }
@@ -28,6 +33,17 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function NewsListingPage({ searchParams }: ListingProps) {
   const siteSettings = await getSiteSettingsData()
+  if (siteSettings?.siteTemplate === 'unique') {
+    // Template 4: a "news" page (own or translated); else a built-in news listing with filters + pager.
+    const page = (await resolvePage('news', 'unique')) || {
+      title: 'News',
+      layout: [
+        { id: 'h', blockType: 'uqPageHero', variant: 'compact', title: 'News' },
+        { id: 'n', blockType: 'uqNewsList', source: 'news', featuredFirst: true, pager: { enabled: true, pageSize: 10 }, filters: { enabled: true } },
+      ],
+    }
+    return <UqPage page={page} searchParams={await searchParams} path="/news" />
+  }
   if (siteSettings?.siteTemplate === 'ub') {
     // Template 3: a "news" page (own or translated); else a built-in news grid.
     const page = (await resolvePage('news', 'ub')) || {

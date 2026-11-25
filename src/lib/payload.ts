@@ -11,8 +11,11 @@ import {
   translatePage,
   usfFooterWithFallback,
   usfHeaderWithFallback,
+  uqFooterWithFallback,
+  uqHeaderWithFallback,
   type TemplateKey,
 } from './bridge'
+import { getUqFooterData, getUqHeaderData, getUqPageBySlug } from './unique'
 
 export async function getSafePayload() {
   try {
@@ -187,7 +190,7 @@ export const getUbPageBySlug = cache(async (slug: string) => {
   }
 })
 
-const PAGE_OF: Record<TemplateKey, (slug: string) => Promise<any>> = { usf: getUsfPageCached, ox: getOxPageBySlug, ub: getUbPageBySlug }
+const PAGE_OF: Record<TemplateKey, (slug: string) => Promise<any>> = { usf: getUsfPageCached, ox: getOxPageBySlug, ub: getUbPageBySlug, unique: getUqPageBySlug }
 
 export const resolvePage = cache(async (slug: string, template: TemplateKey): Promise<any | null> => {
   const own = await PAGE_OF[template](slug)
@@ -222,6 +225,14 @@ export const getChrome = cache(async (template: TemplateKey) => {
   ])
   if (template === 'ox') {
     return { header: oxHeaderWithFallback(oxHeader, usfHeader, settings), footer: oxFooterWithFallback(oxFooter, usfFooter, settings), otherLogo: null }
+  }
+  if (template === 'unique') {
+    const [uqHeader, uqFooter] = await Promise.all([getUqHeaderData(), getUqFooterData()])
+    return {
+      header: uqHeaderWithFallback(uqHeader, oxHeaderWithFallback(oxHeader, usfHeader, settings), usfHeader),
+      footer: uqFooterWithFallback(uqFooter, oxFooterWithFallback(oxFooter, usfFooter, settings), usfFooter),
+      otherLogo: null,
+    }
   }
   if (template === 'ub') {
     const [ubHeader, ubFooter] = await Promise.all([findUbGlobal('ub-header'), findUbGlobal('ub-footer')])
