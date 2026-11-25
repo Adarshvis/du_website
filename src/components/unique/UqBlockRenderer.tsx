@@ -9,6 +9,7 @@ import { UqHero, UqHeroSlider, UqPageHero, UqSplitHero } from './blocks/heroes'
 import {
   UqCtaBandBlock,
   UqDividerBlock,
+  UqGatewayBlock,
   UqQuotesBlock,
   UqFeatureBlock,
   UqFigureBlock,
@@ -63,6 +64,7 @@ export const UQ_BLOCK_COMPONENTS: Record<string, BlockComponent> = {
   uqFeature: UqFeatureBlock,
   uqCtaBand: UqCtaBandBlock,
   uqSearchBand: UqSearchBandBlock,
+  uqGateway: UqGatewayBlock,
   uqQuotes: UqQuotesBlock,
   uqDivider: UqDividerBlock,
   // lists

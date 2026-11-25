@@ -1,11 +1,14 @@
 /**
- * Template 4 header — proto-ox/components/shared/header.html, driven by the `ox-header` global:
- * skip link, icon sprite, .c-header (logo, utility pill, Search + Menu toggles), search panel and
- * the multi-level slide-in mega menu with promo. Falls back to the proto content while the
- * global is unconfigured.
+ * Template 4 header, built from all three templates:
+ *  - Template 1 (usf / DU): logo row with a "Quick links" dropdown and outlined call-to-action buttons,
+ *    and the main menu always visible on desktop with dropdown panels;
+ *  - Template 3 (ub): "Info for" audience dropdown;
+ *  - Template 2 (ox): search panel and the slide-in multi-level menu used on tablets / phones;
+ *  - Template 1: site-wide alert banner above it all.
+ * Falls back to built-in navigation while the global is unconfigured.
  */
 import React from 'react'
-import { A, Icon, arr, mediaUrl, str, type Any } from './lib'
+import { A, Icon, arr, cx, mediaUrl, str, type Any } from './lib'
 import { UqIcons } from './UqIcons'
 import { DEFAULT_MENU, DEFAULT_PROMO, DEFAULT_QUICK, DEFAULT_UTILITY } from './defaults'
 
@@ -87,26 +90,106 @@ function AlertBar({ alert }: { alert: Any }) {
   )
 }
 
-/** "Info for" audience menu (Template 3) — a native disclosure: works without JS, Escape / outside click close it via the runtime. */
-function InfoFor({ info }: { info: Any }) {
-  const links = arr(info?.links).filter((l: Any) => l?.url && l?.label)
-  if (!links.length) return null
+/**
+ * Header dropdown of links — "Quick links" (Template 1) and "Info for" (Template 3). A native disclosure:
+ * works without JS; Escape / outside click / navigation close it via the runtime.
+ */
+function LinkDropdown({ label, links }: { label: string; links: unknown }) {
+  const list = arr(links).filter((l: Any) => l?.url && l?.label)
+  if (!list.length) return null
   return (
     <details className="uq-infofor" data-uq-infofor="">
       <summary className="c-header__toggle">
-        <span className="u-ul">{str(info?.label) || 'Info for'}</span>
+        <span>{label}</span>
         <Icon name="chevron-down" />
       </summary>
       <ul className="uq-infofor__menu">
-        {links.map((l: Any, i) => (
+        {list.map((l: Any, i) => (
           <li key={l.id || i}>
-            <A className="u-ul" href={l.url}>
+            <A href={l.url} newTab={l.newTab}>
               {l.label}
             </A>
           </li>
         ))}
       </ul>
     </details>
+  )
+}
+
+/**
+ * Main menu, always visible on desktop (Template 1 / DU header): top-level items in a row; an item with
+ * sub-pages opens a dropdown panel (hover, click or keyboard; Escape closes). Below 1200px the
+ * slide-in menu panel is used instead.
+ */
+function MainNav({ items }: { items: Any[] }) {
+  const list = items.filter((it: Any) => it?.label)
+  if (!list.length) return null
+  return (
+    <nav className="uq-mainnav" aria-label="Main">
+      <div className="l-container">
+        <ul className="uq-mainnav__list">
+          {list.map((it: Any, i) => {
+            const subs = arr(it.subItems).filter((x: Any) => x?.label)
+            if (!subs.length) {
+              return (
+                <li className="uq-mainnav__item" key={it.id || i}>
+                  <A className="uq-mainnav__link" href={it.url || '#'} newTab={it.newTab}>
+                    {it.label}
+                  </A>
+                </li>
+              )
+            }
+            const id = `mainnav-${i + 1}`
+            return (
+              <li className="uq-mainnav__item" key={it.id || i} data-uq-menu="">
+                <button className="uq-mainnav__link" type="button" aria-expanded="false" aria-controls={id} data-uq-menu-toggle="">
+                  {it.label}
+                  <Icon name="chevron-down" />
+                </button>
+                <div className="uq-mainnav__panel" id={id}>
+                  <div className="l-container uq-mainnav__inner">
+                    <p className="uq-mainnav__heading">
+                      {it.url ? (
+                        <A href={it.url}>
+                          {it.label}
+                          <Icon name="chevron-right" />
+                        </A>
+                      ) : (
+                        it.label
+                      )}
+                    </p>
+                    <ul className="uq-mainnav__links">
+                      {subs.map((s: Any, j) => (
+                        <li key={s.id || j}>
+                          {s.url ? (
+                            <A href={s.url} newTab={s.newTab}>
+                              {s.label}
+                            </A>
+                          ) : (
+                            <span className="uq-mainnav__group">{s.label}</span>
+                          )}
+                          {arr(s.sublinks).length > 0 && (
+                            <ul className="uq-mainnav__sub">
+                              {arr(s.sublinks).map((x: Any, k) => (
+                                <li key={x.id || k}>
+                                  <A href={x.url} newTab={x.newTab}>
+                                    {x.label}
+                                  </A>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </li>
+            )
+          })}
+        </ul>
+      </div>
+    </nav>
   )
 }
 
@@ -140,25 +223,8 @@ export function UqHeader({ data }: { data?: Any }) {
       </a>
       <UqIcons />
       <AlertBar alert={data?.alert} />
-      <header className="c-header" data-theme={theme} data-sticky={styling.sticky ? '' : undefined}>
+      <header className={cx('c-header', menuOn && items.length > 0 && 'uq-header--nav')} data-theme={theme} data-sticky={styling.sticky ? '' : undefined}>
         <div className="c-header__dim" aria-hidden="true"></div>
-        {utility.length > 0 && (
-          // Template 1 "global" utility bar: quick links get their own slim row (desktop), so long labels
-          // never crowd the main bar. On smaller screens they are in the menu panel.
-          <nav className="uq-topbar" aria-label="Quick links">
-            <div className="l-container">
-              <ul className="uq-topbar__list">
-                {utility.map((u: Any, i) => (
-                  <li key={u.id || i}>
-                    <A className="u-ul" href={u.url} newTab={u.newTab}>
-                      {u.label}
-                    </A>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </nav>
-        )}
         <div className="c-header__bar">
           <div className="l-container c-header__inner" style={branding.logoPosition === 'center' ? { justifyContent: 'space-between' } : undefined}>
             <A
@@ -187,11 +253,12 @@ export function UqHeader({ data }: { data?: Any }) {
               />
               )}
             </A>
-            {(arr(data?.infoFor?.links).length > 0 || ctas.length > 0) && (
+            {(utility.length > 0 || arr(data?.infoFor?.links).length > 0 || ctas.length > 0) && (
               <div className="uq-header__extra">
-                <InfoFor info={data?.infoFor} />
+                <LinkDropdown label="Quick links" links={utility} />
+                <LinkDropdown label={str(data?.infoFor?.label) || 'Info for'} links={data?.infoFor?.links} />
                 {ctas.map((l: Any, i) => (
-                  <A key={l.id || i} className="c-btn c-btn--primary uq-header__cta" href={l.url} newTab={l.newTab}>
+                  <A key={l.id || i} className="c-btn c-btn--secondary uq-header__cta" href={l.url} newTab={l.newTab}>
                     {l.label}
                   </A>
                 ))}
@@ -205,6 +272,7 @@ export function UqHeader({ data }: { data?: Any }) {
             )}
           </div>
         </div>
+        {menuOn && <MainNav items={items} />}
 
         {searchOn && (
           <Panel id="site-search" label="Site search">

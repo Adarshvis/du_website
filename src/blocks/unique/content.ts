@@ -555,6 +555,43 @@ export const UqQuotes: Block = {
   ]),
 }
 
+/** "Start your journey" bar (Template 1 audience gateway): a label, a drop-down of destinations and a button. */
+export const UqGateway: Block = {
+  slug: 'uqGateway',
+  interfaceName: 'UqGatewayBlock',
+  labels: { singular: 'T4 · Audience gateway (select + button)', plural: 'T4 · Audience gateways' },
+  admin: { group: G },
+  fields: uqBlockFields(
+    [
+      {
+        type: 'row',
+        fields: [
+          { name: 'title', type: 'text', label: 'Label', defaultValue: 'Start your journey:', admin: { width: '50%' } },
+          { name: 'buttonLabel', type: 'text', label: 'Button label', defaultValue: 'Explore', admin: { width: '50%' } },
+        ],
+      },
+      {
+        name: 'options',
+        type: 'array',
+        label: 'Destinations (the first one is pre-selected)',
+        minRows: 1,
+        admin: { initCollapsed: true },
+        fields: [
+          {
+            type: 'row',
+            fields: [
+              { name: 'label', type: 'text', required: true, admin: { width: '45%' } },
+              { name: 'url', type: 'text', required: true, admin: { width: '40%' } },
+              { name: 'newTab', type: 'checkbox', label: 'New tab', defaultValue: false, admin: { width: '15%' } },
+            ],
+          },
+        ],
+      },
+    ],
+    { head: false },
+  ),
+}
+
 /** Horizontal rule between sections (Template 1 divider). */
 export const UqDivider: Block = {
   slug: 'uqDivider',
@@ -565,6 +602,7 @@ export const UqDivider: Block = {
 }
 
 export const uqContentBlocks: Block[] = [
+  UqGateway,
   UqQuotes,
   UqDivider,
   UqRichText,

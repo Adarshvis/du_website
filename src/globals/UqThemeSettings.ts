@@ -100,7 +100,7 @@ export const UqThemeSettings: GlobalConfig = {
               defaultValue: 'dm-sans',
               admin: { width: '50%' },
               options: [
-                { label: 'DM Sans (proto-ox default)', value: 'dm-sans' },
+                { label: 'Open Sans (Template 4 default, self-hosted)', value: 'dm-sans' },
                 { label: 'Inter', value: 'inter' },
                 { label: 'Roboto', value: 'roboto' },
                 { label: 'Open Sans', value: 'open-sans' },
@@ -114,7 +114,7 @@ export const UqThemeSettings: GlobalConfig = {
               defaultValue: 'source-serif-4',
               admin: { width: '50%' },
               options: [
-                { label: 'Source Serif 4 (proto-ox editorial serif)', value: 'source-serif-4' },
+                { label: 'Barlow Condensed (Template 4 default, self-hosted)', value: 'source-serif-4' },
                 { label: 'Merriweather', value: 'merriweather' },
                 { label: 'Playfair Display', value: 'playfair' },
                 { label: 'Georgia', value: 'georgia' },
@@ -133,7 +133,7 @@ export const UqThemeSettings: GlobalConfig = {
               defaultValue: 350,
               min: 300,
               max: 800,
-              admin: { width: '50%', description: 'proto-ox uses 350 for light editorial serif headings.' },
+              admin: { width: '50%', description: 'Leave at 350 for the default (Barlow Condensed semi-bold, 600). Any other value overrides it.' },
             },
             {
               name: 'baseFontSize',

@@ -42,7 +42,7 @@ export const UqFooter: GlobalConfig = {
           name: 'theme',
           type: 'select',
           label: 'Footer Theme',
-          defaultValue: 'light',
+          defaultValue: 'dark',
           options: [
             { label: 'Light (.c-footer data-theme="light")', value: 'light' },
             { label: 'Dark (.c-footer data-theme="dark")', value: 'dark' },

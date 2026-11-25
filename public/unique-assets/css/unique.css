@@ -203,14 +203,6 @@ body:has(.uq-alert):has(.c-hero) .c-header:not(.is-pinned) { position: relative;
 .uq-wordmark--footer { color: var(--heading); }
 .c-header__logo:has(.uq-wordmark), .c-footer__logo:has(.uq-wordmark) { text-decoration: none; }
 
-/* --------------------------------------------------------------------------
-   Quick-links utility bar above the main header bar (Template 1 global bar)
-   -------------------------------------------------------------------------- */
-.uq-topbar { display: none; position: relative; border-bottom: 1px solid rgb(255 255 255 / .1); font-size: var(--fs-xs); }
-@media (min-width: 1024px) { .uq-topbar { display: block; } }
-.uq-topbar__list { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--sp-3xs) var(--sp-md); margin: 0; padding: var(--sp-2xs) 0; list-style: none; }
-.uq-topbar__list a { color: var(--text-strong); white-space: nowrap; text-decoration: none; opacity: .9; }
-.uq-topbar__list a:hover, .uq-topbar__list a:focus-visible { opacity: 1; text-decoration: underline; }
 .uq-header__extra { flex-wrap: nowrap; }
 .uq-header__cta { white-space: nowrap; }
 
@@ -221,22 +213,11 @@ body:has(.uq-alert):has(.c-hero) .c-header:not(.is-pinned) { position: relative;
 .uq-hero--plain .c-hero__stage { padding-top: var(--sp-lg); }
 .uq-hero--plain .c-hero__grid { min-height: 0; }
 .uq-hero--plain .c-hero__body { margin-bottom: 0; padding-block: var(--sp-xl) var(--sp-2xl); }
-@media (min-width: 768px) { .uq-hero--plain .c-hero__content { grid-column: span 8 / span 8; } }
 body:has(.uq-hero--plain) .c-header:not(.is-pinned) { position: relative; background-color: var(--surface); }
 
 /* --------------------------------------------------------------------------
    Content without an image (none chosen, or its file is missing)
    -------------------------------------------------------------------------- */
-/* Feature box: Template 2 text-split arrangement — title left, text / links / button right */
-.c-feature:not(:has(.c-feature__media)) { grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 1024px) {
-  .c-feature:not(:has(.c-feature__media)) .c-feature__body {
-    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--sp-xl); align-items: start;
-  }
-  .c-feature:not(:has(.c-feature__media)) .c-feature__body > * { grid-column: 2; }
-  .c-feature:not(:has(.c-feature__media)) .c-feature__title { grid-column: 1; grid-row: 1 / span 6; margin-bottom: 0; }
-  .c-feature:not(:has(.c-feature__media)) .c-feature__cta { justify-self: start; }
-}
 /* Card: Template 2 info panel (white box) so text-only cards read as separate items */
 .c-card:not(:has(.c-card__media)) { height: 100%; }
 .c-card:not(:has(.c-card__media)) .c-card__inner {

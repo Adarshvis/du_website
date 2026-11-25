@@ -6,39 +6,42 @@
    ========================================================================== */
 
 :root {
-  /* ---- Palette (raw colours) ------------------------------------------ */
+  /* ---- Palette (raw colours) ------------------------------------------
+     Template 4 keeps the Template 2 token NAMES (every component reads them) but uses the Template 1
+     (usf / DU) colour values: navy → evergreen #005432, royal → USF green #006747, cyan → gold
+     #CFC493, sky → seaglass, offwhite / ash → softblack neutrals. */
   --c-white: #ffffff;
   --c-black: #000000;
 
-  --c-navy-950: #002147;      /* primary dark surface, footer bar, strong text */
-  --c-navy-900: #0050b3;      /* dark-theme border */
-  --c-azure-800: #0059e6;
-  --c-azure-600: #0083ff;     /* dark-theme button hover, placeholder text */
-  --c-azure-500: #00adff;     /* dark-theme button focus */
-  --c-cyan-400: #26d2ff;      /* dark-theme button / link underline */
-  --c-cyan-100: #cef4ff;
+  --c-navy-950: #005432;      /* primary dark surface, footer bar, strong text */
+  --c-navy-900: #007e47;      /* dark-theme border */
+  --c-azure-800: #008056;
+  --c-azure-600: #baa665;     /* dark-theme button hover, placeholder text */
+  --c-azure-500: #dad3ad;     /* dark-theme button focus */
+  --c-cyan-400: #cfc493;      /* dark-theme button / link underline */
+  --c-cyan-100: #edead8;
 
-  --c-royal-950: #172754;
-  --c-royal-900: #1e3e8a;     /* light-theme headings, button hover */
-  --c-royal-800: #1d42a6;     /* light-theme accent / button */
-  --c-royal-400: #61aaf9;
-  --c-royal-300: #93c9fd;
-  --c-royal-100: #dbebfe;
+  --c-royal-950: #002f22;
+  --c-royal-900: #01533b;     /* light-theme headings, button hover */
+  --c-royal-800: #006747;     /* light-theme accent / button */
+  --c-royal-400: #00a068;
+  --c-royal-300: #a2f8cd;
+  --c-royal-100: #cefde4;
 
-  --c-sky-50: #f1f7fd;        /* dark-theme body text */
-  --c-sky-100: #e0edf9;       /* light-theme surface ("bg-primary" bands) */
-  --c-sky-200: #b9d6f2;       /* light-theme border, dark-theme accent */
-  --c-sky-900: #2e477a;
+  --c-sky-50: #f8f7ee;        /* dark-theme body text */
+  --c-sky-100: #dcebe7;       /* light-theme surface ("bg-primary" bands) */
+  --c-sky-200: #b9d6cf;       /* light-theme border, dark-theme accent */
+  --c-sky-900: #33524e;
 
-  --c-yellow-300: #f2d25e;    /* date / meta badge */
-  --c-teal-800: #15616d;      /* date / meta badge text */
+  --c-yellow-300: #cfc493;    /* date / meta badge */
+  --c-teal-800: #003b20;      /* date / meta badge text */
 
-  --c-offwhite-50: #f8f8f8;
-  --c-offwhite-100: #f2f0f0;  /* page background, table stripe */
-  --c-offwhite-200: #e6e2e2;
-  --c-ash-300: #b1b1af;
-  --c-ash-600: #61615f;       /* light-theme body text */
-  --c-ash-800: #454644;
+  --c-offwhite-50: #fafafa;
+  --c-offwhite-100: #f4f5f5;  /* page background, table stripe */
+  --c-offwhite-200: #e4e7e7;
+  --c-ash-300: #a1aaaa;
+  --c-ash-600: #525b5b;       /* light-theme body text */
+  --c-ash-800: #3f4646;
 
   --c-error: #9b2d11;
   --c-warning: #e7c90b;
@@ -46,12 +49,12 @@
   --c-high-contrast: #fe6d01;
 
   /* ---- Typography ----------------------------------------------------- */
-  --font-body: "DM Sans", Arial, Helvetica, sans-serif;
-  /* Reference uses Tiempos Headline Light (commercial). Closest free match: Source Serif 4 (variable, opsz). */
-  --font-heading: "Source Serif 4", "Tiempos Headline", Georgia, "Times New Roman", serif;
+  --font-body: "Open Sans", Arial, Helvetica, sans-serif;
+  /* Template 1 (usf / DU) type: condensed headings, Open Sans body (self-hosted, fonts.css) */
+  --font-heading: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
   --fw-regular: 400;
   --fw-medium: 500;
-  --fw-heading: 350;          /* Tiempos Headline Light equivalent */
+  --fw-heading: 600;
   --lh-body: 1.6;
   --lh-tight: 1.2;
 

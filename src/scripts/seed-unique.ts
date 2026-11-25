@@ -470,7 +470,7 @@ async function globals() {
   await payload.updateGlobal({
     slug: 'uq-footer',
     data: {
-      styling: { theme: 'light', stripe: true },
+      styling: { theme: 'dark', stripe: true },
       branding: { logoAlt: '' },
       columns: [],
       contact: { address: '', phone: '', linkLabel: 'Contact us', linkUrl: '/contact' },

@@ -68,12 +68,14 @@ function uqBlock(b: any): Section[] {
       return hasContent(b.body) || head.title ? [{ kind: 'prose', title: head.title || undefined, body: joinRich(richFromText(head.intro), portableRich(b.body, 'unique')), buttons: defined([head.link]) }] : []
     case 'uqHeading':
       return s(b.text) ? [{ kind: 'heading', text: s(b.text), level: b.level === 'h3' || b.level === 'h4' ? 'h3' : 'h2', anchor: s(b.sec?.anchor) || undefined }] : []
+    case 'uqGateway':
+      return a(b.options).some((o: any) => s(o?.url)) ? [{ kind: 'select', title: s(b.title) || undefined, buttonLabel: s(b.buttonLabel) || undefined, options: links(b.options) }] : []
     case 'uqFigure':
       return m(b.image) ? [{ kind: 'image', image: m(b.image), caption: s(b.caption) || s(b.image?.caption) || undefined, url: s(b.link?.url) || undefined }] : []
     case 'uqQuote':
       return s(b.quote) ? [{ kind: 'quote', text: s(b.quote), cite: s(b.cite), feature: b.variant === 'feature' }] : []
     case 'uqStats':
-      return [{ kind: 'stats', title: head.title, intro: head.intro, items: a(b.items).filter((x: any) => s(x.value)).map((x: any) => ({ value: s(x.value), label: s(x.label) })) }]
+      return [{ kind: 'stats', title: head.title, intro: head.intro, items: a(b.items).filter((x: any) => s(x.value)).map((x: any) => ({ value: `${s(x.prefix)}${s(x.value)}${s(x.suffix)}`, label: s(x.label), note: s(x.source) || undefined })) }]
     case 'uqKeyFacts':
       return [{ kind: 'stats', title: head.title || undefined, items: a(b.items).filter((x: any) => s(x.value)).map((x: any) => ({ value: s(x.value), label: s(x.label), note: s(x.note) || undefined })) }]
     case 'uqNotice':
@@ -111,6 +113,7 @@ function uqBlock(b: any): Section[] {
           image: m(b.image),
           imageSide: b.reverse ? 'right' : 'left',
           link: link(b.cta?.label, b.cta?.url, b.cta?.newTab),
+          links: links(b.links),
           dark: b.theme !== 'light',
         },
       ]
@@ -360,15 +363,18 @@ function uqFrom(sec: Section, level: 0 | 1 | 2): any[] {
       // uqFeature has no linked heading: keep the heading's URL as one more link
       const titled = sec.titleUrl && !own.some((l) => l.url === sec.titleUrl) ? [{ label: sec.title || 'Learn more', url: sec.titleUrl }] : []
       const extra = [...(sec.links || []), ...titled]
-      if (!sec.image) return uqFrom({ kind: 'prose', title: sec.title, body: sec.body, buttons: [...(sec.link ? [sec.link] : []), ...extra] }, level)
+      if (level > 0 && !sec.image) return uqFrom({ kind: 'prose', title: sec.title, body: sec.body, buttons: [...(sec.link ? [sec.link] : []), ...extra] }, level)
+      // Template 1 / DU look: open split (image or pattern panel + text), links as a » chevron list.
+      const cta = sec.link || (extra.length > 6 ? extra[0] : undefined)
       return [
         B('uqFeature', {
-          theme: sec.dark === false ? 'light' : 'dark',
+          theme: sec.dark ? 'dark' : 'light',
           reverse: sec.imageSide === 'right',
           image: sec.image,
           title: sec.title,
-          body: joinRich(portableRich(sec.body, 'unique'), linksRich(sec.link ? extra : extra.slice(1))),
-          cta: lnk(sec.link || extra[0]),
+          body: portableRich(sec.body, 'unique'),
+          links: extra.filter((l) => l.url && l !== cta).slice(0, 6).map((l) => ({ id: id(), ...lnk(l) })),
+          cta: lnk(cta),
         }),
       ]
     }
@@ -385,11 +391,11 @@ function uqFrom(sec: Section, level: 0 | 1 | 2): any[] {
             id: id(),
             image: c.image,
             title: c.title,
-            url: c.url,
             newTab: c.newTab,
             kicker: c.kicker,
             text: c.text,
             role: c.role,
+            url: c.url || c.video,
             play: Boolean(c.video),
             meta: c.linkLabel && c.url ? [{ id: id(), icon: 'chevron-right', text: c.linkLabel }] : undefined,
           })),
@@ -397,7 +403,14 @@ function uqFrom(sec: Section, level: 0 | 1 | 2): any[] {
       ]
     }
     case 'stats':
-      return [B('uqStats', { head: head(sec.title, sec.intro), items: sec.items.map((x) => ({ id: id(), value: x.value, label: x.note ? `${x.label} — ${x.note}` : x.label })) })]
+      // Template 3 big-number band (on the page); the description becomes the small source line
+      return [
+        B('uqStats', {
+          head: head(sec.title, sec.intro),
+          style: level === 0 ? 'band' : 'grid',
+          items: sec.items.map((x) => ({ id: id(), value: x.value, label: x.label, source: x.note })),
+        }),
+      ]
     case 'links': {
       const items = sec.items.filter((l) => l.url)
       if (sec.style === 'grid') return [B('uqLinkGrid', { title: sec.title || '', links: items.map((l) => ({ id: id(), ...lnk(l) })) })]
@@ -545,8 +558,14 @@ function uqFrom(sec: Section, level: 0 | 1 | 2): any[] {
           items: sec.items.map((c) => ({ id: id(), icon: c.icon && ICONS.has(c.icon) ? c.icon : metaIcon(c.url), title: c.title, value: c.value, valueUrl: c.url, text: c.text })),
         }),
       ]
-    case 'select':
-      return sec.options.length ? [B('uqLinkGrid', { title: sec.title || '', links: sec.options.filter((o) => o.url).map((o) => ({ id: id(), ...lnk(o) })) })] : []
+    case 'select': {
+      const options = sec.options.filter((o) => o.url).map((o) => ({ id: id(), ...lnk(o) }))
+      if (!options.length) return []
+      // Template 1 audience gateway ("Start your journey: [select] Explore")
+      return level === 0
+        ? [B('uqGateway', { title: sec.title || 'Start your journey:', buttonLabel: sec.buttonLabel || 'Explore', options })]
+        : [B('uqLinkGrid', { title: sec.title || '', links: options })]
+    }
     case 'divider':
       return []
     default:

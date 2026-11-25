@@ -1,9 +1,12 @@
 # Template 4 ("Unique") — Schema & Rendering Contract
 
 Selected with **Site Settings → Site template = "Template 4 — Unique (best of 1–3)"** (`siteTemplate: 'unique'`).
-Unique is built only from the best blocks of Template 1 (usf), Template 2 (ox) and Template 3 (ub): the
-Template 2 stack is the base (design system, block schemas, runtime), and the winning Template 1 / 3
-blocks and features are ported onto its tokens. Nothing in Templates 1–3 is imported at runtime.
+Unique combines all three templates: the **look is Template 1 (usf / DU)** — evergreen / USF green / gold,
+Barlow Condensed uppercase headings with the diagonal hatch, Open Sans, always-visible main menu,
+"Start your journey" gateway, open feature splits with » links over connected-line patterns, dark
+footer — the **component library is Template 2 (ox)** (schemas, runtime, content / listing / form
+blocks) and **Template 3 (ub)** adds the hero slider, stats band, testimonials, CTA band, document list,
+"Info for" menu and the footer stripe / contact row. Nothing in Templates 1–3 is imported at runtime.
 
 ## 1. Where things live
 
@@ -17,7 +20,7 @@ blocks and features are ported onto its tokens. Nothing in Templates 1–3 is im
 | Behaviour | `components/unique/runtime.ts` (Template 2 base) + `runtime-extras.ts` (borrowed blocks) |
 | Data getters | `src/lib/unique.ts` |
 | Content-bridge adapter | `src/lib/bridge/unique.ts` |
-| Styles | `public/unique-assets/css/` — `tokens.css`, `base.css`, `components.css`, `pages/*` (Template 2) + `unique.css` (borrowed components, tokens only) |
+| Styles | `public/unique-assets/css/` — `fonts.css` (self-hosted Template 1 fonts), `tokens.css` (Template 1 values on Template 2 token names), `base.css` / `components.css` / `pages/*` (Template 2 components), `unique.css` (borrowed components), `look.css` (the Template 1 look, loaded last). Tokens only. |
 | Demo content | `src/scripts/seed-unique.ts` (`npm run seed:unique`) |
 | Schema push (Template 4 tables only) | `src/scripts/push-schema-unique.ts` (`npm run db:push:unique`) |
 | Static prototype | `proto-unique/` (`node proto-unique/build.mjs`, `styleguide.html`) |
@@ -45,6 +48,7 @@ All Template 2 blocks except Map, Share and the watermark, plus:
 | `uqQuotes` | Template 3 "Faces & voices" | portrait quotes, avatar switcher |
 | `uqFileList` | Template 3 | file icon, label, size; new tab |
 | `uqDivider` | Template 1 | `<hr>` |
+| `uqGateway` | Template 1 audience gateway | "Start your journey: [select] Explore" bar; translated usf `audienceGateway` lands here |
 | `uqStats` `style: band`, `prefix`/`suffix`/`source`, `cta` | Template 3 stats band | dark band with optional photo |
 | `uqCtaBand` `image` / `video` / `secondary` | Template 3 CTA band | video pause button |
 | `uqFeature` `links` | Template 1 chevron links / Template 3 feature stack | 2-column chevron list |
@@ -53,8 +57,10 @@ All Template 2 blocks except Map, Share and the watermark, plus:
 | `uqSidenav` `sticky` | Template 1 side navbar | |
 | Person cards / profile without photo | Template 1 profile cards | initials avatar |
 
-Header (`uq-header`): Template 2 header + `ctas` (Apply / Give pills) + `infoFor` (audience `<details>`
-menu) from Template 3 + `alert` banner from Template 1. Footer (`uq-footer`): Template 2 footer +
+Header (`uq-header`): Template 1 structure — logo row with "Quick links" dropdown, outlined call-to-action
+buttons and the main menu always visible on desktop (≥1200px) with dropdown panels — plus the Template 3
+"Info for" dropdown, the Template 2 search panel and slide-in menu (tablets / phones) and the Template 1
+alert banner. Footer (`uq-footer`): Template 2 footer +
 colour stripe and `contact` row (address / phone / button) from Template 3.
 
 ## 4. Demo content and missing files
@@ -65,5 +71,6 @@ colour stripe and `contact` row (address / phone / button) from Template 3.
   data before rendering (`src/lib/unique-media.ts`): no broken images or empty frames. Without media the
   home hero becomes a compact banner, a feature box becomes a title / text split, a card becomes a panel,
   an empty gallery disappears, and the header / footer logo becomes a text wordmark of the site name.
-* Header: quick links sit in a slim bar above the main bar (Template 1 global bar), so long labels never
-  crowd the logo, "Info for", the call-to-action buttons and Search / Menu.
+* Translated Template 1 content keeps its DU layout: features → open splits with » links (pattern panel
+  when the image is missing), statistics → big-number band, audience gateway → `uqGateway`, video cards
+  → cards linking to the video with a play badge.

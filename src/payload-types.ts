@@ -51345,6 +51345,7 @@ export interface UqPage {
         | UqHeroBlock
         | UqPageHeroBlock
         | UqSplitHeroBlock
+        | UqGatewayBlock
         | UqQuotesBlock
         | UqDividerBlock
         | UqRichTextBlock
@@ -51688,6 +51689,26 @@ export interface UqSplitHeroBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'uqSplitHero';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqGatewayBlock".
+ */
+export interface UqGatewayBlock {
+  title?: string | null;
+  buttonLabel?: string | null;
+  options?:
+    | {
+        label: string;
+        url: string;
+        newTab?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  sec?: UqSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'uqGateway';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -52984,6 +53005,7 @@ export interface UqColumnsBlock {
   asideLabel?: string | null;
   main?:
     | (
+        | UqGatewayBlock
         | UqQuotesBlock
         | UqDividerBlock
         | UqRichTextBlock
@@ -53021,6 +53043,7 @@ export interface UqColumnsBlock {
     | null;
   aside?:
     | (
+        | UqGatewayBlock
         | UqQuotesBlock
         | UqDividerBlock
         | UqRichTextBlock
@@ -53262,6 +53285,7 @@ export interface UqTabsBlock {
     } | null;
     blocks?:
       | (
+          | UqGatewayBlock
           | UqQuotesBlock
           | UqDividerBlock
           | UqRichTextBlock
@@ -76559,6 +76583,7 @@ export interface UqPagesSelect<T extends boolean = true> {
         uqHero?: T | UqHeroBlockSelect<T>;
         uqPageHero?: T | UqPageHeroBlockSelect<T>;
         uqSplitHero?: T | UqSplitHeroBlockSelect<T>;
+        uqGateway?: T | UqGatewayBlockSelect<T>;
         uqQuotes?: T | UqQuotesBlockSelect<T>;
         uqDivider?: T | UqDividerBlockSelect<T>;
         uqRichText?: T | UqRichTextBlockSelect<T>;
@@ -76822,6 +76847,25 @@ export interface UqButtonsSelect<T extends boolean = true> {
   style?: T;
   icon?: T;
   id?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UqGatewayBlock_select".
+ */
+export interface UqGatewayBlockSelect<T extends boolean = true> {
+  title?: T;
+  buttonLabel?: T;
+  options?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        newTab?: T;
+        id?: T;
+      };
+  sec?: T | UqSectionSelect<T>;
+  id?: T;
+  blockName?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -77657,6 +77701,7 @@ export interface UqColumnsBlockSelect<T extends boolean = true> {
   main?:
     | T
     | {
+        uqGateway?: T | UqGatewayBlockSelect<T>;
         uqQuotes?: T | UqQuotesBlockSelect<T>;
         uqDivider?: T | UqDividerBlockSelect<T>;
         uqRichText?: T | UqRichTextBlockSelect<T>;
@@ -77694,6 +77739,7 @@ export interface UqColumnsBlockSelect<T extends boolean = true> {
   aside?:
     | T
     | {
+        uqGateway?: T | UqGatewayBlockSelect<T>;
         uqQuotes?: T | UqQuotesBlockSelect<T>;
         uqDivider?: T | UqDividerBlockSelect<T>;
         uqRichText?: T | UqRichTextBlockSelect<T>;
@@ -77805,6 +77851,7 @@ export interface UqTabsBlockSelect<T extends boolean = true> {
         blocks?:
           | T
           | {
+              uqGateway?: T | UqGatewayBlockSelect<T>;
               uqQuotes?: T | UqQuotesBlockSelect<T>;
               uqDivider?: T | UqDividerBlockSelect<T>;
               uqRichText?: T | UqRichTextBlockSelect<T>;
@@ -79480,7 +79527,7 @@ export interface UqThemeSetting {
     bodyFont?: ('dm-sans' | 'inter' | 'roboto' | 'open-sans' | 'system') | null;
     headingFont?: ('source-serif-4' | 'merriweather' | 'playfair' | 'georgia' | 'system-serif') | null;
     /**
-     * proto-ox uses 350 for light editorial serif headings.
+     * Leave at 350 for the default (Barlow Condensed semi-bold, 600). Any other value overrides it.
      */
     headingWeight?: number | null;
     baseFontSize?: number | null;

@@ -407,10 +407,13 @@ export function UqFeatureBlock({ block: b, ctx }: P) {
   return (
     <Section sec={b.sec} ctx={ctx} labelledBy={id}>
       <div className={cx('c-feature', b.reverse && 'c-feature--reverse')} data-theme={b.theme || 'dark'} {...rv(revealOn(b.sec))}>
-        {b.image && (
+        {mediaUrl(b.image) ? (
           <div className="c-feature__media">
             <Img media={b.image} size="hero" />
           </div>
+        ) : (
+          // no image (or its file is missing): the Template 1 connected-lines pattern panel keeps the split
+          <div className="c-feature__media uq-pattern" aria-hidden="true"></div>
         )}
         <div className="c-feature__body">
           <h2 className="c-feature__title" id={id}>
@@ -479,10 +482,13 @@ export function ChevLinks({ items, className }: { items: unknown; className?: st
     <ul className={cx('uq-chev', className)}>
       {list.map((l: Any, i) => (
         <li key={l.id || i}>
-          <A className="u-ul" href={l.url} newTab={l.newTab}>
+          <A href={l.url} newTab={l.newTab}>
             {l.label}
+            <span className="uq-chev__icon" aria-hidden="true">
+              <Icon name={l.newTab ? 'external' : 'chevron-right'} />
+              {!l.newTab && <Icon name="chevron-right" />}
+            </span>
           </A>
-          <Icon name={l.newTab ? 'external' : 'chevron-right'} className="c-icon--xs" />
         </li>
       ))}
     </ul>
@@ -559,3 +565,47 @@ export function UqSearchBandBlock({ block: b, ctx }: P) {
   )
 }
 
+
+/* uqGateway → "Start your journey: [select] Explore" bar (Template 1 audience gateway). The runtime sends
+   the visitor to the chosen page; without JS the destinations are listed as links. */
+export function UqGatewayBlock({ block: b, ctx }: P) {
+  const options = arr(b.options).filter((o: Any) => o?.label && o?.url)
+  if (!options.length) return null
+  const id = `${ctx.uid}-gateway`
+  const hide = HIDE[str(b.sec?.hideOn)]
+  return (
+    <section className={cx('uq-gateway', hide)} id={str(b.sec?.anchor) || undefined} data-theme="dark" aria-label={str(b.title) || 'Find your way'}>
+      <div className="l-container">
+        <form className="uq-gateway__form" action={options[0].url} method="get" data-uq-gateway="">
+          <label className="uq-gateway__label" htmlFor={id}>
+            {b.title || 'Start your journey:'}
+          </label>
+          <span className="uq-gateway__select">
+            <select id={id} defaultValue={options[0].url}>
+              {options.map((o: Any, i) => (
+                <option key={o.id || i} value={o.url} data-new-tab={o.newTab ? '' : undefined}>
+                  {o.label}
+                </option>
+              ))}
+            </select>
+            <Icon name="chevron-down" />
+          </span>
+          <button className="c-btn c-btn--primary" type="submit">
+            {b.buttonLabel || 'Explore'} <Icon name="chevron-right" />
+          </button>
+        </form>
+        <noscript>
+          <ul className="uq-gateway__links">
+            {options.map((o: Any, i) => (
+              <li key={o.id || i}>
+                <A className="u-ul" href={o.url}>
+                  {o.label}
+                </A>
+              </li>
+            ))}
+          </ul>
+        </noscript>
+      </div>
+    </section>
+  )
+}

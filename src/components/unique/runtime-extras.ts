@@ -113,22 +113,54 @@ export function initExtras(scope: ParentNode = document): Cleanup {
     })
   })
 
-  /* "Info for" header menu (native <details>): closes on navigation, outside click and Escape. */
+  /* Audience gateway: go to the chosen destination (new tab when the option says so). */
+  $$<HTMLFormElement>('form[data-uq-gateway]', scope).forEach((form) => {
+    on(form, 'submit', (e) => {
+      const sel = form.querySelector('select')
+      const opt = sel?.selectedOptions[0]
+      if (!sel || !opt) return
+      e.preventDefault()
+      if (opt.hasAttribute('data-new-tab')) window.open(sel.value, '_blank', 'noopener')
+      else window.location.assign(sel.value)
+    })
+  })
+
+  /* Header dropdowns ("Quick links", "Info for": native <details>) and the main-menu panels
+     ([data-uq-menu]): one open at a time; navigation, outside click and Escape close them. */
   const menus = $$<HTMLDetailsElement>('details[data-uq-infofor]')
-  menus.forEach((d) => (d.open = false))
-  if (menus.length) {
+  const navItems = $$('[data-uq-menu]')
+  const setNav = (item: Element, open: boolean) => {
+    item.classList.toggle('is-open', open)
+    item.querySelector('[data-uq-menu-toggle]')?.setAttribute('aria-expanded', open ? 'true' : 'false')
+  }
+  const closeAll = (except?: Element) => {
+    menus.forEach((d) => d !== except && (d.open = false))
+    navItems.forEach((it) => it !== except && setNav(it, false))
+  }
+  closeAll()
+  menus.forEach((d) => on(d, 'toggle', () => d.open && closeAll(d)))
+  navItems.forEach((item) => {
+    const btn = item.querySelector('[data-uq-menu-toggle]')
+    if (!btn) return
+    on(btn, 'click', () => {
+      const open = !item.classList.contains('is-open')
+      closeAll(item)
+      setNav(item, open)
+    })
+  })
+  if (menus.length || navItems.length) {
     on(document, 'click', (e) => {
-      menus.forEach((d) => {
-        if (d.open && !d.contains(e.target as Node)) d.open = false
-      })
+      const t = e.target as Node
+      menus.forEach((d) => d.open && !d.contains(t) && (d.open = false))
+      navItems.forEach((it) => it.classList.contains('is-open') && !it.contains(t) && setNav(it, false))
     })
     on(document, 'keydown', (e) => {
       if ((e as KeyboardEvent).key !== 'Escape') return
-      menus.forEach((d) => {
-        if (!d.open) return
-        d.open = false
-        d.querySelector('summary')?.focus()
-      })
+      const openNav = navItems.find((it) => it.classList.contains('is-open'))
+      const openMenu = menus.find((d) => d.open)
+      closeAll()
+      ;(openNav?.querySelector('[data-uq-menu-toggle]') as HTMLElement | null)?.focus()
+      openMenu?.querySelector('summary')?.focus()
     })
   }
 

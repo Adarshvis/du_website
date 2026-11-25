@@ -16,7 +16,8 @@ export function UqFooter({ data }: { data?: Any }) {
   const legal = arr(data?.bottomBar?.legalLinks).length ? arr(data?.bottomBar?.legalLinks) : unconfigured ? DEFAULT_LEGAL : []
   const bar = data?.bottomBar || {}
   const year = new Date().getFullYear()
-  const theme = styling.theme === 'dark' ? 'dark' : 'light'
+  // dark evergreen by default (Template 1 / DU footer); "light" only when chosen
+  const theme = styling.theme === 'light' ? 'light' : 'dark'
   const logo = mediaUrl(branding.logo) || (theme === 'dark' ? '/unique-assets/images/logo-reverse.svg' : '/unique-assets/images/logo.svg')
   const name = str(branding.logoAlt).replace(/\s+—\s+home$/, '') || str(bar.copyrightText)
   const wordmark = !mediaUrl(branding.logo) && Boolean(name) && name !== 'University Name'

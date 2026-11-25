@@ -1,0 +1,201 @@
+/* ==========================================================================
+   Template 4 "Unique" — look & feel (loaded last).
+   The Template 1 (usf / DU) design language applied to every component: evergreen / USF green / gold
+   palette and condensed type (tokens.css), uppercase headings with the diagonal hatch mark, the
+   always-visible main menu, centred heroes, the "Start your journey" gateway bar, open feature splits
+   with » chevron links over connected-line patterns, and the dark footer. Template 3 contributes the
+   big-number stats band; Template 2 the component library underneath. Tokens only.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Typography — condensed uppercase headings (Template 1)
+   -------------------------------------------------------------------------- */
+:is(h1, h2, .h1, .h2, .c-section-head__title, .c-page-hero__title, .c-hero__title, .c-feature__title,
+    .c-cta-band__title, .c-text-split__title, .uq-slide__heading, .c-search-panel__body .h1, .c-sidenav__title) {
+  text-transform: uppercase; letter-spacing: .01em; line-height: 1.02;
+}
+h1, .h1 { font-size: var(--fs-5xl); }
+h2, .h2, .c-section-head__title { font-size: var(--fs-4xl); }
+h3, .h3 { font-size: var(--fs-2xl); line-height: 1.1; }
+.c-prose :is(h2, h3) { color: var(--heading); }
+.c-card__title { font-size: var(--fs-xl); line-height: 1.15; }
+.c-card__meta { text-transform: uppercase; letter-spacing: .06em; font-size: var(--fs-xs); font-weight: 700; color: var(--accent); }
+
+/* Diagonal hatch mark above headings (Template 1 "stylized header") */
+:is(.c-section-head__title, .c-feature__title, .c-text-split__title, .uq-mainnav__heading)::before,
+.uq-hatch::before {
+  content: ""; display: block; width: 3.75rem; height: .625rem; margin-bottom: var(--sp-xs);
+  background-color: var(--c-royal-800);
+  /* the artwork at its natural size: a short row of diagonal strokes */
+  -webkit-mask: url("../images/diagonal-lines.png") left top / auto repeat-x;
+  mask: url("../images/diagonal-lines.png") left top / auto repeat-x;
+}
+[data-theme="dark"] :is(.c-section-head__title, .c-feature__title, .c-text-split__title)::before { background-color: var(--c-cyan-400); }
+.c-section-head:has(.u-sr-only)::before { display: none; }
+
+/* Buttons: bolder labels, squarer corners (Template 1) */
+.c-btn { font-weight: 700; border-radius: var(--radius-xs); letter-spacing: .01em; }
+
+/* --------------------------------------------------------------------------
+   Header — logo row + always-visible main menu (Template 1)
+   -------------------------------------------------------------------------- */
+.c-header__bar { padding-block: var(--sp-xs); }
+.uq-header__extra { gap: var(--sp-sm); }
+.uq-header__cta.c-btn--secondary {
+  padding: var(--sp-2xs) var(--sp-sm); font-size: var(--fs-sm);
+  background: transparent; color: var(--c-white); border: 1px solid var(--c-white);
+}
+.uq-header__cta.c-btn--secondary:hover, .uq-header__cta.c-btn--secondary:focus-visible { background: var(--c-white); color: var(--c-navy-950); }
+.uq-infofor > summary { font-weight: 600; }
+
+.uq-mainnav { display: none; position: relative; border-top: 1px solid rgb(255 255 255 / .12); }
+@media (min-width: 1200px) {
+  .uq-mainnav { display: block; }
+  .uq-header--nav .c-header__toggle[aria-controls="site-menu"] { display: none; }
+}
+.uq-mainnav__list { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--sp-xs); margin: 0; padding: 0; list-style: none; }
+.uq-mainnav__link {
+  display: inline-flex; align-items: center; gap: var(--sp-3xs);
+  padding: var(--sp-xs) 0; border: 0; background: none; cursor: pointer;
+  font: 600 var(--fs-sm) / var(--lh-tight) var(--font-body); color: var(--text-strong); white-space: nowrap;
+  text-decoration: none; box-shadow: inset 0 -3px 0 transparent; transition: box-shadow var(--dur-fast) var(--ease);
+}
+.uq-mainnav__link .c-icon { width: var(--icon-2xs); height: var(--icon-2xs); color: var(--c-cyan-400); transition: transform var(--dur-fast) var(--ease); }
+.uq-mainnav__link:hover, .uq-mainnav__link:focus-visible, .uq-mainnav__item.is-open > .uq-mainnav__link { box-shadow: inset 0 -3px 0 var(--c-cyan-400); }
+.uq-mainnav__item.is-open > .uq-mainnav__link .c-icon { transform: rotate(180deg); }
+.uq-mainnav__link:focus-visible { outline: 2px solid var(--c-white); outline-offset: 2px; }
+
+/* dropdown panel: white, full width under the menu row */
+.uq-mainnav__panel {
+  display: none; position: absolute; left: 0; right: 0; top: 100%; z-index: var(--z-dropdown);
+  background: var(--c-white); color: var(--c-navy-950); box-shadow: var(--shadow-lg);
+  border-top: 4px solid var(--c-cyan-400);
+}
+.uq-mainnav__item.is-open > .uq-mainnav__panel { display: block; }
+@media (hover: hover) { .uq-mainnav__item:hover > .uq-mainnav__panel { display: block; } }
+.no-js .uq-mainnav__item:focus-within > .uq-mainnav__panel { display: block; }
+.uq-mainnav__inner { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--sp-xl); padding-block: var(--sp-lg) var(--sp-xl); }
+.uq-mainnav__heading { margin: 0; font: var(--fw-heading) var(--fs-3xl) / 1.02 var(--font-heading); text-transform: uppercase; color: var(--c-navy-950); }
+.uq-mainnav__heading a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: var(--sp-2xs); }
+.uq-mainnav__heading a:hover { text-decoration: underline; }
+.uq-mainnav__heading::before { background-color: var(--c-royal-800); }
+.uq-mainnav__links { columns: 3 12rem; column-gap: var(--sp-lg); margin: 0; padding: 0; list-style: none; }
+.uq-mainnav__links > li { break-inside: avoid; border-bottom: 1px solid var(--c-offwhite-200); }
+.uq-mainnav__links a, .uq-mainnav__group { display: block; padding: var(--sp-2xs) 0; color: var(--c-navy-950); font-weight: 600; font-size: var(--fs-sm); text-decoration: none; }
+.uq-mainnav__links a:hover, .uq-mainnav__links a:focus-visible { color: var(--c-royal-800); text-decoration: underline; }
+.uq-mainnav__sub { margin: 0 0 var(--sp-2xs); padding: 0; list-style: none; }
+.uq-mainnav__sub a { font-weight: 400; padding-block: var(--sp-3xs); }
+
+/* --------------------------------------------------------------------------
+   Home hero — centred title (Template 1 hero banner)
+   -------------------------------------------------------------------------- */
+.c-hero__content { grid-column: 1 / -1; align-self: center; margin: 0 auto; max-width: 60rem; text-align: center; }
+@media (min-width: 768px) { .c-hero__content { grid-column: 1 / -1; } }
+.c-hero__title { font-size: var(--fs-6xl); }
+.c-hero__content :is(.c-btn-group, .c-badge) { justify-content: center; }
+.uq-hero--plain .c-hero__stage { position: relative; isolation: isolate; background-color: var(--c-navy-950); }
+.uq-hero--plain .c-hero__stage::before,
+.uq-pattern::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-color: var(--c-royal-800);
+  -webkit-mask: url("../images/connected-lines-mask.svg") center / 90rem auto repeat;
+  mask: url("../images/connected-lines-mask.svg") center / 90rem auto repeat;
+  opacity: .6;
+}
+.uq-hero--plain .c-hero__grid { min-height: clamp(16rem, 34dvh, 24rem); }
+.uq-hero--plain .c-hero__body { padding-block: var(--sp-xl); }
+
+/* --------------------------------------------------------------------------
+   "Start your journey" gateway bar (Template 1 audience gateway)
+   -------------------------------------------------------------------------- */
+.uq-gateway { background: var(--c-royal-800); color: var(--c-white); padding-block: var(--sp-md); }
+.uq-gateway__form { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sp-sm); }
+.uq-gateway__label { font: var(--fw-heading) var(--fs-2xl) / 1 var(--font-heading); text-transform: uppercase; }
+.uq-gateway__select { position: relative; flex: 1 1 18rem; max-width: 26rem; }
+.uq-gateway__select select {
+  width: 100%; appearance: none; padding: var(--sp-xs) var(--sp-xl) var(--sp-xs) var(--sp-sm);
+  border: 1px solid var(--c-white); border-radius: var(--radius-xs); background: transparent; color: var(--c-white);
+  font: 600 var(--fs-base) / 1.2 var(--font-body); cursor: pointer;
+}
+.uq-gateway__select select option { color: var(--c-navy-950); }
+.uq-gateway__select .c-icon { position: absolute; right: var(--sp-sm); top: 50%; translate: 0 -50%; pointer-events: none; }
+.uq-gateway__select select:focus-visible { outline: 2px solid var(--c-cyan-400); outline-offset: 2px; }
+.uq-gateway__links { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-xs) var(--sp-md); margin: var(--sp-sm) 0 0; padding: 0; list-style: none; }
+.uq-gateway__links a { color: var(--c-white); }
+@media (max-width: 767px) { .uq-gateway__form > * { flex-basis: 100%; max-width: none; text-align: center; } }
+
+/* --------------------------------------------------------------------------
+   Feature split — image or pattern panel + text with » links (Template 1)
+   -------------------------------------------------------------------------- */
+.c-feature[data-theme="light"] { background: transparent; border-radius: 0; overflow: visible; gap: var(--sp-xl); color: var(--text); }
+.c-feature[data-theme="light"] .c-feature__body { padding: 0; justify-content: center; }
+.c-feature[data-theme="light"] .c-feature__body .c-prose { color: var(--text); }
+.c-feature__media { position: relative; overflow: hidden; }
+.c-feature[data-theme="light"] .c-feature__media { border-radius: var(--radius-fl); }
+.uq-pattern { isolation: isolate; min-height: 18rem; background-color: var(--c-navy-950); }
+.c-feature[data-theme="light"] .uq-pattern { background-color: var(--c-sky-100); }
+.c-feature[data-theme="light"] .uq-pattern::before { opacity: .35; }
+.c-feature__cta { margin-top: var(--sp-md); }
+.uq-chev a { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-xs); width: 100%; font-weight: 700; color: var(--text-strong); text-decoration: none; }
+.uq-chev a:hover, .uq-chev a:focus-visible { text-decoration: underline; }
+.uq-chev li { border-bottom-color: var(--accent); padding-block: var(--sp-xs); }
+.uq-chev__icon { display: inline-flex; flex-shrink: 0; color: var(--text-strong); }
+.uq-chev__icon .c-icon { width: var(--icon-xs); height: var(--icon-xs); }
+.uq-chev__icon .c-icon + .c-icon { margin-left: -.55em; }
+
+/* --------------------------------------------------------------------------
+   Stats band — centred heading, gold numbers (Template 1 stats + Template 3 band)
+   -------------------------------------------------------------------------- */
+.l-section:has(.uq-stats--band) .c-section-head { align-items: center; text-align: center; }
+.l-section:has(.uq-stats--band) .c-section-head__title::before { margin-inline: auto; }
+.uq-stats--band .c-stat { text-align: center; border-top: 0; padding-top: 0; }
+.uq-stats--band .c-stat__value { font-size: var(--fs-6xl); color: var(--c-cyan-400); }
+.uq-stats--band .c-stat__label { font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.uq-stats--band .uq-stat__source { opacity: .85; }
+
+/* --------------------------------------------------------------------------
+   Cards — image cards with a gentle zoom; text-only cards are panels
+   -------------------------------------------------------------------------- */
+.c-card__img { border-radius: var(--radius-md); transition: transform var(--dur-slow) var(--ease); }
+.c-card__media { overflow: hidden; border-radius: var(--radius-md); }
+.c-card:hover .c-card__img { transform: scale(1.04); }
+@media (prefers-reduced-motion: reduce) { .c-card:hover .c-card__img { transform: none; } }
+.c-card:not(:has(.c-card__media)) .c-card__inner { border-top: 4px solid var(--c-royal-800); border-radius: var(--radius-md); }
+
+/* --------------------------------------------------------------------------
+   Interior page hero — evergreen band with a connected-lines pattern
+   -------------------------------------------------------------------------- */
+.c-page-hero__head { position: relative; isolation: isolate; overflow: hidden; }
+.c-page-hero__head::after {
+  content: ""; position: absolute; inset: 0 0 0 45%; z-index: -1; pointer-events: none;
+  background-color: var(--c-royal-800);
+  -webkit-mask: linear-gradient(90deg, transparent, #000 60%), url("../images/connected-lines-mask.svg") right center / 70rem auto repeat;
+  mask: linear-gradient(90deg, transparent, #000 60%), url("../images/connected-lines-mask.svg") right center / 70rem auto repeat;
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+[data-theme="light"] .c-page-hero__head::after { opacity: .25; }
+
+/* --------------------------------------------------------------------------
+   Sections — white bands alternate with the page grey so the home page has rhythm
+   -------------------------------------------------------------------------- */
+main > .l-section:not(.s-surface, .s-white, [style*="background"]):nth-of-type(even) { background-color: var(--c-white); }
+
+/* --------------------------------------------------------------------------
+   Footer — dark evergreen (Template 1)
+   -------------------------------------------------------------------------- */
+.c-footer[data-theme="dark"] { background: var(--c-navy-950); color: var(--c-white); }
+.c-footer[data-theme="dark"] .c-footer__main, .c-footer[data-theme="dark"] .c-footer__social, .c-footer[data-theme="dark"] .uq-footer__contact { border-top-color: rgb(255 255 255 / .12); }
+.c-footer[data-theme="dark"] .c-footer__heading { color: var(--c-cyan-400); text-transform: uppercase; }
+.c-footer[data-theme="dark"] a { color: var(--c-white); }
+.c-footer[data-theme="dark"] .uq-footer__contact .c-icon { color: var(--c-cyan-400); }
+.c-footer[data-theme="dark"] .c-footer__bar { background: var(--c-royal-950); }
+.c-footer[data-theme="dark"] .uq-wordmark--footer { color: var(--c-white); }
+
+/* Media heroes: let the photo / video show (Template 1) — light tint and blur by default;
+   a block's own blur / overlay choice (inline custom properties) still wins */
+.c-hero__fade::after {
+  background: var(--hero-backdrop-bg, color-mix(in srgb, var(--surface) 30%, transparent));
+  -webkit-backdrop-filter: blur(var(--hero-blur, 3px));
+  backdrop-filter: blur(var(--hero-blur, 3px));
+}
+.c-hero:not(.uq-hero--plain) .c-hero__title { text-shadow: 0 2px 18px rgb(0 0 0 / .45); }
