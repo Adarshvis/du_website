@@ -90,3 +90,9 @@ coverage/
 .turbo/
 _review-ox/
 .sync/
+
+# DU redesign: local captures (regenerate with: pnpm capture:du)
+proto-du/
+# third-party design reference screenshots (keep local)
+reference/header-refs-2026-11/
+reference/oxford-live-2026-11/

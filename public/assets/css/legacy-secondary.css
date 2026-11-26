@@ -1855,7 +1855,7 @@ padding-bottom: 50px !important;
 background-color: #efeff0 !important;
 }
 #content[data-page="admissions"] > .widgetRegion:has(.widget_content.widget_buttons) .widgetRegion_heading > span {
-color: var(--color-primary-usfgreen) !important;
+color: #006747 !important;
 }
 #content[data-page="admissions/transfer"] > .widgetRegion:has(a[href*="information-request/undergraduate"]) > .widgetRegion_heading {
 border: none !important;
@@ -1870,7 +1870,7 @@ overflow: hidden;
 border: 1px solid #9ccb3b;
 border-top: none;
 border-bottom: none;
-color: var(--color-primary-usfgreen);
+color: #006747;
 display: inline-block;
 font: 600 2.25em/1em "Barlow Condensed", sans-serif;
 padding: 0.25em 1em;
