@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 900" width="800" height="900" aria-hidden="true">
+  <!-- Large outline crest used as the fixed background watermark (.c-watermark). Original artwork. -->
+  <g fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M140 90 H660 V430 C660 620 540 740 400 810 C260 740 140 620 140 430 Z"/>
+    <path d="M140 300 H660"/>
+    <path d="M400 120 l26 54 59 9 -43 42 10 59 -52-28 -52 28 10-59 -43-42 59-9z"/>
+    <path d="M230 360 h140 v230 h-140 c-14 0-22-8-22-22 v-186 c0-14 8-22 22-22z"/>
+    <path d="M430 360 h140 c14 0 22 8 22 22 v186 c0 14-8 22-22 22 h-140z"/>
+    <path d="M250 420 h90 M250 470 h90 M250 520 h90 M460 420 h90 M460 470 h90 M460 520 h90"/>
+    <circle cx="400" cy="680" r="34"/>
+  </g>
+</svg>

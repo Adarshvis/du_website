@@ -1,0 +1,189 @@
+{
+  "source": "https://www.du.ac.in (and admission.uod.ac.in)",
+  "capturedAt": "2026-11-23T18:51:54.479Z",
+  "purpose": "Frozen reference snapshot for UI analysis and redesign. Not imported into the CMS.",
+  "pages": [
+    {
+      "name": "home",
+      "group": "Home",
+      "url": "https://www.du.ac.in/",
+      "title": "Home - Delhi University",
+      "bytes": 768923,
+      "links": 2936,
+      "internalLinks": 21,
+      "images": 46,
+      "scripts": 20,
+      "stylesheets": 7
+    },
+    {
+      "name": "about-du",
+      "group": "About DU",
+      "url": "https://www.du.ac.in/index.php?page=About-DU",
+      "title": "About DU - Delhi University",
+      "bytes": 131746,
+      "links": 535,
+      "internalLinks": 12,
+      "images": 10,
+      "scripts": 20,
+      "stylesheets": 8
+    },
+    {
+      "name": "about-du-overview",
+      "group": "About DU",
+      "url": "https://www.du.ac.in/index.php?page=about-du-2",
+      "title": "About DU: Overview - Delhi University",
+      "bytes": 132465,
+      "links": 537,
+      "internalLinks": 13,
+      "images": 11,
+      "scripts": 20,
+      "stylesheets": 8
+    },
+    {
+      "name": "news",
+      "group": "News & Events",
+      "url": "https://www.du.ac.in/index.php?page=news",
+      "title": "News - Delhi University",
+      "bytes": 640609,
+      "links": 1749,
+      "internalLinks": 15,
+      "images": 10,
+      "scripts": 17,
+      "stylesheets": 7
+    },
+    {
+      "name": "news-article",
+      "group": "News & Events",
+      "url": "https://www.du.ac.in/index.php?mact=News,cntnt01,detail,0&cntnt01articleid=17805&cntnt01returnid=219",
+      "title": "News Details - Delhi University",
+      "bytes": 130092,
+      "links": 529,
+      "internalLinks": 10,
+      "images": 10,
+      "scripts": 14,
+      "stylesheets": 7
+    },
+    {
+      "name": "events",
+      "group": "News & Events",
+      "url": "https://www.du.ac.in/index.php?page=events",
+      "title": "Events - Delhi University",
+      "bytes": 185614,
+      "links": 644,
+      "internalLinks": 14,
+      "images": 10,
+      "scripts": 17,
+      "stylesheets": 7
+    },
+    {
+      "name": "notice-board",
+      "group": "News & Events",
+      "url": "https://www.du.ac.in/index.php?page=notice-board-view-all",
+      "remoteImages": true,
+      "title": "Notice Board View All - Delhi University",
+      "bytes": 735995,
+      "links": 2379,
+      "internalLinks": 10,
+      "images": 492,
+      "scripts": 16,
+      "stylesheets": 7
+    },
+    {
+      "name": "courses-syllabi",
+      "group": "Academics",
+      "url": "https://www.du.ac.in/index.php?page=syllabi",
+      "title": "Courses & Syllabi - Delhi University",
+      "bytes": 125793,
+      "links": 536,
+      "internalLinks": 10,
+      "images": 10,
+      "scripts": 17,
+      "stylesheets": 7
+    },
+    {
+      "name": "colleges",
+      "group": "Academics",
+      "url": "https://www.du.ac.in/index.php?page=colleges-2",
+      "title": "Colleges at DU - Delhi University",
+      "bytes": 110053,
+      "links": 539,
+      "internalLinks": 10,
+      "images": 100,
+      "scripts": 15,
+      "stylesheets": 7
+    },
+    {
+      "name": "faculties",
+      "group": "Academics",
+      "url": "https://www.du.ac.in/index.php?page=faculties",
+      "title": "Faculties - Delhi University",
+      "bytes": 102197,
+      "links": 513,
+      "internalLinks": 9,
+      "images": 49,
+      "scripts": 17,
+      "stylesheets": 7
+    },
+    {
+      "name": "departments",
+      "group": "Academics",
+      "url": "https://www.du.ac.in/index.php?page=departments-2",
+      "title": "Departments - Delhi University",
+      "bytes": 216642,
+      "links": 781,
+      "internalLinks": 24,
+      "images": 332,
+      "scripts": 17,
+      "stylesheets": 7
+    },
+    {
+      "name": "study-at-du",
+      "group": "Admissions",
+      "url": "https://www.du.ac.in/index.php?page=study-at-du",
+      "title": "Study at DU - Delhi University",
+      "bytes": 163984,
+      "links": 775,
+      "internalLinks": 15,
+      "images": 11,
+      "scripts": 17,
+      "stylesheets": 7
+    },
+    {
+      "name": "admission-portal",
+      "group": "Admissions",
+      "url": "https://admission.uod.ac.in/",
+      "title": "Admission 2026 – Home",
+      "bytes": 57821,
+      "links": 221,
+      "internalLinks": 2,
+      "images": 6,
+      "scripts": 6,
+      "stylesheets": 3
+    }
+  ],
+  "assets": {
+    "downloaded": 184,
+    "failed": 1,
+    "totalBytes": 22117150,
+    "byExtension": {
+      "png": 80,
+      "css": 9,
+      "js": 9,
+      "svg": 22,
+      "jpg": 11,
+      "jpeg": 4,
+      "gif": 8,
+      "eot": 12,
+      "woff2": 12,
+      "woff": 12,
+      "ttf": 4,
+      "ico": 1
+    }
+  },
+  "failedAssets": [
+    {
+      "url": "https://www.du.ac.in/next.png",
+      "error": "HTTP 404"
+    }
+  ]
+}
