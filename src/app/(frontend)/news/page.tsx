@@ -2,7 +2,7 @@ import React from 'react'
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { getLatestNews, getOxPageBySlug, getSiteSettingsData, mediaOf, resolvePage } from '@/lib/payload'
+import { getLatestNews, getSiteSettingsData, mediaOf, resolvePage } from '@/lib/payload'
 import { OxPage } from '@/components/ox/OxPage'
 import { UbPage } from '@/components/ub/UbPage'
 import { UqPage } from '@/components/unique/UqPage'
@@ -22,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
     return page ? { title: page.title, description: page.metaDescription || undefined } : { title: 'News' }
   }
   if (s?.siteTemplate === 'ox') {
-    const oxPage = await getOxPageBySlug('news')
+    const oxPage = await resolvePage('news', 'ox')
     return oxPage ? { title: oxPage.title, description: oxPage.metaDescription || undefined } : { title: 'Page not found' }
   }
   return {
@@ -56,11 +56,14 @@ export default async function NewsListingPage({ searchParams }: ListingProps) {
     return <UbPage page={page} path="/news" searchParams={await searchParams} />
   }
   if (siteSettings?.siteTemplate === 'ox') {
-    // Template 2: the news landing is the ox-pages "news" doc (feature hero, lists, filters…).
-    const oxPage = await getOxPageBySlug('news')
+    // Template 2: the news landing is the ox-pages "news" doc (feature hero, lists, filters…), else
+    // another template's "news" page translated (content bridge, Template 4 first).
+    const oxPage = await resolvePage('news', 'ox')
     if (!oxPage) notFound()
     return <OxPage page={oxPage} searchParams={await searchParams} path="/news" />
   }
+  // Template 1 keeps its built-in news listing (Site Settings → News listing) at /news: that listing is
+  // its own page for this slug, so another template's "news" page never replaces it.
   const [settings, articles] = await Promise.all([Promise.resolve(siteSettings), getLatestNews(50)])
   const cfg = settings?.newsListing
 

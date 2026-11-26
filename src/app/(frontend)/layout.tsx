@@ -246,7 +246,7 @@ export default async function FrontendLayout({
   // Template 3 — Buffalo-style
   // =========================================================================
   if (settings?.siteTemplate === 'ub') {
-    // Header / footer content falls back to the Template 2, then Template 1 globals where empty.
+    // Header / footer content falls back to the Template 4 (hub), then Template 2 / 1 globals where empty.
     const [{ header, footer }, theme] = await Promise.all([getChrome('ub'), getUbThemeSettings()])
     const { fontsHref, css } = ubThemeCss(theme)
     const site = siteFont(settings)
@@ -277,7 +277,7 @@ export default async function FrontendLayout({
   // Template 2 — Oxford-Style (proto-ox)
   // =========================================================================
   if (isOxford) {
-    // Header / footer content falls back to the Template 1 globals where the ox globals are empty.
+    // Header / footer content falls back to the Template 4 (hub), then Template 1 globals where the ox globals are empty.
     const [{ header: oxHeaderData, footer: oxFooterData }, oxThemeSettings] = await Promise.all([
       getChrome('ox'),
       getOxThemeSettings(),
@@ -329,7 +329,7 @@ export default async function FrontendLayout({
   // =========================================================================
   // Template 1 — USF (Default)
   // =========================================================================
-  // Header / footer content falls back to the Template 2 globals where these are empty.
+  // Header / footer content falls back to the Template 4 (hub), then Template 2 globals where these are empty.
   const [{ header: headerData, footer: footerData, otherLogo }, alertsData] = await Promise.all([
     getChrome('usf'),
     getAlertsData(),

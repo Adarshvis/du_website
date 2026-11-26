@@ -28,13 +28,31 @@ blocks) and **Template 3 (ub)** adds the hero slider, stats band, testimonials, 
 Table names: the header menu arrays use `uq_items`, `uq_h_l2`, `uq_h_l3` (a plain `dbName` is a whole
 table name — never reuse another template's).
 
-## 2. Content bridge (one-way)
+## 2. Content bridge — Template 4 is the hub
 
-`FALLBACK_ORDER.unique = ['usf', 'ox', 'ub']`: a slug without a `uq-pages` doc renders the first match in
-Template 1 (the default template, where a site's own content lives) → 2 → 3, translated into `uq*` blocks. No other template reads Unique, so adding it changed
-nothing for Templates 1–3. Header / footer: empty `uq-header` / `uq-footer` content is filled from the
-(already filled) Template 2 globals, plus the Template 1 call-to-action buttons, audience links, address
-and phone (`uqHeaderWithFallback`, `uqFooterWithFallback`). The seed leaves their content empty on purpose.
+Template 4 is the centralised template: content written in **any** template shows in every other one,
+and every template keeps its own pages individually editable (a native page for a slug always wins).
+`FALLBACK_ORDER` (`src/lib/bridge/index.ts`), used by `resolvePage()` in `src/lib/payload.ts`:
+
+| Active template | Own page, then |
+|---|---|
+| Template 1 `usf` | `uq-pages` → `ox-pages` → `ub-pages` |
+| Template 2 `ox` | `uq-pages` → `pages` → `ub-pages` |
+| Template 3 `ub` | `uq-pages` → `ox-pages` → `pages` |
+| Template 4 `unique` | `pages` (Template 1, where a site's own content lives) → `ox-pages` → `ub-pages` |
+
+The first match is translated into the active template's blocks at render time (nothing is copied), so
+editing a page in any template updates every template that does not own that slug. A `uq-pages` page
+is read through `withoutMissingMedia` in every template. `not-found` is never borrowed: each template
+keeps its own 404, so the editable Unique 404 below never shows in Templates 1–3; the `/demo` pages do.
+Site search in every template lists the pages it shows (own first, then this order, one per slug).
+
+Header / footer: in Templates 1–3, empty header / footer content is filled from the raw `uq-header` /
+`uq-footer` first, then from the template's previous fallback (`getChrome()`). Empty `uq-header` /
+`uq-footer` content is filled from the (already filled) Template 2 globals, plus the Template 1
+call-to-action buttons, audience links, address and phone (`uqHeaderWithFallback`, `uqFooterWithFallback`),
+never from another template's filled globals that already used Unique (no cycles). The seed leaves their
+content empty on purpose.
 Built-ins when nothing exists: `/news` (news list with filters + pager), `/search` (search results), 404.
 Template 2 body blocks stored on shared News / Events (`ox.layout`) render via `fromOxBlocks()`.
 

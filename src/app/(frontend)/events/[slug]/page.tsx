@@ -1,8 +1,6 @@
 import React from 'react'
-import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
-import { getEventBySlug, getOxPageBySlug, getSiteSettingsData } from '@/lib/payload'
-import { OxPage } from '@/components/ox/OxPage'
+import { getEventBySlug, getSiteSettingsData } from '@/lib/payload'
 import { OxEventDetail } from '@/components/ox/OxEventDetail'
 import { UbEventDetail } from '@/components/ub/UbDetail'
 import { UqEventDetail } from '@/components/unique/UqEventDetail'
@@ -16,47 +14,35 @@ type EventProps = {
 }
 
 const cleanSlug = (s: string) => decodeURIComponent(s).replace(/\.html?$/i, '')
-/** Template 1 has no event detail route: delegate to the catch-all page exactly as before. */
+/**
+ * No Events doc (or Template 1, which has no event detail design): a page at events/<slug> in any
+ * template (own page first, else translated through the content bridge) via the catch-all route,
+ * which renders the active template's 404 when there is none.
+ */
 const asCatchAll = async (props: EventProps) => ({
   params: Promise.resolve({ slug: ['events', (await props.params).slug] }),
   searchParams: props.searchParams,
 })
 
+const hasEventDetail = (template: unknown) => template === 'unique' || template === 'ub' || template === 'ox'
+
 export async function generateMetadata(props: EventProps): Promise<Metadata> {
   const settings = await getSiteSettingsData()
-  if (settings?.siteTemplate === 'unique' || settings?.siteTemplate === 'ub') {
+  if (hasEventDetail(settings?.siteTemplate)) {
     const event = await getEventBySlug(cleanSlug((await props.params).slug))
     if (event) return { title: event.title, description: event.description || undefined }
-    return catchAllMetadata(await asCatchAll(props))
   }
-  if (settings?.siteTemplate !== 'ox') return catchAllMetadata(await asCatchAll(props))
-  const slug = cleanSlug((await props.params).slug)
-  const event = await getEventBySlug(slug)
-  if (event) return { title: event.title, description: event.description || undefined }
-  const oxPage = await getOxPageBySlug(`events/${slug}`)
-  return oxPage ? { title: oxPage.title, description: oxPage.metaDescription || undefined } : { title: 'Page not found' }
+  return catchAllMetadata(await asCatchAll(props))
 }
 
 export default async function EventPage(props: EventProps) {
   const settings = await getSiteSettingsData()
-  if (settings?.siteTemplate === 'unique') {
-    // Template 4: Events doc → event detail; else the catch-all (a page at events/<slug>, any template).
-    const event = await getEventBySlug(cleanSlug((await props.params).slug))
-    if (event) return <UqEventDetail event={event} searchParams={await props.searchParams} />
-    return CatchAllPage(await asCatchAll(props))
-  }
-  if (settings?.siteTemplate === 'ub') {
-    // Template 3: Events doc → event detail; else the catch-all (a page at events/<slug>, any template).
-    const event = await getEventBySlug(cleanSlug((await props.params).slug))
-    if (event) return <UbEventDetail event={event} />
-    return CatchAllPage(await asCatchAll(props))
-  }
-  if (settings?.siteTemplate !== 'ox') return CatchAllPage(await asCatchAll(props))
-  // Template 2: Events doc → proto-ox event-detail design; else an ox-pages doc at events/<slug>; else ox 404.
-  const slug = cleanSlug((await props.params).slug)
-  const event = await getEventBySlug(slug)
-  if (event) return <OxEventDetail event={event} searchParams={await props.searchParams} />
-  const oxPage = await getOxPageBySlug(`events/${slug}`)
-  if (!oxPage) notFound()
-  return <OxPage page={oxPage} searchParams={await props.searchParams} path={`/events/${slug}`} />
+  const template = settings?.siteTemplate
+  if (!hasEventDetail(template)) return CatchAllPage(await asCatchAll(props))
+  // Templates 2–4: Events doc → the template's event-detail design; else the catch-all.
+  const event = await getEventBySlug(cleanSlug((await props.params).slug))
+  if (!event) return CatchAllPage(await asCatchAll(props))
+  if (template === 'unique') return <UqEventDetail event={event} searchParams={await props.searchParams} />
+  if (template === 'ub') return <UbEventDetail event={event} />
+  return <OxEventDetail event={event} searchParams={await props.searchParams} />
 }

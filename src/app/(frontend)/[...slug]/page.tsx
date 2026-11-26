@@ -12,7 +12,7 @@ import {
   mediaOf,
   resolvePage,
 } from '@/lib/payload'
-import { needsFeeds, templateOf } from '@/lib/bridge'
+import { needsFeeds, templateOf, type TemplateKey } from '@/lib/bridge'
 
 type PageProps = {
   params: Promise<{
@@ -21,12 +21,36 @@ type PageProps = {
   searchParams: Promise<Record<string, string | string[] | undefined>>
 }
 
-const UQ_SEARCH_PAGE = {
-  title: 'Search',
-  layout: [
-    { id: 'h', blockType: 'uqPageHero', variant: 'compact', title: 'Search' },
-    { id: 'r', blockType: 'uqSearchResults', param: 'q' },
-  ],
+/**
+ * Built-in /search pages (Templates 2–4), used unless the active template owns a "search" page: a page
+ * translated from another template has no results block (search results are not carried over).
+ */
+const SEARCH_PAGE: Partial<Record<TemplateKey, { title: string; layout: any[] }>> = {
+  unique: {
+    title: 'Search',
+    layout: [
+      { id: 'h', blockType: 'uqPageHero', variant: 'compact', title: 'Search' },
+      { id: 'r', blockType: 'uqSearchResults', param: 'q' },
+    ],
+  },
+  ub: { title: 'Search', layout: [{ id: 'h', blockType: 'ubPageHeader' }, { id: 'r', blockType: 'ubSearchResults' }] },
+  ox: {
+    title: 'Search',
+    layout: [
+      { id: 'h', blockType: 'oxPageHero', title: 'Search' },
+      { id: 'r', blockType: 'oxSearchResults', param: 'q' },
+    ],
+  },
+}
+
+/**
+ * The page for a slug: the active template's own page, else the same slug in another template
+ * translated (content bridge, Template 4 first — see resolvePage), else a built-in search page.
+ */
+async function pageFor(clean: string, template: TemplateKey): Promise<any | null> {
+  const resolved = await resolvePage(clean, template)
+  const search = clean === 'search' ? SEARCH_PAGE[template] : undefined
+  return search && (!resolved || resolved.bridgedFrom) ? search : resolved
 }
 
 function cleanSlug(segments: string[]) {
@@ -43,9 +67,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const clean = cleanSlug(slug)
   const template = templateOf(await getSiteSettingsData())
 
-  // The active template's own page, or the other template's page with this slug (content bridge).
-  const pageDoc = await resolvePage(clean, template)
-  if (!pageDoc) return template === 'usf' ? {} : { title: template === 'unique' && clean === 'search' ? 'Search' : 'Page not found' }
+  // The active template's own page, or another template's page with this slug (content bridge).
+  const pageDoc = await pageFor(clean, template)
+  if (!pageDoc) return template === 'usf' ? {} : { title: 'Page not found' }
   if (template !== 'usf') {
     return {
       title: pageDoc.title,
@@ -67,14 +91,8 @@ export default async function DynamicPage({ params, searchParams }: PageProps) {
   if (clean !== slug.join('/')) redirect(clean ? `/${clean}` : '/')
 
   const template = templateOf(await getSiteSettingsData())
-  // Template 3 has a built-in search page when no template defines one.
-  const resolved = await resolvePage(clean, template)
-  // Template 4 has a built-in search page unless it owns one (a translated page has no results block).
-  const pageDoc =
-    (template === 'unique' && clean === 'search' && (!resolved || resolved.bridgedFrom) ? UQ_SEARCH_PAGE : resolved) ||
-    (template === 'ub' && clean === 'search'
-      ? { title: 'Search', layout: [{ id: 'h', blockType: 'ubPageHeader' }, { id: 'r', blockType: 'ubSearchResults' }] }
-      : null)
+  const pageDoc = await pageFor(clean, template)
+  // No page anywhere (or `not-found`, which is never borrowed): the active template's own 404.
   if (!pageDoc) notFound()
 
   if (template === 'unique') {
@@ -87,7 +105,7 @@ export default async function DynamicPage({ params, searchParams }: PageProps) {
     return <OxPage page={pageDoc} searchParams={await searchParams} path={`/${clean}`} feedback={clean !== 'not-found'} />
   }
 
-  // Pages translated from Template 2 may carry live news / events sections.
+  // Pages translated from another template (any of 2–4) may carry live news / events sections.
   const feeds = pageDoc.bridgedFrom && needsFeeds(pageDoc.layout)
   const [latestNews, upcomingEvents] = feeds ? await Promise.all([getLatestNews(4), getUpcomingEvents(3)]) : [[], []]
 

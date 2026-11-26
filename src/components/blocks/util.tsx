@@ -2,6 +2,7 @@ import React from 'react'
 import Link from 'next/link'
 import { RichText as LexicalRichText, LinkJSXConverter } from '@payloadcms/richtext-lexical/react'
 import type { JSXConvertersFunction } from '@payloadcms/richtext-lexical/react'
+import { renderLexicalParagraph } from '../richtextParagraph'
 
 export type Ctx = {
   /** Render a nested `blocks` field (main column, sidebar, columns, ...). */
@@ -56,6 +57,8 @@ const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
       return doc && typeof doc === 'object' && doc.slug ? '/' + doc.slug : '#'
     },
   }),
+  paragraph: ({ node, nodesToJSX }: any) =>
+    renderLexicalParagraph({ node, nodesToJSX, emptyFallback: <p><br /></p> }),
 })
 
 export const RichText: React.FC<{ data: any }> = ({ data }) =>

@@ -6,9 +6,9 @@
  * no columns).
  */
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { joinRich, list, portableRich, richFromText, sectionsToRich, textNode } from './rich'
-import type { Card, EventItem, Link, NavLink, Section } from './types'
-import { a, defined, id, link, links, m, s } from './util'
+import { hasContent, heroExtras, heroFlat, joinRich, linesRich, list, portableRich, richFromText, sectionsToRich, textNode } from './rich'
+import type { Card, EventItem, HeroSlide, Link, NavLink, Section } from './types'
+import { a, defined, id, link, links, m, s, tagLinks, uniqueLinks, withKicker } from './util'
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 const lnk = (l: any) => link(l?.label, l?.url, l?.newTab)
@@ -25,7 +25,6 @@ export function ubToSections(blocks: unknown): Section[] {
 
 function ubBlock(b: any): Section[] {
   if (!b || typeof b !== 'object') return []
-  const titled = (secs: Section[]) => (s(b.heading) ? [{ kind: 'heading', text: s(b.heading) } as Section, ...secs] : secs)
   switch (b.blockType) {
     case 'ubHeroSlider':
     case 'ubCaptionHero': {
@@ -39,7 +38,7 @@ function ubBlock(b: any): Section[] {
           text: s(first.text) || undefined,
           image: m(first.image),
           video: m(first.video),
-          slides: slides.length > 1 ? slides.map((sl: any) => ({ image: m(sl.image), heading: s(sl.heading) || undefined, text: s(sl.text) || undefined, link: lnk(sl.link) })) : undefined,
+          slides: slides.length > 1 ? slides.map((sl: any) => ({ image: m(sl.image), video: m(sl.video), heading: s(sl.heading) || undefined, text: s(sl.text) || undefined, link: lnk(sl.link) })) : undefined,
           buttons: defined([lnk(first.link)]),
           srTitle: s(b.srTitle) || undefined,
         },
@@ -60,25 +59,32 @@ function ubBlock(b: any): Section[] {
       return defined<Section>([
         s(b.heading) ? { kind: 'heading', text: s(b.heading) } : !s(b.text) ? { kind: 'divider' } : undefined,
         s(b.text) ? { kind: 'prose', body: richFromText(b.text) } : undefined,
+        lnk(b.link) ? { kind: 'buttons', items: [lnk(b.link)!] } : undefined,
       ])
     case 'ubStats':
       return [
         {
           kind: 'stats',
           title: s(b.heading) || undefined,
-          items: a(b.items).map((i: any) => ({ value: `${s(i.prefix)}${s(i.value)}${s(i.suffix)}`, label: s(i.label), note: s(i.source) || undefined })),
+          band: true,
+          image: b.bg === 'photo' ? m(b.image) : undefined,
+          button: lnk(b.cta),
+          items: a(b.items).map((i: any) => ({ value: s(i.value), prefix: s(i.prefix) || undefined, suffix: s(i.suffix) || undefined, label: s(i.label), note: s(i.source) || undefined })),
         },
-        ...(lnk(b.cta) ? [{ kind: 'buttons', items: [lnk(b.cta)!], centered: true } as Section] : []),
       ]
     case 'ubIconGrid':
-      return [{ kind: 'stats', title: s(b.heading) || undefined, items: a(b.items).map((i: any) => ({ value: s(i.value), label: s(i.label), note: s(i.text) || undefined })) }]
-    case 'ubQuotes':
-      return titled(a(b.items).filter((q: any) => s(q.quote)).map((q: any) => ({ kind: 'quote', text: s(q.quote), cite: defined([s(q.name), s(q.role)]).join(', ') || undefined, feature: true })))
+      return [{ kind: 'stats', title: s(b.heading) || undefined, button: lnk(b.cta), items: a(b.items).map((i: any) => ({ value: s(i.value), label: s(i.label), note: s(i.text) || undefined })) }]
+    case 'ubQuotes': {
+      const items = a(b.items)
+        .filter((q: any) => s(q.quote))
+        .map((q: any) => ({ text: s(q.quote), name: s(q.name) || undefined, role: s(q.role) || undefined, image: m(q.image) }))
+      return items.length ? [{ kind: 'quotes', title: s(b.heading) || undefined, items }] : []
+    }
     case 'ubCtaBand': {
       const btns = links(b.buttons)
       return [
-        { kind: 'cta', title: s(b.heading), text: s(b.text) || undefined, button: btns[0], dark: true },
-        ...(btns.length > 1 ? [{ kind: 'buttons', items: btns.slice(1), centered: true } as Section] : []),
+        { kind: 'cta', title: s(b.heading), text: s(b.text) || undefined, button: btns[0], secondary: btns[1], image: m(b.image), video: m(b.video), dark: true },
+        ...(btns.length > 2 ? [{ kind: 'buttons', items: btns.slice(2), centered: true } as Section] : []),
       ]
     }
     case 'ubFeatureStack':
@@ -101,9 +107,10 @@ function ubBlock(b: any): Section[] {
       return [
         {
           kind: 'links',
+          style: 'files',
           title: s(b.heading) || undefined,
           items: a(b.files)
-            .map((f: any) => ({ label: s(f.label), url: m(f.file)?.url || s(f.url), badge: s(f.size) || undefined }))
+            .map((f: any) => ({ label: s(f.label), url: m(f.file)?.url || s(f.url), newTab: true, badge: s(f.size) || undefined, file: m(f.file) }))
             .filter((l: any) => l.url),
         },
       ]
@@ -135,7 +142,7 @@ function ubBlock(b: any): Section[] {
           place: s(e.place) || undefined,
         }
       })
-      return [{ kind: 'events', title: s(b.heading) || undefined, limit: Number(b.limit) || 4, link: lnk(b.more), items: items.length ? items : undefined }]
+      return [{ kind: 'events', title: s(b.heading) || undefined, limit: Number(b.limit) || 4, feature: b.featureFirst !== false, link: lnk(b.more), items: items.length ? items : undefined }]
     }
     case 'ubCardRow': {
       const n = Number(b.columns) || 4
@@ -147,15 +154,21 @@ function ubBlock(b: any): Section[] {
           link: lnk(b.more),
           style: b.style === 'text' ? 'text' : 'teaser',
           columns: n <= 2 ? '2' : n === 3 ? '3' : '4',
-          items: a(b.items).map(
-            (c: any): Card => ({
+          items: a(b.items).map((c: any): Card => {
+            const btns = links(c.buttons)
+            const url = s(c.url) || btns[0]?.url || undefined
+            // banner-style buttons beyond the card link travel as linked tags
+            const more = btns.filter((l) => l.url !== url).map((l) => ({ label: l.label || l.url || '', url: l.url }))
+            return {
               title: s(c.title),
               text: s(c.text) || undefined,
               image: m(c.image),
-              url: s(c.url) || s(a(c.buttons)[0]?.url) || undefined,
+              url,
               kicker: s(c.kicker) || undefined,
-            }),
-          ),
+              linkLabel: !s(c.url) && btns[0]?.label ? btns[0].label : undefined,
+              tags: more.length ? more : undefined,
+            }
+          }),
         },
       ]
     }
@@ -164,12 +177,15 @@ function ubBlock(b: any): Section[] {
         kind: 'cards',
         style: 'person',
         title: s(g.heading) || undefined,
-        items: a(g.people).map((p: any) => ({ title: s(p.name), role: s(p.role) || undefined, text: s(p.text) || undefined, image: m(p.image), url: links(p.links)[0]?.url })),
+        items: a(g.people).map((p: any) => {
+          const ls = links(p.links)
+          return { title: s(p.name), role: s(p.role) || undefined, text: s(p.text) || undefined, image: m(p.image), url: ls[0]?.url, linkLabel: ls[0]?.label, tags: ls.length > 1 ? ls.slice(1).map((l) => ({ label: l.label || l.url || '', url: l.url })) : undefined }
+        }),
       }))
     case 'ubAzList': {
       const tabs = a(b.tabs).map((t: any) => ({ label: s(t.label), items: links(t.links) }))
-      if (tabs.length === 1) return [{ kind: 'links', items: tabs[0].items }]
-      return [{ kind: 'tabs', items: tabs.map((t) => ({ label: t.label, children: [{ kind: 'links', items: t.items } as Section] })) }]
+      if (tabs.length === 1) return [{ kind: 'links', style: 'az', items: tabs[0].items }]
+      return [{ kind: 'tabs', items: tabs.map((t) => ({ label: t.label, children: [{ kind: 'links', style: 'az', items: t.items } as Section] })) }]
     }
     case 'ubLinkColumns':
       return [{ kind: 'links', title: s(b.heading) || undefined, intro: s(b.intro) || undefined, items: links(b.links) }]
@@ -215,24 +231,52 @@ const flatNav = (ls: NavLink[] = []): NavLink[] => ls.flatMap((l) => [l, ...flat
 const btnRows = (ls?: (Link | undefined)[], style = 'blue') => rows(ls).map((r) => ({ ...r, style }))
 const bar = (heading?: string) => (heading ? [B('ubSectionBar', { heading, style: 'plain' })] : [])
 const cardCols = (n?: string, count = 4) => String(Math.min(6, Math.max(3, Number(n) || (count >= 4 ? 4 : 3))))
+const buttonRow = (ls: (Link | undefined)[]) => {
+  const v = uniqueLinks(ls)
+  return v.length ? [B('ubButtonRow', { buttons: btnRows(v) })] : []
+}
+/** Extra prose (only when it has content). */
+const extraText = (r: unknown, heading = '') => (r && hasContent(r) ? [B('ubRichText', { heading, body: rich(r), width: 'normal' })] : [])
+const join = (...parts: (string | undefined)[]) => parts.filter((p) => p && p.trim()).join(' — ')
+/** Card small print a Template 3 card has no field for, after its text. */
+const cardText = (c: Card, role = true) => [role ? c.role : undefined, c.text, ...(c.meta || []), (c.tags || []).filter((t) => !t.url).map((t) => t.label).join(' · ')].filter(Boolean).join('\n')
 
 function ubFrom(sec: Section, level: 0 | 1): any[] {
   switch (sec.kind) {
     case 'hero': {
-      const extra = (sec.buttons || []).slice(1)
-      const more = extra.length ? [B('ubButtonRow', { buttons: btnRows(extra) })] : []
-      if (level === 1) {
-        // no sliders inside columns: a title header, then the picture
-        return [B('ubPageHeader', { heading: sec.title || '', lead: sec.text || '' }), ...(m(sec.image) ? [B('ubFigure', { image: m(sec.image) })] : []), ...more]
-      }
+      if (level === 1) return sectionsToUb(heroFlat(sec), 1)
+      const rest = (has: Parameters<typeof heroExtras>[1], lead?: unknown) => extraText(joinRich(lead as any, heroExtras(sec, has)))
       if (sec.style === 'page' || (!m(sec.image) && !m(sec.video) && !sec.slides?.length)) {
-        return [B('ubPageHeader', { heading: sec.title || '', lead: sec.text || '', image: m(sec.image) }), ...more]
+        return [
+          B('ubPageHeader', { heading: sec.title || '', lead: sec.text || '', image: m(sec.image) }),
+          ...(sec.embedUrl ? [B('ubVideo', { embedUrl: sec.embedUrl, poster: m(sec.image) })] : []),
+          ...buttonRow(sec.buttons || []),
+          ...rest({}),
+        ]
       }
-      const slides = sec.slides?.length
-        ? sec.slides.map((sl) => ({ id: id(), image: m(sl.image), heading: sl.heading || '', text: sl.text || '', link: lnk(sl.link) || {} }))
-        : [{ id: id(), image: m(sec.image), video: m(sec.video), heading: sec.title || '', text: sec.text || '', link: lnk(sec.buttons?.[0]) || {} }]
-      if (sec.style === 'split') return [B('ubCaptionHero', { slides }), ...more]
-      return [B('ubHeroSlider', { height: 'full', srTitle: sec.srTitle || '', slides }), ...more]
+      const list: HeroSlide[] = sec.slides?.length
+        ? sec.slides
+        : [{ image: m(sec.image), video: m(sec.video), kicker: sec.kicker, heading: sec.title, text: sec.text, link: sec.buttons?.[0], secondary: sec.buttons?.[1] }]
+      const one = !sec.slides?.length
+      // hero-level title / text that no slide shows (slides with their own heading / text) go into the lead below
+      const heroOwn = one ? undefined : linesRich([sec.title && !list.some((sl) => sl.heading === sec.title) ? sec.title : '', sec.text && !list.some((sl) => sl.text === sec.text) ? sec.text : ''])
+      const more = [...(one ? (sec.buttons || []).slice(2) : sec.buttons || []), ...list.map((sl) => sl.secondary)]
+      // a carousel whose slides carry text → the caption-box carousel (it shows the text); otherwise the full-screen slider
+      const caption = sec.style === 'split' || (!one && list.some((sl) => sl.text || sl.kicker) && !list.some((sl) => m(sl.video)))
+      if (caption) {
+        return [
+          B('ubCaptionHero', { slides: list.map((sl) => ({ id: id(), image: m(sl.image), heading: sl.heading || '', text: withKicker(sl.kicker, sl.text) || '', link: lnk(sl.link) || {} })) }),
+          ...buttonRow(sec.style === 'split' && one ? (sec.buttons || []).slice(1) : more),
+          ...rest({ kicker: one }, heroOwn),
+        ]
+      }
+      // the slider shows image / video, heading and link only: kicker and text follow it
+      const lead = one ? richFromText(withKicker(list[0].kicker, list[0].text)) : linesRich(list.filter((sl) => sl.text || sl.kicker).map((sl) => join(sl.heading, sl.kicker, sl.text)))
+      return [
+        B('ubHeroSlider', { height: 'full', srTitle: sec.srTitle || '', slides: list.map((sl) => ({ id: id(), image: m(sl.image), video: m(sl.video), heading: sl.heading || '', text: sl.text || '', link: lnk(sl.link) || {} })) }),
+        ...buttonRow(more),
+        ...rest({ kicker: true }, joinRich(heroOwn, lead)),
+      ]
     }
     case 'heading':
       return bar(sec.text)
@@ -247,33 +291,65 @@ function ubFrom(sec: Section, level: 0 | 1): any[] {
           intro: sec.intro || '',
           columns: '3',
           style: 'cards',
-          items: sec.items.map((i) => ({ id: id(), image: m(i.image), title: i.label || i.caption || '', url: i.url || '' })),
+          items: sec.items.map((i) => ({ id: id(), image: m(i.large || i.image), title: i.label || i.caption || '', text: i.label && i.caption ? i.caption : '', url: i.url || '' })),
         }),
       ]
-    case 'video':
-      return [B('ubVideo', { heading: sec.title || '', embedUrl: sec.embedUrl || '', file: m(sec.file), poster: m(sec.poster), caption: sec.caption || sec.text || '' })]
+    case 'video': {
+      // ubVideo has a heading and a caption only: side text, transcript and tags follow it
+      const text = sec.body && hasContent(sec.body) ? sec.body : richFromText(sec.text)
+      const captionTakesText = !sec.caption && !sec.body && Boolean(sec.text)
+      return [
+        B('ubVideo', { heading: sec.title || '', embedUrl: sec.embedUrl || '', file: m(sec.file), poster: m(sec.poster), caption: sec.caption || (captionTakesText ? sec.text : '') }),
+        ...extraText(joinRich(captionTakesText ? undefined : text, richFromText((sec.tags || []).filter((t) => !t.url).map((t) => t.label).join(' · ')))),
+        ...buttonRow([sec.transcript, ...tagLinks(sec.tags)]),
+      ]
+    }
     case 'quote':
       return [B('ubQuotes', { items: [{ id: id(), quote: sec.text, name: sec.cite || '' }] })]
+    case 'quotes':
+      return [
+        ...(sec.intro ? [B('ubRichText', { heading: sec.title || '', body: richFromText(sec.intro), width: 'normal' })] : []),
+        B('ubQuotes', { heading: sec.intro ? '' : sec.title || '', items: sec.items.map((q) => ({ id: id(), image: m(q.image), quote: q.text, name: q.name || '', role: q.role || '' })) }),
+        ...buttonRow([sec.link]),
+      ]
     case 'notice':
       return [B('ubNotice', { heading: sec.title || '', body: rich(sec.body), tone: sec.tone === 'error' ? 'red' : sec.tone === 'info' || sec.tone === 'success' ? 'blue' : 'gold' })]
     case 'feature':
       return [
         B('ubFeatureStack', {
-          rows: [{ id: id(), image: m(sec.image), heading: sec.title, url: sec.titleUrl || '', text: rich(sec.body), links: rows([sec.link, ...(sec.links || [])]) }],
+          rows: [
+            {
+              id: id(),
+              image: m(sec.image),
+              heading: sec.title,
+              url: sec.titleUrl || '',
+              text: rich(joinRich(sec.kicker ? richFromText(sec.kicker) : undefined, sec.body, linesRich(sec.contact || []))),
+              links: rows([sec.link, ...(sec.links || [])]),
+            },
+          ],
         }),
       ]
     case 'cards': {
       if (sec.style === 'person') {
         return [
+          ...(sec.intro ? [B('ubRichText', { heading: sec.title || '', body: richFromText(sec.intro), width: 'normal' })] : []),
           B('ubPeople', {
             groups: [
               {
                 id: id(),
-                heading: sec.title || '',
-                people: sec.items.map((c) => ({ id: id(), image: m(c.image), name: c.title, role: c.role || c.kicker || '', text: c.text || '', links: rows(defined([link(c.linkLabel || 'Profile', c.url)])) })),
+                heading: sec.intro ? '' : sec.title || '',
+                people: sec.items.map((c) => ({
+                  id: id(),
+                  image: m(c.image),
+                  name: c.title,
+                  role: [c.role, c.kicker].filter(Boolean).join(' · '),
+                  text: cardText(c, false),
+                  links: rows(defined([link(c.linkLabel || 'Profile', c.url || c.video), ...tagLinks(c.tags)])).slice(0, 4),
+                })),
               },
             ],
           }),
+          ...buttonRow([sec.link]),
         ]
       }
       return [
@@ -282,33 +358,55 @@ function ubFrom(sec: Section, level: 0 | 1): any[] {
           intro: sec.intro || '',
           columns: cardCols(sec.columns, sec.items.length),
           style: sec.style === 'text' ? 'text' : 'cards',
-          items: sec.items.map((c) => ({ id: id(), image: m(c.image), title: c.title, text: c.text || '', url: c.url || '', kicker: c.kicker || '', buttons: [] })),
+          items: sec.items.map((c) => ({ id: id(), image: m(c.image), title: c.title, text: cardText(c), url: c.url || c.video || '', kicker: c.kicker || '', buttons: btnRows(tagLinks(c.tags)) })),
           more: lnk(sec.link) || {},
         }),
       ]
     }
-    case 'stats':
+    case 'stats': {
+      const cta = sec.button || sec.link
       return [
         ...(sec.intro ? [...bar(sec.title), B('ubRichText', { body: richFromText(sec.intro) })] : []),
         B('ubStats', {
           heading: sec.intro ? '' : sec.title || '',
-          bg: 'net',
-          items: sec.items.map((i) => ({ id: id(), value: i.value, label: i.label, source: i.note || '' })),
+          bg: m(sec.image) ? 'photo' : 'net',
+          image: m(sec.image),
+          items: sec.items.map((i) => ({ id: id(), prefix: i.prefix || '', value: i.value, suffix: i.suffix || '', label: i.label, source: i.note || '' })),
+          cta: lnk(cta) || {},
         }),
+        ...buttonRow([sec.button && sec.link ? sec.link : undefined]),
       ]
-    case 'links':
+    }
+    case 'links': {
+      const label = (l: Link & { badge?: string }) => (l.badge ? { ...l, label: `${l.label || l.url} (${l.badge})` } : l)
+      const intro = sec.intro ? [B('ubRichText', { heading: sec.title || '', body: richFromText(sec.intro), width: 'normal' })] : []
+      if (sec.style === 'files') {
+        return [
+          ...intro,
+          B('ubFileList', { heading: sec.intro ? '' : sec.title || '', files: sec.items.filter((l) => l.url).map((l) => ({ id: id(), label: l.label || l.url, file: m(l.file), url: m(l.file) ? '' : l.url, size: l.badge || '' })) }),
+          ...buttonRow([sec.more]),
+        ]
+      }
+      if (sec.style === 'az') {
+        return [
+          ...(sec.intro ? intro : bar(sec.title)),
+          B('ubAzList', { tabs: [{ id: id(), label: sec.title || 'A–Z', links: rows(sec.items) }] }),
+          ...buttonRow([sec.more]),
+        ]
+      }
       return [
         B('ubLinkColumns', {
           heading: sec.title || '',
           intro: sec.intro || '',
           columns: sec.items.length > 8 ? '2' : '1',
-          links: rows([...sec.items, sec.more]),
+          links: rows([...sec.items.map(label), sec.more]),
         }),
       ]
+    }
     case 'buttons':
       return [B('ubButtonRow', { buttons: btnRows(sec.items) })]
     case 'cta':
-      return [B('ubCtaBand', { heading: sec.title, text: sec.text || '', buttons: btnRows([sec.button], 'white') })]
+      return [B('ubCtaBand', { heading: sec.title, text: sec.text || '', image: m(sec.image), video: m(sec.video), buttons: btnRows([sec.button, sec.secondary], 'white') })]
     case 'accordion':
       return [
         ...(sec.intro ? [B('ubRichText', { heading: sec.title || '', body: rich(sec.intro) })] : []),
@@ -325,44 +423,73 @@ function ubFrom(sec: Section, level: 0 | 1): any[] {
           items: sec.items.map((t) => {
             const img = t.children.find((c) => c.kind === 'image') as any
             const rest = t.children.filter((c) => c !== img)
-            return { id: id(), label: t.label, image: m(img?.image), body: rich(joinRich(t.body, rest.length ? sectionsToRich(rest) : undefined)) }
+            const imgText = img ? linesRich([img.url ? undefined : img.caption, img.url ? { label: img.caption || img.url, url: img.url } : undefined]) : undefined
+            return { id: id(), label: t.label, image: m(img?.image), body: rich(joinRich(t.body, imgText, rest.length ? sectionsToRich(rest) : undefined)) }
           }),
         }),
       ]
-    case 'table':
+    case 'table': {
+      // ubTable cells are plain text: linked cells follow the table as a link list
+      const cellLinks = sec.rows.flat().filter((c) => c.url).map((c) => ({ label: c.text || c.url, url: c.url }))
       return [
         B('ubTable', {
           caption: sec.caption || '',
           columns: sec.columns.join(' | '),
           rows: sec.rows.map((r) => ({ id: id(), cells: r.map((c) => c.text).join(' | ') })),
         }),
+        ...(cellLinks.length ? [B('ubLinkColumns', { heading: '', columns: cellLinks.length > 8 ? '2' : '1', links: rows(cellLinks) })] : []),
       ]
+    }
     case 'news': {
       if (sec.items?.length) {
+        if (sec.items.length > 6 || sec.items.some((c) => c.text || c.kicker || c.meta?.length || c.tags?.length) || sec.intro) {
+          return ubFrom({ kind: 'cards', title: sec.title, intro: sec.intro, link: sec.link, items: sec.items }, level)
+        }
         return [...bar(sec.title), B('ubNewsCards', { source: 'manual', items: sec.items.slice(0, 6).map((c) => ({ id: id(), image: m(c.image), title: c.title, url: c.url || '' })), more: lnk(sec.link) || {} })]
       }
       const n = sec.limit || 3
-      if (n > 6) return [B('ubNewsGrid', { heading: sec.title || '', feature: 3, pageSize: 8, category: sec.category || '' })]
-      return [...bar(sec.title), B('ubNewsCards', { source: 'latest', limit: Math.min(n, 6), category: sec.category || '', more: lnk(sec.link) || {} })]
+      const intro = sec.intro ? [B('ubRichText', { body: richFromText(sec.intro) })] : []
+      if (n > 6) return [...intro, B('ubNewsGrid', { heading: sec.title || '', feature: 3, pageSize: 8, category: sec.category || '' }), ...buttonRow([sec.link])]
+      return [...bar(sec.title), ...intro, B('ubNewsCards', { source: 'latest', limit: Math.min(n, 6), category: sec.category || '', more: lnk(sec.link) || {} })]
     }
     case 'events': {
+      const items = sec.items || []
+      const when = (e: EventItem) => [e.date || [e.day, e.month].filter(Boolean).join(' '), e.time, e.place].filter(Boolean).join(' · ')
+      if (items.some((e) => e.text || m(e.image) || e.tags?.length || e.meta?.length)) {
+        // ubEvents shows title, date, time and place only: events with a summary / picture become cards
+        return ubFrom(
+          {
+            kind: 'cards',
+            title: sec.title,
+            intro: sec.intro,
+            link: sec.link,
+            style: items.some((e) => m(e.image)) ? 'teaser' : 'text',
+            items: items.map((e) => ({ title: e.title, kicker: when(e) || undefined, text: e.text, image: e.image, url: e.url, newTab: e.newTab, meta: e.meta, tags: e.tags })),
+          },
+          level,
+        ).concat(buttonRow(sec.links || []))
+      }
       const year = new Date().getUTCFullYear()
-      const items = (sec.items || []).map((e) => {
+      const rowsOut = items.map((e) => {
         const mon = MONTHS.findIndex((x) => (e.month || e.date || '').toLowerCase().startsWith(x.toLowerCase()))
         const day = Number(e.day || (e.date || '').match(/\d{1,2}/)?.[0])
         return { id: id(), title: e.title, url: e.url || '', date: mon >= 0 && day ? new Date(Date.UTC(year, mon, day)).toISOString() : null, time: e.time || '', place: e.place || '' }
       })
+      const more = sec.link || sec.links?.[0]
       return [
-        B('ubEvents', { heading: sec.title || '', limit: sec.limit || 4, featureFirst: true, more: lnk(sec.link || sec.links?.[0]) || {}, items }),
+        ...(sec.intro ? [...bar(sec.title), B('ubRichText', { body: richFromText(sec.intro) })] : []),
+        B('ubEvents', { heading: sec.intro ? '' : sec.title || '', limit: sec.limit || 4, featureFirst: sec.feature ?? true, more: lnk(more) || {}, items: rowsOut }),
+        ...buttonRow((sec.links || []).filter((l) => l !== more)),
       ]
     }
     case 'embed':
       return [B('ubVideo', { heading: sec.title || '', embedUrl: sec.src, height: sec.height || null })]
     case 'columns': {
+      const toc: Section[] = sec.nav?.toc?.links.length ? [{ kind: 'links', title: sec.nav.toc.title || 'On this page', items: sec.nav.toc.links }] : []
       const main = sectionsToUb(sec.main, 1)
-      const aside = sectionsToUb(sec.aside, 1)
-      if (level === 1) return [...bar(sec.heading), ...main, ...aside]
+      const aside = sectionsToUb([...sec.aside, ...toc], 1)
       const nav = sec.nav ? flatNav(sec.nav.links) : []
+      if (level === 1) return [...bar(sec.heading), ...main, ...aside, ...(nav.length ? sectionsToUb([{ kind: 'links', title: sec.nav?.title, items: nav }], 1) : [])]
       if (!nav.length && !aside.length) return [...bar(sec.heading), ...main]
       return [
         B('ubColumns', {
@@ -372,19 +499,27 @@ function ubFrom(sec: Section, level: 0 | 1): any[] {
         }),
       ]
     }
-    case 'profile':
+    case 'profile': {
+      const ls = rows([...(sec.contact || []), ...tagLinks(sec.tags), ...(sec.buttons || [])])
+      const plainContact = (sec.contact || []).filter((c) => !c.url)
+      const bio = joinRich(
+        portableRich(sec.bio, 'ub'),
+        linesRich([...plainContact, ...ls.slice(4)]),
+        richFromText((sec.tags || []).filter((t) => !t.url).map((t) => t.label).join(' · ')),
+      )
       return [
         B('ubPeople', {
           groups: [
             {
               id: id(),
               heading: '',
-              people: [{ id: id(), image: m(sec.image), name: sec.name, role: sec.role || '', text: '', links: rows([...(sec.contact || []), ...(sec.buttons || [])]).slice(0, 4) }],
+              people: [{ id: id(), image: m(sec.image), name: sec.name, role: sec.role || '', text: '', links: ls.slice(0, 4) }],
             },
           ],
         }),
-        ...(sec.bio ? [B('ubRichText', { body: rich(sec.bio) })] : []),
+        ...(bio && hasContent(bio) ? [B('ubRichText', { body: rich(bio) })] : []),
       ]
+    }
     case 'contacts':
       return [
         B('ubCardRow', {

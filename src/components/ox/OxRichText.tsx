@@ -8,6 +8,7 @@
 import React from 'react'
 import { RichText } from '@payloadcms/richtext-lexical/react'
 import type { JSXConverters } from '@payloadcms/richtext-lexical/react'
+import { renderLexicalParagraph } from '../richtextParagraph'
 import { A, Img, arr, cx, lexicalText, mediaDoc, slugify, type Any } from './lib'
 
 const COLLECTION_PATH: Record<string, string> = { news: '/news/', events: '/events/', pages: '/', 'ox-pages': '/' }
@@ -40,11 +41,8 @@ function makeConverters(opts: Opts): (args: { defaultConverters: Any }) => Any {
     )
     const conv: Any = {
       ...defaultConverters,
-      paragraph: ({ node, nodesToJSX }: Any) => {
-        const children = nodesToJSX({ nodes: node.children })
-        if (!children?.length) return null
-        return <p className={opts.pClass}>{children}</p>
-      },
+      paragraph: ({ node, nodesToJSX }: Any) =>
+        renderLexicalParagraph({ node, nodesToJSX, className: opts.pClass }),
       heading: ({ node, nodesToJSX }: Any) => {
         const Tag = (['h2', 'h3', 'h4', 'h5', 'h6'].includes(node.tag) ? node.tag : 'h2') as 'h2'
         let id = Tag === 'h2' || Tag === 'h3' ? slugify(lexicalText(node)) || undefined : undefined
@@ -55,9 +53,7 @@ function makeConverters(opts: Opts): (args: { defaultConverters: Any }) => Any {
         return <Tag id={id}>{nodesToJSX({ nodes: node.children })}</Tag>
       },
       quote: ({ node, nodesToJSX }: Any) => (
-        <blockquote>
-          <p>{nodesToJSX({ nodes: node.children })}</p>
-        </blockquote>
+        <blockquote>{renderLexicalParagraph({ node, nodesToJSX })}</blockquote>
       ),
       list: ({ node, nodesToJSX }: Any) => {
         const Tag = (node.tag === 'ol' ? 'ol' : 'ul') as 'ul'

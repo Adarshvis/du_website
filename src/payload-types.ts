@@ -590,7 +590,7 @@ export interface UserAuthOperations {
   };
 }
 /**
- * Site pages. Content is shared across templates: these pages also appear in Template 2 (translated into its blocks) unless Template 2 Pages has its own page with the same slug. Pages that exist only in Template 2 Pages are shown in Template 1 too — they are listed in the box below.
+ * Site pages. Content is shared across all four templates (Template 4 is the central hub): these pages also appear in Templates 2, 3 and 4, translated into their blocks, unless that template has its own page with the same slug. Pages from Template 4, 2 and 3 that Template 1 does not have are shown here too — they are listed in the box below.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "pages".
@@ -47542,7 +47542,7 @@ export interface Media {
   };
 }
 /**
- * Pages built with Template 2 blocks. Every page in Pages (Template 1) is also shown on the Template 2 site, translated into Template 2 blocks — those shared pages are listed in the box below. Create a page here only to give Template 2 its own version of a slug; it then replaces the shared one.
+ * Pages built with Template 2 blocks. Pages from Template 4 (the central hub), Template 1 and Template 3 are also shown on the Template 2 site, translated into Template 2 blocks — those shared pages are listed in the box below. Create a page here only to give Template 2 its own version of a slug; it then replaces the shared one.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "ox-pages".
@@ -49598,7 +49598,7 @@ export interface OxSplitHeroBlock {
   blockType: 'oxSplitHero';
 }
 /**
- * Pages built with Template 3 (Buffalo-style) blocks. Pages from Template 2 and Template 1 are also shown on the Template 3 site, translated into these blocks. Create a page here only to give Template 3 its own version of a slug; it then replaces the shared one.
+ * Pages built with Template 3 (Buffalo-style) blocks. Pages from Template 4 (the central hub), Template 2 and Template 1 are also shown on the Template 3 site, translated into these blocks — those shared pages are listed in the box below. Create a page here only to give Template 3 its own version of a slug; it then replaces the shared one.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "ub-pages".
@@ -51318,7 +51318,7 @@ export interface UbLink {
   newTab?: boolean | null;
 }
 /**
- * Pages built with Template 4 blocks. Every page in Pages (Template 1) is also shown on the Template 4 site, translated into Template 4 blocks — those shared pages are listed in the box below. Create a page here only to give Template 4 its own version of a slug; it then replaces the shared one.
+ * Pages built with Template 4 blocks. Template 4 is the central hub: its pages are shown on every other template, and pages from Templates 1, 2 and 3 are shown here, translated into Template 4 blocks — those shared pages are listed in the box below. Create a page here only to give Template 4 its own version of a slug; it then replaces the shared one.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "uq-pages".
