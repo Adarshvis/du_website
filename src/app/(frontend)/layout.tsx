@@ -74,10 +74,17 @@ export async function generateMetadata(): Promise<Metadata> {
     const duHeader: any = (await getChrome('du')).header
     const og = mediaOf(settings?.ogImage)
     const name = duHeader?.branding?.siteName || 'University of Delhi'
+    const duFavicon = mediaOf(settings?.favicon)?.url
     return {
       title: { default: name, template: `%s – ${name}` },
       description: settings?.metaDescription || undefined,
-      icons: { icon: mediaOf(settings?.favicon)?.url || undefined },
+      icons: {
+        icon: duFavicon || [
+          { url: '/du-assets/images/favicon-32.png', sizes: '32x32', type: 'image/png' },
+          { url: '/du-assets/images/favicon.png', sizes: '64x64', type: 'image/png' },
+        ],
+        apple: duFavicon || '/du-assets/images/favicon-180.png',
+      },
       openGraph: og?.url ? { images: [og.url] } : undefined,
     }
   }
