@@ -73,7 +73,13 @@ async function img(name: string, w: number, h: number, motif: Motif, p: number, 
   const file = path.join(IMG_DIR, filename)
   fs.writeFileSync(file, svg(w, h, motif, p))
   const found = await payload.find({ collection: 'ub-media', where: { filename: { equals: filename } }, limit: 1, depth: 0 })
-  const doc: any = found.docs[0] || (await payload.create({ collection: 'ub-media', data: { alt }, filePath: file, depth: 0 }))
+  // overwriteExistingFiles: public/media-ub/ is tracked in git, so on a fresh database the file is
+  // already on disk. Without this Payload renames the upload (ub-face-1.svg -> ub-face-13.svg), later
+  // lookups by name hit the wrong row, and the seed fails with "filename must be unique". The SVGs
+  // are deterministic, so overwriting rewrites identical bytes.
+  const doc: any =
+    found.docs[0] ||
+    (await payload.create({ collection: 'ub-media', data: { alt }, filePath: file, depth: 0, overwriteExistingFiles: true }))
   mediaIds.set(filename, doc.id)
   return doc.id
 }

@@ -1,0 +1,11 @@
+<svg id="folder-du" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="75" height="60" viewBox="0 0 75 60">
+  <defs>
+    <clipPath id="clip-path">
+      <path id="Path_54" data-name="Path 54" d="M28.125,0H7.5A7.522,7.522,0,0,0,0,7.5v45A7.522,7.522,0,0,0,7.5,60h60A7.522,7.522,0,0,0,75,52.5V15a7.522,7.522,0,0,0-7.5-7.5h-30C33.75,7.5,37.125,0,28.125,0Z" fill="#d15cff"/>
+    </clipPath>
+  </defs>
+  <g id="top" opacity="0.6" clip-path="url(#clip-path)">
+    <rect id="Rectangle_245" data-name="Rectangle 245" width="37.5" height="7.5" fill="#d15cff"/>
+  </g>
+  <path id="bottom" d="M0,2H67.5A7.522,7.522,0,0,1,75,9.5V47a7.522,7.522,0,0,1-7.5,7.5H7.5A7.522,7.522,0,0,1,0,47Z" transform="translate(0 5.5)" fill="#d15cff" opacity="0.32"/>
+</svg>

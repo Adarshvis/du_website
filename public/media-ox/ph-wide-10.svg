@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1788 660" width="1788" height="660" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Placeholder image 2.7:1 (page hero)">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0edf9"/><stop offset="1" stop-color="#61aaf9"/></linearGradient></defs>
+<rect width="1788" height="660" fill="url(#g)"/>
+<circle cx="679.44" cy="184.8" r="92.4" fill="#ffffff" opacity=".22"/>
+<path d="M0 541.1999999999999 Q 536.4 461.99999999999994 983.4000000000001 528 T 1788 488.4 V 660 H 0 Z" fill="#ffffff" opacity=".12"/>
+<path d="M128.14 660 V349.8 a95.36 95.36 0 0 1 190.72 0 V660 Z" fill="#ffffff" opacity="0.14"/>
+<path d="M426.14 660 V382.79999999999995 a95.36 95.36 0 0 1 190.72 0 V660 Z" fill="#ffffff" opacity="0.18"/>
+<path d="M724.14 660 V316.8 a95.36 95.36 0 0 1 190.72 0 V660 Z" fill="#ffffff" opacity="0.22"/>
+<path d="M1022.14 660 V349.8 a95.36 95.36 0 0 1 190.72 0 V660 Z" fill="#ffffff" opacity="0.1"/>
+<path d="M1320.14 660 V382.79999999999995 a95.36 95.36 0 0 1 190.72 0 V660 Z" fill="#ffffff" opacity="0.14"/>
+<text x="1761.6" y="633.6" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="33" fill="#ffffff" fill-opacity=".75">2.7:1 (page hero)</text>
+</svg>
