@@ -1,0 +1,88 @@
+/**
+ * Template 5 (du) rendering helpers. Output matches /public/du-assets/css/du.css.
+ */
+import React from 'react'
+import Link from 'next/link'
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+export type Any = any
+
+export const cx = (...a: (string | false | null | undefined | 0)[]) => a.filter(Boolean).join(' ')
+export const str = (v: unknown): string => (typeof v === 'string' ? v : typeof v === 'number' ? String(v) : '')
+export const arr = <T = Any,>(v: unknown): T[] => (Array.isArray(v) ? (v as T[]) : [])
+
+export const ASSET = '/du-assets'
+
+/** Populated upload doc → src/alt, or null. */
+export function img(m: unknown): { src: string; alt: string } | null {
+  if (!m || typeof m !== 'object') return null
+  const d = m as Any
+  const src = str(d.url) || str(d.sizes?.card?.url) || str(d.sizes?.hero?.url)
+  if (!src) return null
+  return { src, alt: str(d.alt) }
+}
+
+type DuImgProps = { media: unknown; alt?: string; className?: string; loading?: 'lazy' | 'eager'; sizes?: string }
+
+/** <img> for a du-media upload (plus a neutral placeholder tint when unset). */
+export function Img({ media, alt, className, loading = 'lazy' }: DuImgProps) {
+  const i = img(media)
+  if (!i) return <img className={className} alt={alt ?? ''} loading={loading} src={`${ASSET}/images/placeholder.svg`} />
+  return <img className={className} src={i.src} alt={alt ?? i.alt} loading={loading} />
+}
+
+/** A link that uses next/link for internal paths and <a> for external/mailto/tel. */
+export function A({ href, newTab, className, children, ...rest }: { href?: string | null; newTab?: boolean; className?: string; children: React.ReactNode } & Record<string, unknown>) {
+  const url = str(href) || '#'
+  const external = /^(https?:)?\/\//i.test(url) || /^(mailto:|tel:)/i.test(url)
+  const props: Any = { className, ...rest }
+  if (newTab || external) {
+    return (
+      <a href={url} className={className} {...(newTab || external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} {...rest}>
+        {children}
+      </a>
+    )
+  }
+  return (
+    <Link href={url} {...props}>
+      {children}
+    </Link>
+  )
+}
+
+export type LinkVal = { label?: string; url?: string; newTab?: boolean } | null | undefined
+export const hasLink = (l: LinkVal) => Boolean(l && str(l.url) && str(l.label))
+
+/** `<section class="section[ section--tint]">` wrapper used by home blocks. */
+export function Section({ sec, className, children }: { sec?: Any; className?: string; children: React.ReactNode }) {
+  const tint = sec?.band === 'tint'
+  const anchor = str(sec?.anchor)
+  return (
+    <section className={cx('section', tint && 'section--tint', className)} id={anchor || undefined}>
+      <div className="wrap">{children}</div>
+    </section>
+  )
+}
+
+/** Optional `.section__head` (h2 + highlight + right link). */
+export function Head({ head }: { head?: Any }) {
+  const title = str(head?.title)
+  if (!title && !hasLink(head?.link)) return null
+  return (
+    <div className="section__head">
+      {title ? (
+        <h2>
+          {title}
+          {str(head?.highlight) ? <span className="h-hi">{str(head.highlight)}</span> : null}
+        </h2>
+      ) : (
+        <span />
+      )}
+      {hasLink(head?.link) ? (
+        <A href={head.link.url} newTab={head.link.newTab} className="textlink">
+          {head.link.label}
+        </A>
+      ) : null}
+    </div>
+  )
+}

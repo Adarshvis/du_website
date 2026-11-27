@@ -495,6 +495,7 @@ export interface Config {
     'ox-pages': OxPage;
     'ub-pages': UbPage;
     'uq-pages': UqPage;
+    'du-pages': DuPage;
     news: News;
     events: Event;
     locations: Location;
@@ -502,6 +503,7 @@ export interface Config {
     'ox-media': OxMedia;
     'ub-media': UbMedia;
     'uq-media': UqMedia;
+    'du-media': DuMedia;
     users: User;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -514,6 +516,7 @@ export interface Config {
     'ox-pages': OxPagesSelect<false> | OxPagesSelect<true>;
     'ub-pages': UbPagesSelect<false> | UbPagesSelect<true>;
     'uq-pages': UqPagesSelect<false> | UqPagesSelect<true>;
+    'du-pages': DuPagesSelect<false> | DuPagesSelect<true>;
     news: NewsSelect<false> | NewsSelect<true>;
     events: EventsSelect<false> | EventsSelect<true>;
     locations: LocationsSelect<false> | LocationsSelect<true>;
@@ -521,6 +524,7 @@ export interface Config {
     'ox-media': OxMediaSelect<false> | OxMediaSelect<true>;
     'ub-media': UbMediaSelect<false> | UbMediaSelect<true>;
     'uq-media': UqMediaSelect<false> | UqMediaSelect<true>;
+    'du-media': DuMediaSelect<false> | DuMediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -545,6 +549,9 @@ export interface Config {
     'uq-theme-settings': UqThemeSetting;
     'uq-header': UqHeader;
     'uq-footer': UqFooter;
+    'du-theme-settings': DuThemeSetting;
+    'du-header': DuHeader;
+    'du-footer': DuFooter;
   };
   globalsSelect: {
     alerts: AlertsSelect<false> | AlertsSelect<true>;
@@ -560,6 +567,9 @@ export interface Config {
     'uq-theme-settings': UqThemeSettingsSelect<false> | UqThemeSettingsSelect<true>;
     'uq-header': UqHeaderSelect<false> | UqHeaderSelect<true>;
     'uq-footer': UqFooterSelect<false> | UqFooterSelect<true>;
+    'du-theme-settings': DuThemeSettingsSelect<false> | DuThemeSettingsSelect<true>;
+    'du-header': DuHeaderSelect<false> | DuHeaderSelect<true>;
+    'du-footer': DuFooterSelect<false> | DuFooterSelect<true>;
   };
   locale: null;
   widgets: {
@@ -53329,6 +53339,745 @@ export interface UqTabsBlock {
   blockType: 'uqTabs';
 }
 /**
+ * Pages built with Template 5 (DU redesign) blocks. Use the slug "home" for the home page. A page here replaces the shared/translated page for the same slug on the Template 5 site.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "du-pages".
+ */
+export interface DuPage {
+  id: number;
+  title: string;
+  slug: string;
+  metaDescription?: string | null;
+  breadcrumbs?:
+    | {
+        label: string;
+        url?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  layout?:
+    | (
+        | DuHeroBlock
+        | DuFindBlock
+        | DuNoticesBlock
+        | DuFocusBlock
+        | DuStatsBlock
+        | DuSpotlightBlock
+        | DuFindCollegeBlock
+        | DuExploreBlock
+        | DuCtaBlock
+        | DuAudienceBlock
+        | DuMosaicBlock
+        | DuPrideBlock
+        | DuServicesBlock
+        | DuSocialBlock
+        | DuRichBlock
+        | DuHeadingBlock
+      )[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuHeroBlock".
+ */
+export interface DuHeroBlock {
+  /**
+   * Each slide is one highlight. The first loads eagerly.
+   */
+  slides?:
+    | {
+        image?: (number | null) | DuMedia;
+        chip?: string | null;
+        title: string;
+        summary?: string | null;
+        button?: DuLink;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Up to 6 top tasks shown in the white card over the foot of the hero.
+   */
+  tasks?:
+    | {
+        /**
+         * Icon from the DU icon set (leave empty for none).
+         */
+        icon?:
+          | (
+              | 'arrow-right'
+              | 'chevron-right'
+              | 'chevron-down'
+              | 'search'
+              | 'calendar'
+              | 'clock'
+              | 'map-pin'
+              | 'play'
+              | 'pause'
+              | 'menu'
+              | 'close'
+              | 'book'
+              | 'graduation'
+              | 'document'
+              | 'user'
+              | 'users'
+              | 'mail'
+              | 'phone'
+              | 'external'
+              | 'globe'
+              | 'award'
+              | 'star'
+              | 'check'
+              | 'building'
+              | 'briefcase'
+              | 'flask'
+              | 'heart'
+              | 'facebook'
+              | 'x'
+              | 'instagram'
+              | 'youtube'
+              | 'linkedin'
+            )
+          | null;
+        title: string;
+        sub?: string | null;
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  sec?: DuSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'duHero';
+}
+/**
+ * Media library for Template 5 (DU redesign). Files are saved to public/media-du/ and tracked in git. Videos must be MP4 (H.264) or WebM. Max sizes follow Site Settings → Uploads (defaults: video 50 MB, image 20 MB).
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "du-media".
+ */
+export interface DuMedia {
+  id: number;
+  alt?: string | null;
+  caption?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+  sizes?: {
+    thumbnail?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    card?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    hero?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+  };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuLink".
+ */
+export interface DuLink {
+  label?: string | null;
+  /**
+   * Internal path (/admissions) or full URL.
+   */
+  url?: string | null;
+  newTab?: boolean | null;
+}
+/**
+ * Background band and anchor of the <section> wrapper.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuSection".
+ */
+export interface DuSection {
+  band?: ('white' | 'tint') | null;
+  /**
+   * For in-page links, e.g. "notices" → #notices.
+   */
+  anchor?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuFindBlock".
+ */
+export interface DuFindBlock {
+  kicker?: string | null;
+  heading: string;
+  placeholder?: string | null;
+  action?: string | null;
+  coursesLabel?: string | null;
+  websiteLabel?: string | null;
+  popularLabel?: string | null;
+  /**
+   * Shown as a "Popular" row under the search.
+   */
+  chips?:
+    | {
+        label: string;
+        /**
+         * Internal path (/admissions) or full URL.
+         */
+        url: string;
+        newTab?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  sideLinks?:
+    | {
+        /**
+         * Icon from the DU icon set (leave empty for none).
+         */
+        icon?:
+          | (
+              | 'arrow-right'
+              | 'chevron-right'
+              | 'chevron-down'
+              | 'search'
+              | 'calendar'
+              | 'clock'
+              | 'map-pin'
+              | 'play'
+              | 'pause'
+              | 'menu'
+              | 'close'
+              | 'book'
+              | 'graduation'
+              | 'document'
+              | 'user'
+              | 'users'
+              | 'mail'
+              | 'phone'
+              | 'external'
+              | 'globe'
+              | 'award'
+              | 'star'
+              | 'check'
+              | 'building'
+              | 'briefcase'
+              | 'flask'
+              | 'heart'
+              | 'facebook'
+              | 'x'
+              | 'instagram'
+              | 'youtube'
+              | 'linkedin'
+            )
+          | null;
+        title: string;
+        sub?: string | null;
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  sec?: DuSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'duFind';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuNoticesBlock".
+ */
+export interface DuNoticesBlock {
+  /**
+   * Each tab holds a stack of notices. The 7th+ are behind "Show more".
+   */
+  tabs?:
+    | {
+        label: string;
+        notices?:
+          | {
+              day?: string | null;
+              month?: string | null;
+              title: string;
+              isNew?: boolean | null;
+              url?: string | null;
+              tag?: string | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  eventsTitle?: string | null;
+  events?:
+    | {
+        day?: string | null;
+        month?: string | null;
+        title: string;
+        url?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  eventsMore?: DuLink;
+  head?: DuSectionHead;
+  sec?: DuSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'duNotices';
+}
+/**
+ * Optional heading row above the block. Leave the title empty for none.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuSectionHead".
+ */
+export interface DuSectionHead {
+  title?: string | null;
+  /**
+   * Rendered small and muted after the heading.
+   */
+  highlight?: string | null;
+  link?: DuLink;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuFocusBlock".
+ */
+export interface DuFocusBlock {
+  tabs?:
+    | {
+        label: string;
+        feature: {
+          image?: (number | null) | DuMedia;
+          tag?: string | null;
+          date?: string | null;
+          title: string;
+          url: string;
+        };
+        items?:
+          | {
+              image?: (number | null) | DuMedia;
+              meta?: string | null;
+              title: string;
+              url: string;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  head?: DuSectionHead;
+  sec?: DuSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'duFocus';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuStatsBlock".
+ */
+export interface DuStatsBlock {
+  kicker?: string | null;
+  items?:
+    | {
+        /**
+         * Icon from the DU icon set (leave empty for none).
+         */
+        icon?:
+          | (
+              | 'arrow-right'
+              | 'chevron-right'
+              | 'chevron-down'
+              | 'search'
+              | 'calendar'
+              | 'clock'
+              | 'map-pin'
+              | 'play'
+              | 'pause'
+              | 'menu'
+              | 'close'
+              | 'book'
+              | 'graduation'
+              | 'document'
+              | 'user'
+              | 'users'
+              | 'mail'
+              | 'phone'
+              | 'external'
+              | 'globe'
+              | 'award'
+              | 'star'
+              | 'check'
+              | 'building'
+              | 'briefcase'
+              | 'flask'
+              | 'heart'
+              | 'facebook'
+              | 'x'
+              | 'instagram'
+              | 'youtube'
+              | 'linkedin'
+            )
+          | null;
+        value: string;
+        label: string;
+        url?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  sec?: DuSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'duStats';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuSpotlightBlock".
+ */
+export interface DuSpotlightBlock {
+  /**
+   * Alternating photo + overlapping panel.
+   */
+  items?:
+    | {
+        image?: (number | null) | DuMedia;
+        tone?: ('purple' | 'gold') | null;
+        heading: string;
+        url: string;
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  head?: DuSectionHead;
+  sec?: DuSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'duSpot';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuFindCollegeBlock".
+ */
+export interface DuFindCollegeBlock {
+  image?: (number | null) | DuMedia;
+  caption?: string | null;
+  heading: string;
+  placeholder?: string | null;
+  browseAll?: DuLink;
+  /**
+   * Filtered live as the visitor types.
+   */
+  colleges?:
+    | {
+        name: string;
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  sec?: DuSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'duCollege';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuExploreBlock".
+ */
+export interface DuExploreBlock {
+  items?:
+    | {
+        image?: (number | null) | DuMedia;
+        meta?: string | null;
+        title: string;
+        text?: string | null;
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  word?: {
+    enabled?: boolean | null;
+    label?: DuLink;
+    hindi?: string | null;
+    english?: string | null;
+    kicker?: string | null;
+  };
+  head?: DuSectionHead;
+  sec?: DuSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'duExplore';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuCtaBlock".
+ */
+export interface DuCtaBlock {
+  kicker?: string | null;
+  heading: string;
+  text?: string | null;
+  button?: DuLink;
+  image?: (number | null) | DuMedia;
+  sec?: DuSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'duCta';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuAudienceBlock".
+ */
+export interface DuAudienceBlock {
+  items?:
+    | {
+        image?: (number | null) | DuMedia;
+        title: string;
+        sub?: string | null;
+        url: string;
+        tone?: ('t1' | 't2' | 't3') | null;
+        id?: string | null;
+      }[]
+    | null;
+  head?: DuSectionHead;
+  sec?: DuSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'duAud';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuMosaicBlock".
+ */
+export interface DuMosaicBlock {
+  feature: {
+    image?: (number | null) | DuMedia;
+    title: string;
+    sub?: string | null;
+    url: string;
+    isVideo?: boolean | null;
+  };
+  tiles?:
+    | {
+        image?: (number | null) | DuMedia;
+        title: string;
+        sub?: string | null;
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  more?: DuLink;
+  head?: DuSectionHead;
+  sec?: DuSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'duMosaic';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuPrideBlock".
+ */
+export interface DuPrideBlock {
+  photos?:
+    | {
+        image?: (number | null) | DuMedia;
+        id?: string | null;
+      }[]
+    | null;
+  heading: string;
+  tiles?:
+    | {
+        /**
+         * Icon from the DU icon set (leave empty for none).
+         */
+        icon?:
+          | (
+              | 'arrow-right'
+              | 'chevron-right'
+              | 'chevron-down'
+              | 'search'
+              | 'calendar'
+              | 'clock'
+              | 'map-pin'
+              | 'play'
+              | 'pause'
+              | 'menu'
+              | 'close'
+              | 'book'
+              | 'graduation'
+              | 'document'
+              | 'user'
+              | 'users'
+              | 'mail'
+              | 'phone'
+              | 'external'
+              | 'globe'
+              | 'award'
+              | 'star'
+              | 'check'
+              | 'building'
+              | 'briefcase'
+              | 'flask'
+              | 'heart'
+              | 'facebook'
+              | 'x'
+              | 'instagram'
+              | 'youtube'
+              | 'linkedin'
+            )
+          | null;
+        text: string;
+        button?: DuLink;
+        tone?: ('p1' | 'p2' | 'p3' | 'p4') | null;
+        id?: string | null;
+      }[]
+    | null;
+  sec?: DuSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'duPride';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuServicesBlock".
+ */
+export interface DuServicesBlock {
+  items?:
+    | {
+        image?: (number | null) | DuMedia;
+        title: string;
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  head?: DuSectionHead;
+  sec?: DuSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'duSvc';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuSocialBlock".
+ */
+export interface DuSocialBlock {
+  cols?:
+    | {
+        /**
+         * Icon from the DU icon set (leave empty for none).
+         */
+        icon?:
+          | (
+              | 'arrow-right'
+              | 'chevron-right'
+              | 'chevron-down'
+              | 'search'
+              | 'calendar'
+              | 'clock'
+              | 'map-pin'
+              | 'play'
+              | 'pause'
+              | 'menu'
+              | 'close'
+              | 'book'
+              | 'graduation'
+              | 'document'
+              | 'user'
+              | 'users'
+              | 'mail'
+              | 'phone'
+              | 'external'
+              | 'globe'
+              | 'award'
+              | 'star'
+              | 'check'
+              | 'building'
+              | 'briefcase'
+              | 'flask'
+              | 'heart'
+              | 'facebook'
+              | 'x'
+              | 'instagram'
+              | 'youtube'
+              | 'linkedin'
+            )
+          | null;
+        title: string;
+        desc?: string | null;
+        links?:
+          | {
+              label: string;
+              url: string;
+              id?: string | null;
+            }[]
+          | null;
+        foot?: DuLink;
+        id?: string | null;
+      }[]
+    | null;
+  head?: DuSectionHead;
+  sec?: DuSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'duSocial';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuRichBlock".
+ */
+export interface DuRichBlock {
+  body?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  head?: DuSectionHead;
+  sec?: DuSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'duRich';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuHeadingBlock".
+ */
+export interface DuHeadingBlock {
+  text: string;
+  level?: ('h2' | 'h3') | null;
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'duHeading';
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "events".
  */
@@ -53483,6 +54232,10 @@ export interface PayloadLockedDocument {
         value: number | UqPage;
       } | null)
     | ({
+        relationTo: 'du-pages';
+        value: number | DuPage;
+      } | null)
+    | ({
         relationTo: 'news';
         value: number | News;
       } | null)
@@ -53509,6 +54262,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'uq-media';
         value: number | UqMedia;
+      } | null)
+    | ({
+        relationTo: 'du-media';
+        value: number | DuMedia;
       } | null)
     | ({
         relationTo: 'users';
@@ -77894,6 +78651,446 @@ export interface UqTabsBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "du-pages_select".
+ */
+export interface DuPagesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  metaDescription?: T;
+  breadcrumbs?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        id?: T;
+      };
+  layout?:
+    | T
+    | {
+        duHero?: T | DuHeroBlockSelect<T>;
+        duFind?: T | DuFindBlockSelect<T>;
+        duNotices?: T | DuNoticesBlockSelect<T>;
+        duFocus?: T | DuFocusBlockSelect<T>;
+        duStats?: T | DuStatsBlockSelect<T>;
+        duSpot?: T | DuSpotlightBlockSelect<T>;
+        duCollege?: T | DuFindCollegeBlockSelect<T>;
+        duExplore?: T | DuExploreBlockSelect<T>;
+        duCta?: T | DuCtaBlockSelect<T>;
+        duAud?: T | DuAudienceBlockSelect<T>;
+        duMosaic?: T | DuMosaicBlockSelect<T>;
+        duPride?: T | DuPrideBlockSelect<T>;
+        duSvc?: T | DuServicesBlockSelect<T>;
+        duSocial?: T | DuSocialBlockSelect<T>;
+        duRich?: T | DuRichBlockSelect<T>;
+        duHeading?: T | DuHeadingBlockSelect<T>;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuHeroBlock_select".
+ */
+export interface DuHeroBlockSelect<T extends boolean = true> {
+  slides?:
+    | T
+    | {
+        image?: T;
+        chip?: T;
+        title?: T;
+        summary?: T;
+        button?: T | DuLinkSelect<T>;
+        id?: T;
+      };
+  tasks?:
+    | T
+    | {
+        icon?: T;
+        title?: T;
+        sub?: T;
+        url?: T;
+        id?: T;
+      };
+  sec?: T | DuSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuLink_select".
+ */
+export interface DuLinkSelect<T extends boolean = true> {
+  label?: T;
+  url?: T;
+  newTab?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuSection_select".
+ */
+export interface DuSectionSelect<T extends boolean = true> {
+  band?: T;
+  anchor?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuFindBlock_select".
+ */
+export interface DuFindBlockSelect<T extends boolean = true> {
+  kicker?: T;
+  heading?: T;
+  placeholder?: T;
+  action?: T;
+  coursesLabel?: T;
+  websiteLabel?: T;
+  popularLabel?: T;
+  chips?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        newTab?: T;
+        id?: T;
+      };
+  sideLinks?:
+    | T
+    | {
+        icon?: T;
+        title?: T;
+        sub?: T;
+        url?: T;
+        id?: T;
+      };
+  sec?: T | DuSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuNoticesBlock_select".
+ */
+export interface DuNoticesBlockSelect<T extends boolean = true> {
+  tabs?:
+    | T
+    | {
+        label?: T;
+        notices?:
+          | T
+          | {
+              day?: T;
+              month?: T;
+              title?: T;
+              isNew?: T;
+              url?: T;
+              tag?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  eventsTitle?: T;
+  events?:
+    | T
+    | {
+        day?: T;
+        month?: T;
+        title?: T;
+        url?: T;
+        id?: T;
+      };
+  eventsMore?: T | DuLinkSelect<T>;
+  head?: T | DuSectionHeadSelect<T>;
+  sec?: T | DuSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuSectionHead_select".
+ */
+export interface DuSectionHeadSelect<T extends boolean = true> {
+  title?: T;
+  highlight?: T;
+  link?: T | DuLinkSelect<T>;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuFocusBlock_select".
+ */
+export interface DuFocusBlockSelect<T extends boolean = true> {
+  tabs?:
+    | T
+    | {
+        label?: T;
+        feature?:
+          | T
+          | {
+              image?: T;
+              tag?: T;
+              date?: T;
+              title?: T;
+              url?: T;
+            };
+        items?:
+          | T
+          | {
+              image?: T;
+              meta?: T;
+              title?: T;
+              url?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  head?: T | DuSectionHeadSelect<T>;
+  sec?: T | DuSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuStatsBlock_select".
+ */
+export interface DuStatsBlockSelect<T extends boolean = true> {
+  kicker?: T;
+  items?:
+    | T
+    | {
+        icon?: T;
+        value?: T;
+        label?: T;
+        url?: T;
+        id?: T;
+      };
+  sec?: T | DuSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuSpotlightBlock_select".
+ */
+export interface DuSpotlightBlockSelect<T extends boolean = true> {
+  items?:
+    | T
+    | {
+        image?: T;
+        tone?: T;
+        heading?: T;
+        url?: T;
+        text?: T;
+        id?: T;
+      };
+  head?: T | DuSectionHeadSelect<T>;
+  sec?: T | DuSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuFindCollegeBlock_select".
+ */
+export interface DuFindCollegeBlockSelect<T extends boolean = true> {
+  image?: T;
+  caption?: T;
+  heading?: T;
+  placeholder?: T;
+  browseAll?: T | DuLinkSelect<T>;
+  colleges?:
+    | T
+    | {
+        name?: T;
+        url?: T;
+        id?: T;
+      };
+  sec?: T | DuSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuExploreBlock_select".
+ */
+export interface DuExploreBlockSelect<T extends boolean = true> {
+  items?:
+    | T
+    | {
+        image?: T;
+        meta?: T;
+        title?: T;
+        text?: T;
+        url?: T;
+        id?: T;
+      };
+  word?:
+    | T
+    | {
+        enabled?: T;
+        label?: T | DuLinkSelect<T>;
+        hindi?: T;
+        english?: T;
+        kicker?: T;
+      };
+  head?: T | DuSectionHeadSelect<T>;
+  sec?: T | DuSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuCtaBlock_select".
+ */
+export interface DuCtaBlockSelect<T extends boolean = true> {
+  kicker?: T;
+  heading?: T;
+  text?: T;
+  button?: T | DuLinkSelect<T>;
+  image?: T;
+  sec?: T | DuSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuAudienceBlock_select".
+ */
+export interface DuAudienceBlockSelect<T extends boolean = true> {
+  items?:
+    | T
+    | {
+        image?: T;
+        title?: T;
+        sub?: T;
+        url?: T;
+        tone?: T;
+        id?: T;
+      };
+  head?: T | DuSectionHeadSelect<T>;
+  sec?: T | DuSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuMosaicBlock_select".
+ */
+export interface DuMosaicBlockSelect<T extends boolean = true> {
+  feature?:
+    | T
+    | {
+        image?: T;
+        title?: T;
+        sub?: T;
+        url?: T;
+        isVideo?: T;
+      };
+  tiles?:
+    | T
+    | {
+        image?: T;
+        title?: T;
+        sub?: T;
+        url?: T;
+        id?: T;
+      };
+  more?: T | DuLinkSelect<T>;
+  head?: T | DuSectionHeadSelect<T>;
+  sec?: T | DuSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuPrideBlock_select".
+ */
+export interface DuPrideBlockSelect<T extends boolean = true> {
+  photos?:
+    | T
+    | {
+        image?: T;
+        id?: T;
+      };
+  heading?: T;
+  tiles?:
+    | T
+    | {
+        icon?: T;
+        text?: T;
+        button?: T | DuLinkSelect<T>;
+        tone?: T;
+        id?: T;
+      };
+  sec?: T | DuSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuServicesBlock_select".
+ */
+export interface DuServicesBlockSelect<T extends boolean = true> {
+  items?:
+    | T
+    | {
+        image?: T;
+        title?: T;
+        url?: T;
+        id?: T;
+      };
+  head?: T | DuSectionHeadSelect<T>;
+  sec?: T | DuSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuSocialBlock_select".
+ */
+export interface DuSocialBlockSelect<T extends boolean = true> {
+  cols?:
+    | T
+    | {
+        icon?: T;
+        title?: T;
+        desc?: T;
+        links?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+              id?: T;
+            };
+        foot?: T | DuLinkSelect<T>;
+        id?: T;
+      };
+  head?: T | DuSectionHeadSelect<T>;
+  sec?: T | DuSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuRichBlock_select".
+ */
+export interface DuRichBlockSelect<T extends boolean = true> {
+  body?: T;
+  head?: T | DuSectionHeadSelect<T>;
+  sec?: T | DuSectionSelect<T>;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuHeadingBlock_select".
+ */
+export interface DuHeadingBlockSelect<T extends boolean = true> {
+  text?: T;
+  level?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "news_select".
  */
 export interface NewsSelect<T extends boolean = true> {
@@ -78212,6 +79409,59 @@ export interface UbMediaSelect<T extends boolean = true> {
  * via the `definition` "uq-media_select".
  */
 export interface UqMediaSelect<T extends boolean = true> {
+  alt?: T;
+  caption?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+  sizes?:
+    | T
+    | {
+        thumbnail?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        card?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        hero?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+      };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "du-media_select".
+ */
+export interface DuMediaSelect<T extends boolean = true> {
   alt?: T;
   caption?: T;
   updatedAt?: T;
@@ -78606,7 +79856,7 @@ export interface SiteSetting {
   /**
    * Switches the active website design. Content is shared: write a page once in any template (Pages, Template 2 Pages or Template 3 Pages) and the other templates show it automatically, re-built from its own blocks — images, text, links, cards, stats, accordions, news/events feeds. A page that exists in the active template with the same slug always wins, so create one only where you want that template to look different. Header/Footer menus, logo, social and legal links also fill in from the other template when left empty.
    */
-  siteTemplate: 'usf' | 'ox' | 'ub' | 'unique';
+  siteTemplate: 'usf' | 'ox' | 'ub' | 'unique' | 'du';
   siteTitle?: string | null;
   metaDescription?: string | null;
   keywords?: string | null;
@@ -79770,6 +81020,210 @@ export interface UqFooter {
   createdAt?: string | null;
 }
 /**
+ * Palette tokens and fonts for Template 5 (DU redesign). Leave a field empty to use the stylesheet default (docs/du-redesign/04-design-spec.md).
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "du-theme-settings".
+ */
+export interface DuThemeSetting {
+  id: number;
+  /**
+   * DU purple + gold tokens. Empty = stylesheet default.
+   */
+  palette?: {
+    /**
+     * Pick a colour or paste a hex value. Leave empty for the DU default.
+     */
+    purple700?: string | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for the DU default.
+     */
+    purple800?: string | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for the DU default.
+     */
+    purple900?: string | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for the DU default.
+     */
+    purple950?: string | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for the DU default.
+     */
+    purple100?: string | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for the DU default.
+     */
+    surface?: string | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for the DU default.
+     */
+    gold300?: string | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for the DU default.
+     */
+    gold200?: string | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for the DU default.
+     */
+    gold100?: string | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for the DU default.
+     */
+    ink?: string | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for the DU default.
+     */
+    text?: string | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for the DU default.
+     */
+    line?: string | null;
+  };
+  typography?: {
+    headingFont?: ('newsreader' | 'jakarta' | 'georgia') | null;
+    bodyFont?: ('dm-sans' | 'inter' | 'system') | null;
+    sticky?: ('compact' | 'smart' | 'plain') | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Utility bar, logo row, purple navigation row, mega menu and highlights ticker for Template 5 (DU redesign).
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "du-header".
+ */
+export interface DuHeader {
+  id: number;
+  branding: {
+    siteName: string;
+    logo?: (number | null) | DuMedia;
+  };
+  utility?: {
+    recruit?: {
+      label?: string | null;
+      url?: string | null;
+    };
+    /**
+     * Shown inline on desktop and under "Quick links" on mobile.
+     */
+    quickLinks?:
+      | {
+          label: string;
+          url: string;
+          id?: string | null;
+        }[]
+      | null;
+    hindiUrl?: string | null;
+  };
+  search?: {
+    placeholder?: string | null;
+    action?: string | null;
+  };
+  cta?: {
+    label?: string | null;
+    url?: string | null;
+  };
+  /**
+   * Top-level items. Add groups + links to make an item a dropdown.
+   */
+  nav?:
+    | {
+        label: string;
+        url?: string | null;
+        alignRight?: boolean | null;
+        groups?:
+          | {
+              heading?: string | null;
+              links?:
+                | {
+                    label: string;
+                    url: string;
+                    id?: string | null;
+                  }[]
+                | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  highlights?: {
+    enabled?: boolean | null;
+    label?: string | null;
+    items?:
+      | {
+          label: string;
+          url?: string | null;
+          urgent?: boolean | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Footer logo, contact block, navigation columns, social links and copyright bar for Template 5 (DU redesign).
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "du-footer".
+ */
+export interface DuFooter {
+  id: number;
+  branding?: {
+    logo?: (number | null) | DuMedia;
+    logoAlt?: string | null;
+    contacts?:
+      | {
+          icon?: ('map-pin' | 'phone' | 'mail' | 'globe') | null;
+          title?: string | null;
+          text: string;
+          url?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  columns?:
+    | {
+        heading: string;
+        links?:
+          | {
+              label: string;
+              url: string;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  social?: {
+    title?: string | null;
+    links?:
+      | {
+          platform: 'facebook' | 'x' | 'instagram' | 'youtube' | 'linkedin' | 'globe';
+          label: string;
+          url: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  bottomBar?: {
+    copyrightText?: string | null;
+    showDynamicYear?: boolean | null;
+    legalLinks?:
+      | {
+          label: string;
+          url: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "alerts_select".
  */
@@ -80629,6 +82083,181 @@ export interface UqFooterSelect<T extends boolean = true> {
               label?: T;
               url?: T;
               newTab?: T;
+              id?: T;
+            };
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "du-theme-settings_select".
+ */
+export interface DuThemeSettingsSelect<T extends boolean = true> {
+  palette?:
+    | T
+    | {
+        purple700?: T;
+        purple800?: T;
+        purple900?: T;
+        purple950?: T;
+        purple100?: T;
+        surface?: T;
+        gold300?: T;
+        gold200?: T;
+        gold100?: T;
+        ink?: T;
+        text?: T;
+        line?: T;
+      };
+  typography?:
+    | T
+    | {
+        headingFont?: T;
+        bodyFont?: T;
+        sticky?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "du-header_select".
+ */
+export interface DuHeaderSelect<T extends boolean = true> {
+  branding?:
+    | T
+    | {
+        siteName?: T;
+        logo?: T;
+      };
+  utility?:
+    | T
+    | {
+        recruit?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+            };
+        quickLinks?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+              id?: T;
+            };
+        hindiUrl?: T;
+      };
+  search?:
+    | T
+    | {
+        placeholder?: T;
+        action?: T;
+      };
+  cta?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+      };
+  nav?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        alignRight?: T;
+        groups?:
+          | T
+          | {
+              heading?: T;
+              links?:
+                | T
+                | {
+                    label?: T;
+                    url?: T;
+                    id?: T;
+                  };
+              id?: T;
+            };
+        id?: T;
+      };
+  highlights?:
+    | T
+    | {
+        enabled?: T;
+        label?: T;
+        items?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+              urgent?: T;
+              id?: T;
+            };
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "du-footer_select".
+ */
+export interface DuFooterSelect<T extends boolean = true> {
+  branding?:
+    | T
+    | {
+        logo?: T;
+        logoAlt?: T;
+        contacts?:
+          | T
+          | {
+              icon?: T;
+              title?: T;
+              text?: T;
+              url?: T;
+              id?: T;
+            };
+      };
+  columns?:
+    | T
+    | {
+        heading?: T;
+        links?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  social?:
+    | T
+    | {
+        title?: T;
+        links?:
+          | T
+          | {
+              platform?: T;
+              label?: T;
+              url?: T;
+              id?: T;
+            };
+      };
+  bottomBar?:
+    | T
+    | {
+        copyrightText?: T;
+        showDynamicYear?: T;
+        legalLinks?:
+          | T
+          | {
+              label?: T;
+              url?: T;
               id?: T;
             };
       };

@@ -18,10 +18,11 @@ export const SiteSettings: GlobalConfig = {
       required: true,
       defaultValue: 'usf',
       options: [
-        { label: 'Template 1 — USF (default)', value: 'usf' },
-        { label: 'Template 2 — Oxford-style (proto-ox)', value: 'ox' },
-        { label: 'Template 3 — Buffalo-style', value: 'ub' },
-        { label: 'Template 4 — Unique (best of 1–3)', value: 'unique' },
+        { label: 'Template 1', value: 'usf' },
+        { label: 'Template 2', value: 'ox' },
+        { label: 'Template 3', value: 'ub' },
+        { label: 'Template 4', value: 'unique' },
+        { label: 'Template 5', value: 'du' },
       ],
       admin: {
         description:

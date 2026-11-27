@@ -1,0 +1,587 @@
+/**
+ * Template 5 (du) — block definitions for the DU redesign home page and interior pages.
+ *
+ * Each block below maps 1:1 to a section of the signed-off mock-up (docs/du-redesign/mockup/) and is
+ * rendered by a component in src/components/du/blocks/*. Field names are short because Postgres names
+ * tables after the field path; nested arrays set a short dbName through `subTable` (see shared.ts).
+ */
+import type { Block, SelectField } from 'payload'
+import { DU_MEDIA, duBlockFields, duImage, duLinkGroup, duLinksArray, subTable } from './shared'
+
+/** Inline-SVG icon names available to du blocks (rendered by src/components/du/DuIcons.tsx). */
+export const DU_ICONS = [
+  'arrow-right', 'chevron-right', 'chevron-down', 'search', 'calendar', 'clock', 'map-pin',
+  'play', 'pause', 'menu', 'close', 'book', 'graduation', 'document', 'user', 'users', 'mail',
+  'phone', 'external', 'globe', 'award', 'star', 'check', 'building', 'briefcase', 'flask',
+  'heart', 'facebook', 'x', 'instagram', 'youtube', 'linkedin',
+] as const
+export type DuIconName = (typeof DU_ICONS)[number]
+
+const iconField = (name = 'icon', label = 'Icon', defaultValue?: DuIconName): SelectField => ({
+  name,
+  type: 'select',
+  label,
+  defaultValue,
+  options: DU_ICONS.map((v) => ({ label: v, value: v })),
+  admin: { description: 'Icon from the DU icon set (leave empty for none).' },
+})
+
+/* ---- 1. Hero carousel + quick-access tasks -------------------------------------------------- */
+export const DuHero: Block = {
+  slug: 'duHero',
+  labels: { singular: 'Hero carousel', plural: 'Hero carousels' },
+  interfaceName: 'DuHeroBlock',
+  fields: duBlockFields(
+    [
+      {
+        name: 'slides',
+        type: 'array',
+        label: 'Slides (highlights)',
+        dbName: subTable('slides'),
+        minRows: 1,
+        admin: { initCollapsed: true, description: 'Each slide is one highlight. The first loads eagerly.' },
+        fields: [
+          duImage('image', 'Slide image'),
+          { name: 'chip', type: 'text', label: 'Chip / category (e.g. "Admissions 2026")' },
+          { name: 'title', type: 'text', label: 'Headline', required: true },
+          { name: 'summary', type: 'textarea', label: 'Summary' },
+          duLinkGroup('button', 'Button'),
+        ],
+      },
+      {
+        name: 'tasks',
+        type: 'array',
+        label: 'Quick-access tasks (overlapping card)',
+        dbName: subTable('tasks'),
+        maxRows: 6,
+        admin: { initCollapsed: true, description: 'Up to 6 top tasks shown in the white card over the foot of the hero.' },
+        fields: [
+          iconField('icon', 'Icon', 'arrow-right'),
+          { name: 'title', type: 'text', label: 'Title', required: true },
+          { name: 'sub', type: 'text', label: 'Subtitle' },
+          { name: 'url', type: 'text', label: 'URL', required: true },
+        ],
+      },
+    ],
+    { head: false },
+  ),
+}
+
+/* ---- 2. "Find" card: course / site search + top tasks ------------------------------------- */
+export const DuFind: Block = {
+  slug: 'duFind',
+  labels: { singular: 'Find / search card', plural: 'Find / search cards' },
+  interfaceName: 'DuFindBlock',
+  fields: duBlockFields(
+    [
+      { name: 'kicker', type: 'text', label: 'Kicker', defaultValue: 'Start your DU journey' },
+      { name: 'heading', type: 'text', label: 'Heading', required: true, defaultValue: 'What can we help you find?' },
+      {
+        type: 'row',
+        fields: [
+          { name: 'placeholder', type: 'text', label: 'Search placeholder', defaultValue: 'Search courses, colleges, notices…', admin: { width: '50%' } },
+          { name: 'action', type: 'text', label: 'Search form action (URL)', defaultValue: '/search', admin: { width: '50%' } },
+        ],
+      },
+      {
+        type: 'row',
+        fields: [
+          { name: 'coursesLabel', type: 'text', label: '"Courses" option label', defaultValue: 'Courses', admin: { width: '50%' } },
+          { name: 'websiteLabel', type: 'text', label: '"Whole website" option label', defaultValue: 'Whole website', admin: { width: '50%' } },
+        ],
+      },
+      { name: 'popularLabel', type: 'text', label: 'Popular links label', defaultValue: 'Popular' },
+      duLinksArray('chips', 'Popular links (chips)', { dbName: 'chips', description: 'Shown as a "Popular" row under the search.' }),
+      {
+        name: 'sideLinks',
+        type: 'array',
+        label: 'Side task list (right column)',
+        dbName: subTable('sl'),
+        admin: { initCollapsed: true },
+        fields: [
+          iconField('icon', 'Icon', 'arrow-right'),
+          { name: 'title', type: 'text', label: 'Title', required: true },
+          { name: 'sub', type: 'text', label: 'Subtitle' },
+          { name: 'url', type: 'text', label: 'URL', required: true },
+        ],
+      },
+    ],
+    { head: false },
+  ),
+}
+
+/* ---- 3. Notices (tabs) + Latest events (side column) -------------------------------------- */
+export const DuNotices: Block = {
+  slug: 'duNotices',
+  labels: { singular: 'Notices + events', plural: 'Notices + events' },
+  interfaceName: 'DuNoticesBlock',
+  fields: duBlockFields([
+    {
+      name: 'tabs',
+      type: 'array',
+      label: 'Notice tabs',
+      dbName: subTable('tabs'),
+      minRows: 1,
+      admin: { initCollapsed: true, description: 'Each tab holds a stack of notices. The 7th+ are behind "Show more".' },
+      fields: [
+        { name: 'label', type: 'text', label: 'Tab label', required: true },
+        {
+          name: 'notices',
+          type: 'array',
+          label: 'Notices',
+          dbName: subTable('ntc'),
+          admin: { initCollapsed: true },
+          fields: [
+            {
+              type: 'row',
+              fields: [
+                { name: 'day', type: 'text', label: 'Day', admin: { width: '20%' } },
+                { name: 'month', type: 'text', label: 'Month', admin: { width: '20%' } },
+                { name: 'title', type: 'text', label: 'Title', required: true, admin: { width: '45%' } },
+                { name: 'isNew', type: 'checkbox', label: 'New', admin: { width: '15%' } },
+              ],
+            },
+            {
+              type: 'row',
+              fields: [
+                { name: 'url', type: 'text', label: 'URL', admin: { width: '70%' } },
+                { name: 'tag', type: 'text', label: 'Tag (optional)', admin: { width: '30%' } },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+    { name: 'eventsTitle', type: 'text', label: 'Events column title', defaultValue: 'Latest events' },
+    {
+      name: 'events',
+      type: 'array',
+      label: 'Events (side column)',
+      dbName: subTable('ev'),
+      admin: { initCollapsed: true },
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            { name: 'day', type: 'text', label: 'Day', admin: { width: '20%' } },
+            { name: 'month', type: 'text', label: 'Month', admin: { width: '20%' } },
+            { name: 'title', type: 'text', label: 'Title', required: true, admin: { width: '60%' } },
+          ],
+        },
+        { name: 'url', type: 'text', label: 'URL' },
+      ],
+    },
+    duLinkGroup('eventsMore', 'Events "see all" link'),
+  ]),
+}
+
+/* ---- 4. DU in Focus: feature + compact list per tab --------------------------------------- */
+export const DuFocus: Block = {
+  slug: 'duFocus',
+  labels: { singular: 'DU in Focus', plural: 'DU in Focus' },
+  interfaceName: 'DuFocusBlock',
+  fields: duBlockFields([
+    {
+      name: 'tabs',
+      type: 'array',
+      label: 'Tabs',
+      dbName: subTable('tabs'),
+      minRows: 1,
+      admin: { initCollapsed: true },
+      fields: [
+        { name: 'label', type: 'text', label: 'Tab label', required: true },
+        {
+          name: 'feature',
+          type: 'group',
+          label: 'Feature card',
+          fields: [
+            duImage('image', 'Image'),
+            { name: 'tag', type: 'text', label: 'Tag' },
+            { name: 'date', type: 'text', label: 'Date line' },
+            { name: 'title', type: 'text', label: 'Title', required: true },
+            { name: 'url', type: 'text', label: 'URL', required: true },
+          ],
+        },
+        {
+          name: 'items',
+          type: 'array',
+          label: 'Compact list',
+          dbName: subTable('it'),
+          admin: { initCollapsed: true },
+          fields: [
+            duImage('image', 'Thumbnail'),
+            { name: 'meta', type: 'text', label: 'Meta (category)' },
+            { name: 'title', type: 'text', label: 'Title', required: true },
+            { name: 'url', type: 'text', label: 'URL', required: true },
+          ],
+        },
+      ],
+    },
+  ]),
+}
+
+/* ---- 5. DU at a glance: stats ------------------------------------------------------------- */
+export const DuStats: Block = {
+  slug: 'duStats',
+  labels: { singular: 'Stats band', plural: 'Stats bands' },
+  interfaceName: 'DuStatsBlock',
+  fields: duBlockFields(
+    [
+      { name: 'kicker', type: 'text', label: 'Kicker (small uppercase title)', defaultValue: 'DU at a glance' },
+      {
+        name: 'items',
+        type: 'array',
+        label: 'Figures',
+        dbName: subTable('items'),
+        minRows: 1,
+        admin: { initCollapsed: true },
+        fields: [
+          {
+            type: 'row',
+            fields: [
+              iconField('icon', 'Icon', 'star'),
+              { name: 'value', type: 'text', label: 'Value (e.g. "90+")', required: true, admin: { width: '35%' } },
+              { name: 'label', type: 'text', label: 'Label', required: true, admin: { width: '45%' } },
+            ],
+          },
+          { name: 'url', type: 'text', label: 'URL (optional)' },
+        ],
+      },
+    ],
+    { head: false },
+  ),
+}
+
+/* ---- 6. Spotlight ------------------------------------------------------------------------- */
+export const DuSpotlight: Block = {
+  slug: 'duSpot',
+  labels: { singular: 'Spotlight', plural: 'Spotlights' },
+  interfaceName: 'DuSpotlightBlock',
+  fields: duBlockFields([
+    {
+      name: 'items',
+      type: 'array',
+      label: 'Spotlight items',
+      dbName: subTable('items'),
+      minRows: 1,
+      admin: { initCollapsed: true, description: 'Alternating photo + overlapping panel.' },
+      fields: [
+        duImage('image', 'Image'),
+        {
+          name: 'tone',
+          type: 'select',
+          label: 'Panel colour',
+          defaultValue: 'purple',
+          options: [
+            { label: 'Purple', value: 'purple' },
+            { label: 'Gold', value: 'gold' },
+          ],
+        },
+        { name: 'heading', type: 'text', label: 'Heading', required: true },
+        { name: 'url', type: 'text', label: 'URL', required: true },
+        { name: 'text', type: 'textarea', label: 'Text' },
+      ],
+    },
+  ]),
+}
+
+/* ---- 7. Find a college (search over colleges) --------------------------------------------- */
+export const DuFindCollege: Block = {
+  slug: 'duCollege',
+  labels: { singular: 'Find a college', plural: 'Find a college' },
+  interfaceName: 'DuFindCollegeBlock',
+  fields: duBlockFields(
+    [
+      duImage('image', 'Background photo'),
+      { name: 'caption', type: 'text', label: 'Photo caption' },
+      { name: 'heading', type: 'text', label: 'Card heading', required: true, defaultValue: 'Find a college or institution' },
+      { name: 'placeholder', type: 'text', label: 'Search placeholder', defaultValue: 'Type a college name…' },
+      duLinkGroup('browseAll', 'Browse all link'),
+      {
+        name: 'colleges',
+        type: 'array',
+        label: 'Colleges & institutions',
+        dbName: subTable('col'),
+        admin: { initCollapsed: true, description: 'Filtered live as the visitor types.' },
+        fields: [
+          { type: 'row', fields: [
+            { name: 'name', type: 'text', label: 'Name', required: true, admin: { width: '60%' } },
+            { name: 'url', type: 'text', label: 'URL', required: true, admin: { width: '40%' } },
+          ] },
+        ],
+      },
+    ],
+    { head: false },
+  ),
+}
+
+/* ---- 8. Explore: story/photo cards + word of the day -------------------------------------- */
+export const DuExplore: Block = {
+  slug: 'duExplore',
+  labels: { singular: 'Explore cards', plural: 'Explore cards' },
+  interfaceName: 'DuExploreBlock',
+  fields: duBlockFields([
+    {
+      name: 'items',
+      type: 'array',
+      label: 'Cards',
+      dbName: subTable('items'),
+      admin: { initCollapsed: true },
+      fields: [
+        duImage('image', 'Image'),
+        { name: 'meta', type: 'text', label: 'Eyebrow / category' },
+        { name: 'title', type: 'text', label: 'Title', required: true },
+        { name: 'text', type: 'text', label: 'Text (optional)' },
+        { name: 'url', type: 'text', label: 'URL', required: true },
+      ],
+    },
+    {
+      name: 'word',
+      type: 'group',
+      label: 'Word of the day (optional)',
+      fields: [
+        { name: 'enabled', type: 'checkbox', label: 'Show word of the day', defaultValue: false },
+        duLinkGroup('label', 'Label link (e.g. "Word of the day")'),
+        { name: 'hindi', type: 'text', label: 'Hindi word' },
+        { name: 'english', type: 'text', label: 'English meaning' },
+        { name: 'kicker', type: 'text', label: 'Footnote' },
+      ],
+    },
+  ]),
+}
+
+/* ---- 9. Admissions CTA banner ------------------------------------------------------------- */
+export const DuCta: Block = {
+  slug: 'duCta',
+  labels: { singular: 'CTA banner', plural: 'CTA banners' },
+  interfaceName: 'DuCtaBlock',
+  fields: duBlockFields(
+    [
+      { name: 'kicker', type: 'text', label: 'Kicker' },
+      { name: 'heading', type: 'text', label: 'Heading', required: true },
+      { name: 'text', type: 'textarea', label: 'Text' },
+      duLinkGroup('button', 'Button'),
+      duImage('image', 'Photo (right side)'),
+    ],
+    { head: false },
+  ),
+}
+
+/* ---- 10. Information for (audience cards) ------------------------------------------------- */
+export const DuAudience: Block = {
+  slug: 'duAud',
+  labels: { singular: 'Information-for cards', plural: 'Information-for cards' },
+  interfaceName: 'DuAudienceBlock',
+  fields: duBlockFields([
+    {
+      name: 'items',
+      type: 'array',
+      label: 'Audience cards',
+      dbName: subTable('items'),
+      admin: { initCollapsed: true },
+      fields: [
+        duImage('image', 'Image'),
+        { name: 'title', type: 'text', label: 'Title', required: true },
+        { name: 'sub', type: 'text', label: 'Subtitle' },
+        { name: 'url', type: 'text', label: 'URL', required: true },
+        {
+          name: 'tone',
+          type: 'select',
+          label: 'Bar colour',
+          defaultValue: 't1',
+          options: [
+            { label: 'Lavender', value: 't1' },
+            { label: 'Gold', value: 't2' },
+            { label: 'Purple', value: 't3' },
+          ],
+        },
+      ],
+    },
+  ]),
+}
+
+/* ---- 11. DU in pictures & film (mosaic) --------------------------------------------------- */
+export const DuMosaic: Block = {
+  slug: 'duMosaic',
+  labels: { singular: 'Pictures & film mosaic', plural: 'Pictures & film mosaics' },
+  interfaceName: 'DuMosaicBlock',
+  fields: duBlockFields([
+    {
+      name: 'feature',
+      type: 'group',
+      label: 'Big tile',
+      fields: [
+        duImage('image', 'Image'),
+        { name: 'title', type: 'text', label: 'Title', required: true },
+        { name: 'sub', type: 'text', label: 'Subtitle' },
+        { name: 'url', type: 'text', label: 'URL', required: true },
+        { name: 'isVideo', type: 'checkbox', label: 'Show play button (video)', defaultValue: true },
+      ],
+    },
+    {
+      name: 'tiles',
+      type: 'array',
+      label: 'Small tiles',
+      dbName: subTable('tiles'),
+      admin: { initCollapsed: true },
+      fields: [
+        duImage('image', 'Image'),
+        { name: 'title', type: 'text', label: 'Title', required: true },
+        { name: 'sub', type: 'text', label: 'Subtitle' },
+        { name: 'url', type: 'text', label: 'URL', required: true },
+      ],
+    },
+    duLinkGroup('more', 'More link'),
+  ]),
+}
+
+/* ---- 12. Points of pride ----------------------------------------------------------------- */
+export const DuPride: Block = {
+  slug: 'duPride',
+  labels: { singular: 'Points of pride', plural: 'Points of pride' },
+  interfaceName: 'DuPrideBlock',
+  fields: duBlockFields(
+    [
+      {
+        name: 'photos',
+        type: 'array',
+        label: 'Photo strip (3)',
+        dbName: subTable('ph'),
+        maxRows: 3,
+        admin: { initCollapsed: true },
+        fields: [duImage('image', 'Image')],
+      },
+      { name: 'heading', type: 'text', label: 'Card heading', required: true, defaultValue: 'Points of pride' },
+      {
+        name: 'tiles',
+        type: 'array',
+        label: 'Pride tiles',
+        dbName: subTable('tiles'),
+        maxRows: 4,
+        admin: { initCollapsed: true },
+        fields: [
+          iconField('icon', 'Icon', 'award'),
+          { name: 'text', type: 'text', label: 'Text', required: true },
+          duLinkGroup('button', 'Button'),
+          {
+            name: 'tone',
+            type: 'select',
+            label: 'Tile colour',
+            defaultValue: 'p1',
+            options: [
+              { label: 'Purple (filled)', value: 'p1' },
+              { label: 'Gold', value: 'p2' },
+              { label: 'Lavender', value: 'p3' },
+              { label: 'Deep purple', value: 'p4' },
+            ],
+          },
+        ],
+      },
+    ],
+    { head: false },
+  ),
+}
+
+/* ---- 13. Services & quick links ---------------------------------------------------------- */
+export const DuServices: Block = {
+  slug: 'duSvc',
+  labels: { singular: 'Service cards', plural: 'Service cards' },
+  interfaceName: 'DuServicesBlock',
+  fields: duBlockFields([
+    {
+      name: 'items',
+      type: 'array',
+      label: 'Service cards',
+      dbName: subTable('items'),
+      admin: { initCollapsed: true },
+      fields: [
+        duImage('image', 'Image'),
+        { name: 'title', type: 'text', label: 'Title', required: true },
+        { name: 'url', type: 'text', label: 'URL', required: true },
+      ],
+    },
+  ]),
+}
+
+/* ---- 14. Social channels ----------------------------------------------------------------- */
+export const DuSocial: Block = {
+  slug: 'duSocial',
+  labels: { singular: 'Social channels', plural: 'Social channels' },
+  interfaceName: 'DuSocialBlock',
+  fields: duBlockFields([
+    {
+      name: 'cols',
+      type: 'array',
+      label: 'Channel columns',
+      dbName: subTable('cols'),
+      admin: { initCollapsed: true },
+      fields: [
+        iconField('icon', 'Icon', 'globe'),
+        { name: 'title', type: 'text', label: 'Channel name', required: true },
+        { name: 'desc', type: 'text', label: 'Description' },
+        {
+          name: 'links',
+          type: 'array',
+          label: 'Links',
+          dbName: subTable('lnk'),
+          admin: { initCollapsed: true },
+          fields: [
+            { type: 'row', fields: [
+              { name: 'label', type: 'text', label: 'Label', required: true, admin: { width: '60%' } },
+              { name: 'url', type: 'text', label: 'URL', required: true, admin: { width: '40%' } },
+            ] },
+          ],
+        },
+        duLinkGroup('foot', 'Footer link (e.g. "Follow")'),
+      ],
+    },
+  ]),
+}
+
+/* ---- Generic content blocks (interior pages / content bridge) ----------------------------- */
+export const DuRich: Block = {
+  slug: 'duRich',
+  labels: { singular: 'Rich text', plural: 'Rich text' },
+  interfaceName: 'DuRichBlock',
+  fields: duBlockFields([{ name: 'body', type: 'richText', label: 'Body' }]),
+}
+
+export const DuHeading: Block = {
+  slug: 'duHeading',
+  labels: { singular: 'Heading', plural: 'Headings' },
+  interfaceName: 'DuHeadingBlock',
+  fields: [
+    { name: 'text', type: 'text', label: 'Heading', required: true },
+    {
+      name: 'level',
+      type: 'select',
+      label: 'Level',
+      defaultValue: 'h2',
+      options: [
+        { label: 'H2', value: 'h2' },
+        { label: 'H3', value: 'h3' },
+      ],
+    },
+    { name: 'anchor', type: 'text', label: 'Anchor id (optional)' },
+  ],
+}
+
+/** Every block a du page can contain (home sections first, then generic content). */
+export const duHomeBlocks: Block[] = [
+  DuHero,
+  DuFind,
+  DuNotices,
+  DuFocus,
+  DuStats,
+  DuSpotlight,
+  DuFindCollege,
+  DuExplore,
+  DuCta,
+  DuAudience,
+  DuMosaic,
+  DuPride,
+  DuServices,
+  DuSocial,
+  DuRich,
+  DuHeading,
+]
