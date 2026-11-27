@@ -6,6 +6,8 @@ import { getLatestNews, getSiteSettingsData, mediaOf, resolvePage } from '@/lib/
 import { OxPage } from '@/components/ox/OxPage'
 import { UbPage } from '@/components/ub/UbPage'
 import { UqPage } from '@/components/unique/UqPage'
+import { DuPage } from '@/components/du/DuPage'
+import { DuNewsListing } from '@/components/du/DuBuiltIn'
 
 type ListingProps = { searchParams: Promise<Record<string, string | string[] | undefined>> }
 
@@ -13,6 +15,10 @@ export const dynamic = 'force-dynamic'
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSiteSettingsData()
+  if (s?.siteTemplate === 'du') {
+    const page = await resolvePage('news', 'du')
+    return page && !page.bridgedFrom ? { title: page.title, description: page.metaDescription || undefined } : { title: 'News & Notices' }
+  }
   if (s?.siteTemplate === 'unique') {
     const page = await resolvePage('news', 'unique')
     return page ? { title: page.title, description: page.metaDescription || undefined } : { title: 'News' }
@@ -33,6 +39,11 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function NewsListingPage({ searchParams }: ListingProps) {
   const siteSettings = await getSiteSettingsData()
+  if (siteSettings?.siteTemplate === 'du') {
+    const page = await resolvePage('news', 'du')
+    if (page && !page.bridgedFrom) return <DuPage page={page} path="/news" />
+    return <DuNewsListing articles={await getLatestNews(50)} />
+  }
   if (siteSettings?.siteTemplate === 'unique') {
     // Template 4: a "news" page (own or translated); else a built-in news listing with filters + pager.
     const page = (await resolvePage('news', 'unique')) || {

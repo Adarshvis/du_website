@@ -1,147 +1,168 @@
 /**
- * Template 5 (du) block renderers. Each component emits the markup that /public/du-assets/css/du.css
- * styles and that /public/du-assets/js/du.js enhances (carousel, tabs, notices show-more, college
- * filter). One component per block in src/blocks/du/home.ts.
+ * Template 5 (du) block renderers. Output matches /public/du-assets/css/du.css and
+ * docs/du-redesign/mockup/index.html 1:1, with /public/du-assets/js/du.js handling
+ * tabs, show-more, carousel, college filter, and marquee controls.
  */
 import React from 'react'
-import { A, arr, cx, Head, Img, Section, str, type Any } from './lib'
+import { A, arr, cx, Head, Img, isExternalUrl, Section, str, type Any } from './lib'
 import { Icon, PausePlay } from './DuIcons'
 import { DuRichText } from './DuRichText'
 
 type P = { block: Any; uid: string }
 
+function ExtSR({ href }: { href?: string | null }) {
+  return isExternalUrl(href) ? <span className="sr"> (opens external site)</span> : null
+}
+
 /* ---- 1. Hero carousel + quick access ------------------------------------------------------ */
-export function DuHeroBlock({ block, uid }: P) {
+export function DuHeroBlock({ block }: P) {
   const slides = arr(block?.slides).filter((s: Any) => str(s?.title))
   const tasks = arr(block?.tasks).filter((t: Any) => str(t?.title))
   return (
     <>
+      {str(block?.srTitle) ? <h1 className="sr">{block.srTitle}</h1> : null}
       <section className="hero" aria-roledescription="carousel" aria-label="Highlights from the University">
         <div className="hero__slides" aria-live="off">
           {slides.map((s: Any, i: number) => (
-            <div key={i} className={cx('slide', i === 0 && 'is-active')} aria-hidden={i !== 0} aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}`}>
-              <div className="wrap">
-                <div className="slide__grid">
-                  <div className="slide__body">
-                    {str(s.chip) ? <span className="chip chip--ghost">{s.chip}</span> : null}
-                    <h1 className={cx('hero__title', str(s.title).length > 48 && 'hero__title--long')}>{s.title}</h1>
-                    {str(s.summary) ? <p className="hero__sum">{s.summary}</p> : null}
-                    {str(s.button?.label) && str(s.button?.url) ? (
-                      <A href={s.button.url} newTab={s.button.newTab} className="btn btn--accent">
-                        {s.button.label}
-                        <Icon name="arrow-right" />
-                      </A>
-                    ) : null}
-                  </div>
-                  <div className="slide__media">
-                    <Img media={s.image} className="slide__img" loading={i === 0 ? 'eager' : 'lazy'} />
-                  </div>
+            <div
+              key={i}
+              className={cx('slide', i === 0 && 'is-active')}
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`${i + 1} of ${slides.length}`}
+              aria-hidden={i !== 0 ? true : undefined}
+            >
+              <div className="wrap slide__grid">
+                <div className="slide__body">
+                  {str(s.chip) ? (
+                    <span className={cx('chip', s.chipTone === 'ghost' && 'chip--ghost')}>{s.chip}</span>
+                  ) : null}
+                  <h2 className={cx('hero__title', str(s.title).length > 52 && 'hero__title--long')}>{s.title}</h2>
+                  {str(s.summary) ? <p className="hero__sum">{s.summary}</p> : null}
+                  {str(s.button?.label) && str(s.button?.url) ? (
+                    <A
+                      href={s.button.url}
+                      newTab={s.button.newTab}
+                      className="btn btn--accent"
+                      tabIndex={i === 0 ? undefined : -1}
+                    >
+                      {s.button.label} <Icon name="chevron-right" size={18} />
+                      <ExtSR href={s.button.url} />
+                    </A>
+                  ) : null}
+                </div>
+                <div className="slide__media">
+                  <Img media={s.image} className="slide__img" loading={i === 0 ? 'eager' : 'lazy'} />
                 </div>
               </div>
             </div>
           ))}
         </div>
-        <div className="wrap">
-          <div className="hero__controls">
-            <button type="button" className="hero__pause" aria-pressed="false" aria-label="Pause automatic slide show">
-              <PausePlay />
-            </button>
-            <button type="button" className="hero__arrow" data-dir="-1" aria-label="Previous slide">
-              <Icon name="arrow-right" />
-            </button>
-            <div className="hero__dots" role="tablist" aria-label="Choose slide">
-              {slides.map((_: Any, i: number) => (
-                <button key={i} type="button" {...(i === 0 ? { 'aria-current': 'true' } : {})} aria-label={`Slide ${i + 1}`}>
-                  <span />
-                </button>
-              ))}
-            </div>
-            <button type="button" className="hero__arrow" data-dir="1" aria-label="Next slide">
-              <Icon name="arrow-right" />
-            </button>
-            <p className="hero__count" aria-hidden="true">
-              <b>1</b> / {slides.length}
-            </p>
+
+        <div className="wrap hero__controls">
+          <button type="button" className="hero__pause" aria-pressed="false" aria-label="Pause automatic slide show">
+            <PausePlay />
+          </button>
+          <div className="hero__dots" role="group" aria-label="Choose slide">
+            {slides.map((s: Any, i: number) => (
+              <button
+                key={i}
+                type="button"
+                aria-label={`Slide ${i + 1}: ${s.title}`}
+                {...(i === 0 ? { 'aria-current': 'true' } : {})}
+              >
+                <span />
+              </button>
+            ))}
           </div>
+          <span className="hero__count" aria-hidden="true">
+            <b>1</b> / {slides.length}
+          </span>
+          <button type="button" className="hero__arrow" data-dir="-1" aria-label="Previous slide">
+            <Icon name="chevron-right" size={20} />
+          </button>
+          <button type="button" className="hero__arrow" data-dir="1" aria-label="Next slide">
+            <Icon name="chevron-right" size={20} />
+          </button>
         </div>
       </section>
+
       {tasks.length ? (
-        <div className="qa">
+        <nav className="qa" aria-label="Quick access">
           <div className="wrap">
             <ul className="qa__list">
               {tasks.map((t: Any, i: number) => (
                 <li key={i}>
                   <A href={t.url} className="qa__link">
                     <span className="qa__ico">
-                      <Icon name={t.icon || 'arrow-right'} />
+                      <Icon name={t.icon || 'arrow-right'} size={26} />
                     </span>
                     <b>{t.title}</b>
                     {str(t.sub) ? <span className="qa__sub">{t.sub}</span> : null}
+                    <ExtSR href={t.url} />
                   </A>
                 </li>
               ))}
             </ul>
           </div>
-        </div>
+        </nav>
       ) : null}
     </>
   )
 }
 
-/* ---- 2. Find card ------------------------------------------------------------------------- */
-export function DuFindBlock({ block }: P) {
+/* ---- 2. Find bar (Courses / Whole website search + popular links) ------------------------- */
+export function DuFindBlock({ block, uid }: P) {
   const chips = arr(block?.chips).filter((c: Any) => str(c?.label))
-  const side = arr(block?.sideLinks).filter((s: Any) => str(s?.title))
+  const headingId = `${uid}-course-h`
+  const inputId = `${uid}-cq`
   return (
-    <section className="find">
+    <section className="find" aria-labelledby={headingId}>
       <div className="wrap">
-        <div className="find__card">
-          <div className="find__main">
-            {str(block?.kicker) ? <p className="find__kicker">{block.kicker}</p> : null}
-            <h2>{str(block?.heading) || 'What can we help you find?'}</h2>
-            <form className="find__form" action={str(block?.action) || '/search'} role="search">
-              <div className="find__field">
-                <Icon name="search" />
-                <input type="search" name="q" aria-label="Search" placeholder={str(block?.placeholder) || 'Search…'} />
-              </div>
-              <div className="find__btns">
-                <button type="submit" className="btn btn--primary">
-                  {str(block?.coursesLabel) || 'Search courses'}
-                </button>
-                <button type="submit" name="scope" value="site" className="btn btn--line">
-                  {str(block?.websiteLabel) || 'Search the website'}
-                </button>
-              </div>
-            </form>
-            {chips.length ? (
-              <div className="journey__browse">
-                <span className="journey__label">{str(block?.popularLabel) || 'Popular'}</span>
-                <ul className="chips">
-                  {chips.map((c: Any, i: number) => (
-                    <li key={i}>
-                      <A href={c.url} newTab={c.newTab}>
-                        {c.label}
-                      </A>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
-          </div>
-          {side.length ? (
-            <div className="find__side">
-              <div className="find__links">
-                {side.map((s: Any, i: number) => (
-                  <A key={i} href={s.url}>
-                    <Icon name={s.icon || 'arrow-right'} />
-                    <b>{s.title}</b>
-                    {str(s.sub) ? <small>{s.sub}</small> : null}
-                  </A>
-                ))}
-              </div>
+        <form className="findbar" action={str(block?.action) || '/search'} method="get" role="search">
+          <h2 id={headingId} className="findbar__title">
+            {str(block?.heading) || 'What can we help you find?'}
+          </h2>
+          <div className="findbar__box">
+            <fieldset className="seg seg--sm">
+              <legend className="sr">Search in</legend>
+              <label>
+                <input type="radio" name="scope" value="courses" defaultChecked />
+                <span>{str(block?.coursesLabel) || 'Courses'}</span>
+              </label>
+              <label>
+                <input type="radio" name="scope" value="site" />
+                <span>{str(block?.websiteLabel) || 'Whole website'}</span>
+              </label>
+            </fieldset>
+            <div className="find__field">
+              <Icon name="search" size={20} />
+              <label className="sr" htmlFor={inputId}>
+                Search
+              </label>
+              <input
+                id={inputId}
+                name="q"
+                type="search"
+                placeholder={str(block?.placeholder) || 'e.g. B.Com (Hons), Hindu College, admissions'}
+              />
             </div>
-          ) : null}
-        </div>
+            <button type="submit" className="btn btn--dark">
+              {str(block?.buttonLabel) || 'Search'}
+            </button>
+          </div>
+        </form>
+        {chips.length ? (
+          <p className="findbar__pop">
+            <span>{str(block?.popularLabel) || 'Popular'}:</span>{' '}
+            {chips.map((c: Any, i: number) => (
+              <A key={i} href={c.url} newTab={c.newTab}>
+                {c.label}
+                <ExtSR href={c.url} />
+              </A>
+            ))}
+          </p>
+        ) : null}
       </div>
     </section>
   )
@@ -151,96 +172,150 @@ export function DuFindBlock({ block }: P) {
 export function DuNoticesBlock({ block, uid }: P) {
   const tabs = arr(block?.tabs).filter((t: Any) => str(t?.label))
   const events = arr(block?.events).filter((e: Any) => str(e?.title))
+  const tint = block?.sec?.band !== 'white'
+  const anchor = str(block?.sec?.anchor) || 'notices'
+  const noticesHeadingId = `${uid}-notices-h`
+  const eventsHeadingId = `${uid}-events-h`
+
   return (
-    <Section sec={block?.sec} className="section--tint">
-      <Head head={block?.head} />
-      <div className="ne">
+    <section className={cx('section', tint && 'section--tint')} id={anchor} aria-labelledby={noticesHeadingId}>
+      <div className="wrap ne">
         <div className="ne__main">
-          <div className="tabs">
+          <Head head={block?.head} id={noticesHeadingId} />
+          <div className="tabs" data-tabs="">
             <div className="tabs__list" role="tablist" aria-label="Notice categories">
               {tabs.map((t: Any, i: number) => (
-                <button key={i} type="button" role="tab" id={`${uid}-t${i}`} aria-controls={`${uid}-p${i}`} aria-selected={i === 0} tabIndex={i === 0 ? 0 : -1}>
+                <button
+                  key={i}
+                  type="button"
+                  role="tab"
+                  id={`${uid}-nt${i}`}
+                  aria-controls={`${uid}-np${i}`}
+                  aria-selected={i === 0}
+                  tabIndex={i === 0 ? 0 : -1}
+                >
                   {t.label}
                 </button>
               ))}
             </div>
             {tabs.map((t: Any, i: number) => {
               const notices = arr(t.notices).filter((n: Any) => str(n?.title))
+              const hiddenCount = Math.max(notices.length - 6, 4)
               return (
-                <div key={i} id={`${uid}-p${i}`} role="tabpanel" aria-labelledby={`${uid}-t${i}`} hidden={i !== 0}>
+                <div
+                  key={i}
+                  role="tabpanel"
+                  id={`${uid}-np${i}`}
+                  aria-labelledby={`${uid}-nt${i}`}
+                  hidden={i !== 0}
+                  tabIndex={0}
+                >
                   <ol className="notices">
                     {notices.map((n: Any, j: number) => (
                       <li key={j} className="notice">
-                        <span className="date">
+                        <span className="date" aria-hidden="true">
                           <b>{str(n.day)}</b>
                           {str(n.month)}
                         </span>
                         <div className="notice__text">
-                          <A href={n.url}>{n.title}</A>
-                          {str(n.tag) || n.isNew ? (
-                            <div className="notice__meta">
-                              {n.isNew ? <span className="tag tag--new">New</span> : null}
-                              {str(n.tag) ? <span className="tag">{n.tag}</span> : null}
-                            </div>
-                          ) : null}
+                          <A href={n.url}>
+                            {n.title}
+                            <ExtSR href={n.url} />
+                          </A>
+                          <span className="notice__meta">
+                            {str(n.day) || str(n.month) ? (
+                              <span className="sr">
+                                Posted {str(n.day)} {str(n.month)}.{' '}
+                              </span>
+                            ) : null}
+                            {n.isNew ? <span className="tag tag--new">New</span> : null}
+                            {str(n.tag) ? <span className="tag">{n.tag}</span> : null}
+                          </span>
                         </div>
                       </li>
                     ))}
                   </ol>
                   <div className="notices__foot">
                     <button type="button" className="more" hidden>
-                      Show more
+                      Show {hiddenCount} more
                     </button>
+                    {str(t.viewAll?.label) && str(t.viewAll?.url) ? (
+                      <A href={t.viewAll.url} newTab={t.viewAll.newTab} className="textlink">
+                        {t.viewAll.label} <Icon name="chevron-right" size={16} />
+                        <ExtSR href={t.viewAll.url} />
+                      </A>
+                    ) : null}
                   </div>
                 </div>
               )
             })}
           </div>
         </div>
+
         {events.length ? (
-          <div className="ne__side">
+          <aside className="ne__side" aria-labelledby={eventsHeadingId}>
             <div className="section__head">
-              <h2>{str(block?.eventsTitle) || 'Latest events'}</h2>
+              <h2 id={eventsHeadingId}>{str(block?.eventsTitle) || 'Latest events'}</h2>
+              {str(block?.eventsMore?.url) ? (
+                <A href={block.eventsMore.url} className="btn btn--outline btn--sm">
+                  All events <Icon name="chevron-right" size={18} />
+                </A>
+              ) : null}
             </div>
-            <ol className="events">
+            <ul className="events">
               {events.map((e: Any, i: number) => (
                 <li key={i}>
                   <A href={e.url} className="ev">
-                    <span className="ev__date">
+                    <span className="ev__date" aria-hidden="true">
                       <span>{str(e.month)}</span>
                       <b>{str(e.day)}</b>
                     </span>
-                    <span className="ev__title">{e.title}</span>
-                    <Icon name="chevron-right" />
+                    <span className="ev__title">
+                      {str(e.day) || str(e.month) ? (
+                        <span className="sr">
+                          Posted {str(e.day)} {str(e.month)}.{' '}
+                        </span>
+                      ) : null}
+                      {e.title}
+                    </span>
+                    <Icon name="arrow-right" size={18} />
                   </A>
                 </li>
               ))}
-            </ol>
+            </ul>
             {str(block?.eventsMore?.label) && str(block?.eventsMore?.url) ? (
-              <div className="events__foot">
-                <A href={block.eventsMore.url} className="textlink">
-                  {block.eventsMore.label}
-                  <Icon name="arrow-right" />
+              <p className="events__foot">
+                <A href={block.eventsMore.url} newTab={block.eventsMore.newTab} className="textlink">
+                  {block.eventsMore.label} <Icon name="chevron-right" size={16} />
                 </A>
-              </div>
+              </p>
             ) : null}
-          </div>
+          </aside>
         ) : null}
       </div>
-    </Section>
+    </section>
   )
 }
 
 /* ---- 4. DU in Focus ----------------------------------------------------------------------- */
 export function DuFocusBlock({ block, uid }: P) {
   const tabs = arr(block?.tabs).filter((t: Any) => str(t?.label))
+  const headingId = `${uid}-act-h`
   return (
     <Section sec={block?.sec}>
-      <Head head={block?.head} />
-      <div className="tabs">
-        <div className="tabs__list" role="tablist" aria-label="DU in Focus">
+      <Head head={block?.head} id={headingId} />
+      <div className="tabs" data-tabs="">
+        <div className="tabs__list" role="tablist" aria-label="Activity categories">
           {tabs.map((t: Any, i: number) => (
-            <button key={i} type="button" role="tab" id={`${uid}-t${i}`} aria-controls={`${uid}-p${i}`} aria-selected={i === 0} tabIndex={i === 0 ? 0 : -1}>
+            <button
+              key={i}
+              type="button"
+              role="tab"
+              id={`${uid}-at${i}`}
+              aria-controls={`${uid}-ap${i}`}
+              aria-selected={i === 0}
+              tabIndex={i === 0 ? 0 : -1}
+            >
               {t.label}
             </button>
           ))}
@@ -249,34 +324,45 @@ export function DuFocusBlock({ block, uid }: P) {
           const f = t.feature || {}
           const items = arr(t.items).filter((it: Any) => str(it?.title))
           return (
-            <div key={i} id={`${uid}-p${i}`} role="tabpanel" aria-labelledby={`${uid}-t${i}`} hidden={i !== 0}>
+            <div
+              key={i}
+              role="tabpanel"
+              id={`${uid}-ap${i}`}
+              aria-labelledby={`${uid}-at${i}`}
+              hidden={i !== 0}
+              tabIndex={0}
+            >
               <div className="focus">
                 <A href={f.url} className="focus__feature">
                   <span className="focus__img">
                     <Img media={f.image} />
                   </span>
-                  <div className="focus__body">
+                  <span className="focus__body">
                     {str(f.tag) ? <span className="focus__tag">{f.tag}</span> : null}
                     {str(f.date) ? <span className="focus__date">{f.date}</span> : null}
-                    <h3 className="focus__title">{f.title}</h3>
+                    <span className="focus__title">{f.title}</span>
                     <span className="focus__go">
-                      <Icon name="arrow-right" />
+                      <Icon name="arrow-right" size={20} />
                     </span>
-                  </div>
+                  </span>
+                  <ExtSR href={f.url} />
                 </A>
-                <div className="focus__list">
+                <ul className="focus__list">
                   {items.map((it: Any, j: number) => (
-                    <A key={j} href={it.url} className="focus__item">
-                      <span className="focus__thumb">
-                        <Img media={it.image} />
-                      </span>
-                      <div className="focus__text">
-                        {str(it.meta) ? <span className="story__meta">{it.meta}</span> : null}
-                        <span className="focus__ttl">{it.title}</span>
-                      </div>
-                    </A>
+                    <li key={j}>
+                      <A href={it.url} className="focus__item">
+                        <span className="focus__thumb">
+                          <Img media={it.image} />
+                        </span>
+                        <span className="focus__text">
+                          {str(it.meta) ? <span className="story__meta">{it.meta}</span> : null}
+                          <span className="focus__ttl">{it.title}</span>
+                        </span>
+                        <ExtSR href={it.url} />
+                      </A>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
             </div>
           )
@@ -287,23 +373,42 @@ export function DuFocusBlock({ block, uid }: P) {
 }
 
 /* ---- 5. Stats ----------------------------------------------------------------------------- */
-export function DuStatsBlock({ block }: P) {
+export function DuStatsBlock({ block, uid }: P) {
   const items = arr(block?.items).filter((i: Any) => str(i?.value))
   const anchor = str(block?.sec?.anchor)
+  const headingId = `${uid}-stats-h`
   return (
-    <section className="stats" id={anchor || undefined}>
+    <section className="stats" id={anchor || undefined} aria-labelledby={headingId}>
       <div className="wrap">
-        {str(block?.kicker) ? <p className="stats__title">{block.kicker}</p> : null}
+        {str(block?.kicker) ? (
+          <h2 id={headingId} className="stats__title">
+            {block.kicker}
+          </h2>
+        ) : null}
         <ul className="stats__list">
           {items.map((i: Any, k: number) => {
+            const linked = Boolean(str(i.url))
             const inner = (
               <>
-                <Icon name={i.icon || 'star'} className="stats__ico" />
-                <b>{i.value}</b>
-                <span>{i.label}</span>
+                <span className="stats__ico">
+                  <Icon name={i.icon || 'star'} size={30} />
+                </span>
+                <b>
+                  {i.value}
+                  {str(i.suffix) ? <small>{i.suffix}</small> : null}
+                </b>
+                <span>
+                  {i.label}
+                  {linked ? (
+                    <>
+                      {' '}
+                      <Icon name="arrow-right" size={16} />
+                    </>
+                  ) : null}
+                </span>
               </>
             )
-            return <li key={k}>{str(i.url) ? <A href={i.url}>{inner}</A> : inner}</li>
+            return <li key={k}>{linked ? <A href={i.url}>{inner}</A> : inner}</li>
           })}
         </ul>
       </div>
@@ -312,27 +417,27 @@ export function DuStatsBlock({ block }: P) {
 }
 
 /* ---- 6. Spotlight ------------------------------------------------------------------------- */
-export function DuSpotlightBlock({ block }: P) {
+export function DuSpotlightBlock({ block, uid }: P) {
   const items = arr(block?.items).filter((i: Any) => str(i?.heading))
   return (
     <Section sec={block?.sec}>
-      <Head head={block?.head} />
+      <Head head={block?.head} id={`${uid}-spot-h`} />
       <div className="spot">
         {items.map((i: Any, k: number) => (
-          <div key={k} className={cx('spot__item', k % 2 === 1 && 'spot__item--rev')}>
+          <article key={k} className={cx('spot__item', k % 2 === 1 && 'spot__item--rev')}>
             <div className="spot__media">
               <Img media={i.image} />
             </div>
             <div className={cx('spot__panel', i.tone === 'gold' ? 'spot__panel--gold' : 'spot__panel--purple')}>
               <h3>
                 <A href={i.url}>
-                  {i.heading}
-                  <Icon name="arrow-right" />
+                  {i.heading} <Icon name="arrow-right" size={24} />
+                  <ExtSR href={i.url} />
                 </A>
               </h3>
               {str(i.text) ? <p>{i.text}</p> : null}
             </div>
-          </div>
+          </article>
         ))}
       </div>
     </Section>
@@ -340,91 +445,115 @@ export function DuSpotlightBlock({ block }: P) {
 }
 
 /* ---- 7. Find a college -------------------------------------------------------------------- */
-export function DuFindCollegeBlock({ block }: P) {
-  const colleges = arr(block?.colleges).filter((c: Any) => str(c?.name) && str(c?.url)).map((c: Any) => ({ n: str(c.name), h: str(c.url) }))
+export function DuFindCollegeBlock({ block, uid }: P) {
+  const colleges = arr(block?.colleges)
+    .filter((c: Any) => str(c?.name) && str(c?.url))
+    .map((c: Any) => ({ n: str(c.name), h: str(c.url) }))
+  const headingId = `${uid}-fcol-h`
   return (
-    <section className="fcol">
+    <section className="fcol" aria-labelledby={headingId}>
       <Img media={block?.image} className="fcol__img" />
       <div className="wrap">
         <div className="fc">
-          <h2>{str(block?.heading) || 'Find a college or institution'}</h2>
-          <form>
+          <p className="find__kicker">{str(block?.kicker) || 'Find a college'}</p>
+          <h2 id={headingId}>{str(block?.heading) || '91 colleges and institutions, one University'}</h2>
+          <form className="fc__form" role="search">
             <div className="fc__row">
               <div className="find__field">
-                <Icon name="search" />
-                <input id="fq" type="search" autoComplete="off" aria-label="Search colleges" placeholder={str(block?.placeholder) || 'Type a college name…'} />
+                <Icon name="search" size={20} />
+                <label className="sr" htmlFor="fq">
+                  College name
+                </label>
+                <input
+                  id="fq"
+                  type="search"
+                  autoComplete="off"
+                  placeholder={str(block?.placeholder) || 'Type a college name, e.g. Hindu'}
+                  aria-describedby="fc-status"
+                />
               </div>
-              <button type="submit" className="btn btn--primary">
-                Search
+              <button type="submit" className="btn btn--dark">
+                {str(block?.buttonLabel) || 'Find'} <Icon name="chevron-right" size={16} />
               </button>
             </div>
           </form>
-          <p className="fc__status" role="status" aria-live="polite" />
+          <p className="fc__status" id="fc-status" aria-live="polite" />
           <ul className="fc__results" />
           {str(block?.browseAll?.label) && str(block?.browseAll?.url) ? (
             <p className="fc__all">
-              <A href={block.browseAll.url} className="textlink">
-                {block.browseAll.label}
-                <Icon name="arrow-right" />
+              <A href={block.browseAll.url} newTab={block.browseAll.newTab} className="textlink">
+                {block.browseAll.label} <Icon name="chevron-right" size={16} />
+                <ExtSR href={block.browseAll.url} />
               </A>
             </p>
           ) : null}
+          <script type="application/json" id="colleges-data" dangerouslySetInnerHTML={{ __html: JSON.stringify(colleges) }} />
         </div>
       </div>
-      {str(block?.caption) ? <p className="fcol__cap">{block.caption}</p> : null}
-      <script type="application/json" id="colleges-data" dangerouslySetInnerHTML={{ __html: JSON.stringify(colleges) }} />
+      {str(block?.caption) ? <span className="fcol__cap">{block.caption}</span> : null}
     </section>
   )
 }
 
 /* ---- 8. Explore --------------------------------------------------------------------------- */
-export function DuExploreBlock({ block }: P) {
+export function DuExploreBlock({ block, uid }: P) {
   const items = arr(block?.items).filter((i: Any) => str(i?.title))
   const word = block?.word
   return (
     <Section sec={block?.sec}>
-      <Head head={block?.head} />
-      <div className="explore">
+      <Head head={block?.head} id={`${uid}-explore-h`} />
+      <ul className="explore">
         {items.map((i: Any, k: number) => (
-          <A key={k} href={i.url} className="story__link">
-            <span className="story__img">
-              <Img media={i.image} />
-            </span>
-            {str(i.meta) ? <span className="story__meta">{i.meta}</span> : null}
-            <span className="story__title">{i.title}</span>
-            {str(i.text) ? <span className="story__text">{i.text}</span> : null}
-          </A>
+          <li key={k} className="story">
+            <A href={i.url} className="story__link">
+              <span className="story__img">
+                <Img media={i.image} />
+              </span>
+              {str(i.meta) ? <span className="story__meta">{i.meta}</span> : null}
+              <span className="story__title">{i.title}</span>
+              {str(i.text) ? <span className="story__text">{i.text}</span> : null}
+              <ExtSR href={i.url} />
+            </A>
+          </li>
         ))}
         {word?.enabled ? (
-          <div className="word">
+          <li className="word">
             {str(word.label?.label) ? (
-              <p className="word__label">
-                <A href={word.label?.url || '#'}>{word.label.label}</A>
-              </p>
+              <span className="word__label">
+                <A href={word.label?.url || '#'}>
+                  <span lang="hi">{word.label.label}</span>
+                  <ExtSR href={word.label?.url} />
+                </A>
+              </span>
+            ) : null}
+            {str(word.kicker) ? (
+              <span className="word__kicker" lang="hi">
+                {word.kicker}
+              </span>
             ) : null}
             {str(word.hindi) ? <b lang="hi">{word.hindi}</b> : null}
             {str(word.english) ? <span className="word__en">{word.english}</span> : null}
-            {str(word.kicker) ? <span className="word__kicker">{word.kicker}</span> : null}
-          </div>
+          </li>
         ) : null}
-      </div>
+      </ul>
     </Section>
   )
 }
 
 /* ---- 9. Admissions CTA -------------------------------------------------------------------- */
-export function DuCtaBlock({ block }: P) {
+export function DuCtaBlock({ block, uid }: P) {
+  const headingId = `${uid}-cta-h`
   return (
     <Section sec={block?.sec}>
       <div className="cta">
         <div className="cta__in">
           {str(block?.kicker) ? <p className="cta__kicker">{block.kicker}</p> : null}
-          <h2>{block?.heading}</h2>
+          <h2 id={headingId}>{block?.heading}</h2>
           {str(block?.text) ? <p>{block.text}</p> : null}
           {str(block?.button?.label) && str(block?.button?.url) ? (
             <A href={block.button.url} newTab={block.button.newTab} className="btn btn--accent">
-              {block.button.label}
-              <Icon name="arrow-right" />
+              {block.button.label} <Icon name="chevron-right" size={18} />
+              <ExtSR href={block.button.url} />
             </A>
           ) : null}
         </div>
@@ -437,84 +566,97 @@ export function DuCtaBlock({ block }: P) {
 }
 
 /* ---- 10. Information for ------------------------------------------------------------------- */
-export function DuAudienceBlock({ block }: P) {
+export function DuAudienceBlock({ block, uid }: P) {
   const items = arr(block?.items).filter((i: Any) => str(i?.title))
   return (
-    <Section sec={block?.sec}>
-      <Head head={block?.head} />
-      <div className="aud">
-        {items.map((i: Any, k: number) => (
-          <A key={k} href={i.url} className="aud__link">
-            <span className="aud__img">
-              <Img media={i.image} />
-            </span>
-            <div className={cx('aud__bar', `aud__bar--${i.tone || 't1'}`)}>
-              <div>
-                <b>{i.title}</b>
-                {str(i.sub) ? <small>{i.sub}</small> : null}
-              </div>
-              <span className="aud__go">
-                <Icon name="arrow-right" />
-              </span>
-            </div>
-          </A>
-        ))}
-      </div>
-    </Section>
+    <>
+      {block?.showMotif !== false ? (
+        <div className="wrap" aria-hidden="true">
+          <div className="motif" />
+        </div>
+      ) : null}
+      <Section sec={block?.sec}>
+        <Head head={block?.head} id={`${uid}-aud-h`} />
+        <ul className="aud">
+          {items.map((i: Any, k: number) => (
+            <li key={k}>
+              <A href={i.url} className="aud__link">
+                <span className="aud__img">
+                  <Img media={i.image} />
+                </span>
+                <span className={cx('aud__bar', `aud__bar--${i.tone || 't1'}`)}>
+                  <span>
+                    <b>{i.title}</b>
+                    {str(i.sub) ? <small>{i.sub}</small> : null}
+                  </span>
+                  <span className="aud__go">
+                    <Icon name="arrow-right" size={18} />
+                  </span>
+                </span>
+                <ExtSR href={i.url} />
+              </A>
+            </li>
+          ))}
+        </ul>
+      </Section>
+    </>
   )
 }
 
 /* ---- 11. Pictures & film mosaic ----------------------------------------------------------- */
-export function DuMosaicBlock({ block }: P) {
+export function DuMosaicBlock({ block, uid }: P) {
   const f = block?.feature || {}
   const tiles = arr(block?.tiles).filter((t: Any) => str(t?.title))
   return (
     <Section sec={block?.sec}>
-      <Head head={block?.head} />
+      <Head head={block?.head} id={`${uid}-media-h`} />
       <div className="mosaic">
         <A href={f.url} className="mosaic__tile mosaic__tile--big">
           <Img media={f.image} />
           {f.isVideo ? (
             <span className="mosaic__play">
-              <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M8 5v14l11-7z" fill="currentColor" />
+              <svg className="ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M8 5l11 7-11 7z" />
               </svg>
             </span>
           ) : null}
-          <div className="mosaic__body">
+          <span className="mosaic__body">
             <b>{f.title}</b>
             {str(f.sub) ? <span>{f.sub}</span> : null}
-          </div>
+          </span>
+          <ExtSR href={f.url} />
         </A>
         {tiles.map((t: Any, k: number) => (
           <A key={k} href={t.url} className="mosaic__tile">
             <Img media={t.image} />
-            <div className="mosaic__body">
+            <span className="mosaic__body">
               <b>{t.title}</b>
               {str(t.sub) ? <span>{t.sub}</span> : null}
-            </div>
+            </span>
+            <ExtSR href={t.url} />
           </A>
         ))}
       </div>
       {str(block?.more?.label) && str(block?.more?.url) ? (
-        <div className="mosaic__more">
-          <A href={block.more.url} className="textlink">
-            {block.more.label}
-            <Icon name="arrow-right" />
+        <p className="mosaic__more">
+          <A href={block.more.url} newTab={block.more.newTab} className="textlink">
+            {block.more.label} <Icon name="arrow-right" size={18} />
+            <ExtSR href={block.more.url} />
           </A>
-        </div>
+        </p>
       ) : null}
     </Section>
   )
 }
 
 /* ---- 12. Points of pride ------------------------------------------------------------------ */
-export function DuPrideBlock({ block }: P) {
+export function DuPrideBlock({ block, uid }: P) {
   const photos = arr(block?.photos)
   const tiles = arr(block?.tiles).filter((t: Any) => str(t?.text))
   const anchor = str(block?.sec?.anchor)
+  const headingId = `${uid}-pride-h`
   return (
-    <section className="pride" id={anchor || undefined}>
+    <section className="pride" id={anchor || undefined} aria-labelledby={headingId}>
       {photos.length ? (
         <div className="pride__photos">
           {photos.map((p: Any, i: number) => (
@@ -524,23 +666,23 @@ export function DuPrideBlock({ block }: P) {
       ) : null}
       <div className="wrap">
         <div className="pride__card">
-          <h2>{str(block?.heading) || 'Points of pride'}</h2>
-          <div className="pride__list">
+          <h2 id={headingId}>{str(block?.heading) || 'Points of pride'}</h2>
+          <ul className="pride__list">
             {tiles.map((t: Any, k: number) => (
-              <div key={k} className={cx('pride__tile', `pride__tile--${t.tone || 'p1'}`)}>
+              <li key={k} className={cx('pride__tile', `pride__tile--${t.tone || 'p1'}`)}>
                 <span className="pride__ico">
-                  <Icon name={t.icon || 'award'} />
+                  <Icon name={t.icon || 'award'} size={24} />
                 </span>
                 <p>{t.text}</p>
                 {str(t.button?.label) && str(t.button?.url) ? (
                   <A href={t.button.url} newTab={t.button.newTab} className="btn btn--sm pride__btn">
-                    {t.button.label}
-                    <Icon name="arrow-right" />
+                    {t.button.label} <Icon name="arrow-right" size={16} />
+                    <ExtSR href={t.button.url} />
                   </A>
                 ) : null}
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </div>
     </section>
@@ -548,34 +690,37 @@ export function DuPrideBlock({ block }: P) {
 }
 
 /* ---- 13. Services ------------------------------------------------------------------------- */
-export function DuServicesBlock({ block }: P) {
+export function DuServicesBlock({ block, uid }: P) {
   const items = arr(block?.items).filter((i: Any) => str(i?.title))
   return (
     <Section sec={block?.sec} className="section--tint">
-      <Head head={block?.head} />
-      <div className="grid4">
+      <Head head={block?.head} id={`${uid}-svc-h`} />
+      <ul className="grid4">
         {items.map((i: Any, k: number) => (
-          <A key={k} href={i.url} className="svc svc__link">
-            <span className="svc__img">
-              <Img media={i.image} />
-            </span>
-            <div className="svc__body">
-              <span className="svc__title">{i.title}</span>
-              <Icon name="arrow-right" />
-            </div>
-          </A>
+          <li key={k} className="svc">
+            <A href={i.url} className="svc__link">
+              <span className="svc__img">
+                <Img media={i.image} />
+              </span>
+              <span className="svc__body">
+                <span className="svc__title">{i.title}</span>
+                <Icon name="arrow-right" size={18} />
+              </span>
+              <ExtSR href={i.url} />
+            </A>
+          </li>
         ))}
-      </div>
+      </ul>
     </Section>
   )
 }
 
 /* ---- 14. Social --------------------------------------------------------------------------- */
-export function DuSocialBlock({ block }: P) {
+export function DuSocialBlock({ block, uid }: P) {
   const cols = arr(block?.cols).filter((c: Any) => str(c?.title))
   return (
     <Section sec={block?.sec}>
-      <Head head={block?.head} />
+      <Head head={block?.head} id={`${uid}-social-h`} />
       <div className="social">
         {cols.map((c: Any, k: number) => {
           const links = arr(c.links).filter((l: Any) => str(l?.label))
@@ -583,25 +728,28 @@ export function DuSocialBlock({ block }: P) {
             <div key={k} className="social__col">
               <div className="social__head">
                 <span className="social__ico">
-                  <Icon name={c.icon || 'globe'} />
+                  <Icon name={c.icon || 'globe'} size={20} />
                 </span>
                 <h3>{c.title}</h3>
               </div>
               {str(c.desc) ? <p>{c.desc}</p> : null}
-              <ul>
-                {links.map((l: Any, j: number) => (
-                  <li key={j}>
-                    <A href={l.url} newTab>
-                      {l.label}
-                    </A>
-                  </li>
-                ))}
-              </ul>
+              {links.length ? (
+                <ul>
+                  {links.map((l: Any, j: number) => (
+                    <li key={j}>
+                      <A href={l.url} newTab>
+                        {l.label}
+                        <ExtSR href={l.url} />
+                      </A>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
               {str(c.foot?.label) && str(c.foot?.url) ? (
                 <div className="social__foot">
                   <A href={c.foot.url} newTab className="textlink">
-                    {c.foot.label}
-                    <Icon name="arrow-right" />
+                    {c.foot.label} <Icon name="arrow-right" size={16} />
+                    <ExtSR href={c.foot.url} />
                   </A>
                 </div>
               ) : null}
@@ -613,13 +761,11 @@ export function DuSocialBlock({ block }: P) {
   )
 }
 
-/* ---- 15 / 16. Generic content ------------------------------------------------------------- */
-export function DuRichBlock({ block }: P) {
-  const title = str(block?.head?.title)
+/* ---- 15 / 16 / 17. Generic content -------------------------------------------------------- */
+export function DuRichBlock({ block, uid }: P) {
   return (
     <Section sec={block?.sec}>
-      <Head head={block?.head} />
-      {!title ? null : null}
+      <Head head={block?.head} id={`${uid}-rich-h`} />
       <DuRichText data={block?.body} />
     </Section>
   )
@@ -634,5 +780,14 @@ export function DuHeadingBlock({ block }: P) {
         <Tag id={anchor || undefined}>{block?.text}</Tag>
       </div>
     </section>
+  )
+}
+
+export function DuSearchResultsBlock({ block }: P) {
+  return (
+    <Section sec={block?.sec}>
+      <Head head={block?.head} />
+      {str(block?.emptyMessage) ? <p>{block.emptyMessage}</p> : null}
+    </Section>
   )
 }

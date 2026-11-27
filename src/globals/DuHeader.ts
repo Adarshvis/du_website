@@ -17,6 +17,7 @@ export const DuHeader: GlobalConfig = {
       fields: [
         { name: 'siteName', type: 'text', label: 'Site / Institution name', defaultValue: 'University of Delhi', required: true },
         { name: 'logo', type: 'upload', relationTo: DU_MEDIA, label: 'Logo (on white)' },
+        { name: 'emblem', type: 'upload', relationTo: DU_MEDIA, label: 'Compact sticky emblem (square/round crest)' },
       ],
     },
     {
@@ -25,9 +26,22 @@ export const DuHeader: GlobalConfig = {
       label: 'Utility bar (top row)',
       fields: [
         {
+          name: 'recognitions',
+          type: 'array',
+          label: 'Recognition links (left of utility bar)',
+          dbName: 'du_h_rec',
+          admin: { initCollapsed: true, description: 'Dot-separated links on the left of the utility row (e.g. Institution of Eminence, NAAC).' },
+          fields: [
+            { type: 'row', fields: [
+              { name: 'label', type: 'text', required: true, admin: { width: '55%' } },
+              { name: 'url', type: 'text', required: true, admin: { width: '45%' } },
+            ] },
+          ],
+        },
+        {
           name: 'recruit',
           type: 'group',
-          label: 'Recruitment / announcement (left)',
+          label: 'Recruitment / announcement (legacy fallback)',
           fields: [
             { name: 'label', type: 'text', label: 'Label (e.g. "Recruitments")' },
             { name: 'url', type: 'text', label: 'URL' },
@@ -46,7 +60,79 @@ export const DuHeader: GlobalConfig = {
             ] },
           ],
         },
+        { name: 'quickLinksLabel', type: 'text', label: 'Mobile quick links button label', defaultValue: 'Quick links' },
+        {
+          name: 'homeLink',
+          type: 'group',
+          label: 'Utility home icon link',
+          fields: [
+            { name: 'label', type: 'text', label: 'Accessible label', defaultValue: 'Home' },
+            { name: 'url', type: 'text', label: 'URL', defaultValue: '/' },
+          ],
+        },
+        {
+          name: 'srAccess',
+          type: 'group',
+          label: 'Screen reader access link',
+          fields: [
+            { name: 'label', type: 'text', label: 'Label', defaultValue: 'Screen reader access' },
+            { name: 'url', type: 'text', label: 'URL', defaultValue: '/screen-reader-access' },
+          ],
+        },
+        { name: 'englishLabel', type: 'text', label: 'English switcher label', defaultValue: 'English' },
+        { name: 'hindiLabel', type: 'text', label: 'Hindi switcher label', defaultValue: 'हिंदी' },
         { name: 'hindiUrl', type: 'text', label: 'हिंदी (Hindi site) URL' },
+      ],
+    },
+    {
+      name: 'directories',
+      type: 'array',
+      label: 'Header directory panels (Colleges / Departments / Important Links)',
+      dbName: 'du_h_dir',
+      admin: { initCollapsed: true, description: 'Pills in the logo row that toggle multi-column panel drawers.' },
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            { name: 'panelId', type: 'text', required: true, label: 'Panel ID (e.g. p-colleges, p-depts, p-imp)', admin: { width: '35%' } },
+            { name: 'buttonLabel', type: 'text', required: true, label: 'Button label', admin: { width: '35%' } },
+            {
+              name: 'columns',
+              type: 'select',
+              label: 'Grid columns',
+              defaultValue: '4',
+              admin: { width: '30%' },
+              options: [
+                { label: '4 columns (.panel__cols)', value: '4' },
+                { label: '3 columns (.panel__cols--3)', value: '3' },
+              ],
+            },
+          ],
+        },
+        { name: 'panelTitle', type: 'text', required: true, label: 'Panel heading' },
+        {
+          name: 'groups',
+          type: 'array',
+          label: 'Column groups',
+          dbName: 'du_h_dirg',
+          admin: { initCollapsed: true },
+          fields: [
+            { name: 'heading', type: 'text', required: true, label: 'Group heading' },
+            {
+              name: 'links',
+              type: 'array',
+              label: 'Links',
+              dbName: 'du_h_dirl',
+              admin: { initCollapsed: true },
+              fields: [
+                { type: 'row', fields: [
+                  { name: 'label', type: 'text', required: true, admin: { width: '55%' } },
+                  { name: 'url', type: 'text', required: true, admin: { width: '45%' } },
+                ] },
+              ],
+            },
+          ],
+        },
       ],
     },
     {

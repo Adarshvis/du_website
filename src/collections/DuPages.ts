@@ -13,6 +13,9 @@ export const DuPages: CollectionConfig = {
     defaultColumns: ['title', 'slug', 'updatedAt'],
     description:
       'Pages built with Template 5 (DU redesign) blocks. Use the slug "home" for the home page. A page here replaces the shared/translated page for the same slug on the Template 5 site.',
+    components: {
+      beforeList: ['/components/admin/SharedPages#SharedIntoDu'],
+    },
   },
   access: {
     read: () => true,

@@ -221,22 +221,15 @@ export const getDuPageBySlug = cache(async (slug: string) => {
 const PAGE_OF: Record<TemplateKey, (slug: string) => Promise<any>> = { usf: getUsfPageCached, ox: getOxPageBySlug, ub: getUbPageBySlug, unique: getUqPageBySlug, du: getDuPageBySlug }
 
 /** Page collection of each template. */
-export const PAGE_COLLECTION: Record<TemplateKey, 'pages' | 'ox-pages' | 'ub-pages' | 'uq-pages'> = {
+export const PAGE_COLLECTION: Record<TemplateKey, 'pages' | 'ox-pages' | 'ub-pages' | 'uq-pages' | 'du-pages'> = {
   usf: 'pages',
   ox: 'ox-pages',
   ub: 'ub-pages',
   unique: 'uq-pages',
+  du: 'du-pages',
 }
 
 export const resolvePage = cache(async (slug: string, template: TemplateKey): Promise<any | null> => {
-  // Template 5 (du): Template 2 (ox) content wins for interior pages (then usf, ub, unique), shown in DU blocks; a du page
-  // is used only when no other template has the page (the home page is always du's own).
-  if (template === 'du' && slug !== 'home' && slug !== '') {
-    for (const from of FALLBACK_ORDER.du) {
-      const other = await PAGE_OF[from](slug)
-      if (other) return translatePage(other as any, from, 'du')
-    }
-  }
   const own = await PAGE_OF[template](slug)
   if (own) return own
   // A template's 404 page is its own design: never borrowed from another template.
@@ -421,7 +414,8 @@ export const oxSearch = cache(async (q: string) => {
   const empty = { pages: [] as any[], news: [] as any[], events: [] as any[] }
   if (!payload || !q.trim()) return empty
   const term = q.trim()
-  const template: TemplateKey = templateOf(await getSiteSettingsData()) === 'ub' ? 'ub' : 'ox'
+  const t = templateOf(await getSiteSettingsData())
+  const template: TemplateKey = t === 'ub' || t === 'du' || t === 'unique' || t === 'usf' ? t : 'ox'
   try {
     const [pages, news, events] = await Promise.all([
       searchPages(term, template),

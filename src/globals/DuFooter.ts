@@ -47,6 +47,15 @@ export const DuFooter: GlobalConfig = {
             { name: 'url', type: 'text', label: 'Link (optional)' },
           ],
         },
+        {
+          name: 'mapLink',
+          type: 'group',
+          label: 'Map link (under contacts)',
+          fields: [
+            { name: 'label', type: 'text', label: 'Label', defaultValue: 'DU map' },
+            { name: 'url', type: 'text', label: 'URL' },
+          ],
+        },
       ],
     },
     {
@@ -138,6 +147,39 @@ export const DuFooter: GlobalConfig = {
             ] },
           ],
         },
+        {
+          name: 'poweredBy',
+          type: 'group',
+          label: 'Powered by link',
+          fields: [
+            { name: 'label', type: 'text', label: 'Label', defaultValue: 'Samarth' },
+            { name: 'url', type: 'text', label: 'URL' },
+          ],
+        },
+        {
+          name: 'maintainedBy',
+          type: 'group',
+          label: 'Maintained by link',
+          fields: [
+            { name: 'label', type: 'text', label: 'Label', defaultValue: 'DU Computer Centre' },
+            { name: 'url', type: 'text', label: 'URL' },
+          ],
+        },
+        { name: 'securityNote', type: 'text', label: 'Security note', defaultValue: 'Secured by OWASP' },
+        {
+          name: 'hindiDomains',
+          type: 'array',
+          label: 'Hindi domain links (center of bottom bar)',
+          dbName: 'du_f_hi',
+          admin: { initCollapsed: true },
+          fields: [
+            { type: 'row', fields: [
+              { name: 'label', type: 'text', required: true, admin: { width: '55%' } },
+              { name: 'url', type: 'text', required: true, admin: { width: '45%' } },
+            ] },
+          ],
+        },
+        { name: 'lastUpdated', type: 'text', label: 'Last updated text', defaultValue: 'Last updated: Nov 2026' },
       ],
     },
   ],

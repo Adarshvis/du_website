@@ -16,7 +16,7 @@ export const SiteSettings: GlobalConfig = {
       type: 'select',
       label: 'Site template',
       required: true,
-      defaultValue: 'usf',
+      defaultValue: 'du',
       options: [
         { label: 'Template 1', value: 'usf' },
         { label: 'Template 2', value: 'ox' },

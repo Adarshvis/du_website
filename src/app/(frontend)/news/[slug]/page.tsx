@@ -6,6 +6,7 @@ import { getNewsBySlug, getSiteSettingsData, mediaOf } from '@/lib/payload'
 import { UbNewsArticle } from '@/components/ub/UbDetail'
 import { OxNewsArticle } from '@/components/ox/OxNewsArticle'
 import { UqNewsArticle } from '@/components/unique/UqNewsArticle'
+import { DuNewsArticle } from '@/components/du/DuBuiltIn'
 import CatchAllPage, { generateMetadata as catchAllMetadata } from '../../[...slug]/page'
 
 type ArticleProps = {
@@ -40,6 +41,7 @@ export default async function NewsArticlePage(props: ArticleProps) {
   const slug = cleanSlug((await props.params).slug)
   const [article, settings] = await Promise.all([getNewsBySlug(slug), getSiteSettingsData()])
   if (!article) return CatchAllPage(await asCatchAll(props))
+  if (settings?.siteTemplate === 'du') return <DuNewsArticle article={article} />
   if (settings?.siteTemplate === 'unique') return <UqNewsArticle article={article} searchParams={await props.searchParams} />
   if (settings?.siteTemplate === 'ub') return <UbNewsArticle article={article} />
   // Template 2: News doc → proto-ox news-article design.

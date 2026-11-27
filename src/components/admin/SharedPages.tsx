@@ -9,11 +9,11 @@ import { FALLBACK_ORDER, type TemplateKey } from '@/lib/bridge'
 
 type Props = { payload: Payload }
 type Row = { id: number | string; title?: string | null; slug?: string | null }
-type PageColl = 'pages' | 'ox-pages' | 'ub-pages' | 'uq-pages'
+type PageColl = 'pages' | 'ox-pages' | 'ub-pages' | 'uq-pages' | 'du-pages'
 type SharedRow = Row & { from: TemplateKey }
 
-const COLLECTION: Record<TemplateKey, PageColl> = { usf: 'pages', ox: 'ox-pages', ub: 'ub-pages', unique: 'uq-pages' }
-const LABEL: Record<TemplateKey, string> = { usf: 'Template 1', ox: 'Template 2', ub: 'Template 3', unique: 'Template 4 (central)' }
+const COLLECTION: Record<TemplateKey, PageColl> = { usf: 'pages', ox: 'ox-pages', ub: 'ub-pages', unique: 'uq-pages', du: 'du-pages' }
+const LABEL: Record<TemplateKey, string> = { usf: 'Template 1', ox: 'Template 2', ub: 'Template 3', unique: 'Template 4 (central)', du: 'Template 5' }
 
 const box: React.CSSProperties = {
   border: '1px solid var(--theme-elevation-150)',
@@ -134,4 +134,9 @@ export function SharedIntoUb({ payload }: Props) {
 /** Above the Template 4 Pages list: pages Template 4 (the central hub) shows from the other templates. */
 export function SharedIntoUq({ payload }: Props) {
   return <Panel payload={payload} into="unique" />
+}
+
+/** Above the Template 5 Pages list: pages Template 5 (DU redesign) shows from the other templates. */
+export function SharedIntoDu({ payload }: Props) {
+  return <Panel payload={payload} into="du" />
 }

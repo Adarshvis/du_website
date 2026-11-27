@@ -45,8 +45,14 @@ export function duThemeCss(theme: any): string {
   return body.length ? `:root{${body.join(';')}}` : ''
 }
 
-/** Value for <html data-sticky="…"> (du.js also honours ?sticky=). */
-export const duSticky = (theme: any): string => {
-  const v = theme?.typography?.sticky
-  return v === 'smart' || v === 'plain' ? v : 'compact'
+/** Values for <html data-sticky data-hero data-bar> (du.js also honours URL overrides). */
+export const duLookAttrs = (theme: any): { sticky: string; hero: string; bar: string } => {
+  const t = theme?.typography || {}
+  const sticky = t.sticky === 'smart' || t.sticky === 'plain' ? t.sticky : 'compact'
+  const hero = t.heroStyle === 'white' || t.heroStyle === 'tint' || t.heroStyle === 'classic' ? t.heroStyle : 'photo'
+  const bar = t.highlightsBarStyle === 'lavender' || t.highlightsBarStyle === 'gold' || t.highlightsBarStyle === 'cream' ? t.highlightsBarStyle : 'white'
+  return { sticky, hero, bar }
 }
+
+/** Value for <html data-sticky="…"> (du.js also honours ?sticky=). */
+export const duSticky = (theme: any): string => duLookAttrs(theme).sticky

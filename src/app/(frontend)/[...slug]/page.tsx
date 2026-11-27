@@ -6,11 +6,13 @@ import { OxPage } from '@/components/ox/OxPage'
 import { UbPage } from '@/components/ub/UbPage'
 import { UqPage } from '@/components/unique/UqPage'
 import { DuPage } from '@/components/du/DuPage'
+import { DuSearchView, type DuSearchHit } from '@/components/du/DuBuiltIn'
 import {
   getLatestNews,
   getSiteSettingsData,
   getUpcomingEvents,
   mediaOf,
+  oxSearch,
   resolvePage,
 } from '@/lib/payload'
 import { needsFeeds, templateOf, type TemplateKey } from '@/lib/bridge'
@@ -41,6 +43,10 @@ const SEARCH_PAGE: Partial<Record<TemplateKey, { title: string; layout: any[] }>
       { id: 'h', blockType: 'oxPageHero', title: 'Search' },
       { id: 'r', blockType: 'oxSearchResults', param: 'q' },
     ],
+  },
+  du: {
+    title: 'Search',
+    layout: [{ id: 'r', blockType: 'duSearchResults', param: 'q' }],
   },
 }
 
@@ -106,6 +112,33 @@ export default async function DynamicPage({ params, searchParams }: PageProps) {
     return <OxPage page={pageDoc} searchParams={await searchParams} path={`/${clean}`} feedback={clean !== 'not-found'} />
   }
   if (template === 'du') {
+    const sp = await searchParams
+    const hasSearchBlock = Array.isArray(pageDoc.layout) && pageDoc.layout.some((b: any) => b?.blockType === 'duSearchResults')
+    if (clean === 'search' && (!pageDoc || pageDoc === SEARCH_PAGE.du || hasSearchBlock)) {
+      const rawQ = sp.q
+      const q = Array.isArray(rawQ) ? rawQ[0] || '' : rawQ || ''
+      const rawScope = sp.scope
+      const scope = Array.isArray(rawScope) ? rawScope[0] : rawScope
+      const found = await oxSearch(q)
+      const pages: DuSearchHit[] = found.pages.map((p: any) => ({
+        title: p.title || p.slug,
+        url: p.slug === 'home' ? '/' : `/${p.slug}`,
+        summary: p.metaDescription || undefined,
+      }))
+      const news: DuSearchHit[] = found.news.map((n: any) => ({
+        title: n.title,
+        url: n.externalUrl || `/news/${n.slug}`,
+        meta: n.category || 'News',
+        summary: n.excerpt || undefined,
+      }))
+      const events: DuSearchHit[] = found.events.map((ev: any) => ({
+        title: ev.title,
+        url: ev.externalUrl || `/events/${ev.slug}`,
+        meta: ev.location || 'Event',
+        summary: ev.description || undefined,
+      }))
+      return <DuSearchView query={q} scope={scope} pages={pages} news={news} events={events} />
+    }
     return <DuPage page={pageDoc} path={`/${clean}`} />
   }
 

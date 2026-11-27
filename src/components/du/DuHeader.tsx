@@ -1,51 +1,86 @@
 /**
- * Template 5 (du) header: utility bar, logo row, sticky purple nav with dropdowns, a mobile mega
- * menu overlay and the highlights ticker. Emits the DOM hooks /public/du-assets/js/du.js binds to
- * (.utility__toggle + #quicklinks, .dd > button + .dd__panel, #navrow, #menu + .menu-btn, .contrast,
- * .tsize, .highlights/.marquee).
+ * Template 5 (du) header: skip link, utility bar, logo row (with directory buttons), separate sticky
+ * purple nav row (with search + directory panels), mobile mega-menu overlay, and highlights ticker.
+ * Emits the exact DOM structure expected by /public/du-assets/css/du.css and /public/du-assets/js/du.js.
  */
 import React from 'react'
-import { A, arr, cx, Img, str, type Any } from './lib'
+import { A, arr, cx, Img, isExternalUrl, str, type Any } from './lib'
 import { Icon, PausePlay } from './DuIcons'
 
-export function DuHeader({ data }: { data: Any }) {
+function ExtLabel({ href, label }: { href?: string | null; label: string }) {
+  return (
+    <>
+      {label}
+      {isExternalUrl(href) ? <span className="sr"> (opens external site)</span> : null}
+    </>
+  )
+}
+
+export function DuHeader({ data, currentPath }: { data: Any; currentPath?: string }) {
   const b = data?.branding || {}
   const u = data?.utility || {}
+  const recognitions = arr(u.recognitions).filter((r: Any) => str(r?.label) && str(r?.url))
+  if (!recognitions.length && str(u.recruit?.label) && str(u.recruit?.url)) {
+    recognitions.push(u.recruit)
+  }
   const quick = arr(u.quickLinks).filter((l: Any) => str(l?.label))
+  const directories = arr(data?.directories).filter((d: Any) => str(d?.panelId) && str(d?.buttonLabel))
   const nav = arr(data?.nav).filter((n: Any) => str(n?.label))
   const cta = data?.cta || {}
   const search = data?.search || {}
   const hl = data?.highlights || {}
   const hlItems = arr(hl.items).filter((i: Any) => str(i?.label))
   const siteName = str(b.siteName) || 'University of Delhi'
+  const logoAlt = `${siteName} — दिल्ली विश्वविद्यालय`
 
-  const Logo = () =>
-    b.logo ? <Img media={b.logo} alt={siteName} /> : <span style={{ fontWeight: 600, color: 'var(--c-purple-800)', fontSize: '1.25rem' }}>{siteName}</span>
+  const BrandLogo = ({ className }: { className?: string }) =>
+    b.logo ? (
+      <Img media={b.logo} alt={className ? '' : logoAlt} className={className} />
+    ) : (
+      <img src="/du-assets/images/logo.png" alt={className ? '' : logoAlt} width={260} height={79} className={className} />
+    )
+
+  const CompactEmblem = () =>
+    b.emblem ? (
+      <Img media={b.emblem} alt="" />
+    ) : b.logo ? (
+      <img src="/du-assets/images/emblem.png" alt="" width={83} height={79} />
+    ) : (
+      <img src="/du-assets/images/emblem.png" alt="" width={83} height={79} />
+    )
 
   const navItem = (n: Any, i: number) => {
     const groups = arr(n.groups).filter((g: Any) => arr(g.links).length)
     if (!groups.length) {
+      const target = str(n.url) || '#'
+      const isCurr = currentPath ? currentPath === target : target === '/' || i === 0
       return (
         <li key={i}>
-          <A href={n.url || '#'}>{n.label}</A>
+          <A href={target} className={cx(isCurr && 'is-current')}>
+            {n.label}
+          </A>
         </li>
       )
     }
     const id = `dd-${i}`
+    const totalLinks = groups.reduce((acc: number, g: Any) => acc + arr(g.links).length, 0)
+    const twoCols = groups.length > 1 || totalLinks > 10
     return (
       <li key={i} className={cx('dd', n.alignRight && 'dd--right')}>
         <button type="button" aria-expanded="false" aria-controls={id}>
           {n.label}
-          <Icon name="chevron-down" />
+          <Icon name="chevron-down" size={14} />
         </button>
-        <div className={cx('dd__panel', groups.length > 1 && 'dd__panel--2')} id={id} hidden>
+        <div className={cx('dd__panel', twoCols && 'dd__panel--2')} id={id} hidden>
           <ul>
             {groups.flatMap((g: Any, gi: number) =>
               arr(g.links)
                 .filter((l: Any) => str(l?.label))
                 .map((l: Any, li: number) => (
                   <li key={`${gi}-${li}`}>
-                    <A href={l.url}>{l.label}</A>
+                    <A href={l.url}>
+                      <ExtLabel href={l.url} label={l.label} />
+                    </A>
                   </li>
                 )),
             )}
@@ -57,199 +92,330 @@ export function DuHeader({ data }: { data: Any }) {
 
   return (
     <>
+      <a className="skip" href="#main">
+        Skip to main content
+      </a>
+
       <header className="site-header">
         {/* utility bar */}
         <div className="ubar">
-          <div className="wrap">
-            <div className="ubar__in">
-              {str(u.recruit?.label) && str(u.recruit?.url) ? (
-                <span className="ubar__rec">
-                  <A href={u.recruit.url}>{u.recruit.label}</A>
-                  <span className="ubar__dot" />
+          <div className="wrap ubar__in">
+            {recognitions.length ? (
+              <span className="ubar__rec">
+                {recognitions.map((r: Any, i: number) => (
+                  <React.Fragment key={i}>
+                    {i > 0 ? (
+                      <span className="ubar__dot" aria-hidden="true">
+                        ·
+                      </span>
+                    ) : null}
+                    <A href={r.url}>
+                      <ExtLabel href={r.url} label={r.label} />
+                    </A>
+                  </React.Fragment>
+                ))}
+              </span>
+            ) : null}
+
+            <span className="quick">
+              <button type="button" className="utility__toggle" aria-expanded="false" aria-controls="quicklinks">
+                {str(u.quickLinksLabel) || 'Quick links'}
+                <Icon name="chevron-down" size={16} />
+              </button>
+              <ul id="quicklinks" className="quick__menu">
+                {recognitions.map((r: Any, i: number) => (
+                  <li key={`rec-${i}`} className="quick__rec">
+                    <A href={r.url}>
+                      <ExtLabel href={r.url} label={r.label} />
+                    </A>
+                  </li>
+                ))}
+                {quick.map((l: Any, i: number) => (
+                  <li key={i}>
+                    <A href={l.url}>
+                      <ExtLabel href={l.url} label={l.label} />
+                    </A>
+                  </li>
+                ))}
+              </ul>
+            </span>
+
+            <span className="tools" role="group" aria-label="Accessibility and language">
+              <A href={str(u.homeLink?.url) || '/'} className="tools__home">
+                <Icon name="home" size={16} />
+                <span>{str(u.homeLink?.label) || 'Home'}</span>
+              </A>
+              {str(u.srAccess?.url) ? (
+                <A href={u.srAccess.url} className="tools__sr">
+                  {str(u.srAccess?.label) || 'Screen reader access'}
+                </A>
+              ) : null}
+              {str(u.hindiUrl) ? (
+                <span className="lang">
+                  <A href={u.hindiUrl} hrefLang="hi" lang="hi">
+                    {str(u.hindiLabel) || 'हिंदी'}
+                  </A>
+                  <a href="#main" aria-current="true">
+                    {str(u.englishLabel) || 'English'}
+                  </a>
                 </span>
               ) : null}
-              <div className="quick">
-                <button type="button" className="utility__toggle" aria-expanded="false" aria-controls="quicklinks">
-                  Quick links
-                  <Icon name="chevron-down" />
+              <span className="tsize" role="group" aria-label="Text size">
+                <button type="button" data-size="0.9" aria-pressed="false" aria-label="Decrease text size">
+                  A−
                 </button>
-                <div className="quick__menu" id="quicklinks">
-                  {quick.map((l: Any, i: number) => (
-                    <A key={i} href={l.url}>
-                      {l.label}
-                    </A>
-                  ))}
-                </div>
-                {quick.slice(0, 5).map((l: Any, i: number) => (
-                  <A key={i} href={l.url} className="quick__rec" style={{ display: 'none' }}>
-                    {l.label}
-                  </A>
-                ))}
-              </div>
-              <div className="tools">
-                <a className="skipbtn" href="#main">
-                  Skip to content
-                  <Icon name="chevron-down" />
-                </a>
-                {str(u.hindiUrl) ? (
-                  <span className="lang">
-                    <a aria-current="true">EN</a>
-                    <A href={u.hindiUrl} newTab>
-                      हिं
-                    </A>
-                  </span>
-                ) : null}
-                <span className="tsize" aria-label="Text size">
-                  <button type="button" data-size="0.9" aria-pressed="false" aria-label="Smaller text">
-                    A−
-                  </button>
-                  <button type="button" data-size="1" aria-pressed="true" aria-label="Default text size">
-                    A
-                  </button>
-                  <button type="button" data-size="up" aria-pressed="false" aria-label="Larger text">
-                    A+
-                  </button>
-                </span>
-                <button type="button" className="contrast" aria-pressed="false" aria-label="High contrast">
-                  ◐
+                <button type="button" data-size="1" aria-pressed="true" aria-label="Normal text size">
+                  A
                 </button>
-              </div>
-            </div>
+                <button type="button" data-size="up" aria-pressed="false" aria-label="Increase text size">
+                  A+
+                </button>
+              </span>
+              <button type="button" className="contrast" aria-pressed="false" aria-label="High contrast">
+                ◐
+              </button>
+            </span>
           </div>
         </div>
 
         {/* logo row */}
         <div className="logorow">
-          <div className="wrap">
-            <div className="logorow__in">
-              <A href="/" className="logo" aria-label={`${siteName} — home`}>
-                <Logo />
-              </A>
-              <div className="logorow__right">
-                <form className="hsearch" action={str(search.action) || '/search'} role="search">
-                  <input type="search" name="q" aria-label="Search the website" placeholder={str(search.placeholder) || 'Search'} />
-                  <button type="submit" aria-label="Search">
-                    <Icon name="search" />
-                  </button>
-                </form>
-                {str(cta.label) && str(cta.url) ? (
-                  <A href={cta.url} newTab className="hcta">
-                    {cta.label}
-                  </A>
-                ) : null}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* purple nav row (sticky) */}
-        <div className="navrow" id="navrow">
-          <div className="wrap">
-            <div className="navrow__in">
-              <A href="/" className="navrow__emblem" aria-label={`${siteName} — home`}>
-                <Logo />
-              </A>
-              <ul className="navrow__menus">{nav.map(navItem)}</ul>
-              <div className="navrow__bar">
-                <button type="button" className="menu-btn" aria-expanded="false" aria-controls="menu">
-                  <Icon name="menu" />
-                  Menu
+          <div className="wrap logorow__in">
+            <A href="/" className="logo" aria-label={`${siteName} — home`}>
+              <BrandLogo />
+            </A>
+            <div className="logorow__right">
+              {directories.length ? (
+                <div className="dirbtns">
+                  {directories.map((d: Any, i: number) => (
+                    <button key={i} type="button" aria-expanded="false" aria-controls={d.panelId}>
+                      {d.buttonLabel}
+                      <Icon name="chevron-down" size={16} />
+                    </button>
+                  ))}
+                </div>
+              ) : null}
+              <form className="hsearch" action={str(search.action) || '/search'} method="get" role="search">
+                <label className="sr" htmlFor="hq">
+                  {str(search.placeholder) || 'Search du.ac.in'}
+                </label>
+                <input id="hq" name="q" type="search" placeholder={str(search.placeholder) || 'Search du.ac.in'} />
+                <button type="submit" aria-label="Search">
+                  <Icon name="search" size={18} />
                 </button>
-              </div>
-              <div className="navrow__compact">
-                {str(cta.label) && str(cta.url) ? (
-                  <A href={cta.url} newTab className="hcta hcta--sm">
-                    {cta.label}
-                  </A>
-                ) : null}
-              </div>
+              </form>
+              {str(cta.label) && str(cta.url) ? (
+                <A href={cta.url} className="hcta">
+                  <ExtLabel href={cta.url} label={cta.label} />
+                </A>
+              ) : null}
             </div>
           </div>
         </div>
       </header>
 
-      {/* highlights ticker */}
-      {hl.enabled !== false && hlItems.length ? (
-        <div className="highlights">
-          <div className="wrap">
-            <div className="highlights__in">
-              <span className="highlights__label">{str(hl.label) || 'Highlights'}</span>
-              <div className="marquee">
-                <ul className="marquee__track">
-                  {[0, 1].map((copy) => (
-                    <ul key={copy} className="marquee__list" {...(copy === 1 ? { 'aria-hidden': 'true' } : {})}>
-                      {hlItems.map((it: Any, i: number) => (
-                        <li key={i} className={cx(it.urgent && 'urgent')}>
-                          {it.urgent ? <span className="tag">Urgent</span> : null}
-                          {str(it.url) ? <A href={it.url}>{it.label}</A> : <span>{it.label}</span>}
-                        </li>
-                      ))}
-                    </ul>
-                  ))}
-                </ul>
-              </div>
-              <button type="button" className="marquee__btn" aria-pressed="false" aria-label="Pause highlights">
-                <PausePlay />
-              </button>
-            </div>
+      {/* purple nav row (sticky direct sibling so header scrolls away cleanly) */}
+      <nav className="navrow" id="navrow" aria-label="Main">
+        <div className="wrap navrow__in">
+          <A href="/" className="navrow__emblem" aria-label={`${siteName} — home`}>
+            <CompactEmblem />
+          </A>
+          <ul className="navrow__menus">{nav.map(navItem)}</ul>
+          <div className="navrow__bar">
+            <button type="button" className="menu-btn" aria-expanded="false" aria-controls="menu">
+              <Icon name="menu" size={20} />
+              Menu
+            </button>
+          </div>
+          <div className="navrow__compact">
+            <button type="button" className="iconbtn iconbtn--light" aria-expanded="false" aria-controls="p-search">
+              <Icon name="search" size={20} />
+              <span className="sr">Search</span>
+            </button>
+            {str(cta.label) && str(cta.url) ? (
+              <A href={cta.url} className="hcta hcta--sm">
+                <ExtLabel href={cta.url} label={cta.label} />
+              </A>
+            ) : null}
           </div>
         </div>
-      ) : null}
+
+        <div className="panel" id="p-search" hidden>
+          <div className="wrap">
+            <form className="search" action={str(search.action) || '/search'} method="get" role="search">
+              <label htmlFor="q">{str(search.placeholder) || `Search ${siteName}`}</label>
+              <div className="search__row">
+                <input id="q" name="q" type="search" placeholder="Admissions, syllabus, a college name…" />
+                <button type="submit" className="btn btn--primary">
+                  <Icon name="search" size={18} /> Search
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        {directories.map((d: Any, di: number) => {
+          const groups = arr(d.groups).filter((g: Any) => str(g?.heading))
+          const cols = str(d.columns) || '4'
+          return (
+            <div key={di} className="panel" id={d.panelId} hidden>
+              <div className="wrap">
+                <div className="panel__head">
+                  <h2>{d.panelTitle}</h2>
+                  <button type="button" className="iconbtn" data-close={d.panelId}>
+                    <Icon name="close" size={20} />
+                    <span className="sr">Close {d.panelTitle}</span>
+                  </button>
+                </div>
+                <div className="panel__grid" style={{ ['--cols' as string]: cols }}>
+                  {groups.map((g: Any, gi: number) => (
+                    <div key={gi} className="panel__group">
+                      <h3>{g.heading}</h3>
+                      <ul>
+                        {arr(g.links)
+                          .filter((l: Any) => str(l?.label))
+                          .map((l: Any, li: number) => (
+                            <li key={li}>
+                              <A href={l.url}>
+                                <ExtLabel href={l.url} label={l.label} />
+                              </A>
+                            </li>
+                          ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )
+        })}
+      </nav>
 
       {/* mobile mega-menu overlay */}
-      <div className="menu" id="menu" hidden>
+      <div className="menu" id="menu" hidden role="dialog" aria-modal="true" aria-label="Main menu">
         <div className="wrap">
           <div className="menu__top">
-            <A href="/" className="logo" aria-label={`${siteName} — home`}>
-              <Logo />
-            </A>
-            <button type="button" className="iconbtn iconbtn--light" data-close="menu" aria-label="Close menu">
-              <Icon name="close" />
+            <BrandLogo className="menu__logo" />
+            <button type="button" className="iconbtn iconbtn--light" data-close="menu">
+              <Icon name="close" size={22} />
+              <span>Close</span>
             </button>
           </div>
           <div className="menu__body">
-            <div className="menu__list" role="list">
-              {nav.map((n: Any, i: number) => (
-                <button key={i} type="button" aria-selected={i === 0}>
-                  {n.label}
-                  <Icon name="chevron-right" />
-                </button>
+            <ul className="menu__list" role="tablist" aria-orientation="vertical">
+              {directories.map((d: Any, di: number) => (
+                <li key={`dir-${di}`}>
+                  <button type="button" role="tab" id={`mt-d${di}`} aria-controls={`mp-d${di}`} aria-selected={di === 0}>
+                    {d.buttonLabel}
+                    <Icon name="arrow-right" size={22} />
+                  </button>
+                </li>
               ))}
-            </div>
+              {nav.map((n: Any, ni: number) => (
+                <li key={`nav-${ni}`}>
+                  <button type="button" role="tab" id={`mt-${ni}`} aria-controls={`mp-${ni}`} aria-selected={directories.length === 0 && ni === 0}>
+                    {n.label}
+                    <Icon name="arrow-right" size={22} />
+                  </button>
+                </li>
+              ))}
+            </ul>
             <div className="menu__panels">
-              {nav.map((n: Any, i: number) => {
-                const groups = arr(n.groups).filter((g: Any) => arr(g.links).length)
-                return (
-                  <section key={i} id={`menu-${i}`} aria-label={n.label}>
-                    <h2>{n.label}</h2>
-                    {groups.map((g: Any, gi: number) => (
-                      <div key={gi}>
-                        {str(g.heading) ? <p className="menu__group">{g.heading}</p> : null}
+              {directories.map((d: Any, di: number) => (
+                <div key={`dirp-${di}`} role="tabpanel" id={`mp-d${di}`} aria-labelledby={`mt-d${di}`} hidden={di !== 0}>
+                  <h2>{d.panelTitle}</h2>
+                  {arr(d.groups)
+                    .filter((g: Any) => str(g?.heading))
+                    .map((g: Any, gi: number) => (
+                      <React.Fragment key={gi}>
+                        <h3 className="menu__group">{g.heading}</h3>
                         <ul>
                           {arr(g.links)
                             .filter((l: Any) => str(l?.label))
                             .map((l: Any, li: number) => (
                               <li key={li}>
-                                <A href={l.url}>{l.label}</A>
+                                <A href={l.url}>
+                                  <ExtLabel href={l.url} label={l.label} />
+                                </A>
                               </li>
                             ))}
                         </ul>
-                      </div>
+                      </React.Fragment>
+                    ))}
+                </div>
+              ))}
+              {nav.map((n: Any, ni: number) => {
+                const groups = arr(n.groups).filter((g: Any) => arr(g.links).length)
+                const isFirst = directories.length === 0 && ni === 0
+                return (
+                  <div key={`navp-${ni}`} role="tabpanel" id={`mp-${ni}`} aria-labelledby={`mt-${ni}`} hidden={!isFirst}>
+                    <h2>{n.label}</h2>
+                    {groups.map((g: Any, gi: number) => (
+                      <React.Fragment key={gi}>
+                        {str(g.heading) ? <h3 className="menu__group">{g.heading}</h3> : null}
+                        <ul>
+                          {arr(g.links)
+                            .filter((l: Any) => str(l?.label))
+                            .map((l: Any, li: number) => (
+                              <li key={li}>
+                                <A href={l.url}>
+                                  <ExtLabel href={l.url} label={l.label} />
+                                </A>
+                              </li>
+                            ))}
+                        </ul>
+                      </React.Fragment>
                     ))}
                     {n.url && !groups.length ? (
-                      <ul>
-                        <li>
-                          <A href={n.url}>{n.label}</A>
-                        </li>
-                      </ul>
+                      <p>
+                        <A href={n.url}>Go to {n.label}</A>
+                      </p>
                     ) : null}
-                  </section>
+                  </div>
                 )
               })}
             </div>
           </div>
         </div>
       </div>
+
+      {/* highlights ticker */}
+      {hl.enabled !== false && hlItems.length ? (
+        <div className="highlights" role="region" aria-label={str(hl.label) || 'Highlights'}>
+          <div className="wrap highlights__in">
+            <span className="highlights__label">{str(hl.label) || 'Highlights'}</span>
+            <div className="marquee">
+              <div className="marquee__track">
+                {[0, 1].map((copy) => (
+                  <ul
+                    key={copy}
+                    className="marquee__list"
+                    aria-hidden={copy === 1 ? true : undefined}
+                    inert={copy === 1 ? true : undefined}
+                  >
+                    {hlItems.map((it: Any, i: number) => (
+                      <li key={i} className={cx(it.urgent && 'urgent')}>
+                        {it.urgent ? <b className="tag">Urgent</b> : null}
+                        {it.urgent ? ' ' : null}
+                        {str(it.url) ? (
+                          <A href={it.url}>
+                            <ExtLabel href={it.url} label={it.label} />
+                          </A>
+                        ) : (
+                          <span>{it.label}</span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                ))}
+              </div>
+            </div>
+            <button type="button" className="marquee__btn" aria-pressed="false" aria-label="Pause highlights">
+              <PausePlay />
+            </button>
+          </div>
+        </div>
+      ) : null}
     </>
   )
 }

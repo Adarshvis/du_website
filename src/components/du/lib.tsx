@@ -10,6 +10,9 @@ export type Any = any
 export const cx = (...a: (string | false | null | undefined | 0)[]) => a.filter(Boolean).join(' ')
 export const str = (v: unknown): string => (typeof v === 'string' ? v : typeof v === 'number' ? String(v) : '')
 export const arr = <T = Any,>(v: unknown): T[] => (Array.isArray(v) ? (v as T[]) : [])
+export const isExternalUrl = (u?: string | null) => /^(https?:)?\/\//i.test(str(u))
+
+import { Icon } from './DuIcons'
 
 export const ASSET = '/du-assets'
 
@@ -64,23 +67,34 @@ export function Section({ sec, className, children }: { sec?: Any; className?: s
   )
 }
 
-/** Optional `.section__head` (h2 + highlight + right link). */
-export function Head({ head }: { head?: Any }) {
+/** Optional `.section__head` (h2 + optional subtitle + right-aligned link/button). */
+export function Head({ head, id }: { head?: Any; id?: string }) {
   const title = str(head?.title)
+  const sub = str(head?.subtitle)
   if (!title && !hasLink(head?.link)) return null
+  const useTextlink = head?.linkStyle === 'textlink'
+  const titleEl = title ? (
+    <h2 id={id}>
+      {title}
+      {str(head?.highlight) ? <span className="h-hi"> {str(head.highlight)}</span> : null}
+    </h2>
+  ) : (
+    <span />
+  )
   return (
     <div className="section__head">
-      {title ? (
-        <h2>
-          {title}
-          {str(head?.highlight) ? <span className="h-hi">{str(head.highlight)}</span> : null}
-        </h2>
+      {sub ? (
+        <div>
+          {titleEl}
+          <p className="section__sub">{sub}</p>
+        </div>
       ) : (
-        <span />
+        titleEl
       )}
       {hasLink(head?.link) ? (
-        <A href={head.link.url} newTab={head.link.newTab} className="textlink">
+        <A href={head.link.url} newTab={head.link.newTab} className={useTextlink ? 'textlink' : 'btn btn--outline'}>
           {head.link.label}
+          <Icon name="chevron-right" size={useTextlink ? 16 : 18} />
         </A>
       ) : null}
     </div>

@@ -95,6 +95,37 @@ export const DuThemeSettings: GlobalConfig = {
             { label: 'Plain (stays in place)', value: 'plain' },
           ],
         },
+        {
+          type: 'row',
+          fields: [
+            {
+              name: 'heroStyle',
+              type: 'select',
+              label: 'Hero card style',
+              defaultValue: 'photo',
+              admin: { width: '50%' },
+              options: [
+                { label: 'Full-bleed photo (default)', value: 'photo' },
+                { label: 'White frame', value: 'white' },
+                { label: 'Tinted frame', value: 'tint' },
+                { label: 'Classic', value: 'classic' },
+              ],
+            },
+            {
+              name: 'highlightsBarStyle',
+              type: 'select',
+              label: 'Highlights ticker bar style',
+              defaultValue: 'white',
+              admin: { width: '50%' },
+              options: [
+                { label: 'White (default)', value: 'white' },
+                { label: 'Lavender', value: 'lavender' },
+                { label: 'Gold', value: 'gold' },
+                { label: 'Cream', value: 'cream' },
+              ],
+            },
+          ],
+        },
       ],
     },
   ],

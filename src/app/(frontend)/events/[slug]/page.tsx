@@ -4,6 +4,7 @@ import { getEventBySlug, getSiteSettingsData } from '@/lib/payload'
 import { OxEventDetail } from '@/components/ox/OxEventDetail'
 import { UbEventDetail } from '@/components/ub/UbDetail'
 import { UqEventDetail } from '@/components/unique/UqEventDetail'
+import { DuEventDetail } from '@/components/du/DuBuiltIn'
 import CatchAllPage, { generateMetadata as catchAllMetadata } from '../../[...slug]/page'
 
 export const dynamic = 'force-dynamic'
@@ -24,7 +25,7 @@ const asCatchAll = async (props: EventProps) => ({
   searchParams: props.searchParams,
 })
 
-const hasEventDetail = (template: unknown) => template === 'unique' || template === 'ub' || template === 'ox'
+const hasEventDetail = (template: unknown) => template === 'unique' || template === 'ub' || template === 'ox' || template === 'du'
 
 export async function generateMetadata(props: EventProps): Promise<Metadata> {
   const settings = await getSiteSettingsData()
@@ -39,9 +40,10 @@ export default async function EventPage(props: EventProps) {
   const settings = await getSiteSettingsData()
   const template = settings?.siteTemplate
   if (!hasEventDetail(template)) return CatchAllPage(await asCatchAll(props))
-  // Templates 2–4: Events doc → the template's event-detail design; else the catch-all.
+  // Templates 2–5: Events doc → the template's event-detail design; else the catch-all.
   const event = await getEventBySlug(cleanSlug((await props.params).slug))
   if (!event) return CatchAllPage(await asCatchAll(props))
+  if (template === 'du') return <DuEventDetail event={event} />
   if (template === 'unique') return <UqEventDetail event={event} searchParams={await props.searchParams} />
   if (template === 'ub') return <UbEventDetail event={event} />
   return <OxEventDetail event={event} searchParams={await props.searchParams} />

@@ -30,7 +30,7 @@ import { getUqThemeSettings } from '@/lib/unique'
 import { withoutMissingMedia } from '@/lib/unique-media'
 import { DuHeader } from '@/components/du/DuHeader'
 import { DuFooter } from '@/components/du/DuFooter'
-import { duFontLinks, duThemeCss, duSticky } from '@/components/du/theme'
+import { duFontLinks, duLookAttrs, duThemeCss } from '@/components/du/theme'
 import { getDuThemeSettings } from '@/lib/payload'
 
 const hex = (v?: string | null) => (v && HEX_RE.test(v) ? v : null)
@@ -270,9 +270,18 @@ export default async function FrontendLayout({
   if (settings?.siteTemplate === 'du') {
     const [{ header: duHeaderData, footer: duFooterData }, duTheme] = await Promise.all([getChrome('du'), getDuThemeSettings()])
     const duCss = duThemeCss(duTheme)
+    const look = duLookAttrs(duTheme)
     const site = siteFont(settings)
     return (
-      <html lang="en" className="no-js" data-template="du" data-hero="photo" data-bar="white" data-sticky={duSticky(duTheme)} suppressHydrationWarning>
+      <html
+        lang="en"
+        className="no-js"
+        data-template="du"
+        data-hero={look.hero}
+        data-bar={look.bar}
+        data-sticky={look.sticky}
+        suppressHydrationWarning
+      >
         <head>
           <script dangerouslySetInnerHTML={{ __html: `document.documentElement.className = document.documentElement.className.replace('no-js','js');` }} />
           <link rel="preconnect" href="https://fonts.googleapis.com" />

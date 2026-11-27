@@ -21,8 +21,8 @@ import crypto from 'crypto'
 import fs from 'fs'
 import path from 'path'
 
-type PageColl = 'pages' | 'ox-pages' | 'ub-pages' | 'uq-pages'
-type MediaColl = 'media' | 'ox-media' | 'ub-media' | 'uq-media'
+type PageColl = 'pages' | 'ox-pages' | 'ub-pages' | 'uq-pages' | 'du-pages'
+type MediaColl = 'media' | 'ox-media' | 'ub-media' | 'uq-media' | 'du-media'
 
 /** Allow-list: page collection → its template and media library. */
 const PAGE_COLLS: Record<PageColl, { template: TemplateKey; media: MediaColl }> = {
@@ -30,8 +30,9 @@ const PAGE_COLLS: Record<PageColl, { template: TemplateKey; media: MediaColl }> 
   'ox-pages': { template: 'ox', media: 'ox-media' },
   'ub-pages': { template: 'ub', media: 'ub-media' },
   'uq-pages': { template: 'unique', media: 'uq-media' },
+  'du-pages': { template: 'du', media: 'du-media' },
 }
-const MEDIA_COLLS: MediaColl[] = ['media', 'ox-media', 'ub-media', 'uq-media']
+const MEDIA_COLLS: MediaColl[] = ['media', 'ox-media', 'ub-media', 'uq-media', 'du-media']
 
 const isPageColl = (v: unknown): v is PageColl => typeof v === 'string' && Object.prototype.hasOwnProperty.call(PAGE_COLLS, v)
 const isMediaColl = (v: unknown): v is MediaColl => typeof v === 'string' && (MEDIA_COLLS as string[]).includes(v)
@@ -70,6 +71,7 @@ const RICH_RULES: Record<MediaColl, { headings: string[] | null; blocks: string[
   'ub-media': { headings: null, blocks: [] },
   'ox-media': { headings: ['h2', 'h3', 'h4'], blocks: ['oxLead', 'oxBreakout'] },
   'uq-media': { headings: ['h2', 'h3', 'h4'], blocks: ['uqLead', 'uqBreakout'] },
+  'du-media': { headings: null, blocks: [] },
 }
 
 const clampHeading = (tag: unknown, allowed: string[]) => {

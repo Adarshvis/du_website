@@ -17,6 +17,7 @@ import {
   DuNoticesBlock,
   DuPrideBlock,
   DuRichBlock,
+  DuSearchResultsBlock,
   DuServicesBlock,
   DuSocialBlock,
   DuSpotlightBlock,
@@ -40,6 +41,7 @@ const COMPONENTS: Record<string, (p: { block: Any; uid: string }) => React.React
   duSocial: DuSocialBlock,
   duRich: DuRichBlock,
   duHeading: DuHeadingBlock,
+  duSearchResults: DuSearchResultsBlock,
 }
 
 export function DuBlocks({ blocks }: { blocks: Any[] }) {
