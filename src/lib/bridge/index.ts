@@ -32,7 +32,7 @@ export const templateOf = (settings: any): TemplateKey => (KNOWN.has(settings?.s
  * for usf / ox / ub. It reads the default template (usf) first: that is where a site's own content
  * lives, while Template 2 / 3 pages are often their prototype demo pages.
  */
-export const FALLBACK_ORDER: Record<TemplateKey, TemplateKey[]> = { usf: ['ox', 'ub'], ox: ['usf', 'ub'], ub: ['ox', 'usf'], unique: ['usf', 'ox', 'ub'], du: ['usf', 'ox', 'ub'] }
+export const FALLBACK_ORDER: Record<TemplateKey, TemplateKey[]> = { usf: ['ox', 'ub'], ox: ['usf', 'ub'], ub: ['ox', 'usf'], unique: ['usf', 'ox', 'ub'], du: ['ox', 'usf', 'ub', 'unique'] }
 
 /** A template's blocks → the template-neutral sections. */
 export const toSections = (blocks: unknown, from: TemplateKey) => READ[from](blocks)
@@ -51,13 +51,33 @@ export function translateLayout(blocks: unknown, from: TemplateKey, to: Template
  * A page document from template `from`, presented as a page of template `to`.
  * `bridgedFrom` marks it so routes can tell a translated page from a native one.
  */
+/** Other templates' institution wording → University of Delhi (text values only; URLs/ids untouched). */
+const DU_TEXT_KEYS = new Set(['text', 'label', 'title', 'heading', 'kicker', 'caption', 'alt', 'summary', 'description', 'meta', 'name', 'subtitle', 'intro'])
+const DU_WORDS: [RegExp, string][] = [
+  [/University of South Florida/g, 'University of Delhi'],
+  [/\bUSF\b/g, 'DU'],
+  [/\bSouth Florida\b/g, 'Delhi'],
+  [/\bTampa Bay\b/g, 'Delhi'],
+  [/\b(Tampa|Florida)\b/g, 'Delhi'],
+  [/\bBulls\b/g, 'DU students'],
+]
+const duWords = (s: string) => DU_WORDS.reduce((acc, [re, to]) => acc.replace(re, to), s)
+function duBrand<V>(v: V, key = ''): V {
+  if (typeof v === 'string') return (DU_TEXT_KEYS.has(key) ? duWords(v) : v) as V
+  if (Array.isArray(v)) return v.map((x) => duBrand(x, key)) as V
+  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, duBrand(x, k)])) as V
+  return v
+}
+
 export function translatePage<T extends Record<string, any>>(doc: T, from: TemplateKey, to: TemplateKey): T & { bridgedFrom: TemplateKey } {
-  return {
+  const out = {
     ...doc,
     layout: translateLayout(doc.layout, from, to),
     breadcrumbs: Array.isArray(doc.breadcrumbs) ? doc.breadcrumbs : [],
     bridgedFrom: from,
   }
+  // Content comes from the other template; the wording is University of Delhi's.
+  return to === 'du' ? { ...out, title: duWords(String(doc.title ?? '')), layout: duBrand(out.layout), breadcrumbs: duBrand(out.breadcrumbs) } : out
 }
 
 /** True when a (translated) Template 1 layout contains blocks that need the live news / events lists. */

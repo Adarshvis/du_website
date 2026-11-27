@@ -87,12 +87,10 @@ export function DuHeader({ data }: { data: Any }) {
                 ))}
               </div>
               <div className="tools">
-                <span className="tools__home tools__sr">
-                  <A href="/">
-                    <Icon name="globe" />
-                    <span>{siteName}</span>
-                  </A>
-                </span>
+                <a className="skipbtn" href="#main">
+                  Skip to content
+                  <Icon name="chevron-down" />
+                </a>
                 {str(u.hindiUrl) ? (
                   <span className="lang">
                     <a aria-current="true">EN</a>

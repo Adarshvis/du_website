@@ -218,6 +218,14 @@ export const getDuPageBySlug = cache(async (slug: string) => {
 const PAGE_OF: Record<TemplateKey, (slug: string) => Promise<any>> = { usf: getUsfPageCached, ox: getOxPageBySlug, ub: getUbPageBySlug, unique: getUqPageBySlug, du: getDuPageBySlug }
 
 export const resolvePage = cache(async (slug: string, template: TemplateKey): Promise<any | null> => {
+  // Template 5 (du): Template 2 (ox) content wins for interior pages (then usf, ub, unique), shown in DU blocks; a du page
+  // is used only when no other template has the page (the home page is always du's own).
+  if (template === 'du' && slug !== 'home' && slug !== '') {
+    for (const from of FALLBACK_ORDER.du) {
+      const other = await PAGE_OF[from](slug)
+      if (other) return translatePage(other as any, from, 'du')
+    }
+  }
   const own = await PAGE_OF[template](slug)
   if (own) return own
   for (const from of FALLBACK_ORDER[template]) {

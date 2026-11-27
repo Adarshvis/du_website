@@ -25,11 +25,8 @@ export function DuPage({ page, path }: { page: Any; path: string }) {
   const crumbs = arr<{ label: string; url?: string }>(page?.breadcrumbs).filter((c) => str(c?.label))
   return (
     <>
-      <a className="skip" href="#main">
-        Skip to main content
-      </a>
       <Breadcrumb items={crumbs} />
-      <main id="main" tabIndex={-1}>
+      <main id="main" tabIndex={-1} className={path === '/' || path === '/home' ? undefined : 'du-interior'}>
         <DuBlocks blocks={arr(page?.layout)} />
       </main>
       <DuRuntime />

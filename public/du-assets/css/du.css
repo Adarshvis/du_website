@@ -19,7 +19,7 @@ ul,ol{list-style:none;margin:0;padding:0}button{font:inherit;cursor:pointer;colo
 main{position:relative}
 .wrap{max-width:calc(1440px + 2*var(--gutter));margin:0 auto;padding:0 var(--gutter)}
 .ico{flex:none}
-.skip{position:absolute;left:1rem;top:-80px;z-index:500;background:var(--c-purple-950);color:#fff;padding:.6rem 1rem;border-radius:6px}.skip:focus{top:.6rem}
+
 
 /* buttons & links */
 .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.4rem;border-radius:999px;font-weight:500;text-decoration:none;font-size:var(--fs-sm);line-height:1.2;border:2px solid transparent;transition:background .2s,color .2s}
@@ -585,3 +585,19 @@ html[data-hero=photo] .slide__grid{padding-bottom:calc(5.5rem + var(--qa-lift))}
 .du-prose a{color:var(--c-purple-700);text-decoration:underline;text-underline-offset:.18em}
 .du-prose ul,.du-prose ol{padding-left:1.4em;list-style:revert}
 .du-prose blockquote{margin:1.4rem 0;padding:.4rem 0 .4rem 1.25rem;border-left:4px solid var(--c-gold-300);color:var(--c-ink);font-size:var(--fs-lg)}
+
+/* skip-to-content: a small always-visible utility button (replaces the full-width focus banner) */
+.skipbtn{display:inline-flex;align-items:center;gap:.25rem;padding:.2rem .7rem;border:1px solid var(--c-purple-200);border-radius:999px;background:none;color:var(--c-purple-900);font-size:var(--fs-sm);font-weight:500;white-space:nowrap}
+.skipbtn:hover{background:var(--c-purple-100);text-decoration:none}.skipbtn .ico{width:14px;height:14px}
+@media (max-width:767px){.skipbtn{display:none}}
+
+/* interior pages: tight vertical rhythm (the home page keeps its generous section padding) */
+.du-interior{padding-bottom:calc(var(--section-pad)*.6)}
+.du-interior .section{padding:1.1rem 0}
+.du-interior .section:first-child{padding-top:calc(var(--section-pad)*.55)}
+.du-interior .section:first-child h2{font-size:var(--fs-4xl,2.6rem)}
+.du-interior .section__head{margin-bottom:.8rem}
+.du-interior .band{padding:1.1rem 0}
+.du-interior .stats{padding:1.6rem 0}
+.du-interior .du-prose>*+*{margin-top:.8rem}
+.du-interior .du-prose h2{margin:1.2rem 0 .3rem}.du-interior .du-prose h3{margin:1rem 0 .25rem}
