@@ -28,6 +28,10 @@ import { UqHeaderRuntime } from '@/components/unique/UqRuntime'
 import { uqFontLinks, uqThemeCss } from '@/components/unique/theme'
 import { getUqThemeSettings } from '@/lib/unique'
 import { withoutMissingMedia } from '@/lib/unique-media'
+import { DuHeader } from '@/components/du/DuHeader'
+import { DuFooter } from '@/components/du/DuFooter'
+import { duFontLinks, duThemeCss, duSticky } from '@/components/du/theme'
+import { getDuThemeSettings } from '@/lib/payload'
 
 const hex = (v?: string | null) => (v && HEX_RE.test(v) ? v : null)
 const fontKey = (v: unknown): keyof typeof FONTS => (typeof v === 'string' && v in FONTS ? (v as keyof typeof FONTS) : 'default')
@@ -63,6 +67,17 @@ export async function generateMetadata(): Promise<Metadata> {
       title: { default: name, template: `%s – ${name}` },
       description: settings?.metaDescription || undefined,
       icons: { icon: mediaOf(settings?.favicon)?.url || '/ub-assets/favicon.svg' },
+      openGraph: og?.url ? { images: [og.url] } : undefined,
+    }
+  }
+  if (settings?.siteTemplate === 'du') {
+    const duHeader: any = (await getChrome('du')).header
+    const og = mediaOf(settings?.ogImage)
+    const name = duHeader?.branding?.siteName || 'University of Delhi'
+    return {
+      title: { default: name, template: `%s – ${name}` },
+      description: settings?.metaDescription || undefined,
+      icons: { icon: mediaOf(settings?.favicon)?.url || undefined },
       openGraph: og?.url ? { images: [og.url] } : undefined,
     }
   }
@@ -237,6 +252,37 @@ export default async function FrontendLayout({
           {children}
           <UqFooter data={footer} />
           <UqHeaderRuntime />
+        </body>
+      </html>
+    )
+  }
+
+  // =========================================================================
+  // Template 5 — DU redesign (du)
+  // =========================================================================
+  if (settings?.siteTemplate === 'du') {
+    const [{ header: duHeaderData, footer: duFooterData }, duTheme] = await Promise.all([getChrome('du'), getDuThemeSettings()])
+    const duCss = duThemeCss(duTheme)
+    const site = siteFont(settings)
+    return (
+      <html lang="en" className="no-js" data-template="du" data-hero="photo" data-bar="white" data-sticky={duSticky(duTheme)} suppressHydrationWarning>
+        <head>
+          <script dangerouslySetInnerHTML={{ __html: `document.documentElement.className = document.documentElement.className.replace('no-js','js');` }} />
+          <link rel="preconnect" href="https://fonts.googleapis.com" />
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+          <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Newsreader:opsz,wght@6..72,500&display=swap" precedence="du-fonts" />
+          {duFontLinks(duTheme).map((href) => (
+            <link key={href} rel="stylesheet" href={href} precedence="du-fonts" />
+          ))}
+          <link rel="stylesheet" href="/du-assets/css/du.css" precedence="du" />
+          {duCss && <style href={`du-theme-${duCss.length}`} precedence="du-theme" dangerouslySetInnerHTML={{ __html: duCss }} />}
+          {site.href && <link rel="stylesheet" href={site.href} precedence="site-font" />}
+          {site.css && <style href={`site-font-${fontKey(settings?.theme?.font)}`} precedence="site-font" dangerouslySetInnerHTML={{ __html: site.css }} />}
+        </head>
+        <body>
+          <DuHeader data={duHeaderData} />
+          {children}
+          <DuFooter data={duFooterData} />
         </body>
       </html>
     )

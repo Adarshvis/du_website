@@ -22,6 +22,7 @@ export const SiteSettings: GlobalConfig = {
         { label: 'Template 2 — Oxford-style (proto-ox)', value: 'ox' },
         { label: 'Template 3 — Buffalo-style', value: 'ub' },
         { label: 'Template 4 — Unique (best of 1–3)', value: 'unique' },
+        { label: 'Template 5 — DU redesign (du)', value: 'du' },
       ],
       admin: {
         description:

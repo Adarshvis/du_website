@@ -190,7 +190,32 @@ export const getUbPageBySlug = cache(async (slug: string) => {
   }
 })
 
-const PAGE_OF: Record<TemplateKey, (slug: string) => Promise<any>> = { usf: getUsfPageCached, ox: getOxPageBySlug, ub: getUbPageBySlug, unique: getUqPageBySlug }
+/* Template 5 (du) getters — defined before PAGE_OF, which references getDuPageBySlug. */
+const findDuGlobal = cache(async (slug: 'du-theme-settings' | 'du-header' | 'du-footer') => {
+  const payload = await getSafePayload()
+  if (!payload) return null
+  try {
+    return await payload.findGlobal({ slug, depth: 2 })
+  } catch (e) {
+    return null
+  }
+})
+export const getDuThemeSettings = () => findDuGlobal('du-theme-settings')
+export const getDuHeaderData = () => findDuGlobal('du-header')
+export const getDuFooterData = () => findDuGlobal('du-footer')
+
+export const getDuPageBySlug = cache(async (slug: string) => {
+  const payload = await getSafePayload()
+  if (!payload) return null
+  try {
+    const res = await payload.find({ collection: 'du-pages', where: { slug: { equals: slug } }, limit: 1, depth: 2 })
+    return res.docs[0] || null
+  } catch (e) {
+    return null
+  }
+})
+
+const PAGE_OF: Record<TemplateKey, (slug: string) => Promise<any>> = { usf: getUsfPageCached, ox: getOxPageBySlug, ub: getUbPageBySlug, unique: getUqPageBySlug, du: getDuPageBySlug }
 
 export const resolvePage = cache(async (slug: string, template: TemplateKey): Promise<any | null> => {
   const own = await PAGE_OF[template](slug)
@@ -241,6 +266,11 @@ export const getChrome = cache(async (template: TemplateKey) => {
       footer: ubFooterWithFallback(ubFooter, oxFooterWithFallback(oxFooter, usfFooter, settings)),
       otherLogo: null,
     }
+  }
+  if (template === 'du') {
+    // Template 5 has its own header/footer globals (no cross-template fallback).
+    const [duHeader, duFooter] = await Promise.all([getDuHeaderData(), getDuFooterData()])
+    return { header: duHeader, footer: duFooter, otherLogo: null }
   }
   return {
     header: usfHeaderWithFallback(usfHeader, oxHeader),

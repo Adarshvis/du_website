@@ -5,6 +5,7 @@ import { BlockRenderer } from '@/components/BlockRenderer'
 import { OxPage } from '@/components/ox/OxPage'
 import { UbPage } from '@/components/ub/UbPage'
 import { UqPage } from '@/components/unique/UqPage'
+import { DuPage } from '@/components/du/DuPage'
 import {
   getLatestNews,
   getSiteSettingsData,
@@ -85,6 +86,9 @@ export default async function DynamicPage({ params, searchParams }: PageProps) {
   }
   if (template === 'ox') {
     return <OxPage page={pageDoc} searchParams={await searchParams} path={`/${clean}`} feedback={clean !== 'not-found'} />
+  }
+  if (template === 'du') {
+    return <DuPage page={pageDoc} path={`/${clean}`} />
   }
 
   // Pages translated from Template 2 may carry live news / events sections.

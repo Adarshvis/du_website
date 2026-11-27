@@ -4,6 +4,7 @@ import { BlockRenderer } from '@/components/BlockRenderer'
 import { OxPage } from '@/components/ox/OxPage'
 import { UbPage } from '@/components/ub/UbPage'
 import { UqPage } from '@/components/unique/UqPage'
+import { DuPage } from '@/components/du/DuPage'
 import { notFound } from 'next/navigation'
 import {
   getSiteSettingsData,
@@ -21,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const template = templateOf(await getSiteSettingsData())
   // The active template's own home page, or the other template's home translated (content bridge).
   const pageDoc = await resolvePage('home', template)
-  if (template === 'ox' || template === 'ub' || template === 'unique') {
+  if (template === 'ox' || template === 'ub' || template === 'unique' || template === 'du') {
     // Home keeps the bare site name (layout template default); interior pages get "Title – Site".
     return pageDoc ? { description: pageDoc.metaDescription || undefined } : { title: 'Page not found' }
   }
@@ -41,6 +42,12 @@ export default async function HomePage({ searchParams }: HomeProps) {
     const ubPage = await resolvePage('home', 'ub')
     if (!ubPage) notFound()
     return <UbPage page={ubPage} path="/" searchParams={await searchParams} />
+  }
+
+  if (template === 'du') {
+    const duPage = await resolvePage('home', 'du')
+    if (!duPage) notFound()
+    return <DuPage page={{ ...duPage, breadcrumbs: [] }} path="/" />
   }
 
   if (template === 'ox') {

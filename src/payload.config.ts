@@ -17,6 +17,8 @@ import { UbPages } from './collections/UbPages'
 import { UbMedia } from './collections/UbMedia'
 import { UqPages } from './collections/UqPages'
 import { UqMedia } from './collections/UqMedia'
+import { DuPages } from './collections/DuPages'
+import { DuMedia } from './collections/DuMedia'
 
 import { Alerts } from './globals/Alerts'
 import { Header } from './globals/Header'
@@ -29,6 +31,9 @@ import { UbHeader, UbFooter, UbThemeSettings } from './globals/UbChrome'
 import { UqThemeSettings } from './globals/UqThemeSettings'
 import { UqHeader } from './globals/UqHeader'
 import { UqFooter } from './globals/UqFooter'
+import { DuThemeSettings } from './globals/DuThemeSettings'
+import { DuHeader } from './globals/DuHeader'
+import { DuFooter } from './globals/DuFooter'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -51,8 +56,8 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Pages, OxPages, UbPages, UqPages, News, Events, Locations, Media, OxMedia, UbMedia, UqMedia, Users],
-  globals: [Alerts, Header, Footer, SiteSettings, OxThemeSettings, OxHeader, OxFooter, UbThemeSettings, UbHeader, UbFooter, UqThemeSettings, UqHeader, UqFooter],
+  collections: [Pages, OxPages, UbPages, UqPages, DuPages, News, Events, Locations, Media, OxMedia, UbMedia, UqMedia, DuMedia, Users],
+  globals: [Alerts, Header, Footer, SiteSettings, OxThemeSettings, OxHeader, OxFooter, UbThemeSettings, UbHeader, UbFooter, UqThemeSettings, UqHeader, UqFooter, DuThemeSettings, DuHeader, DuFooter],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || 'du_cms_super_secret_payload_encryption_key_2026_usf_portal!',
   typescript: {

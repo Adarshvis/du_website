@@ -13,16 +13,17 @@ import { oxToSections, sectionsToOx } from './ox'
 import { sectionsToUsf, usfToSections } from './usf'
 import { sectionsToUb, ubToSections } from './ub'
 import { sectionsToUq, uqToSections } from './unique'
+import { duToSections, sectionsToDu } from './du'
 import type { Section, TemplateKey } from './types'
 
 export type { Section, TemplateKey } from './types'
 export { TEMPLATES } from './types'
 export * from './globals'
 
-const READ: Record<TemplateKey, (blocks: unknown) => Section[]> = { usf: usfToSections, ox: oxToSections, ub: ubToSections, unique: uqToSections }
-const WRITE: Record<TemplateKey, (sections: Section[]) => any[]> = { usf: (s) => sectionsToUsf(s), ox: (s) => sectionsToOx(s), ub: (s) => sectionsToUb(s), unique: (s) => sectionsToUq(s) }
+const READ: Record<TemplateKey, (blocks: unknown) => Section[]> = { usf: usfToSections, ox: oxToSections, ub: ubToSections, unique: uqToSections, du: duToSections }
+const WRITE: Record<TemplateKey, (sections: Section[]) => any[]> = { usf: (s) => sectionsToUsf(s), ox: (s) => sectionsToOx(s), ub: (s) => sectionsToUb(s), unique: (s) => sectionsToUq(s), du: (s) => sectionsToDu(s) }
 
-const KNOWN = new Set<string>(['ox', 'ub', 'unique'])
+const KNOWN = new Set<string>(['ox', 'ub', 'unique', 'du'])
 export const templateOf = (settings: any): TemplateKey => (KNOWN.has(settings?.siteTemplate) ? settings.siteTemplate : 'usf')
 
 /**
@@ -31,7 +32,7 @@ export const templateOf = (settings: any): TemplateKey => (KNOWN.has(settings?.s
  * for usf / ox / ub. It reads the default template (usf) first: that is where a site's own content
  * lives, while Template 2 / 3 pages are often their prototype demo pages.
  */
-export const FALLBACK_ORDER: Record<TemplateKey, TemplateKey[]> = { usf: ['ox', 'ub'], ox: ['usf', 'ub'], ub: ['ox', 'usf'], unique: ['usf', 'ox', 'ub'] }
+export const FALLBACK_ORDER: Record<TemplateKey, TemplateKey[]> = { usf: ['ox', 'ub'], ox: ['usf', 'ub'], ub: ['ox', 'usf'], unique: ['usf', 'ox', 'ub'], du: ['usf', 'ox', 'ub'] }
 
 /** A template's blocks → the template-neutral sections. */
 export const toSections = (blocks: unknown, from: TemplateKey) => READ[from](blocks)
