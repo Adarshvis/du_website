@@ -80559,6 +80559,10 @@ export interface UbHeader {
                     id?: string | null;
                   }[]
                 | null;
+              button?: {
+                label?: string | null;
+                url?: string | null;
+              };
               id?: string | null;
             }[]
           | null;
@@ -81724,6 +81728,12 @@ export interface UbHeaderSelect<T extends boolean = true> {
                     url?: T;
                     newTab?: T;
                     id?: T;
+                  };
+              button?:
+                | T
+                | {
+                    label?: T;
+                    url?: T;
                   };
               id?: T;
             };

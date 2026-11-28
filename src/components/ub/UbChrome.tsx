@@ -49,6 +49,11 @@ function Mega({ n }: { n: Any }) {
           <div key={g.id || i} className="ub-mega__group">
             {g.title && <p className="ub-mega__title">{g.title}</p>}
             <ChevList items={g.links} />
+            {str(g.button?.label) && str(g.button?.url) && (
+              <A href={g.button.url} className="ub-mega__btn">
+                {g.button.label}
+              </A>
+            )}
           </div>
         ))}
       </div>
@@ -62,13 +67,16 @@ function Mega({ n }: { n: Any }) {
   )
 }
 
+/** Items shown in the bar; the rest live behind the Menu button (all are in the drawer). */
+const BAR_MAX = 5
+
 export function UbHeader({ h }: { h: Any }) {
   const nav = arr(h?.nav).filter((n: Any) => n.label)
   const info = arr(h?.infoFor?.links).filter((l: Any) => l.url)
   const ctas = arr(h?.ctas).filter((l: Any) => l.url)
   const hasPanel = (n: Any) => Boolean(n.headline || arr(n.groups).length)
   return (
-    <header className="ub-hd">
+    <header className="ub-hd" data-many="true">
       <a className="ub-skip" href="#main">
         Skip to content
       </a>
@@ -77,7 +85,7 @@ export function UbHeader({ h }: { h: Any }) {
           <Brand h={h} />
           <nav className="ub-nav" aria-label="Main">
             <ul className="ub-nav__list">
-              {nav.map((n: Any, i) => (
+              {nav.slice(0, BAR_MAX).map((n: Any, i) => (
                 <li key={n.id || i} className="ub-nav__item" data-ub-menu>
                   {hasPanel(n) ? (
                     <>
@@ -124,6 +132,7 @@ export function UbHeader({ h }: { h: Any }) {
             <button type="button" className="ub-burger" data-ub-open="ub-drawer" aria-controls="ub-drawer" aria-expanded="false" aria-label="Menu">
               <UbIcon name="menu" className="ub-i--menu" />
               <UbIcon name="close" className="ub-i--close" />
+              <span className="ub-burger__label">Menu</span>
             </button>
           </div>
         </div>

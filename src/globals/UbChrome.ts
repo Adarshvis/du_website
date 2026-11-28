@@ -56,7 +56,19 @@ export const UbHeader: GlobalConfig = {
           label: 'Link groups (columns)',
           maxRows: 4,
           dbName: subTable('grp'),
-          fields: [{ name: 'title', type: 'text', label: 'Group title' }, links('links', 'Links', 'gl')],
+          fields: [
+            { name: 'title', type: 'text', label: 'Group title' },
+            links('links', 'Links', 'gl'),
+            {
+              name: 'button',
+              type: 'group',
+              label: 'Red button under the links (optional)',
+              fields: [
+                { name: 'label', type: 'text', label: 'Button label' },
+                { name: 'url', type: 'text', label: 'Button URL' },
+              ],
+            },
+          ],
         },
         links('more', '"You may also be interested in" links', 'more', 6),
       ],

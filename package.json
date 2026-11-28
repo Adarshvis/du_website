@@ -16,6 +16,7 @@
     "seed:ub": "tsx --env-file=.env src/scripts/seed-ub.ts",
     "seed:unique": "tsx --env-file=.env src/scripts/seed-unique.ts",
     "seed:du": "tsx --env-file=.env src/scripts/seed-du.ts",
+    "seed:ub-header": "tsx --env-file=.env src/scripts/seed-ub-header-du.ts",
     "seed:du-pages": "tsx --env-file=.env src/scripts/seed-du-pages.ts",
     "db:push:unique": "tsx --env-file=.env src/scripts/push-schema-unique.ts",
     "capture:du": "node src/scripts/capture-du.mjs proto-du",

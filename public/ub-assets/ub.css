@@ -2680,3 +2680,32 @@ html.ub-js .ub-tabs__panel:not(.is-active) {
     scroll-behavior: auto !important;
   }
 }
+
+/* long menus: first 5 items in the bar, everything behind a labelled Menu button */
+.ub-nav{flex:1 1 auto;min-width:0}
+.ub-nav__list{flex-wrap:nowrap}
+.ub-nav__link{white-space:nowrap}
+.ub-hd[data-many] .ub-burger{display:inline-flex;align-items:center;gap:8px;width:auto;height:36px;padding:0 14px;border-radius:999px;font:600 14px/1 var(--ub-sans)}
+.ub-hd[data-many] .ub-burger .ub-i{font-size:20px}
+.ub-burger__label{display:none}
+.ub-hd[data-many] .ub-burger .ub-burger__label{display:inline}
+@media (max-width:999px){.ub-burger__label{display:none!important}}
+/* desktop drawer: start below the hanging logo flag so nothing sits under it */
+@media (min-width:1000px){.ub-drawer{padding-top:104px}}
+/* Menu button: a little further in from the right edge */
+.ub-hd[data-many] .ub-burger{margin-right:clamp(16px,2.5vw,40px)}
+
+/* mega panel (buffalo.edu pattern): image card + intro on the left, headed link columns on the right */
+@media (min-width:1000px){
+  .ub-mega{left:calc(16px + var(--ub-flag-w));right:16px;max-width:none}
+  .ub-mega__head{color:var(--ub-blue);font-size:28px}
+  .ub-mega__body{gap:0;align-items:flex-start}
+  .ub-mega__intro{flex:2.2;gap:24px;padding-right:24px;align-items:flex-start}
+  .ub-mega__img{width:min(22vw,322px);height:min(22vw,322px);flex:none}
+  .ub-mega__intro p{font-size:19px;line-height:1.55;margin:0}
+  .ub-mega__group{flex:1;padding:0 18px}
+  .ub-mega__title{font-size:19px;line-height:1.25}
+  .ub-mega__btn{display:inline-block;margin-top:18px;padding:10px 20px;background:#a82a1b;color:#fff!important;font:500 16px/1 var(--ub-sans);text-decoration:none}
+  .ub-mega__btn:hover{background:#8e2316}
+}
+.ub-mega__btn{display:inline-block;margin-top:14px;padding:9px 16px;background:#a82a1b;color:#fff!important;font:500 15px/1 var(--ub-sans);text-decoration:none}
