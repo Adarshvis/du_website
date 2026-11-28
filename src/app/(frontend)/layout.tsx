@@ -300,7 +300,9 @@ export default async function FrontendLayout({
   // =========================================================================
   if (settings?.siteTemplate === 'ub') {
     // Header / footer content falls back to the Template 2, then Template 1 globals where empty.
-    const [{ header, footer }, theme] = await Promise.all([getChrome('ub'), getUbThemeSettings()])
+    const [chrome, theme] = await Promise.all([getChrome('ub'), getUbThemeSettings()])
+    // uploads whose file is missing on disk are dropped, so the logo / footer map fall back cleanly
+    const { header, footer } = withoutMissingMedia({ header: chrome.header, footer: chrome.footer })
     const { fontsHref, css } = ubThemeCss(theme)
     const site = siteFont(settings)
     return (

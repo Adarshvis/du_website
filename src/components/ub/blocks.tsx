@@ -133,6 +133,16 @@ function PageHeader({ b, ctx }: { b: Any; ctx: UbCtx }) {
       </>
     )
   }
+  if (!ctx.inCol) {
+    return (
+      <section className="ub-titleband">
+        <div className="ub-wrap ub-wrap--narrow">
+          <h1 className="ub-titleband__h">{title}</h1>
+          {b.lead && <p className="ub-titleband__lead">{b.lead}</p>}
+        </div>
+      </section>
+    )
+  }
   return (
     <Wrap ctx={ctx} className="ub-pagehead">
       <div className="ub-pagehead__row">
@@ -1042,4 +1052,4 @@ export function UbBlocks({ blocks, ctx }: { blocks: unknown; ctx: UbCtx }) {
 
 /** Blocks that sit flush under the header (no breadcrumb row, the logo flag overlaps them). */
 export const FLUSH_TOP = new Set(['ubHeroSlider', 'ubCaptionHero'])
-export const isFlushTop = (b: Any) => FLUSH_TOP.has(b?.blockType) || (b?.blockType === 'ubPageHeader' && mediaDoc(b.image))
+export const isFlushTop = (b: Any) => FLUSH_TOP.has(b?.blockType) || b?.blockType === 'ubPageHeader'

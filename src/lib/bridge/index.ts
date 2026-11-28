@@ -62,9 +62,11 @@ const DU_WORDS: [RegExp, string][] = [
   [/\bBulls\b/g, 'DU students'],
 ]
 const duWords = (s: string) => DU_WORDS.reduce((acc, [re, to]) => acc.replace(re, to), s)
+/** A link that only makes sense for USF (its own site or its /about-usf pages). */
+const usfOnly = (x: any) => Boolean(x && typeof x === 'object' && /usf\.edu|\/about-usf|\/usf-/i.test(String(x.url || x.href || '')))
 function duBrand<V>(v: V, key = ''): V {
   if (typeof v === 'string') return (DU_TEXT_KEYS.has(key) ? duWords(v) : v) as V
-  if (Array.isArray(v)) return v.map((x) => duBrand(x, key)) as V
+  if (Array.isArray(v)) return v.filter((x) => !usfOnly(x)).map((x) => duBrand(x, key)) as V
   if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, duBrand(x, k)])) as V
   return v
 }
@@ -77,7 +79,7 @@ export function translatePage<T extends Record<string, any>>(doc: T, from: Templ
     bridgedFrom: from,
   }
   // Content comes from the other template; the wording is University of Delhi's.
-  return to === 'du' ? { ...out, title: duWords(String(doc.title ?? '')), layout: duBrand(out.layout), breadcrumbs: duBrand(out.breadcrumbs) } : out
+  return to === 'du' || to === 'ub' ? { ...out, title: duWords(String(doc.title ?? '')), layout: duBrand(out.layout), breadcrumbs: duBrand(out.breadcrumbs) } : out
 }
 
 /** True when a (translated) Template 1 layout contains blocks that need the live news / events lists. */
