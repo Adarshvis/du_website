@@ -85,9 +85,14 @@ const srcOf = (slot: string) => {
   const inRoot = path.join(IMG_DIR, `${slot}.webp`)
   return fs.existsSync(inPhotos) ? inPhotos : inRoot
 }
-const mediaCache = new Map<string, number | string>()
-async function img(slot: string): Promise<number | string | undefined> {
-  if (mediaCache.has(slot)) return mediaCache.get(slot)
+// caches the in-flight promise, so parallel calls (Promise.all) for the same slot share one upload
+// instead of racing to create the same filename twice
+const mediaCache = new Map<string, Promise<number | string | undefined>>()
+function img(slot: string): Promise<number | string | undefined> {
+  if (!mediaCache.has(slot)) mediaCache.set(slot, imgOnce(slot))
+  return mediaCache.get(slot)!
+}
+async function imgOnce(slot: string): Promise<number | string | undefined> {
   const file = srcOf(slot)
   if (!fs.existsSync(file)) {
     log(`  (image missing for slot "${slot}": ${file})`)
@@ -96,7 +101,6 @@ async function img(slot: string): Promise<number | string | undefined> {
   const filename = `${slot}.webp`
   const found = await payload.find({ collection: 'du-media', where: { filename: { equals: filename } }, limit: 1, depth: 0 })
   const doc: any = found.docs[0] || (await payload.create({ collection: 'du-media', data: { alt: ALT[slot] || '' } as any, filePath: file }))
-  mediaCache.set(slot, doc.id)
   return doc.id
 }
 
