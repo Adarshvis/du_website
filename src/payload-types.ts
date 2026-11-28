@@ -600,7 +600,7 @@ export interface UserAuthOperations {
   };
 }
 /**
- * Site pages. Content is shared across templates: these pages also appear in Template 2 (translated into its blocks) unless Template 2 Pages has its own page with the same slug. Pages that exist only in Template 2 Pages are shown in Template 1 too — they are listed in the box below.
+ * Site pages. Content is shared across all four templates (Template 4 is the central hub): these pages also appear in Templates 2, 3 and 4, translated into their blocks, unless that template has its own page with the same slug. Pages from Template 4, 2 and 3 that Template 1 does not have are shown here too — they are listed in the box below.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "pages".
@@ -47552,7 +47552,7 @@ export interface Media {
   };
 }
 /**
- * Pages built with Template 2 blocks. Every page in Pages (Template 1) is also shown on the Template 2 site, translated into Template 2 blocks — those shared pages are listed in the box below. Create a page here only to give Template 2 its own version of a slug; it then replaces the shared one.
+ * Pages built with Template 2 blocks. Pages from Template 4 (the central hub), Template 1 and Template 3 are also shown on the Template 2 site, translated into Template 2 blocks — those shared pages are listed in the box below. Create a page here only to give Template 2 its own version of a slug; it then replaces the shared one.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "ox-pages".
@@ -49608,7 +49608,7 @@ export interface OxSplitHeroBlock {
   blockType: 'oxSplitHero';
 }
 /**
- * Pages built with Template 3 (Buffalo-style) blocks. Pages from Template 2 and Template 1 are also shown on the Template 3 site, translated into these blocks. Create a page here only to give Template 3 its own version of a slug; it then replaces the shared one.
+ * Pages built with Template 3 (Buffalo-style) blocks. Pages from Template 4 (the central hub), Template 2 and Template 1 are also shown on the Template 3 site, translated into these blocks — those shared pages are listed in the box below. Create a page here only to give Template 3 its own version of a slug; it then replaces the shared one.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "ub-pages".
@@ -51328,7 +51328,7 @@ export interface UbLink {
   newTab?: boolean | null;
 }
 /**
- * Pages built with Template 4 blocks. Every page in Pages (Template 1) is also shown on the Template 4 site, translated into Template 4 blocks — those shared pages are listed in the box below. Create a page here only to give Template 4 its own version of a slug; it then replaces the shared one.
+ * Pages built with Template 4 blocks. Template 4 is the central hub: its pages are shown on every other template, and pages from Templates 1, 2 and 3 are shown here, translated into Template 4 blocks — those shared pages are listed in the box below. Create a page here only to give Template 4 its own version of a slug; it then replaces the shared one.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "uq-pages".
@@ -53374,6 +53374,7 @@ export interface DuPage {
         | DuSocialBlock
         | DuRichBlock
         | DuHeadingBlock
+        | DuSearchResultsBlock
       )[]
     | null;
   updatedAt: string;
@@ -53384,6 +53385,7 @@ export interface DuPage {
  * via the `definition` "DuHeroBlock".
  */
 export interface DuHeroBlock {
+  srTitle?: string | null;
   /**
    * Each slide is one highlight. The first loads eagerly.
    */
@@ -53391,6 +53393,7 @@ export interface DuHeroBlock {
     | {
         image?: (number | null) | DuMedia;
         chip?: string | null;
+        chipTone?: ('gold' | 'ghost') | null;
         title: string;
         summary?: string | null;
         button?: DuLink;
@@ -53418,6 +53421,12 @@ export interface DuHeroBlock {
               | 'pause'
               | 'menu'
               | 'close'
+              | 'home'
+              | 'layers'
+              | 'columns'
+              | 'books'
+              | 'credit'
+              | 'clip'
               | 'book'
               | 'graduation'
               | 'document'
@@ -53533,6 +53542,7 @@ export interface DuFindBlock {
   kicker?: string | null;
   heading: string;
   placeholder?: string | null;
+  buttonLabel?: string | null;
   action?: string | null;
   coursesLabel?: string | null;
   websiteLabel?: string | null;
@@ -53569,6 +53579,12 @@ export interface DuFindBlock {
               | 'pause'
               | 'menu'
               | 'close'
+              | 'home'
+              | 'layers'
+              | 'columns'
+              | 'books'
+              | 'credit'
+              | 'clip'
               | 'book'
               | 'graduation'
               | 'document'
@@ -53625,6 +53641,7 @@ export interface DuNoticesBlock {
               id?: string | null;
             }[]
           | null;
+        viewAll?: DuLink;
         id?: string | null;
       }[]
     | null;
@@ -53657,6 +53674,8 @@ export interface DuSectionHead {
    * Rendered small and muted after the heading.
    */
   highlight?: string | null;
+  subtitle?: string | null;
+  linkStyle?: ('outline' | 'textlink') | null;
   link?: DuLink;
 }
 /**
@@ -53716,6 +53735,12 @@ export interface DuStatsBlock {
               | 'pause'
               | 'menu'
               | 'close'
+              | 'home'
+              | 'layers'
+              | 'columns'
+              | 'books'
+              | 'credit'
+              | 'clip'
               | 'book'
               | 'graduation'
               | 'document'
@@ -53740,6 +53765,7 @@ export interface DuStatsBlock {
             )
           | null;
         value: string;
+        suffix?: string | null;
         label: string;
         url?: string | null;
         id?: string | null;
@@ -53781,8 +53807,10 @@ export interface DuSpotlightBlock {
 export interface DuFindCollegeBlock {
   image?: (number | null) | DuMedia;
   caption?: string | null;
+  kicker?: string | null;
   heading: string;
   placeholder?: string | null;
+  buttonLabel?: string | null;
   browseAll?: DuLink;
   /**
    * Filtered live as the visitor types.
@@ -53847,6 +53875,7 @@ export interface DuCtaBlock {
  * via the `definition` "DuAudienceBlock".
  */
 export interface DuAudienceBlock {
+  showMotif?: boolean | null;
   items?:
     | {
         image?: (number | null) | DuMedia;
@@ -53921,6 +53950,12 @@ export interface DuPrideBlock {
               | 'pause'
               | 'menu'
               | 'close'
+              | 'home'
+              | 'layers'
+              | 'columns'
+              | 'books'
+              | 'credit'
+              | 'clip'
               | 'book'
               | 'graduation'
               | 'document'
@@ -53997,6 +54032,12 @@ export interface DuSocialBlock {
               | 'pause'
               | 'menu'
               | 'close'
+              | 'home'
+              | 'layers'
+              | 'columns'
+              | 'books'
+              | 'credit'
+              | 'clip'
               | 'book'
               | 'graduation'
               | 'document'
@@ -54076,6 +54117,19 @@ export interface DuHeadingBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'duHeading';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuSearchResultsBlock".
+ */
+export interface DuSearchResultsBlock {
+  param?: string | null;
+  emptyMessage?: string | null;
+  head?: DuSectionHead;
+  sec?: DuSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'duSearchResults';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -78683,6 +78737,7 @@ export interface DuPagesSelect<T extends boolean = true> {
         duSocial?: T | DuSocialBlockSelect<T>;
         duRich?: T | DuRichBlockSelect<T>;
         duHeading?: T | DuHeadingBlockSelect<T>;
+        duSearchResults?: T | DuSearchResultsBlockSelect<T>;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -78692,11 +78747,13 @@ export interface DuPagesSelect<T extends boolean = true> {
  * via the `definition` "DuHeroBlock_select".
  */
 export interface DuHeroBlockSelect<T extends boolean = true> {
+  srTitle?: T;
   slides?:
     | T
     | {
         image?: T;
         chip?: T;
+        chipTone?: T;
         title?: T;
         summary?: T;
         button?: T | DuLinkSelect<T>;
@@ -78740,6 +78797,7 @@ export interface DuFindBlockSelect<T extends boolean = true> {
   kicker?: T;
   heading?: T;
   placeholder?: T;
+  buttonLabel?: T;
   action?: T;
   coursesLabel?: T;
   websiteLabel?: T;
@@ -78785,6 +78843,7 @@ export interface DuNoticesBlockSelect<T extends boolean = true> {
               tag?: T;
               id?: T;
             };
+        viewAll?: T | DuLinkSelect<T>;
         id?: T;
       };
   eventsTitle?: T;
@@ -78810,6 +78869,8 @@ export interface DuNoticesBlockSelect<T extends boolean = true> {
 export interface DuSectionHeadSelect<T extends boolean = true> {
   title?: T;
   highlight?: T;
+  subtitle?: T;
+  linkStyle?: T;
   link?: T | DuLinkSelect<T>;
 }
 /**
@@ -78857,6 +78918,7 @@ export interface DuStatsBlockSelect<T extends boolean = true> {
     | {
         icon?: T;
         value?: T;
+        suffix?: T;
         label?: T;
         url?: T;
         id?: T;
@@ -78892,8 +78954,10 @@ export interface DuSpotlightBlockSelect<T extends boolean = true> {
 export interface DuFindCollegeBlockSelect<T extends boolean = true> {
   image?: T;
   caption?: T;
+  kicker?: T;
   heading?: T;
   placeholder?: T;
+  buttonLabel?: T;
   browseAll?: T | DuLinkSelect<T>;
   colleges?:
     | T
@@ -78954,6 +79018,7 @@ export interface DuCtaBlockSelect<T extends boolean = true> {
  * via the `definition` "DuAudienceBlock_select".
  */
 export interface DuAudienceBlockSelect<T extends boolean = true> {
+  showMotif?: T;
   items?:
     | T
     | {
@@ -79086,6 +79151,18 @@ export interface DuHeadingBlockSelect<T extends boolean = true> {
   text?: T;
   level?: T;
   anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuSearchResultsBlock_select".
+ */
+export interface DuSearchResultsBlockSelect<T extends boolean = true> {
+  param?: T;
+  emptyMessage?: T;
+  head?: T | DuSectionHeadSelect<T>;
+  sec?: T | DuSectionSelect<T>;
   id?: T;
   blockName?: T;
 }
@@ -81088,6 +81165,8 @@ export interface DuThemeSetting {
     headingFont?: ('newsreader' | 'jakarta' | 'georgia') | null;
     bodyFont?: ('dm-sans' | 'inter' | 'system') | null;
     sticky?: ('compact' | 'smart' | 'plain') | null;
+    heroStyle?: ('photo' | 'white' | 'tint' | 'classic') | null;
+    highlightsBarStyle?: ('white' | 'lavender' | 'gold' | 'cream') | null;
   };
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -81103,8 +81182,19 @@ export interface DuHeader {
   branding: {
     siteName: string;
     logo?: (number | null) | DuMedia;
+    emblem?: (number | null) | DuMedia;
   };
   utility?: {
+    /**
+     * Dot-separated links on the left of the utility row (e.g. Institution of Eminence, NAAC).
+     */
+    recognitions?:
+      | {
+          label: string;
+          url: string;
+          id?: string | null;
+        }[]
+      | null;
     recruit?: {
       label?: string | null;
       url?: string | null;
@@ -81119,8 +81209,44 @@ export interface DuHeader {
           id?: string | null;
         }[]
       | null;
+    quickLinksLabel?: string | null;
+    homeLink?: {
+      label?: string | null;
+      url?: string | null;
+    };
+    srAccess?: {
+      label?: string | null;
+      url?: string | null;
+    };
+    englishLabel?: string | null;
+    hindiLabel?: string | null;
     hindiUrl?: string | null;
   };
+  /**
+   * Pills in the logo row that toggle multi-column panel drawers.
+   */
+  directories?:
+    | {
+        panelId: string;
+        buttonLabel: string;
+        columns?: ('4' | '3') | null;
+        panelTitle: string;
+        groups?:
+          | {
+              heading: string;
+              links?:
+                | {
+                    label: string;
+                    url: string;
+                    id?: string | null;
+                  }[]
+                | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
   search?: {
     placeholder?: string | null;
     action?: string | null;
@@ -81188,6 +81314,10 @@ export interface DuFooter {
           id?: string | null;
         }[]
       | null;
+    mapLink?: {
+      label?: string | null;
+      url?: string | null;
+    };
   };
   columns?:
     | {
@@ -81223,6 +81353,23 @@ export interface DuFooter {
           id?: string | null;
         }[]
       | null;
+    poweredBy?: {
+      label?: string | null;
+      url?: string | null;
+    };
+    maintainedBy?: {
+      label?: string | null;
+      url?: string | null;
+    };
+    securityNote?: string | null;
+    hindiDomains?:
+      | {
+          label: string;
+          url: string;
+          id?: string | null;
+        }[]
+      | null;
+    lastUpdated?: string | null;
   };
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -82127,6 +82274,8 @@ export interface DuThemeSettingsSelect<T extends boolean = true> {
         headingFont?: T;
         bodyFont?: T;
         sticky?: T;
+        heroStyle?: T;
+        highlightsBarStyle?: T;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -82142,10 +82291,18 @@ export interface DuHeaderSelect<T extends boolean = true> {
     | {
         siteName?: T;
         logo?: T;
+        emblem?: T;
       };
   utility?:
     | T
     | {
+        recognitions?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+              id?: T;
+            };
         recruit?:
           | T
           | {
@@ -82159,7 +82316,44 @@ export interface DuHeaderSelect<T extends boolean = true> {
               url?: T;
               id?: T;
             };
+        quickLinksLabel?: T;
+        homeLink?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+            };
+        srAccess?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+            };
+        englishLabel?: T;
+        hindiLabel?: T;
         hindiUrl?: T;
+      };
+  directories?:
+    | T
+    | {
+        panelId?: T;
+        buttonLabel?: T;
+        columns?: T;
+        panelTitle?: T;
+        groups?:
+          | T
+          | {
+              heading?: T;
+              links?:
+                | T
+                | {
+                    label?: T;
+                    url?: T;
+                    id?: T;
+                  };
+              id?: T;
+            };
+        id?: T;
       };
   search?:
     | T
@@ -82231,6 +82425,12 @@ export interface DuFooterSelect<T extends boolean = true> {
               url?: T;
               id?: T;
             };
+        mapLink?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+            };
       };
   columns?:
     | T
@@ -82270,6 +82470,27 @@ export interface DuFooterSelect<T extends boolean = true> {
               url?: T;
               id?: T;
             };
+        poweredBy?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+            };
+        maintainedBy?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+            };
+        securityNote?: T;
+        hindiDomains?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+              id?: T;
+            };
+        lastUpdated?: T;
       };
   updatedAt?: T;
   createdAt?: T;

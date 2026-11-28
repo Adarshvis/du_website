@@ -43,6 +43,8 @@ tsconfig.tsbuildinfo
 !public/media-ub/**
 # Template 4 (Unique) media, tracked the same way
 !public/media-unique/**
+# Template 5 (DU redesign) media, tracked the same way
+!public/media-du/**
 # Template 3 design reference captures (third-party images: keep local, never commit)
 reference-ub/
 

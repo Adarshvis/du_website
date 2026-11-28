@@ -11,9 +11,10 @@ import { DU_MEDIA, duBlockFields, duImage, duLinkGroup, duLinksArray, subTable }
 /** Inline-SVG icon names available to du blocks (rendered by src/components/du/DuIcons.tsx). */
 export const DU_ICONS = [
   'arrow-right', 'chevron-right', 'chevron-down', 'search', 'calendar', 'clock', 'map-pin',
-  'play', 'pause', 'menu', 'close', 'book', 'graduation', 'document', 'user', 'users', 'mail',
-  'phone', 'external', 'globe', 'award', 'star', 'check', 'building', 'briefcase', 'flask',
-  'heart', 'facebook', 'x', 'instagram', 'youtube', 'linkedin',
+  'play', 'pause', 'menu', 'close', 'home', 'layers', 'columns', 'books', 'credit', 'clip',
+  'book', 'graduation', 'document', 'user', 'users', 'mail', 'phone', 'external', 'globe',
+  'award', 'star', 'check', 'building', 'briefcase', 'flask', 'heart', 'facebook', 'x',
+  'instagram', 'youtube', 'linkedin',
 ] as const
 export type DuIconName = (typeof DU_ICONS)[number]
 
@@ -33,6 +34,7 @@ export const DuHero: Block = {
   interfaceName: 'DuHeroBlock',
   fields: duBlockFields(
     [
+      { name: 'srTitle', type: 'text', label: 'Screen-reader H1 override (optional)' },
       {
         name: 'slides',
         type: 'array',
@@ -42,7 +44,23 @@ export const DuHero: Block = {
         admin: { initCollapsed: true, description: 'Each slide is one highlight. The first loads eagerly.' },
         fields: [
           duImage('image', 'Slide image'),
-          { name: 'chip', type: 'text', label: 'Chip / category (e.g. "Admissions 2026")' },
+          {
+            type: 'row',
+            fields: [
+              { name: 'chip', type: 'text', label: 'Chip / date badge (e.g. "Admissions 2026")', admin: { width: '65%' } },
+              {
+                name: 'chipTone',
+                type: 'select',
+                label: 'Chip style',
+                defaultValue: 'gold',
+                admin: { width: '35%' },
+                options: [
+                  { label: 'Gold badge (.chip)', value: 'gold' },
+                  { label: 'Ghost badge (.chip--ghost)', value: 'ghost' },
+                ],
+              },
+            ],
+          },
           { name: 'title', type: 'text', label: 'Headline', required: true },
           { name: 'summary', type: 'textarea', label: 'Summary' },
           duLinkGroup('button', 'Button'),
@@ -79,8 +97,9 @@ export const DuFind: Block = {
       {
         type: 'row',
         fields: [
-          { name: 'placeholder', type: 'text', label: 'Search placeholder', defaultValue: 'Search courses, colleges, notices…', admin: { width: '50%' } },
-          { name: 'action', type: 'text', label: 'Search form action (URL)', defaultValue: '/search', admin: { width: '50%' } },
+          { name: 'placeholder', type: 'text', label: 'Search placeholder', defaultValue: 'Search courses, colleges, notices…', admin: { width: '40%' } },
+          { name: 'buttonLabel', type: 'text', label: 'Submit button label', defaultValue: 'Search', admin: { width: '25%' } },
+          { name: 'action', type: 'text', label: 'Search form action (URL)', defaultValue: '/search', admin: { width: '35%' } },
         ],
       },
       {
@@ -150,6 +169,7 @@ export const DuNotices: Block = {
             },
           ],
         },
+        duLinkGroup('viewAll', 'Footer "View all" link (optional)'),
       ],
     },
     { name: 'eventsTitle', type: 'text', label: 'Events column title', defaultValue: 'Latest events' },
@@ -240,8 +260,9 @@ export const DuStats: Block = {
             type: 'row',
             fields: [
               iconField('icon', 'Icon', 'star'),
-              { name: 'value', type: 'text', label: 'Value (e.g. "90+")', required: true, admin: { width: '35%' } },
-              { name: 'label', type: 'text', label: 'Label', required: true, admin: { width: '45%' } },
+              { name: 'value', type: 'text', label: 'Value (e.g. "90+")', required: true, admin: { width: '25%' } },
+              { name: 'suffix', type: 'text', label: 'Small suffix (e.g. " lakh+")', admin: { width: '20%' } },
+              { name: 'label', type: 'text', label: 'Label', required: true, admin: { width: '35%' } },
             ],
           },
           { name: 'url', type: 'text', label: 'URL (optional)' },
@@ -294,8 +315,15 @@ export const DuFindCollege: Block = {
     [
       duImage('image', 'Background photo'),
       { name: 'caption', type: 'text', label: 'Photo caption' },
+      { name: 'kicker', type: 'text', label: 'Kicker', defaultValue: 'Find a college' },
       { name: 'heading', type: 'text', label: 'Card heading', required: true, defaultValue: 'Find a college or institution' },
-      { name: 'placeholder', type: 'text', label: 'Search placeholder', defaultValue: 'Type a college name…' },
+      {
+        type: 'row',
+        fields: [
+          { name: 'placeholder', type: 'text', label: 'Search placeholder', defaultValue: 'Type a college name…', admin: { width: '65%' } },
+          { name: 'buttonLabel', type: 'text', label: 'Submit button label', defaultValue: 'Find', admin: { width: '35%' } },
+        ],
+      },
       duLinkGroup('browseAll', 'Browse all link'),
       {
         name: 'colleges',
@@ -373,6 +401,7 @@ export const DuAudience: Block = {
   labels: { singular: 'Information-for cards', plural: 'Information-for cards' },
   interfaceName: 'DuAudienceBlock',
   fields: duBlockFields([
+    { name: 'showMotif', type: 'checkbox', label: 'Show Jaali divider above section', defaultValue: true },
     {
       name: 'items',
       type: 'array',
@@ -566,6 +595,16 @@ export const DuHeading: Block = {
   ],
 }
 
+export const DuSearchResults: Block = {
+  slug: 'duSearchResults',
+  labels: { singular: 'Search results', plural: 'Search results' },
+  interfaceName: 'DuSearchResultsBlock',
+  fields: duBlockFields([
+    { name: 'param', type: 'text', label: 'Query parameter name', defaultValue: 'q' },
+    { name: 'emptyMessage', type: 'text', label: 'Empty query message', defaultValue: 'Enter a keyword above to search courses, pages, news, and events.' },
+  ]),
+}
+
 /** Every block a du page can contain (home sections first, then generic content). */
 export const duHomeBlocks: Block[] = [
   DuHero,
@@ -584,4 +623,5 @@ export const duHomeBlocks: Block[] = [
   DuSocial,
   DuRich,
   DuHeading,
+  DuSearchResults,
 ]

@@ -9,7 +9,10 @@ export const UbPages: CollectionConfig = {
     useAsTitle: 'title',
     defaultColumns: ['title', 'slug', 'updatedAt'],
     description:
-      'Pages built with Template 3 (Buffalo-style) blocks. Pages from Template 2 and Template 1 are also shown on the Template 3 site, translated into these blocks. Create a page here only to give Template 3 its own version of a slug; it then replaces the shared one.',
+      'Pages built with Template 3 (Buffalo-style) blocks. Pages from Template 4 (the central hub), Template 2 and Template 1 are also shown on the Template 3 site, translated into these blocks — those shared pages are listed in the box below. Create a page here only to give Template 3 its own version of a slug; it then replaces the shared one.',
+    components: {
+      beforeList: ['/components/admin/SharedPages#SharedIntoUb'],
+    },
   },
   access: { read: () => true },
   fields: [

@@ -13,6 +13,7 @@ export function DuRuntime() {
     s.defer = true
     document.body.appendChild(s)
     return () => {
+      ;(window as unknown as { __duCleanup?: () => void }).__duCleanup?.()
       s.remove()
     }
   }, [])

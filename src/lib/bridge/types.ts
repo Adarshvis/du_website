@@ -18,6 +18,8 @@ export type Media = any
 export type Rich = any
 
 export type Link = { label?: string; url?: string; newTab?: boolean }
+/** A tag / chip: always has a label, optionally links somewhere. */
+export type Tag = { label: string; url?: string }
 
 export type Card = {
   title: string
@@ -33,6 +35,9 @@ export type Card = {
   video?: string
   /** call-to-action text of the card link (e.g. "View course") */
   linkLabel?: string
+  /** small print lines (badges such as "Published 4 Nov 2026", meta rows such as "3 years") */
+  meta?: string[]
+  tags?: Tag[]
 }
 
 export type EventItem = {
@@ -49,6 +54,23 @@ export type EventItem = {
   place?: string
   text?: string
   image?: Media
+  newTab?: boolean
+  tags?: Tag[]
+  /** other meta lines (online / audience / price …) besides date, time and place */
+  meta?: string[]
+}
+
+export type HeroSlide = {
+  image: Media
+  /** background video of this slide (image = poster) */
+  video?: Media
+  /** small label above the heading */
+  kicker?: string
+  heading?: string
+  text?: string
+  link?: Link
+  /** second button of the slide */
+  secondary?: Link
 }
 
 export type NavLink = { label: string; url: string; current?: boolean; children?: NavLink[] }
@@ -65,17 +87,47 @@ export type Section =
       mobileImage?: Media
       video?: Media
       embedUrl?: string
-      slides?: { image: Media; heading?: string; text?: string; link?: Link }[]
+      slides?: HeroSlide[]
       buttons?: Link[]
       /** visually hidden page title (screen readers / SEO) */
       srTitle?: string
+      /** small label above the title */
+      kicker?: string
+      /** rich intro (links / emphasis); `text` is its plain-text version */
+      body?: Rich
+      /** image caption */
+      caption?: string
+      /** badge / meta lines (Published …, reading time, date, place) */
+      meta?: string[]
+      byline?: { name?: string; role?: string; image?: Media }
+      tags?: Tag[]
     }
   | { kind: 'heading'; text: string; level?: 'h2' | 'h3'; anchor?: string }
   | { kind: 'prose'; title?: string; body?: Rich; buttons?: Link[] }
   | { kind: 'image'; image: Media; caption?: string; url?: string }
-  | { kind: 'gallery'; title?: string; intro?: string; items: { image: Media; caption?: string; url?: string; label?: string }[] }
-  | { kind: 'video'; title?: string; text?: string; poster?: Media; embedUrl?: string; file?: Media; caption?: string }
+  | {
+      kind: 'gallery'
+      title?: string
+      intro?: string
+      /** image = thumbnail; large = optional bigger lightbox image */
+      items: { image: Media; large?: Media; caption?: string; url?: string; label?: string }[]
+    }
+  | {
+      kind: 'video'
+      title?: string
+      text?: string
+      /** rich side text (text is its plain version) */
+      body?: Rich
+      poster?: Media
+      embedUrl?: string
+      file?: Media
+      caption?: string
+      transcript?: Link
+      tags?: Tag[]
+    }
   | { kind: 'quote'; text: string; cite?: string; feature?: boolean }
+  /** testimonials: several quotes with name, role and portrait */
+  | { kind: 'quotes'; title?: string; intro?: string; link?: Link; items: { text: string; name?: string; role?: string; image?: Media }[] }
   | { kind: 'notice'; title?: string; body?: Rich; tone?: 'info' | 'warning' | 'error' | 'success' }
   | {
       kind: 'feature'
@@ -90,6 +142,8 @@ export type Section =
       link?: Link
       links?: Link[]
       dark?: boolean
+      /** contact rows (address / email / phone), url optional */
+      contact?: Link[]
     }
   | {
       kind: 'cards'
@@ -101,10 +155,35 @@ export type Section =
       style?: 'teaser' | 'person' | 'tiles' | 'text'
       columns?: '2' | '3' | '4'
     }
-  | { kind: 'stats'; title?: string; intro?: string; items: { value: string; label: string; note?: string }[] }
-  | { kind: 'links'; title?: string; intro?: string; items: (Link & { badge?: string })[]; style?: 'list' | 'grid'; more?: Link }
+  | {
+      kind: 'stats'
+      title?: string
+      intro?: string
+      /** value is the number itself; prefix / suffix (e.g. "No." / "%") are shown around it */
+      items: { value: string; label: string; note?: string; prefix?: string; suffix?: string }[]
+      /** section-head link */
+      link?: Link
+      /** button under the numbers */
+      button?: Link
+      /** band photo */
+      image?: Media
+      /** big-number band (vs. a grid inside the page) */
+      band?: boolean
+    }
+  | {
+      kind: 'links'
+      title?: string
+      intro?: string
+      /** badge = small note after the label (file size / type, count …); file = the uploaded document */
+      items: (Link & { badge?: string; file?: Media })[]
+      /** az = A–Z index (grouped by letter), files = document downloads */
+      style?: 'list' | 'grid' | 'az' | 'files'
+      more?: Link
+      /** A–Z letter groups (items holds every link too) */
+      groups?: { title: string; items: Link[] }[]
+    }
   | { kind: 'buttons'; items: Link[]; centered?: boolean }
-  | { kind: 'cta'; title: string; text?: string; button?: Link; dark?: boolean }
+  | { kind: 'cta'; title: string; text?: string; button?: Link; secondary?: Link; image?: Media; video?: Media; dark?: boolean }
   | {
       kind: 'accordion'
       title?: string
@@ -116,17 +195,29 @@ export type Section =
   /** live news feed (items = manual cards that replace the feed) */
   | { kind: 'news'; title?: string; intro?: string; limit?: number; category?: string; link?: Link; items?: Card[] }
   /** live events feed (items = manual entries that replace the feed) */
-  | { kind: 'events'; title?: string; intro?: string; limit?: number; past?: boolean; link?: Link; links?: Link[]; items?: EventItem[] }
+  | {
+      kind: 'events'
+      title?: string
+      intro?: string
+      limit?: number
+      past?: boolean
+      category?: string
+      /** first event shown as a large framed box */
+      feature?: boolean
+      link?: Link
+      links?: Link[]
+      items?: EventItem[]
+    }
   | { kind: 'embed'; title?: string; src: string; height?: number }
   | {
       kind: 'columns'
       heading?: string
-      nav?: { title?: string; url?: string; links: NavLink[] }
+      nav?: { title?: string; url?: string; links: NavLink[]; toc?: { title?: string; links: Link[] } }
       main: Section[]
       aside: Section[]
       asideSide?: 'left' | 'right'
     }
-  | { kind: 'profile'; name: string; role?: string; image?: Media; bio?: Rich; tags?: string[]; contact?: Link[]; buttons?: Link[] }
+  | { kind: 'profile'; name: string; role?: string; image?: Media; bio?: Rich; tags?: Tag[]; contact?: Link[]; buttons?: Link[] }
   | { kind: 'contacts'; title?: string; intro?: string; items: { title: string; value?: string; url?: string; text?: string; icon?: string }[] }
   | { kind: 'select'; title?: string; buttonLabel?: string; options: Link[] }
   | { kind: 'divider' }

@@ -108,7 +108,7 @@ export const duSectionGroup = (): GroupField => ({
   ],
 })
 
-/** Optional `.section__head` (h2 + right-aligned text link). Empty title = no head. */
+/** Optional `.section__head` (h2 + right-aligned link). Empty title = no head. */
 export const duSectionHead = (): GroupField => ({
   name: 'head',
   type: 'group',
@@ -118,7 +118,24 @@ export const duSectionHead = (): GroupField => ({
   fields: [
     { name: 'title', type: 'text', label: 'Heading (h2)' },
     { name: 'highlight', type: 'text', label: 'Grey highlight suffix (e.g. a count)', admin: { description: 'Rendered small and muted after the heading.' } },
-    duLinkGroup('link', 'Right-aligned link (optional)'),
+    { name: 'subtitle', type: 'text', label: 'Subtitle (optional, .section__sub)' },
+    {
+      type: 'row',
+      fields: [
+        {
+          name: 'linkStyle',
+          type: 'select',
+          label: 'Link style',
+          defaultValue: 'outline',
+          admin: { width: '35%' },
+          options: [
+            { label: 'Outline button (.btn--outline)', value: 'outline' },
+            { label: 'Text link (.textlink)', value: 'textlink' },
+          ],
+        },
+        { ...duLinkGroup('link', 'Right-aligned link (optional)'), admin: { width: '65%' } },
+      ],
+    },
   ],
 })
 

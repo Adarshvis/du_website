@@ -12,7 +12,10 @@ export const UqPages: CollectionConfig = {
     useAsTitle: 'title',
     defaultColumns: ['title', 'slug', 'updatedAt'],
     description:
-      'Pages built with Template 4 blocks. Every page in Pages (Template 1) is also shown on the Template 4 site, translated into Template 4 blocks — those shared pages are listed in the box below. Create a page here only to give Template 4 its own version of a slug; it then replaces the shared one.',
+      'Pages built with Template 4 blocks. Template 4 is the central hub: its pages are shown on every other template, and pages from Templates 1, 2 and 3 are shown here, translated into Template 4 blocks — those shared pages are listed in the box below. Create a page here only to give Template 4 its own version of a slug; it then replaces the shared one.',
+    components: {
+      beforeList: ['/components/admin/SharedPages#SharedIntoUq'],
+    },
   },
   access: {
     read: () => true,

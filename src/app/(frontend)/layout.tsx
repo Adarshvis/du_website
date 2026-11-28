@@ -30,7 +30,7 @@ import { getUqThemeSettings } from '@/lib/unique'
 import { withoutMissingMedia } from '@/lib/unique-media'
 import { DuHeader } from '@/components/du/DuHeader'
 import { DuFooter } from '@/components/du/DuFooter'
-import { duFontLinks, duThemeCss, duSticky } from '@/components/du/theme'
+import { duFontLinks, duLookAttrs, duThemeCss } from '@/components/du/theme'
 import { getDuThemeSettings } from '@/lib/payload'
 
 const hex = (v?: string | null) => (v && HEX_RE.test(v) ? v : null)
@@ -270,9 +270,18 @@ export default async function FrontendLayout({
   if (settings?.siteTemplate === 'du') {
     const [{ header: duHeaderData, footer: duFooterData }, duTheme] = await Promise.all([getChrome('du'), getDuThemeSettings()])
     const duCss = duThemeCss(duTheme)
+    const look = duLookAttrs(duTheme)
     const site = siteFont(settings)
     return (
-      <html lang="en" className="no-js" data-template="du" data-hero="photo" data-bar="white" data-sticky={duSticky(duTheme)} suppressHydrationWarning>
+      <html
+        lang="en"
+        className="no-js"
+        data-template="du"
+        data-hero={look.hero}
+        data-bar={look.bar}
+        data-sticky={look.sticky}
+        suppressHydrationWarning
+      >
         <head>
           <script dangerouslySetInnerHTML={{ __html: `document.documentElement.className = document.documentElement.className.replace('no-js','js');` }} />
           <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -299,7 +308,7 @@ export default async function FrontendLayout({
   // Template 3 — Buffalo-style
   // =========================================================================
   if (settings?.siteTemplate === 'ub') {
-    // Header / footer content falls back to the Template 2, then Template 1 globals where empty.
+    // Header / footer content falls back to the Template 4 (hub), then Template 2 / 1 globals where empty.
     const [chrome, theme] = await Promise.all([getChrome('ub'), getUbThemeSettings()])
     // uploads whose file is missing on disk are dropped, so the logo / footer map fall back cleanly
     const { header, footer } = withoutMissingMedia({ header: chrome.header, footer: chrome.footer })
@@ -332,7 +341,7 @@ export default async function FrontendLayout({
   // Template 2 — Oxford-Style (proto-ox)
   // =========================================================================
   if (isOxford) {
-    // Header / footer content falls back to the Template 1 globals where the ox globals are empty.
+    // Header / footer content falls back to the Template 4 (hub), then Template 1 globals where the ox globals are empty.
     const [{ header: oxHeaderData, footer: oxFooterData }, oxThemeSettings] = await Promise.all([
       getChrome('ox'),
       getOxThemeSettings(),
@@ -384,7 +393,7 @@ export default async function FrontendLayout({
   // =========================================================================
   // Template 1 — USF (Default)
   // =========================================================================
-  // Header / footer content falls back to the Template 2 globals where these are empty.
+  // Header / footer content falls back to the Template 4 (hub), then Template 2 globals where these are empty.
   const [{ header: headerData, footer: footerData, otherLogo }, alertsData] = await Promise.all([
     getChrome('usf'),
     getAlertsData(),

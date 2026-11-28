@@ -23,11 +23,19 @@ function Breadcrumb({ items }: { items: { label: string; url?: string }[] }) {
 
 export function DuPage({ page, path }: { page: Any; path: string }) {
   const crumbs = arr<{ label: string; url?: string }>(page?.breadcrumbs).filter((c) => str(c?.label))
+  const isHome = path === '/' || path === '/home'
+  const blocks = arr(page?.layout)
+  const hasHeroSrTitle = blocks.some((b: Any) => b?.blockType === 'duHero' && str(b?.srTitle))
   return (
     <>
       <Breadcrumb items={crumbs} />
-      <main id="main" tabIndex={-1} className={path === '/' || path === '/home' ? undefined : 'du-interior'}>
-        <DuBlocks blocks={arr(page?.layout)} />
+      <main id="main" tabIndex={-1} className={isHome ? undefined : 'du-interior'}>
+        {isHome && !hasHeroSrTitle ? (
+          <h1 className="sr">
+            University of Delhi — <span lang="hi">दिल्ली विश्वविद्यालय</span>
+          </h1>
+        ) : null}
+        <DuBlocks blocks={blocks} />
       </main>
       <DuRuntime />
     </>

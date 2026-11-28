@@ -4,7 +4,7 @@
  * shared collections every template lists.
  */
 import { cache } from 'react'
-import { getSafePayload } from './payload'
+import { getSafePayload, searchPages } from './payload'
 import { withoutMissingMedia } from './unique-media'
 
 const findUqGlobal = cache(async (slug: 'uq-theme-settings' | 'uq-header' | 'uq-footer') => {
@@ -67,26 +67,17 @@ export const getUqEvents = cache(async (mode: 'upcoming' | 'past' = 'upcoming', 
 
 /**
  * Site search: Unique pages + the pages of the other templates it shows through the content bridge
- * (slugs Unique does not own), published news and events whose text matches `q`.
+ * (slugs Unique does not own, in FALLBACK_ORDER.unique: usf → ox → ub; see searchPages), published
+ * news and events whose text matches `q`.
  */
 export const uqSearch = cache(async (q: string) => {
   const payload = await getSafePayload()
   const empty = { pages: [] as any[], news: [] as any[], events: [] as any[] }
   const term = q.trim()
   if (!payload || !term) return empty
-  const select = { title: true, slug: true, metaDescription: true }
-  const pageWhere = { or: [{ title: { like: term } }, { metaDescription: { like: term } }] }
-  const findPages = (collection: 'uq-pages' | 'ox-pages' | 'ub-pages' | 'pages') =>
-    payload
-      .find({ collection, where: pageWhere, limit: 200, depth: 0, select } as any)
-      .then((r) => r.docs as any[])
-      .catch(() => [] as any[])
   try {
-    const [own, ox, ub, usf, news, events] = await Promise.all([
-      findPages('uq-pages'),
-      findPages('ox-pages'),
-      findPages('ub-pages'),
-      findPages('pages'),
+    const [pages, news, events] = await Promise.all([
+      searchPages(term, 'unique'),
       payload.find({
         collection: 'news',
         where: { and: [{ status: { equals: 'published' } }, { or: [{ title: { like: term } }, { excerpt: { like: term } }, { category: { like: term } }] }] },
@@ -102,9 +93,6 @@ export const uqSearch = cache(async (q: string) => {
         depth: 0,
       }),
     ])
-    // One result per slug, in bridge order (own page first, then usf → ox → ub).
-    const seen = new Set<string>()
-    const pages = [...own, ...usf, ...ox, ...ub].filter((d) => d?.slug && !seen.has(d.slug) && seen.add(d.slug))
     return withoutMissingMedia({ pages, news: news.docs, events: events.docs })
   } catch {
     return empty

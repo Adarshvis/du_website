@@ -22,72 +22,103 @@ export function DuFooter({ data }: { data: Any }) {
   const socialLinks = arr(social.links).filter((l: Any) => str(l?.url))
   const bar = data?.bottomBar || {}
   const legal = arr(bar.legalLinks).filter((l: Any) => str(l?.label))
+  const hindiDomains = arr(bar.hindiDomains).filter((l: Any) => str(l?.label) && str(l?.url))
   const year = new Date().getFullYear()
   const copyright = `© ${bar.showDynamicYear === false ? '' : `${year} `}${str(bar.copyrightText) || 'University of Delhi'}`.trim()
 
   return (
     <footer className="footer">
-      <div className="wrap">
-        <div className="footer__main">
-          <div className="footer__brand">
-            {b.logo ? <Img media={b.logo} alt={str(b.logoAlt) || 'Home'} /> : null}
-            {contacts.map((c: Any, i: number) => (
-              <address key={i}>
-                <Icon name={c.icon || 'map-pin'} />
-                <span>
-                  {str(c.title) ? <b>{c.title}</b> : null}
-                  {str(c.url) ? <A href={c.url}>{c.text}</A> : c.text}
-                </span>
-              </address>
-            ))}
-          </div>
-          {columns.map((col: Any, i: number) => (
-            <div key={i} className="footer__col">
-              <h2>{col.heading}</h2>
-              <ul>
-                {arr(col.links)
-                  .filter((l: Any) => str(l?.label))
-                  .map((l: Any, j: number) => (
-                    <li key={j}>
-                      <A href={l.url}>{l.label}</A>
-                    </li>
-                  ))}
-              </ul>
-            </div>
+      <div className="wrap footer__main">
+        <div className="footer__brand">
+          {b.logo ? <Img media={b.logo} alt={str(b.logoAlt) || 'University of Delhi'} /> : null}
+          {contacts.map((c: Any, i: number) => (
+            <address key={i}>
+              <Icon name={c.icon || 'map-pin'} />
+              <span>
+                {str(c.title) ? <b>{c.title}</b> : null}
+                {str(c.url) ? <A href={c.url}>{c.text}</A> : c.text}
+              </span>
+            </address>
           ))}
+          {str(b.mapLink?.url) ? (
+            <A href={b.mapLink.url} className="textlink">
+              {str(b.mapLink?.label) || 'DU Map'} <Icon name="arrow-right" size={16} />
+            </A>
+          ) : null}
         </div>
-
-        {socialLinks.length ? (
-          <div className="footer__social">
-            <h2>{str(social.title) || 'Connect with us'}</h2>
+        {columns.map((col: Any, i: number) => (
+          <div key={i} className="footer__col">
+            <h2>{col.heading}</h2>
             <ul>
-              {socialLinks.map((l: Any, i: number) => (
-                <li key={i}>
-                  <A href={l.url} newTab aria-label={str(l.label) || l.platform}>
-                    <Icon name={SOCIAL_ICON[l.platform] || 'globe'} />
-                  </A>
-                </li>
-              ))}
+              {arr(col.links)
+                .filter((l: Any) => str(l?.label))
+                .map((l: Any, j: number) => (
+                  <li key={j}>
+                    <A href={l.url}>{l.label}</A>
+                  </li>
+                ))}
             </ul>
           </div>
-        ) : null}
+        ))}
       </div>
 
+      {socialLinks.length ? (
+        <div className="wrap footer__social">
+          <h2>{str(social.title) || 'Connect with us'}</h2>
+          <ul>
+            {socialLinks.map((l: Any, i: number) => (
+              <li key={i}>
+                <A href={l.url} newTab aria-label={str(l.label) || l.platform}>
+                  <Icon name={SOCIAL_ICON[l.platform] || 'globe'} size={22} />
+                </A>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+
       <div className="footer__bar">
-        <div className="wrap">
-          <div className="footer__bar-in">
-            <p>{copyright}</p>
-            {legal.length ? (
-              <p>
+        <div className="wrap footer__bar-in">
+          <p>
+            {copyright}
+            {str(bar.poweredBy?.label) ? (
+              <>
+                {' · Powered by '}
+                {str(bar.poweredBy?.url) ? <A href={bar.poweredBy.url}>{bar.poweredBy.label}</A> : bar.poweredBy.label}
+              </>
+            ) : null}
+            {str(bar.maintainedBy?.label) ? (
+              <>
+                {' · Maintained by '}
+                {str(bar.maintainedBy?.url) ? <A href={bar.maintainedBy.url}>{bar.maintainedBy.label}</A> : bar.maintainedBy.label}
+              </>
+            ) : null}
+            {str(bar.securityNote) ? ` · ${bar.securityNote}` : null}
+            {!hindiDomains.length && legal.length ? (
+              <>
+                {' · '}
                 {legal.map((l: Any, i: number) => (
                   <React.Fragment key={i}>
                     <A href={l.url}>{l.label}</A>
                     {i < legal.length - 1 ? ' · ' : null}
                   </React.Fragment>
                 ))}
-              </p>
+              </>
             ) : null}
-          </div>
+          </p>
+          {hindiDomains.length ? (
+            <p>
+              {hindiDomains.map((l: Any, i: number) => (
+                <React.Fragment key={i}>
+                  <A href={l.url}>
+                    <span lang="hi">{l.label}</span>
+                  </A>
+                  {i < hindiDomains.length - 1 ? ' · ' : null}
+                </React.Fragment>
+              ))}
+            </p>
+          ) : null}
+          {str(bar.lastUpdated) ? <p>{bar.lastUpdated}</p> : null}
         </div>
       </div>
     </footer>

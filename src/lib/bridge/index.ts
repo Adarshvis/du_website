@@ -1,12 +1,14 @@
 /**
- * Content bridge: write content once, in either template, and every other template renders it.
+ * Content bridge: write content once, in any template, and every other template renders it.
+ * Template 4 (unique) is the hub: every template reads it first, and it reads every template.
  *
  *   resolve order for a slug (see src/lib/payload.ts → resolvePage):
  *     1. the active template's own page (always wins — that is the per-template override)
- *     2. the same slug in another template, translated block-by-block through canonical sections
+ *     2. the same slug in another template (FALLBACK_ORDER, Template 4 first), translated
+ *        block-by-block through canonical sections
  *
  * Nothing is copied or saved: translation happens at render time, so edits to the source page show
- * up in every template immediately and media is shared (both renderers accept any upload doc).
+ * up in every template immediately and media is shared (every renderer accepts any upload doc).
  */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { oxToSections, sectionsToOx } from './ox'
@@ -27,12 +29,24 @@ const KNOWN = new Set<string>(['ox', 'ub', 'unique', 'du'])
 export const templateOf = (settings: any): TemplateKey => (KNOWN.has(settings?.siteTemplate) ? settings.siteTemplate : 'usf')
 
 /**
- * Where a template looks for a slug it does not own, in order (closest design first).
- * Template 4 (unique) reads every other template but is read by none, so adding it changed nothing
- * for usf / ox / ub. It reads the default template (usf) first: that is where a site's own content
- * lives, while Template 2 / 3 pages are often their prototype demo pages.
+ * Where a template looks for a slug it does not own, in order. Template 4 (unique) is the hub:
+ * Templates 1–3 read it first, then the remaining templates (closest design first). Template 4 reads
+ * the default template (usf) first: that is where a site's own content lives, while Template 2 / 3
+ * pages are often their prototype demo pages. Every page of every template is therefore reachable
+ * from every template; a template's own page for a slug always wins.
  */
-export const FALLBACK_ORDER: Record<TemplateKey, TemplateKey[]> = { usf: ['ox', 'ub'], ox: ['usf', 'ub'], ub: ['ox', 'usf'], unique: ['usf', 'ox', 'ub'], du: ['ox', 'usf', 'ub', 'unique'] }
+export const FALLBACK_ORDER: Record<TemplateKey, TemplateKey[]> = {
+  usf: ['unique', 'ox', 'ub'],
+  ox: ['unique', 'usf', 'ub'],
+  ub: ['unique', 'ox', 'usf'],
+  unique: ['usf', 'ox', 'ub'], du: ['ox', 'usf', 'ub', 'unique'],
+}
+
+/**
+ * Slugs that are never borrowed from another template: each template keeps its own 404 design
+ * (`not-found` is the editable 404 page of Templates 2–4, not content to share).
+ */
+export const OWN_ONLY_SLUGS: ReadonlySet<string> = new Set(['not-found'])
 
 /** A template's blocks → the template-neutral sections. */
 export const toSections = (blocks: unknown, from: TemplateKey) => READ[from](blocks)
@@ -42,7 +56,8 @@ export function translateLayout(blocks: unknown, from: TemplateKey, to: Template
   if (from === to) return Array.isArray(blocks) ? blocks : []
   const sections = READ[from](blocks)
   // Template 2 interior pages always open with a page hero (proto-ox); add one from the page title.
-  // Template 3 interior pages open with the serif title + lead header the same way.
+  // Template 3 / 4 interior pages open with a title header the same way. Template 1 pages do not
+  // (its interior pages start with the content / breadcrumbs), so nothing is added for usf.
   if ((to === 'ox' || to === 'ub' || to === 'unique') && !sections.some((x) => x.kind === 'hero')) sections.unshift({ kind: 'hero', style: 'page' })
   return WRITE[to](sections)
 }
