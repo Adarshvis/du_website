@@ -5,7 +5,7 @@
 // Revision 2 (24 Nov 2026): Oxford-style visual language. Two-row header (white logo row + purple
 // nav row), no bordered boxes around content, photo-led cards, underline tabs, typographic dates,
 // white Oxford-style footer. Content is unchanged.
-import { readFileSync, writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 
 const D = JSON.parse(readFileSync('docs/du-redesign/mockup/data.json', 'utf8'))
 const IMG = JSON.parse(readFileSync('docs/du-redesign/mockup/img/map.json', 'utf8'))
@@ -64,6 +64,84 @@ const gl = (re) => D.gallery.links.find((x) => re.test(x.label)) || { href: '#' 
 const menus = D.menus.filter((m) => m.label)
 const heroTitle = (t) => t.replace(/\s+/g, ' ').trim()
 
+// Mega menus (29 Nov, after buffalo.edu): the five long DU menus open a full-width panel under the
+// purple bar - headline, photo, intro, grouped links, an optional side box and an "Also in" strip.
+// Every link of the menu is used exactly once (checked below), so nothing is dropped; the other
+// menus keep the small dropdown. Labels are matched exactly against data.json.
+const MEGA = {
+  'About DU': {
+    title: 'A century of excellence, since 1922', photo: 'gallery-1', alt: 'Vice Regal Lodge, University of Delhi',
+    intro: 'One of India’s leading universities: 16 faculties, 86 departments and 91 colleges, recognised as an Institution of Eminence and accredited A++ by NAAC.',
+    groups: [
+      ['Who we are', ['About DU: Overview', 'Vision and Mission', "VC's Messages & Videos", 'DU Memoir', 'DU Archives', 'DU Gallery']],
+      ['Rankings & accreditation', ['DU Ranking', 'DU-NIRF', 'DU - NAAC', 'Best Practices 2024']],
+      ['Plans & records', ['Acts, Statutes and Ordinances', 'Institutional Development Plan', 'Strategic Plan 2024-2047', 'Annual Reports', 'University Handbooks', 'University Calendar']],
+    ],
+    also: ['DU e-Journals', 'Social Outreach'],
+  },
+  'Academics': {
+    title: 'Learn across 16 faculties and 91 colleges', photo: 'aud-4', alt: 'Students in a University of Delhi library',
+    intro: 'Undergraduate, postgraduate and doctoral study in the sciences, humanities, commerce, law and more, on four campuses and online.',
+    groups: [
+      ['Study at DU', ['Faculties', 'Departments', 'Centers/Institutes', 'Colleges', 'Delhi School of Economics', 'Campus of Open Learning']],
+      ['Programmes & schemes', ['Courses & Syllabi', 'NEP: 2020', 'Virtual Learning', 'Competence Enhancement Scheme (CES)', "Non-Collegiate Women's Education Board"]],
+      ['Calendar & people', ['Academic Calendar', 'Faculty Members', 'Adjunct Faculty Members']],
+    ],
+    box: ['Global DU', ['International Relations', 'International Students']],
+  },
+  'Research': {
+    title: 'Research that serves the nation', photo: 'service-1', alt: 'Students working at computers in a University of Delhi library',
+    intro: 'From the Research, Innovation and Entrepreneurship Council to technology transfer and patents: support for researchers at every stage.',
+    groups: [
+      ['Explore', ['Research, Innovation and Entrepreneurship Council', 'Research Profile', 'Major Areas of Research', 'Research Opportunities', 'Awards and Honours']],
+      ['Funding & IP', ['Technology Transfer', 'Intellectual Property Rights', 'DU/DST Purse Grants', 'Memorandum of Understanding (MoU)', 'Guidelines for Sponsored Research Projects and Consultancy']],
+      ['Integrity & ethics', ['Institutional Human Ethics Committee', 'Prevention of Plagiarism & Shodhganga - Thesis Repository', 'Academic Integrity and Ethical Guidelines', 'Research Ordinances and Gazette Notification']],
+    ],
+    also: ['JRF to SRF link for online proforma', 'Ph.D. extension online portal link', 'PMRF Guidelines', 'Guidelines for online thesis submission during COVID-19'],
+  },
+  'Amenities': {
+    title: 'Everything you need on campus', photo: 'aud-2', alt: 'Students on the University of Delhi campus',
+    intro: 'Health care, hostels, placements, guest houses, a community radio station and the University Press: the services that support campus life.',
+    groups: [
+      ['Student welfare', ['Health Centre', 'Hostels', 'Central Placement', "Foreign Students' Registry", 'World University Service (WUS) - DUC', "Delhi University Women's Association (DUWA)"]],
+      ['Campus facilities', ['Computer Centre', 'Conference Centre', 'University Science Instrumentation Centre', 'Engineering Office', 'University Garden', 'Gandhi Bhawan']],
+      ['Culture & language', ['University Press', 'University Radio (DUCR 90.4)', 'Rajbhasha Cell', 'Directorate of Hindi Medium Implementation', 'Centre for Professional Development in Higher Education']],
+    ],
+    box: ['Stay', ['International Guest House', 'University Guest House']],
+  },
+  'Administration': {
+    title: 'How the University is run', photo: 'college', alt: 'Vice Regal Lodge and its front lawns',
+    intro: 'The officers, offices and statutory bodies that govern the University of Delhi.',
+    groups: [
+      ['Offices & bodies', ['Deans', 'Administrative Offices', 'Committees', 'Statutory Bodies', 'Organogram Chart']],
+      ['Accountability', ['Special Cell', 'Chief Vigilance Officer', 'Ombudsperson', 'Public Relations Officer']],
+    ],
+    box: ['University officers', ['Vice Chancellor', 'Director South Campus', 'Dean of Colleges', 'Treasurer', 'Registrar', 'Finance Officer', 'Director, Campus of Open Learning', 'Proctor', 'Controller of Examination', 'Librarian']],
+  },
+}
+for (const [label, cfg] of Object.entries(MEGA)) {
+  const m = menus.find((x) => x.label === label)
+  if (!m) throw new Error(`mega: no DU menu "${label}"`)
+  const used = [...cfg.groups.flatMap(([, ls]) => ls), ...(cfg.box ? cfg.box[1] : []), ...(cfg.also || [])]
+  const have = m.links.map((l) => l.label)
+  const missing = have.filter((l) => !used.includes(l)), unknown = used.filter((l) => !have.includes(l))
+  const dup = used.filter((l, i) => used.indexOf(l) !== i)
+  if (missing.length || unknown.length || dup.length) throw new Error(`mega "${label}": missing ${JSON.stringify(missing)} unknown ${JSON.stringify(unknown)} duplicate ${JSON.stringify(dup)}`)
+}
+const megaPanel = (m, i) => {
+  const cfg = MEGA[m.label], link = (lab) => m.links.find((l) => l.label === lab)
+  const li = (lab) => { const l = link(lab); return `<li>${A(l.href, L(lab))}</li>` }
+  const photo = existsSync(`docs/du-redesign/mockup/img/photos/${cfg.photo}.webp`) ? `img/photos/${cfg.photo}.webp` : ''
+  return `<div class="dd__panel mega" id="dd-${i}" hidden><div class="wrap mega__in">
+    <p class="mega__title">${esc(cfg.title)}</p>
+    <div class="mega__body${cfg.box ? ' mega__body--box' : ''}" style="--mega-cols:${cfg.groups.length}">
+      <div class="mega__intro">${photo ? `<img src="${photo}" alt="${esc(cfg.alt)}" width="220" height="150" loading="lazy">` : ''}<p>${esc(cfg.intro)}</p></div>
+      ${cfg.groups.map(([h, ls]) => `<div class="mega__group"><p class="mega__h">${esc(h)}</p><ul>${ls.map(li).join('')}</ul></div>`).join('')}
+      ${cfg.box ? `<div class="mega__box"><p class="mega__boxh">${esc(cfg.box[0])}</p><ul>${cfg.box[1].map(li).join('')}</ul></div>` : ''}
+    </div>
+  </div>${cfg.also ? `<div class="mega__also"><div class="wrap"><span>Also in ${esc(m.label)}:</span><ul>${cfg.also.map(li).join('')}</ul></div></div>` : ''}</div>`
+}
+
 // ---------------------------------------------------------------- HEADER (revision 4, 24 Nov)
 // DU's own three rows, refined (variant B, light): utility row with "Quick links" dropdown ->
 // logo row with Colleges/Departments/Important Links, search and the Admissions button ->
@@ -116,7 +194,9 @@ const header = `
     <a class="navrow__emblem" href="#" aria-label="University of Delhi — home"><img src="img/emblem.png" alt="" width="83" height="79"></a>
     <ul class="navrow__menus">
       ${menus.map((m, i) => m.links.length
-        ? `<li class="dd${i >= 7 ? ' dd--right' : ''}"><button aria-expanded="false" aria-controls="dd-${i}">${esc(m.label)} ${svg('down', 14)}</button><div class="dd__panel${m.links.length > 9 ? ' dd__panel--2' : ''}" id="dd-${i}" hidden><ul>${m.links.map((l) => `<li>${A(l.href, L(l.label))}</li>`).join('')}</ul></div></li>`
+        ? MEGA[m.label]
+          ? `<li class="dd dd--mega"><button aria-expanded="false" aria-controls="dd-${i}">${esc(m.label)} ${svg('down', 14)}</button>${megaPanel(m, i)}</li>`
+          : `<li class="dd${i >= 7 ? ' dd--right' : ''}"><button aria-expanded="false" aria-controls="dd-${i}">${esc(m.label)} ${svg('down', 14)}</button><div class="dd__panel${m.links.length > 9 ? ' dd__panel--2' : ''}" id="dd-${i}" hidden><ul>${m.links.map((l) => `<li>${A(l.href, L(l.label))}</li>`).join('')}</ul></div></li>`
         : `<li>${A(m.href || '#', esc(m.label), i === 0 ? 'is-current' : '')}</li>`).join('')}
     </ul>
     <div class="navrow__bar">
@@ -603,6 +683,56 @@ html[data-sticky=smart] .navrow.is-hidden{transform:translateY(-100%)}
 .dd__panel--2{min-width:560px}.dd__panel--2 ul{columns:2;column-gap:.5rem}
 .dd__panel li{break-inside:avoid}.dd__panel a{display:block;padding:.5rem .75rem;border-radius:6px;color:var(--c-ink);text-decoration:none;font-size:.93rem;line-height:1.35}
 .dd__panel a:hover{background:var(--c-purple-50);color:var(--c-purple-800)}
+/* smooth dropdowns (29 Nov): fade + slide in and out, including from/to display:none
+   (transition-behavior: allow-discrete + @starting-style; browsers without it simply show/hide) */
+.dd__panel{display:block;opacity:1;transform:none;transition:opacity .2s ease,transform .26s cubic-bezier(.2,.8,.2,1),display .26s allow-discrete;transition-behavior:allow-discrete}
+.dd__panel[hidden]{display:none;opacity:0;transform:translateY(-8px);transition-duration:.14s,.14s,.14s}
+@starting-style{.dd__panel:not([hidden]){opacity:0;transform:translateY(-8px)}}
+.dd__panel.mega{transform-origin:top center}
+.dd__panel.mega[hidden]{transform:translateY(-12px)}
+@starting-style{.dd__panel.mega:not([hidden]){opacity:0;transform:translateY(-12px)}}
+/* switching menu to menu: panel stays put, only its content cross-fades */
+.navrow.is-switching .dd__panel{transition:none}
+.dd__panel.mega:not([hidden]) .mega__in,.dd__panel.mega:not([hidden]) .mega__also{animation:megaIn .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes megaIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.navrow__menus .ico{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.navrow__menus > li > button{transition:box-shadow .2s ease,color .2s ease}
+/* directory panels (Colleges, Departments, Important Links) and search: same fade + slide */
+.panel{display:block;opacity:1;transform:none;transition:opacity .2s ease,transform .26s cubic-bezier(.2,.8,.2,1),display .26s allow-discrete;transition-behavior:allow-discrete}
+.panel[hidden]{display:none;opacity:0;transform:translateY(-12px);transition-duration:.14s,.14s,.14s}
+@starting-style{.panel:not([hidden]){opacity:0;transform:translateY(-12px)}}
+.navrow.is-switching .panel{transition:none}
+.panel:not([hidden]) > .wrap{animation:megaIn .32s cubic-bezier(.2,.8,.2,1) both}
+.dirbtns .ico{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){.panel:not([hidden]) > .wrap{animation:none}}
+/* page dims softly behind a mega panel */
+html::after{content:"";position:fixed;inset:0;z-index:150;background:rgb(41 16 54/.28);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s ease,visibility 0s linear .25s}
+html:is(.mega-open,.dir-open)::after{opacity:1;visibility:visible;transition:opacity .25s ease,visibility 0s}
+@media (prefers-reduced-motion:reduce){.dd__panel.mega:not([hidden]) .mega__in,.dd__panel.mega:not([hidden]) .mega__also{animation:none}}
+/* mega menus (29 Nov, after buffalo.edu): full width under the purple bar */
+.dd.dd--mega{position:static}
+.dd__panel.mega{left:0;right:0;top:100%;min-width:0;padding:0;border-radius:0;max-height:calc(100vh - 60px);overflow:auto;box-shadow:0 24px 40px rgb(41 16 54/.22)}
+.mega__in{padding-top:1.6rem;padding-bottom:1.8rem}
+.mega__title{margin:0 0 1.1rem;font-family:var(--font-heading);font-weight:700;letter-spacing:-.02em;font-size:1.6rem;line-height:1.2;color:var(--c-purple-900)}
+.mega__body{display:grid;grid-template-columns:minmax(0,1.35fr) repeat(3,minmax(0,1fr));gap:0 2rem}
+.mega__body--box{grid-template-columns:minmax(0,1.3fr) repeat(var(--mega-cols,3),minmax(0,1fr)) minmax(0,1.15fr)}
+.mega__intro img{display:block;width:100%;max-width:260px;aspect-ratio:3/2;object-fit:cover;border-radius:10px;margin-bottom:.8rem}
+.mega__intro p{margin:0;color:var(--c-text);font-size:.95rem;line-height:1.55}
+.mega__group{border-left:1px dotted var(--c-purple-200);padding-left:1.2rem}
+.mega__h,.mega__boxh{margin:0 0 .5rem;font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--c-purple-800)}
+.dd__panel.mega ul{margin:0;padding:0;list-style:none;columns:auto}
+.dd__panel.mega li a{position:relative;display:block;padding:.38rem .2rem .38rem 1rem;border-radius:0;border-bottom:1px dotted var(--c-line);font-size:.92rem;line-height:1.35;color:var(--c-ink)}
+.dd__panel.mega li a::before{content:"›";position:absolute;left:.2rem;top:.36rem;color:var(--c-purple-700);font-weight:700}
+.dd__panel.mega li a:hover{background:none;color:var(--c-purple-700);text-decoration:underline;text-underline-offset:3px}
+.mega__box{background:var(--c-purple-50);border-top:3px solid var(--c-purple-700);border-radius:0 0 10px 10px;padding:.9rem 1rem 1rem}
+.mega__box li:last-child a{border-bottom:0}
+.mega__also{background:var(--c-purple-100);font-size:.85rem}
+.mega__also .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem 1.2rem;padding-top:.65rem;padding-bottom:.65rem}
+.mega__also span{font-weight:700;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--c-purple-900)}
+.mega__also ul{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem}
+.dd__panel.mega .mega__also li a{border:0;padding:.2rem 0 .2rem .9rem;font-size:.86rem;color:var(--c-purple-800)}
+.dd__panel.mega .mega__also li a::before{left:0;top:.18rem}
+@media (max-width:1280px){.mega__body,.mega__body--box{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem 1.6rem}.mega__intro{grid-column:1/-1;display:flex;gap:1.2rem;align-items:center}.mega__intro img{width:180px;margin:0}.mega__group:nth-child(2){border-left:0;padding-left:0}}
 .navrow__emblem,.navrow__compact,.navrow__bar{display:none}
 .navrow__emblem img{height:38px;width:auto;background:#fff;border-radius:50%;padding:2px}
 .navrow__compact{align-items:center;gap:.5rem}
@@ -1101,8 +1231,8 @@ const js = `
 (() => {
   const $$ = (s, r = document) => [...r.querySelectorAll(s)]
   const panels = () => $$('[aria-controls^="p-"]')
-  const closeAll = () => { panels().forEach(b => b.setAttribute('aria-expanded', 'false')); $$('.panel').forEach(p => p.hidden = true) }
-  panels().forEach(b => b.addEventListener('click', () => { const id = b.getAttribute('aria-controls'); const open = b.getAttribute('aria-expanded') === 'true'; closeAll(); if (!open) { $$('[aria-controls="' + id + '"]').forEach(x => x.setAttribute('aria-expanded', 'true')); const p = document.getElementById(id); p.hidden = false; p.querySelector('input,a,button')?.focus() } }))
+  const closeAll = () => { panels().forEach(b => b.setAttribute('aria-expanded', 'false')); $$('.panel').forEach(p => p.hidden = true); document.documentElement.classList.remove('dir-open') }
+  panels().forEach(b => b.addEventListener('click', () => { const id = b.getAttribute('aria-controls'); const open = b.getAttribute('aria-expanded') === 'true'; closeAll(); if (!open) { $$('[aria-controls="' + id + '"]').forEach(x => x.setAttribute('aria-expanded', 'true')); const p = document.getElementById(id); p.hidden = false; document.documentElement.classList.add('dir-open'); p.querySelector('input,a,button')?.focus() } }))
   const menu = document.getElementById('menu'); let opener = null
   const closeMenu = () => { menu.hidden = true; $$('.menu-btn').forEach(b => b.setAttribute('aria-expanded', 'false')); document.body.style.overflow = ''; opener?.focus() }
   $$('.menu-btn').forEach(b => b.addEventListener('click', () => { opener = b; closeAll(); menu.hidden = false; b.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; menu.querySelector('[aria-selected=true]').focus() }))
@@ -1119,13 +1249,69 @@ const js = `
   const ql = document.querySelector('.utility__toggle'), qm = document.getElementById('quicklinks')
   const setQuick = (o) => { ql.setAttribute('aria-expanded', String(o)); qm.classList.toggle('open', o) }
   ql.addEventListener('click', (e) => { e.stopPropagation(); setQuick(ql.getAttribute('aria-expanded') !== 'true') })
-  // 12 menu dropdowns: click or hover; one open at a time; Esc / outside click closes
-  const dds = $$('.dd > button')
-  const closeDd = (except) => dds.forEach(b => { if (b !== except) { b.setAttribute('aria-expanded', 'false'); document.getElementById(b.getAttribute('aria-controls')).hidden = true } })
-  let hoverOpenedAt = 0
-  const openDd = (b, byHover) => { closeDd(b); if (byHover && b.getAttribute('aria-expanded') !== 'true') hoverOpenedAt = Date.now(); b.setAttribute('aria-expanded', 'true'); document.getElementById(b.getAttribute('aria-controls')).hidden = false }
-  dds.forEach(b => { b.addEventListener('click', (e) => { e.stopPropagation(); if (b.getAttribute('aria-expanded') === 'true' && Date.now() - hoverOpenedAt > 600) closeDd(); else openDd(b) })
-    const li = b.parentElement; let t; li.addEventListener('mouseenter', () => { if (matchMedia('(hover: hover)').matches) { clearTimeout(t); openDd(b, true) } }); li.addEventListener('mouseleave', () => { if (matchMedia('(hover: hover)').matches) t = setTimeout(() => closeDd(), 150) }) })
+  // Colleges / Departments / Important Links (29 Nov): hover to open too, same feel as the menus.
+  // The button sits in the logo row and its panel under the purple bar, so the pointer has to cross the
+  // bar to reach it: a 320 ms grace period keeps the panel open on the way down, and while a directory
+  // panel is open the menus in the bar wait longer before opening, so crossing the bar never swaps panels.
+  // Hover never moves keyboard focus; a click after a hover-open keeps the panel open (pins it).
+  const dirBtns = $$('.dirbtns > button')
+  const dirOpenBtn = () => dirBtns.find((b) => b.getAttribute('aria-expanded') === 'true')
+  let dirTimer = 0, dirHover = false, dirOpenedAt = 0
+  const openDir = (b) => {
+    clearTimeout(dirTimer)
+    const cur = dirOpenBtn()
+    if (cur === b) return
+    const nav = document.getElementById('navrow')
+    if (cur) { nav.classList.add('is-switching'); requestAnimationFrame(() => requestAnimationFrame(() => nav.classList.remove('is-switching'))) }
+    if (typeof closeDd === 'function') closeDd()
+    closeAll()
+    const id = b.getAttribute('aria-controls')
+    $$('[aria-controls="' + id + '"]').forEach((x) => x.setAttribute('aria-expanded', 'true'))
+    document.getElementById(id).hidden = false
+    document.documentElement.classList.add('dir-open')
+    dirHover = true; dirOpenedAt = Date.now()
+  }
+  const schedDirClose = () => { clearTimeout(dirTimer); dirTimer = setTimeout(() => { if (dirHover) { closeAll(); dirHover = false } }, 320) }
+  const hoverOk = () => matchMedia('(hover: hover) and (pointer: fine)').matches
+  dirBtns.forEach((b) => {
+    b.addEventListener('mouseenter', () => { if (!hoverOk()) return; clearTimeout(dirTimer); if (dirOpenBtn() && dirHover) openDir(b); else if (!dirOpenBtn()) dirTimer = setTimeout(() => openDir(b), 90) })
+    b.addEventListener('mouseleave', () => { if (hoverOk() && (dirHover || !dirOpenBtn())) schedDirClose() })
+  })
+  // a click right after a hover-open must not close the panel: it pins it instead
+  document.querySelector('.dirbtns')?.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (dirHover && dirOpenBtn() === b) { e.stopImmediatePropagation(); dirHover = false; if (Date.now() - dirOpenedAt > 600) closeAll() } else dirHover = false }, true)
+  dirBtns.forEach((b) => { const pn = document.getElementById(b.getAttribute('aria-controls'))
+    pn.addEventListener('mouseenter', () => clearTimeout(dirTimer))
+    pn.addEventListener('mouseleave', () => { if (hoverOk() && dirHover) schedDirClose() }) })
+  // 12 menu dropdowns (29 Nov, smoothed): hover or click; one open at a time; Esc / outside click closes.
+  // ONE shared timer for open + close (the old per-menu timers let the menu you just left close the one
+  // you moved onto). Hover intent: a short delay before the first open (no flicker when the pointer just
+  // crosses the bar), instant switching while a menu is already open, a forgiving delay before closing.
+  // Switching between two open menus swaps the panel without replaying the drop-in animation.
+  const dds = $$('.dd > button'), navEl = document.getElementById('navrow')
+  const panelOf = (b) => document.getElementById(b.getAttribute('aria-controls'))
+  const openBtn = () => dds.find((b) => b.getAttribute('aria-expanded') === 'true')
+  let ddTimer = 0, hoverOpenedAt = 0
+  const setMegaOpen = () => document.documentElement.classList.toggle('mega-open', !!openBtn()?.parentElement.classList.contains('dd--mega'))
+  const closeDd = (except) => { dds.forEach((b) => { if (b !== except && b.getAttribute('aria-expanded') === 'true') { b.setAttribute('aria-expanded', 'false'); panelOf(b).hidden = true } }); setMegaOpen() }
+  const openDd = (b, byHover) => {
+    clearTimeout(ddTimer)
+    const cur = openBtn()
+    if (cur === b) return
+    if (cur) { navEl.classList.add('is-switching'); requestAnimationFrame(() => requestAnimationFrame(() => navEl.classList.remove('is-switching'))) }
+    closeDd(b)
+    if (byHover) hoverOpenedAt = Date.now()
+    if (dirOpenBtn()) { clearTimeout(dirTimer); closeAll(); dirHover = false }
+    b.setAttribute('aria-expanded', 'true'); panelOf(b).hidden = false; setMegaOpen()
+  }
+  const canHover = matchMedia('(hover: hover) and (pointer: fine)')
+  dds.forEach((b) => {
+    b.addEventListener('click', (e) => { e.stopPropagation(); clearTimeout(ddTimer); if (b.getAttribute('aria-expanded') === 'true' && Date.now() - hoverOpenedAt > 600) closeDd(); else openDd(b) })
+    const li = b.parentElement
+    li.addEventListener('mouseenter', () => { if (!canHover.matches) return; clearTimeout(ddTimer); if (openBtn()) openDd(b, true); else ddTimer = setTimeout(() => openDd(b, true), dirHover && dirOpenBtn() ? 420 : 90) })
+    li.addEventListener('mouseleave', () => { if (!canHover.matches) return; clearTimeout(ddTimer); ddTimer = setTimeout(() => closeDd(), 260) })
+  })
+  // the gaps between menu labels belong to the bar: moving along it never closes the open menu
+  navEl.querySelector('.navrow__menus').addEventListener('mouseenter', () => { if (openBtn()) clearTimeout(ddTimer) })
   document.addEventListener('click', (e) => { if (!e.target.closest('.dd')) closeDd(); if (!e.target.closest('.quick')) setQuick(false) })
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { const open = dds.find(b => b.getAttribute('aria-expanded') === 'true'); closeDd(); setQuick(false); open?.focus() } })
   // look: default hero=photo, bar=white (set on <html>); other trials via ?hero=white|tint|photo|classic and ?bar=white|lavender|gold|cream
