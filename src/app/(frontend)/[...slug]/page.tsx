@@ -60,8 +60,24 @@ async function pageFor(clean: string, template: TemplateKey): Promise<any | null
   return search && (!resolved || resolved.bridgedFrom) ? search : resolved
 }
 
+/** decodeURIComponent that keeps the raw segment instead of throwing on malformed escapes (e.g. %E0%A4%A). */
+const safeDecode = (s: string) => {
+  try {
+    return decodeURIComponent(s)
+  } catch {
+    return s
+  }
+}
+
 function cleanSlug(segments: string[]) {
-  let parts = segments.map((s) => decodeURIComponent(s))
+  // A decoded segment may contain "/" or "\" (from %2F / %5C). Re-split on them and drop empty parts,
+  // so the result can never start with "/" or "\": otherwise redirect(`/${clean}`) would become a
+  // protocol-relative "//evil.example" and send visitors off-site (open redirect).
+  let parts = segments
+    .flatMap((s) => safeDecode(s).split(/[\\/]+/))
+    .map((s) => s.trim())
+    .filter(Boolean)
+  if (parts.length === 0) return ''
   const last = parts.length - 1
   parts[last] = parts[last].replace(/\.html?$/i, '')
   if (parts[last] === 'index') parts = parts.slice(0, last)
