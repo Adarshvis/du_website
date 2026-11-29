@@ -622,3 +622,55 @@ html[data-hero=photo] .slide__grid{padding-bottom:calc(5.5rem + var(--qa-lift))}
 .du-404 h1{font-size:var(--fs-4xl);margin-bottom:.75rem}
 .du-404__actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
 
+
+/* ===== Mega menus + smooth hover menus (29 Nov 2026), ported 1:1 from docs/du-redesign/mockup/build.mjs ===== */
+/* smooth dropdowns (29 Nov): fade + slide in and out, including from/to display:none
+   (transition-behavior: allow-discrete + @starting-style; browsers without it simply show/hide) */
+.dd__panel{display:block;opacity:1;transform:none;transition:opacity .2s ease,transform .26s cubic-bezier(.2,.8,.2,1),display .26s allow-discrete;transition-behavior:allow-discrete}
+.dd__panel[hidden]{display:none;opacity:0;transform:translateY(-8px);transition-duration:.14s,.14s,.14s}
+@starting-style{.dd__panel:not([hidden]){opacity:0;transform:translateY(-8px)}}
+.dd__panel.mega{transform-origin:top center}
+.dd__panel.mega[hidden]{transform:translateY(-12px)}
+@starting-style{.dd__panel.mega:not([hidden]){opacity:0;transform:translateY(-12px)}}
+/* switching menu to menu: panel stays put, only its content cross-fades */
+.navrow.is-switching .dd__panel{transition:none}
+.dd__panel.mega:not([hidden]) .mega__in,.dd__panel.mega:not([hidden]) .mega__also{animation:megaIn .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes megaIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.navrow__menus .ico{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.navrow__menus > li > button{transition:box-shadow .2s ease,color .2s ease}
+/* directory panels (Colleges, Departments, Important Links) and search: same fade + slide */
+.panel{display:block;opacity:1;transform:none;transition:opacity .2s ease,transform .26s cubic-bezier(.2,.8,.2,1),display .26s allow-discrete;transition-behavior:allow-discrete}
+.panel[hidden]{display:none;opacity:0;transform:translateY(-12px);transition-duration:.14s,.14s,.14s}
+@starting-style{.panel:not([hidden]){opacity:0;transform:translateY(-12px)}}
+.navrow.is-switching .panel{transition:none}
+.panel:not([hidden]) > .wrap{animation:megaIn .32s cubic-bezier(.2,.8,.2,1) both}
+.dirbtns .ico{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){.panel:not([hidden]) > .wrap{animation:none}}
+/* page dims softly behind a mega panel */
+html::after{content:"";position:fixed;inset:0;z-index:150;background:rgb(41 16 54/.28);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s ease,visibility 0s linear .25s}
+html:is(.mega-open,.dir-open)::after{opacity:1;visibility:visible;transition:opacity .25s ease,visibility 0s}
+@media (prefers-reduced-motion:reduce){.dd__panel.mega:not([hidden]) .mega__in,.dd__panel.mega:not([hidden]) .mega__also{animation:none}}
+/* mega menus (29 Nov, after buffalo.edu): full width under the purple bar */
+.dd.dd--mega{position:static}
+.dd__panel.mega{left:0;right:0;top:100%;min-width:0;padding:0;border-radius:0;max-height:calc(100vh - 60px);overflow:auto;box-shadow:0 24px 40px rgb(41 16 54/.22)}
+.mega__in{padding-top:1.6rem;padding-bottom:1.8rem}
+.mega__title{margin:0 0 1.1rem;font-family:var(--font-heading);font-weight:700;letter-spacing:-.02em;font-size:1.6rem;line-height:1.2;color:var(--c-purple-900)}
+.mega__body{display:grid;grid-template-columns:minmax(0,1.35fr) repeat(3,minmax(0,1fr));gap:0 2rem}
+.mega__body--box{grid-template-columns:minmax(0,1.3fr) repeat(var(--mega-cols,3),minmax(0,1fr)) minmax(0,1.15fr)}
+.mega__intro img{display:block;width:100%;max-width:260px;aspect-ratio:3/2;object-fit:cover;border-radius:10px;margin-bottom:.8rem}
+.mega__intro p{margin:0;color:var(--c-text);font-size:.95rem;line-height:1.55}
+.mega__group{border-left:1px dotted var(--c-purple-200);padding-left:1.2rem}
+.mega__h,.mega__boxh{margin:0 0 .5rem;font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--c-purple-800)}
+.dd__panel.mega ul{margin:0;padding:0;list-style:none;columns:auto}
+.dd__panel.mega li a{position:relative;display:block;padding:.38rem .2rem .38rem 1rem;border-radius:0;border-bottom:1px dotted var(--c-line);font-size:.92rem;line-height:1.35;color:var(--c-ink)}
+.dd__panel.mega li a::before{content:"›";position:absolute;left:.2rem;top:.36rem;color:var(--c-purple-700);font-weight:700}
+.dd__panel.mega li a:hover{background:none;color:var(--c-purple-700);text-decoration:underline;text-underline-offset:3px}
+.mega__box{background:var(--c-purple-50);border-top:3px solid var(--c-purple-700);border-radius:0 0 10px 10px;padding:.9rem 1rem 1rem}
+.mega__box li:last-child a{border-bottom:0}
+.mega__also{background:var(--c-purple-100);font-size:.85rem}
+.mega__also .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem 1.2rem;padding-top:.65rem;padding-bottom:.65rem}
+.mega__also span{font-weight:700;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--c-purple-900)}
+.mega__also ul{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem}
+.dd__panel.mega .mega__also li a{border:0;padding:.2rem 0 .2rem .9rem;font-size:.86rem;color:var(--c-purple-800)}
+.dd__panel.mega .mega__also li a::before{left:0;top:.18rem}
+@media (max-width:1280px){.mega__body,.mega__body--box{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem 1.6rem}.mega__intro{grid-column:1/-1;display:flex;gap:1.2rem;align-items:center}.mega__intro img{width:180px;margin:0}.mega__group:nth-child(2){border-left:0;padding-left:0}}

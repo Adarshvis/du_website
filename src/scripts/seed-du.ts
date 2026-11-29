@@ -166,14 +166,48 @@ const directories = [
   },
 ]
 
-const nav = D.menus
-  .filter((m: any) => m.label)
-  .map((m: any, i: number) => ({
-    label: m.label,
-    url: m.links?.length ? '' : duHref(m.href),
-    alignRight: i >= 7,
-    groups: m.links?.length ? [{ heading: m.label, links: mapLinks(m.links) }] : [],
-  }))
+// Mega panels (29 Nov 2026): same content as the mock-up (docs/du-redesign/mockup/mega.json). Every link
+// of a menu must be placed exactly once, so nothing DU publishes is dropped.
+const MEGA: Record<string, any> = JSON.parse(fs.readFileSync(path.join(MOCKUP_DIR, 'mega.json'), 'utf8'))
+const megaOf = async (m: any) => {
+  const cfg = MEGA[m.label]
+  if (!cfg) return null
+  const pick = (labels: string[]) =>
+    mapLinks(labels.map((lab) => {
+      const l = m.links.find((x: any) => x.label === lab)
+      if (!l) throw new Error(`mega "${m.label}": no link "${lab}"`)
+      return l
+    }))
+  const used = [...cfg.groups.flatMap((g: any) => g[1]), ...(cfg.box?.[1] || []), ...(cfg.also || [])]
+  const missing = m.links.map((l: any) => l.label).filter((l: string) => !used.includes(l))
+  if (missing.length || new Set(used).size !== used.length) throw new Error(`mega "${m.label}": missing ${JSON.stringify(missing)} or duplicate labels`)
+  return {
+    groups: cfg.groups.map(([heading, labels]: [string, string[]]) => ({ heading, links: pick(labels) })),
+    mega: {
+      enabled: true,
+      title: cfg.title,
+      intro: cfg.intro,
+      image: cfg.photo ? await img(cfg.photo) : undefined,
+      imageAlt: cfg.alt || '',
+      box: cfg.box ? { heading: cfg.box[0], links: pick(cfg.box[1]) } : { heading: '', links: [] },
+      also: cfg.also ? pick(cfg.also) : [],
+    },
+  }
+}
+const nav = await Promise.all(
+  D.menus
+    .filter((m: any) => m.label)
+    .map(async (m: any, i: number) => {
+      const mg = m.links?.length ? await megaOf(m) : null
+      return {
+        label: m.label,
+        url: m.links?.length ? '' : duHref(m.href),
+        alignRight: i >= 7,
+        groups: mg ? mg.groups : m.links?.length ? [{ heading: m.label, links: mapLinks(m.links) }] : [],
+        mega: mg ? mg.mega : { enabled: false },
+      }
+    }),
+)
 
 await payload.updateGlobal({
   slug: 'du-header',

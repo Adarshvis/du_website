@@ -68,57 +68,8 @@ const heroTitle = (t) => t.replace(/\s+/g, ' ').trim()
 // purple bar - headline, photo, intro, grouped links, an optional side box and an "Also in" strip.
 // Every link of the menu is used exactly once (checked below), so nothing is dropped; the other
 // menus keep the small dropdown. Labels are matched exactly against data.json.
-const MEGA = {
-  'About DU': {
-    title: 'A century of excellence, since 1922', photo: 'gallery-1', alt: 'Vice Regal Lodge, University of Delhi',
-    intro: 'One of India’s leading universities: 16 faculties, 86 departments and 91 colleges, recognised as an Institution of Eminence and accredited A++ by NAAC.',
-    groups: [
-      ['Who we are', ['About DU: Overview', 'Vision and Mission', "VC's Messages & Videos", 'DU Memoir', 'DU Archives', 'DU Gallery']],
-      ['Rankings & accreditation', ['DU Ranking', 'DU-NIRF', 'DU - NAAC', 'Best Practices 2024']],
-      ['Plans & records', ['Acts, Statutes and Ordinances', 'Institutional Development Plan', 'Strategic Plan 2024-2047', 'Annual Reports', 'University Handbooks', 'University Calendar']],
-    ],
-    also: ['DU e-Journals', 'Social Outreach'],
-  },
-  'Academics': {
-    title: 'Learn across 16 faculties and 91 colleges', photo: 'aud-4', alt: 'Students in a University of Delhi library',
-    intro: 'Undergraduate, postgraduate and doctoral study in the sciences, humanities, commerce, law and more, on four campuses and online.',
-    groups: [
-      ['Study at DU', ['Faculties', 'Departments', 'Centers/Institutes', 'Colleges', 'Delhi School of Economics', 'Campus of Open Learning']],
-      ['Programmes & schemes', ['Courses & Syllabi', 'NEP: 2020', 'Virtual Learning', 'Competence Enhancement Scheme (CES)', "Non-Collegiate Women's Education Board"]],
-      ['Calendar & people', ['Academic Calendar', 'Faculty Members', 'Adjunct Faculty Members']],
-    ],
-    box: ['Global DU', ['International Relations', 'International Students']],
-  },
-  'Research': {
-    title: 'Research that serves the nation', photo: 'service-1', alt: 'Students working at computers in a University of Delhi library',
-    intro: 'From the Research, Innovation and Entrepreneurship Council to technology transfer and patents: support for researchers at every stage.',
-    groups: [
-      ['Explore', ['Research, Innovation and Entrepreneurship Council', 'Research Profile', 'Major Areas of Research', 'Research Opportunities', 'Awards and Honours']],
-      ['Funding & IP', ['Technology Transfer', 'Intellectual Property Rights', 'DU/DST Purse Grants', 'Memorandum of Understanding (MoU)', 'Guidelines for Sponsored Research Projects and Consultancy']],
-      ['Integrity & ethics', ['Institutional Human Ethics Committee', 'Prevention of Plagiarism & Shodhganga - Thesis Repository', 'Academic Integrity and Ethical Guidelines', 'Research Ordinances and Gazette Notification']],
-    ],
-    also: ['JRF to SRF link for online proforma', 'Ph.D. extension online portal link', 'PMRF Guidelines', 'Guidelines for online thesis submission during COVID-19'],
-  },
-  'Amenities': {
-    title: 'Everything you need on campus', photo: 'aud-2', alt: 'Students on the University of Delhi campus',
-    intro: 'Health care, hostels, placements, guest houses, a community radio station and the University Press: the services that support campus life.',
-    groups: [
-      ['Student welfare', ['Health Centre', 'Hostels', 'Central Placement', "Foreign Students' Registry", 'World University Service (WUS) - DUC', "Delhi University Women's Association (DUWA)"]],
-      ['Campus facilities', ['Computer Centre', 'Conference Centre', 'University Science Instrumentation Centre', 'Engineering Office', 'University Garden', 'Gandhi Bhawan']],
-      ['Culture & language', ['University Press', 'University Radio (DUCR 90.4)', 'Rajbhasha Cell', 'Directorate of Hindi Medium Implementation', 'Centre for Professional Development in Higher Education']],
-    ],
-    box: ['Stay', ['International Guest House', 'University Guest House']],
-  },
-  'Administration': {
-    title: 'How the University is run', photo: 'college', alt: 'Vice Regal Lodge and its front lawns',
-    intro: 'The officers, offices and statutory bodies that govern the University of Delhi.',
-    groups: [
-      ['Offices & bodies', ['Deans', 'Administrative Offices', 'Committees', 'Statutory Bodies', 'Organogram Chart']],
-      ['Accountability', ['Special Cell', 'Chief Vigilance Officer', 'Ombudsperson', 'Public Relations Officer']],
-    ],
-    box: ['University officers', ['Vice Chancellor', 'Director South Campus', 'Dean of Colleges', 'Treasurer', 'Registrar', 'Finance Officer', 'Director, Campus of Open Learning', 'Proctor', 'Controller of Examination', 'Librarian']],
-  },
-}
+// content lives in mega.json (shared with the CMS seed: src/scripts/seed-du.ts)
+const MEGA = JSON.parse(readFileSync('docs/du-redesign/mockup/mega.json', 'utf8'))
 for (const [label, cfg] of Object.entries(MEGA)) {
   const m = menus.find((x) => x.label === label)
   if (!m) throw new Error(`mega: no DU menu "${label}"`)

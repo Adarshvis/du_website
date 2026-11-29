@@ -18,6 +18,7 @@
   const closeAll = () => {
     panels().forEach(b => b.setAttribute('aria-expanded', 'false'))
     $$('.panel').forEach(p => { p.hidden = true })
+    document.documentElement.classList.remove('dir-open')
   }
   panels().forEach(b => b.addEventListener('click', () => {
     const id = b.getAttribute('aria-controls')
@@ -28,6 +29,7 @@
     if (!open) {
       $$('[aria-controls="' + id + '"]').forEach(x => x.setAttribute('aria-expanded', 'true'))
       p.hidden = false
+      document.documentElement.classList.add('dir-open')
       p.querySelector('input,a,button')?.focus()
     }
   }, opts))
@@ -129,37 +131,120 @@
     }, opts)
   }
 
-  // 12 menu dropdowns: click or hover; one open at a time; Esc / outside click closes
+  // Menu dropdowns + Colleges/Departments/Important Links panels (29 Nov 2026, same as the mock-up):
+  // hover or click; one open at a time; Esc / outside click closes.
+  // ONE shared timer per kind (the old per-menu timers let the menu you just left close the one you
+  // moved onto). Hover intent: short delay before the first open, instant switching while one is open
+  // (the panel stays put, only its content cross-fades), forgiving delay before closing.
   const dds = $$('.dd > button')
-  const closeDd = (except) => dds.forEach(b => {
-    if (b !== except) {
-      b.setAttribute('aria-expanded', 'false')
-      const ctrl = b.getAttribute('aria-controls')
-      const panel = ctrl ? document.getElementById(ctrl) : null
-      if (panel) panel.hidden = true
+  const navEl = document.getElementById('navrow')
+  const ctrlOf = (b) => { const c = b.getAttribute('aria-controls'); return c ? document.getElementById(c) : null }
+  const openBtn = () => dds.find((b) => b.getAttribute('aria-expanded') === 'true')
+  const hoverOk = () => matchMedia('(hover: hover) and (pointer: fine)').matches
+  const markSwitch = () => {
+    if (!navEl) return
+    navEl.classList.add('is-switching')
+    requestAnimationFrame(() => requestAnimationFrame(() => navEl.classList.remove('is-switching')))
+  }
+  const setMegaOpen = () => document.documentElement.classList.toggle('mega-open', !!openBtn()?.parentElement?.classList.contains('dd--mega'))
+  const closeDd = (except) => {
+    dds.forEach((b) => {
+      if (b !== except && b.getAttribute('aria-expanded') === 'true') {
+        b.setAttribute('aria-expanded', 'false')
+        const panel = ctrlOf(b)
+        if (panel) panel.hidden = true
+      }
+    })
+    setMegaOpen()
+  }
+
+  // directory buttons (logo row) - their panels sit under the purple bar, so the pointer crosses the
+  // bar to reach them: a grace period keeps the panel open on the way, and the bar's menus wait longer
+  const dirBtns = $$('.dirbtns > button')
+  const dirOpenBtn = () => dirBtns.find((b) => b.getAttribute('aria-expanded') === 'true')
+  let dirTimer = 0, dirHover = false, dirOpenedAt = 0
+  const openDir = (b) => {
+    clearTimeout(dirTimer)
+    const cur = dirOpenBtn()
+    if (cur === b) return
+    if (cur) markSwitch()
+    closeDd()
+    closeAll()
+    const id = b.getAttribute('aria-controls')
+    const panel = ctrlOf(b)
+    if (!id || !panel) return
+    $$('[aria-controls="' + id + '"]').forEach((x) => x.setAttribute('aria-expanded', 'true'))
+    panel.hidden = false
+    document.documentElement.classList.add('dir-open')
+    dirHover = true
+    dirOpenedAt = Date.now()
+  }
+  const schedDirClose = () => {
+    clearTimeout(dirTimer)
+    dirTimer = setTimeout(() => { if (dirHover) { closeAll(); dirHover = false } }, 320)
+  }
+  dirBtns.forEach((b) => {
+    b.addEventListener('mouseenter', () => {
+      if (!hoverOk()) return
+      clearTimeout(dirTimer)
+      if (dirOpenBtn() && dirHover) openDir(b)
+      else if (!dirOpenBtn()) dirTimer = setTimeout(() => openDir(b), 90)
+    }, opts)
+    b.addEventListener('mouseleave', () => { if (hoverOk() && (dirHover || !dirOpenBtn())) schedDirClose() }, opts)
+    const panel = ctrlOf(b)
+    if (panel) {
+      panel.addEventListener('mouseenter', () => clearTimeout(dirTimer), opts)
+      panel.addEventListener('mouseleave', () => { if (hoverOk() && dirHover) schedDirClose() }, opts)
     }
   })
-  let hoverOpenedAt = 0
+  // a click right after a hover-open pins the panel instead of closing it
+  document.querySelector('.dirbtns')?.addEventListener('click', (e) => {
+    const b = e.target.closest('button')
+    if (!b) return
+    if (dirHover && dirOpenBtn() === b) {
+      e.stopImmediatePropagation()
+      dirHover = false
+      if (Date.now() - dirOpenedAt > 600) closeAll()
+    } else dirHover = false
+  }, ac ? { capture: true, signal: ac.signal } : true)
+
+  let ddTimer = 0, hoverOpenedAt = 0
   const openDd = (b, byHover) => {
+    clearTimeout(ddTimer)
+    const cur = openBtn()
+    if (cur === b) return
+    if (cur) markSwitch()
     closeDd(b)
-    if (byHover && b.getAttribute('aria-expanded') !== 'true') hoverOpenedAt = Date.now()
+    if (dirOpenBtn()) { clearTimeout(dirTimer); closeAll(); dirHover = false }
+    if (byHover) hoverOpenedAt = Date.now()
     b.setAttribute('aria-expanded', 'true')
-    const ctrl = b.getAttribute('aria-controls')
-    const panel = ctrl ? document.getElementById(ctrl) : null
+    const panel = ctrlOf(b)
     if (panel) panel.hidden = false
+    setMegaOpen()
   }
   dds.forEach(b => {
     b.addEventListener('click', (e) => {
       e.stopPropagation()
+      clearTimeout(ddTimer)
       if (b.getAttribute('aria-expanded') === 'true' && Date.now() - hoverOpenedAt > 600) closeDd()
       else openDd(b)
     }, opts)
     const li = b.parentElement
     if (!li) return
-    let t
-    li.addEventListener('mouseenter', () => { if (matchMedia('(hover: hover)').matches) { clearTimeout(t); openDd(b, true) } }, opts)
-    li.addEventListener('mouseleave', () => { if (matchMedia('(hover: hover)').matches) t = setTimeout(() => closeDd(), 150) }, opts)
+    li.addEventListener('mouseenter', () => {
+      if (!hoverOk()) return
+      clearTimeout(ddTimer)
+      if (openBtn()) openDd(b, true)
+      else ddTimer = setTimeout(() => openDd(b, true), dirHover && dirOpenBtn() ? 420 : 90)
+    }, opts)
+    li.addEventListener('mouseleave', () => {
+      if (!hoverOk()) return
+      clearTimeout(ddTimer)
+      ddTimer = setTimeout(() => closeDd(), 260)
+    }, opts)
   })
+  // the gaps between labels belong to the bar: moving along it never closes the open menu
+  navEl?.querySelector('.navrow__menus')?.addEventListener('mouseenter', () => { if (openBtn()) clearTimeout(ddTimer) }, opts)
   document.addEventListener('click', (e) => {
     if (!e.target.closest('.dd')) closeDd()
     if (!e.target.closest('.quick')) setQuick(false)
