@@ -7,11 +7,11 @@
  * writer maps the common canonical kinds onto du blocks for interior / bridged pages.
  */
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { hasContent, joinRich, portableRich, richFromText, sectionsToRich } from './rich'
+import { hasContent, heroExtras, joinRich, linesRich, portableRich, richFromText, sectionsToRich, uploadNode } from './rich'
 import type { Card, Link, Section } from './types'
-import { a, defined, id, link, links, m, s } from './util'
+import { a, cleanHref, defined, id, link, links, m, s } from './util'
 
-const rich = (r: unknown) => portableRich(r, 'ox')
+const rich = (r: unknown) => portableRich(r, 'du')
 const headOf = (b: any) => ({ title: s(b?.head?.title), link: link(b?.head?.link?.label, b?.head?.link?.url, b?.head?.link?.newTab) })
 const cardsOf = (items: unknown): Card[] =>
   a(items)
@@ -108,42 +108,120 @@ export function sectionsToDu(sections: Section[]): any[] {
 }
 
 const duHeading = (text: string, level: 'h2' | 'h3' = 'h2', anchor?: string) => ({ id: id(), blockType: 'duHeading', text, level, anchor })
-const duRich = (body: any, title?: string) => ({ id: id(), blockType: 'duRich', body, head: title ? { title } : undefined })
-const linkToCard = (l: Link & { badge?: string }): Card => ({ title: s(l.label), url: s(l.url) || undefined })
+const duRich = (body: any, title?: string) => ({ id: id(), blockType: 'duRich', body: rich(body), head: title ? { title } : undefined })
+const makeRich = (nodes: any[]) => ({ root: { type: 'root', version: 1, format: '', indent: 0, direction: 'ltr' as const, children: nodes } })
 
 function sectionToDu(sec: Section): any[] {
   switch (sec.kind) {
     case 'heading':
       return [duHeading(sec.text, sec.level === 'h3' ? 'h3' : 'h2', sec.anchor)]
-    case 'hero':
+    case 'hero': {
+      if (sec.style === 'feature' && sec.slides?.length) {
+        return [
+          {
+            id: id(),
+            blockType: 'duHero',
+            slides: sec.slides.map((sl) => ({
+              id: id(),
+              chip: sl.kicker || undefined,
+              title: s(sl.heading) || s(sec.title) || 'University of Delhi',
+              summary: s(sl.text) || undefined,
+              image: m(sl.image) || m(sec.image),
+              button: sl.link ? { label: sl.link.label, url: cleanHref(sl.link.url), newTab: sl.link.newTab } : undefined,
+            })),
+          },
+        ]
+      }
+      const body = joinRich(
+        sec.kicker ? richFromText(sec.kicker) : undefined,
+        sec.body || (sec.text ? richFromText(sec.text) : undefined),
+        heroExtras(sec, { body: Boolean(sec.body), kicker: Boolean(sec.kicker) }),
+        sec.image ? makeRich([uploadNode(sec.image, sec.caption)]) : undefined,
+        sec.buttons?.length ? linesRich(sec.buttons) : undefined,
+      )
       return [
         ...(sec.title ? [duHeading(sec.title)] : []),
-        ...(sec.text ? [duRich(richFromText(sec.text))] : []),
+        ...(hasContent(body) ? [duRich(body)] : []),
       ]
-    case 'prose':
-      return hasContent(sec.body) || sec.title ? [duRich(sec.body || richFromText(''), sec.title)] : []
-    case 'feature':
-      return [duRich(joinRich(richFromText(sec.title), sec.body), sec.kicker || undefined)]
-    case 'quote':
-      return [duRich(richFromText(sec.text + (sec.cite ? ` — ${sec.cite}` : '')))]
-    case 'notice':
-      return [duRich(joinRich(sec.title ? richFromText(sec.title) : undefined, sec.body))]
+    }
+    case 'prose': {
+      const body = joinRich(sec.body, sec.buttons?.length ? linesRich(sec.buttons) : undefined)
+      return hasContent(body) || sec.title ? [duRich(body || richFromText(''), sec.title)] : []
+    }
+    case 'feature': {
+      const body = joinRich(
+        sec.title ? richFromText(sec.title) : undefined,
+        sec.body,
+        sec.image ? makeRich([uploadNode(sec.image)]) : undefined,
+        sec.link || sec.links?.length ? linesRich(defined([sec.link, ...(sec.links || [])])) : undefined,
+      )
+      return hasContent(body) ? [duRich(body, sec.kicker || undefined)] : []
+    }
+    case 'columns': {
+      const navItems = [
+        ...a(sec.nav?.links).flatMap((l) => [l, ...(l.children || [])]),
+        ...a(sec.nav?.toc?.links),
+      ]
+        .filter((l: any) => s(l?.label) || cleanHref(l?.url))
+        .map((l: any) => ({ id: id(), title: s(l.label) || cleanHref(l.url), url: cleanHref(l.url) || undefined }))
+      return [
+        ...(sec.heading ? [duHeading(sec.heading)] : []),
+        ...sectionsToDu(sec.main),
+        ...(navItems.length
+          ? [{ id: id(), blockType: 'duExplore', head: { title: sec.nav?.title || sec.nav?.toc?.title || 'In this section' }, items: navItems }]
+          : []),
+        ...sectionsToDu(sec.aside),
+      ]
+    }
     case 'cards':
     case 'gallery':
-      return [{ id: id(), blockType: 'duExplore', head: { title: (sec as any).title || undefined }, items: a((sec as any).items).map((it: any) => ({ image: m(it.image), meta: s(it.kicker) || undefined, title: s(it.title) || s(it.caption) || '', text: s(it.text) || undefined, url: s(it.url) || undefined })) }]
+      return [
+        {
+          id: id(),
+          blockType: 'duExplore',
+          head: {
+            title: (sec as any).title || undefined,
+            lead: (sec as any).intro || undefined,
+            link: (sec as any).link ? { label: (sec as any).link.label, url: cleanHref((sec as any).link.url), newTab: (sec as any).link.newTab } : undefined,
+          },
+          items: a((sec as any).items).map((it: any) => ({
+            id: id(),
+            image: m(it.image || it.large),
+            meta: s(it.kicker) || undefined,
+            title: s(it.title) || s(it.caption) || '',
+            text: s(it.text) || undefined,
+            url: cleanHref(it.url) || undefined,
+          })),
+        },
+      ]
     case 'news':
     case 'events':
-      return [{ id: id(), blockType: 'duExplore', head: { title: sec.title || undefined }, items: cardsOf((sec as any).items).map((c) => ({ image: c.image, meta: c.kicker, title: c.title, text: c.text, url: c.url })) }]
+      return [
+        {
+          id: id(),
+          blockType: 'duExplore',
+          head: {
+            title: sec.title || undefined,
+            lead: (sec as any).intro || undefined,
+            link: (sec as any).link ? { label: (sec as any).link.label, url: cleanHref((sec as any).link.url), newTab: (sec as any).link.newTab } : undefined,
+          },
+          items: cardsOf((sec as any).items).map((c) => ({ id: id(), image: c.image, meta: c.kicker, title: c.title, text: c.text, url: cleanHref(c.url) || undefined })),
+        },
+      ]
     case 'stats':
-      return [{ id: id(), blockType: 'duStats', kicker: sec.title || 'At a glance', items: a(sec.items).map((i: any) => ({ value: s(i.value), label: s(i.label) })) }]
+      return [{ id: id(), blockType: 'duStats', kicker: sec.title || 'At a glance', items: a(sec.items).map((i: any) => ({ id: id(), value: `${s(i.prefix)}${s(i.value)}${s(i.suffix)}`, label: s(i.label) })) }]
     case 'cta':
-      return [{ id: id(), blockType: 'duCta', heading: sec.title, text: sec.text, button: sec.button ? { label: sec.button.label, url: sec.button.url, newTab: sec.button.newTab } : undefined }]
-    case 'links':
-      return [{ id: id(), blockType: 'duExplore', head: { title: sec.title || undefined }, items: a(sec.items).map((l: any) => linkToCard(l)) }]
-    case 'buttons':
-      return [duRich(sectionsToRich([sec]))]
+      return [{ id: id(), blockType: 'duCta', heading: sec.title, text: sec.text, button: sec.button ? { label: sec.button.label, url: cleanHref(sec.button.url), newTab: sec.button.newTab } : undefined }]
+    case 'links': {
+      const items = a(sec.items)
+        .filter((l: any) => s(l?.label) || cleanHref(l?.url))
+        .map((l: any) => ({ id: id(), title: s(l.label) || cleanHref(l.url), url: cleanHref(l.url) || undefined }))
+      return items.length
+        ? [{ id: id(), blockType: 'duExplore', head: { title: sec.title || undefined, lead: sec.intro || undefined, link: sec.more ? { label: sec.more.label, url: cleanHref(sec.more.url), newTab: sec.more.newTab } : undefined }, items }]
+        : []
+    }
     case 'divider':
-      return []
+      return [duRich(makeRich([{ type: 'horizontalrule', version: 1 }]))]
     default: {
       const body = sectionsToRich([sec])
       return hasContent(body) ? [duRich(body)] : []

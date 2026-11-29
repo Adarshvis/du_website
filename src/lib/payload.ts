@@ -4,6 +4,8 @@ import { cache } from 'react'
 import {
   FALLBACK_ORDER,
   OWN_ONLY_SLUGS,
+  duFooterWithFallback,
+  duHeaderWithFallback,
   ubFooterWithFallback,
   ubHeaderWithFallback,
   otherLogo,
@@ -18,6 +20,7 @@ import {
   type TemplateKey,
 } from './bridge'
 import { getUqFooterData, getUqHeaderData, getUqPageBySlug } from './unique'
+import { withoutMissingMedia } from './unique-media'
 
 export async function getSafePayload() {
   try {
@@ -231,12 +234,12 @@ export const PAGE_COLLECTION: Record<TemplateKey, 'pages' | 'ox-pages' | 'ub-pag
 
 export const resolvePage = cache(async (slug: string, template: TemplateKey): Promise<any | null> => {
   const own = await PAGE_OF[template](slug)
-  if (own) return own
+  if (own) return withoutMissingMedia(own)
   // A template's 404 page is its own design: never borrowed from another template.
   if (OWN_ONLY_SLUGS.has(slug)) return null
   for (const from of FALLBACK_ORDER[template]) {
     const other = await PAGE_OF[from](slug)
-    if (other) return translatePage(other as any, from, template)
+    if (other) return translatePage(withoutMissingMedia(other as any), from, template)
   }
   return null
 })
@@ -259,7 +262,7 @@ export const getUbThemeSettings = () => findUbGlobal('ub-theme-settings')
  * (not the filled ones) so the fills never cycle.
  */
 export const getChrome = cache(async (template: TemplateKey) => {
-  const [settings, usfHeader, usfFooter, oxHeader, oxFooter, uqHeader, uqFooter] = await Promise.all([
+  const raw = await Promise.all([
     getSiteSettingsData(),
     getHeaderData(),
     getFooterData(),
@@ -267,40 +270,55 @@ export const getChrome = cache(async (template: TemplateKey) => {
     getOxFooterData(),
     getUqHeaderData(),
     getUqFooterData(),
+    getDuHeaderData(),
+    getDuFooterData(),
   ])
+  const [settings, usfHeader, usfFooter, oxHeader, oxFooter, uqHeader, uqFooter, duHeader, duFooter] = raw.map((d) =>
+    d ? withoutMissingMedia(d) : d,
+  )
   if (template === 'ox') {
     return {
-      header: oxHeaderWithFallback(oxHeader, usfHeader, settings, uqHeader),
-      footer: oxFooterWithFallback(oxFooter, usfFooter, settings, uqFooter),
+      header: oxHeaderWithFallback(oxHeader, usfHeader, settings, uqHeader, duHeader),
+      footer: oxFooterWithFallback(oxFooter, usfFooter, settings, uqFooter, duFooter),
       otherLogo: null,
     }
   }
   if (template === 'unique') {
-    // Template 4 is the hub: it also takes Template 3 header / footer content as the last fallback.
-    const [ubHeader, ubFooter] = await Promise.all([findUbGlobal('ub-header'), findUbGlobal('ub-footer')])
+    // Template 4 is the hub: it also takes Template 3 and Template 5 header / footer content.
+    const [rawUbHeader, rawUbFooter] = await Promise.all([findUbGlobal('ub-header'), findUbGlobal('ub-footer')])
+    const ubHeader = rawUbHeader ? withoutMissingMedia(rawUbHeader) : rawUbHeader
+    const ubFooter = rawUbFooter ? withoutMissingMedia(rawUbFooter) : rawUbFooter
+    const filledOxH = oxHeaderWithFallback(oxHeader, usfHeader, settings, undefined, duHeader)
+    const filledOxF = oxFooterWithFallback(oxFooter, usfFooter, settings, undefined, duFooter)
     return {
-      header: uqHeaderWithFallback(uqHeader, oxHeaderWithFallback(oxHeader, usfHeader, settings), usfHeader, ubHeader),
-      footer: uqFooterWithFallback(uqFooter, oxFooterWithFallback(oxFooter, usfFooter, settings), usfFooter, ubFooter),
+      header: uqHeaderWithFallback(uqHeader, filledOxH, usfHeader, ubHeader, duHeader),
+      footer: uqFooterWithFallback(uqFooter, filledOxF, usfFooter, ubFooter, duFooter),
       otherLogo: null,
     }
   }
   if (template === 'ub') {
-    const [ubHeader, ubFooter] = await Promise.all([findUbGlobal('ub-header'), findUbGlobal('ub-footer')])
+    const [rawUbHeader, rawUbFooter] = await Promise.all([findUbGlobal('ub-header'), findUbGlobal('ub-footer')])
+    const ubHeader = rawUbHeader ? withoutMissingMedia(rawUbHeader) : rawUbHeader
+    const ubFooter = rawUbFooter ? withoutMissingMedia(rawUbFooter) : rawUbFooter
+    const filledOxH = oxHeaderWithFallback(oxHeader, usfHeader, settings, undefined, duHeader)
+    const filledOxF = oxFooterWithFallback(oxFooter, usfFooter, settings, undefined, duFooter)
     return {
-      header: ubHeaderWithFallback(ubHeader, oxHeaderWithFallback(oxHeader, usfHeader, settings), uqHeader),
-      footer: ubFooterWithFallback(ubFooter, oxFooterWithFallback(oxFooter, usfFooter, settings), uqFooter, usfFooter),
+      header: ubHeaderWithFallback(ubHeader, filledOxH, uqHeader, duHeader),
+      footer: ubFooterWithFallback(ubFooter, filledOxF, uqFooter, usfFooter, duFooter),
       otherLogo: null,
     }
   }
   if (template === 'du') {
-    // Template 5 has its own header/footer globals (no cross-template fallback).
-    const [duHeader, duFooter] = await Promise.all([getDuHeaderData(), getDuFooterData()])
-    return { header: duHeader, footer: duFooter, otherLogo: null }
+    return {
+      header: duHeaderWithFallback(duHeader, usfHeader, oxHeader, uqHeader),
+      footer: duFooterWithFallback(duFooter, usfFooter, oxFooter, uqFooter),
+      otherLogo: null,
+    }
   }
   return {
-    header: usfHeaderWithFallback(usfHeader, oxHeader, uqHeader),
-    footer: usfFooterWithFallback(usfFooter, oxFooter, uqFooter),
-    otherLogo: otherLogo.forUsf(oxHeader, oxFooter, uqHeader, uqFooter),
+    header: usfHeaderWithFallback(usfHeader, oxHeader, uqHeader, duHeader),
+    footer: usfFooterWithFallback(usfFooter, oxFooter, uqFooter, duFooter),
+    otherLogo: otherLogo.forUsf(oxHeader, oxFooter, uqHeader, uqFooter, duHeader, duFooter),
   }
 })
 

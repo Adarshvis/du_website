@@ -68,6 +68,7 @@ h3, .h3 { font-size: var(--fs-2xl); line-height: 1.1; }
 /* dropdown panel: white, full width under the menu row */
 .uq-mainnav__panel {
   display: none; position: absolute; left: 0; right: 0; top: 100%; z-index: var(--z-dropdown);
+  max-height: calc(100dvh - var(--header-bottom, 5rem)); overflow-y: auto; overscroll-behavior: contain;
   background: var(--c-white); color: var(--c-navy-950); box-shadow: var(--shadow-lg);
   border-top: 4px solid var(--c-cyan-400);
 }

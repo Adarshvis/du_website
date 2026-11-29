@@ -36,10 +36,11 @@ export const templateOf = (settings: any): TemplateKey => (KNOWN.has(settings?.s
  * from every template; a template's own page for a slug always wins.
  */
 export const FALLBACK_ORDER: Record<TemplateKey, TemplateKey[]> = {
-  usf: ['unique', 'ox', 'ub'],
-  ox: ['unique', 'usf', 'ub'],
-  ub: ['unique', 'ox', 'usf'],
-  unique: ['usf', 'ox', 'ub'], du: ['ox', 'usf', 'ub', 'unique'],
+  usf: ['du', 'unique', 'ox', 'ub'],
+  ox: ['du', 'usf', 'unique', 'ub'],
+  ub: ['du', 'usf', 'unique', 'ox'],
+  unique: ['du', 'usf', 'ox', 'ub'],
+  du: ['usf', 'unique', 'ox', 'ub'],
 }
 
 /**

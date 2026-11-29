@@ -85,8 +85,9 @@ export function initHeader(): HeaderController {
   const resetMegamenu = (panel: HTMLElement) => {
     const nav = $('[data-megamenu]', panel) as any
     if (!nav) return
-    $$('.c-megamenu__level', nav).forEach((l) => l.classList.remove('is-active', 'is-behind'))
+    $$('.c-megamenu__level', nav).forEach((l) => l.classList.remove('is-active', 'is-behind', 'is-leaving'))
     nav.style.height = ''
+    nav.scrollTop = 0
     nav._stack = []
   }
 
@@ -106,10 +107,15 @@ export function initHeader(): HeaderController {
 
   const open = (panel: HTMLElement, toggle: HTMLElement) => {
     if (openPanel && openPanel !== panel) close(false)
+    header.classList.remove('is-hidden')
     if (header.getBoundingClientRect().bottom < 0 || (!header.classList.contains('is-pinned') && window.scrollY > header.offsetHeight)) {
       window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
     }
     setHeaderBottom()
+    const scroller = $('.c-panel__scroll', panel)
+    if (scroller) scroller.scrollTop = 0
+    const nav = $('[data-megamenu]', panel)
+    if (nav) nav.scrollTop = 0
     panel.inert = false
     panel.classList.add('is-open')
     toggle.setAttribute('aria-expanded', 'true')
@@ -143,16 +149,31 @@ export function initHeader(): HeaderController {
   })
 
   // Mega-menu drill-down
+  const desktopMq = window.matchMedia('(min-width: 1280px)')
+  const mmNavs: any[] = []
   $$('[data-megamenu]', header).forEach((navEl) => {
     const nav = navEl as any
     nav._stack = []
+    mmNavs.push(nav)
     const levelOf = (id: string) => document.getElementById(id) as HTMLElement
+    const measureLevel = (level: HTMLElement) => Math.max(level.offsetHeight, level.scrollHeight)
     const sizeTo = (level: HTMLElement | null) => {
-      if (!level || level.classList.contains('c-megamenu__level--root')) {
+      if (desktopMq.matches || !level || level.classList.contains('c-megamenu__level--root')) {
         nav.style.height = ''
         return
       }
-      nav.style.height = level.offsetHeight + 'px'
+      nav.style.height = measureLevel(level) + 'px'
+    }
+    nav._sync = () => {
+      const top = nav._stack.length ? levelOf(nav._stack[nav._stack.length - 1].id) : ($('.c-megamenu__level--root', nav) as HTMLElement)
+      sizeTo(top)
+    }
+    if ('ResizeObserver' in window) {
+      const levelRo = new ResizeObserver(() => {
+        if (!desktopMq.matches && nav._stack.length) nav._sync()
+      })
+      $$('.c-megamenu__level', nav).forEach((lvl) => levelRo.observe(lvl))
+      b.add(() => levelRo.disconnect())
     }
     b.on(nav, 'click', (e: MouseEvent) => {
       const t = e.target as Element
@@ -163,30 +184,46 @@ export function initHeader(): HeaderController {
         const current = nav._stack.length ? levelOf(nav._stack[nav._stack.length - 1].id) : ($('.c-megamenu__level--root', nav) as HTMLElement)
         const target = levelOf(opener.getAttribute('data-mm-open') || '')
         if (!target) return
-        if (!nav.style.height) nav.style.height = nav.offsetHeight + 'px'
+        const fromH = nav.offsetHeight
+        target.classList.remove('is-leaving', 'is-behind')
         current.classList.add('is-behind')
-        current.classList.remove('is-active')
+        current.classList.remove('is-active', 'is-leaving')
         target.classList.add('is-active')
         nav._stack.push({ id: target.id, opener })
-        requestAnimationFrame(() => sizeTo(target))
+        if (!desktopMq.matches) {
+          nav.style.height = fromH + 'px'
+          void nav.offsetHeight
+          sizeTo(target)
+        } else {
+          nav.style.height = ''
+        }
         const backBtn = $('[data-mm-back]', target)
         if (backBtn) setTimeout(() => backBtn.focus({ preventScroll: true }), reduceMotion() ? 0 : 60)
+        nav.scrollTo({ top: 0 })
         const scroller = nav.closest('.c-panel__scroll')
         scroller?.scrollTo({ top: 0 })
       } else if (back) {
         e.preventDefault()
         const entry = nav._stack.pop()
         if (!entry) return
-        levelOf(entry.id).classList.remove('is-active')
+        const closing = levelOf(entry.id)
+        closing.classList.add('is-leaving')
+        closing.classList.remove('is-active')
+        afterTransition(closing, 'transform', () => closing.classList.remove('is-leaving'))
         const prev = nav._stack.length ? levelOf(nav._stack[nav._stack.length - 1].id) : ($('.c-megamenu__level--root', nav) as HTMLElement)
-        prev.classList.remove('is-behind')
+        prev.classList.remove('is-behind', 'is-leaving')
         if (!prev.classList.contains('c-megamenu__level--root')) prev.classList.add('is-active')
-        if (prev.classList.contains('c-megamenu__level--root')) {
-          nav.style.height = ($('.c-megamenu__level--root', nav) as HTMLElement).offsetHeight + 'px'
+        if (desktopMq.matches) {
+          nav.style.height = ''
+        } else if (prev.classList.contains('c-megamenu__level--root')) {
+          nav.style.height = measureLevel($('.c-megamenu__level--root', nav) as HTMLElement) + 'px'
           afterTransition(nav, 'height', () => {
             if (!nav._stack.length) nav.style.height = ''
           })
         } else sizeTo(prev)
+        nav.scrollTo({ top: 0 })
+        const scroller = nav.closest('.c-panel__scroll')
+        scroller?.scrollTo({ top: 0 })
         entry.opener?.focus({ preventScroll: true })
       }
     })
@@ -237,8 +274,18 @@ export function initHeader(): HeaderController {
     b.add(unpin)
   }
 
+  const onResize = () => {
+    setHeaderBottom()
+    mmNavs.forEach((n) => n._sync?.())
+  }
   setHeaderBottom()
-  b.on(window, 'resize', setHeaderBottom)
+  b.on(window, 'resize', onResize)
+  const barEl = $('.c-header__bar', header) || header
+  if ('ResizeObserver' in window) {
+    const barRo = new ResizeObserver(() => setHeaderBottom())
+    barRo.observe(barEl)
+    b.add(() => barRo.disconnect())
+  }
   b.add(() => {
     close(false)
     root.classList.remove('is-locked')
@@ -517,7 +564,28 @@ export function initPage(scope: ParentNode = document): Cleanup {
   const dropdowns = $$('[data-dropdown]', scope)
   const closeDropdown = (dd: HTMLElement) => {
     $('.c-dropdown__trigger', dd)?.setAttribute('aria-expanded', 'false')
-    $('.c-dropdown__panel', dd)?.classList.remove('is-open')
+    const p = $('.c-dropdown__panel', dd) as HTMLElement | null
+    if (p) {
+      p.classList.remove('is-open', 'is-align-end', 'is-above')
+      p.style.maxHeight = ''
+    }
+  }
+  const fitDropdown = (dd: HTMLElement, trigger: HTMLElement, panel: HTMLElement) => {
+    panel.classList.remove('is-align-end', 'is-above')
+    panel.style.maxHeight = ''
+    const tRect = trigger.getBoundingClientRect()
+    const pRect = panel.getBoundingClientRect()
+    if (pRect.right > window.innerWidth - 16 && tRect.right - pRect.width >= 16) {
+      panel.classList.add('is-align-end')
+    }
+    const below = window.innerHeight - tRect.bottom - 16
+    const above = tRect.top - 16
+    if (below < 220 && above > below) {
+      panel.classList.add('is-above')
+      panel.style.maxHeight = Math.max(140, Math.min(352, above)) + 'px'
+    } else if (below > 0 && below < 352) {
+      panel.style.maxHeight = Math.max(140, below) + 'px'
+    }
   }
   dropdowns.forEach((dd) => {
     const trigger = $('.c-dropdown__trigger', dd)
@@ -529,8 +597,13 @@ export function initPage(scope: ParentNode = document): Cleanup {
       const isOpen = trigger.getAttribute('aria-expanded') === 'true'
       dropdowns.forEach((o) => o !== dd && closeDropdown(o))
       trigger.setAttribute('aria-expanded', String(!isOpen))
-      panel.classList.toggle('is-open', !isOpen)
-      if (!isOpen) (panel.querySelector(FOCUSABLE) as HTMLElement | null)?.focus()
+      if (!isOpen) {
+        panel.classList.add('is-open')
+        fitDropdown(dd, trigger, panel)
+        ;(panel.querySelector(FOCUSABLE) as HTMLElement | null)?.focus()
+      } else {
+        closeDropdown(dd)
+      }
     })
     const recount = () => {
       if (count) {
@@ -637,7 +710,7 @@ export function initPage(scope: ParentNode = document): Cleanup {
         f.title = a.getAttribute('data-caption') || thumbAlt || 'Video'
         f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'
         f.setAttribute('allowfullscreen', '')
-        f.style.cssText = 'width:min(90vw,1280px);aspect-ratio:16/9;border:0;display:block'
+        f.style.cssText = 'width:min(100%,1280px);max-height:72dvh;aspect-ratio:16/9;border:0;display:block'
         figure.appendChild(f)
       } else {
         const img = document.createElement('img')

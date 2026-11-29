@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import type { Header as HeaderType } from '@/payload-types'
+import { cleanHref, isExternalHref } from '@/lib/url'
 
 export type NavSubItem = {
   label: string
@@ -33,14 +34,15 @@ const NavLink: React.FC<{
   onClick?: () => void
   children?: React.ReactNode
 }> = ({ link, className, onClick, children }) => {
-  const external = link.newTab || /^https?:/.test(link.url)
+  const href = cleanHref(link.url) || '#'
+  const external = link.newTab || isExternalHref(href)
   const content = children ?? link.label
   return external ? (
-    <a href={link.url} className={className} onClick={onClick} {...(link.newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+    <a href={href} className={className} onClick={onClick} {...(link.newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
       {content}
     </a>
   ) : (
-    <Link href={link.url || '#'} className={className} onClick={onClick}>
+    <Link href={href} className={className} onClick={onClick}>
       {content}
     </Link>
   )
@@ -175,8 +177,8 @@ export const HeaderNav: React.FC<HeaderProps> = ({ headerData, logo }) => {
   const quickLinks = headerData?.quickLinks || []
   const audienceLinks = headerData?.quickAudienceLinks || []
   const ctas = headerData?.ctaButtons || []
-  const hasSearch = Boolean(headerData?.searchActionUrl)
-  const searchAction = headerData?.searchActionUrl || ''
+  const searchAction = cleanHref(headerData?.searchActionUrl)
+  const hasSearch = Boolean(searchAction)
   const searchName = headerData?.searchQueryParam || 'q'
   const searchPlaceholder = headerData?.searchPlaceholder || ''
 
@@ -400,7 +402,23 @@ export const HeaderNav: React.FC<HeaderProps> = ({ headerData, logo }) => {
           {/* Mobile Navigation List */}
           <ul className="mobile-drawer__nav" role="list">
             {mainNav.map((item, idx) => {
+              const hasSubs = Boolean(item.subItems && item.subItems.length > 0)
               const isExpanded = activeMobileMenu === item.label
+              if (!hasSubs) {
+                return (
+                  <li key={idx} className="mobile-drawer__nav-list-item">
+                    <NavLink
+                      link={item}
+                      className="mobile-drawer__nav-link"
+                      onClick={() => setMobileDrawerOpen(false)}
+                    >
+                      <span className="mobile-drawer__link-text">
+                        <span>{item.label}</span>
+                      </span>
+                    </NavLink>
+                  </li>
+                )
+              }
               return (
                 <li key={idx} className="mobile-drawer__nav-list-item">
                   <button
@@ -621,10 +639,23 @@ export const HeaderNav: React.FC<HeaderProps> = ({ headerData, logo }) => {
     <nav className="header__nav">
       <ul className={`header__nav-list header__nav-list--${mainNav.length || 6} container`} role="list">
         {mainNav.map((item, idx) => {
+          const hasSubs = Boolean(item.subItems && item.subItems.length > 0)
           const isExpanded = activeDesktopMenu === item.label
           const isRightHalf = idx >= Math.ceil(mainNav.length / 2)
           const dynamicStyle = navMenuStyles[item.label]
           const isAlignRight = dynamicStyle?.right === '0px' || (!dynamicStyle && isRightHalf)
+
+          if (!hasSubs) {
+            return (
+              <li key={idx} className="header__nav-list-item">
+                <NavLink link={item} className="header__nav-link" onClick={closeAllDesktopMenus}>
+                  <span className="header__nav-link-text">
+                    <span>{item.label}</span>
+                  </span>
+                </NavLink>
+              </li>
+            )
+          }
 
           return (
             <li key={idx} className="header__nav-list-item">

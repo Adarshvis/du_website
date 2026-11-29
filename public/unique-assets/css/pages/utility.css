@@ -102,7 +102,13 @@ address.p-contact-card__value { font-style: normal; }
 .p-dl dd { font-weight: var(--fw-medium); color: var(--text-strong); text-align: right; }
 
 /* Sticky aside on wide screens */
-@media (min-width: 1024px) { .p-sticky { position: sticky; top: var(--sp-md); } }
+@media (min-width: 1024px) {
+  .p-sticky {
+    position: sticky; top: var(--sp-md);
+    max-height: calc(100dvh - var(--sp-xl));
+    overflow-y: auto; overscroll-behavior: contain;
+  }
+}
 
 /* --- A–Z quick jump (course finder) — letter bar used as filter links ---- */
 .p-az-filter { margin-bottom: var(--sp-lg); }

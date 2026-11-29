@@ -1,14 +1,19 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import crypto from 'crypto'
 import type { Link, Tag } from './types'
+import { cleanHref } from '../url'
+
+export { cleanHref }
 
 /** Trimmed string ('' for anything else). */
 export const s = (v: unknown): string => (typeof v === 'string' ? v.trim() : typeof v === 'number' ? String(v) : '')
 export const a = <T = any,>(v: unknown): T[] => (Array.isArray(v) ? (v as T[]) : [])
 /** A populated upload doc (unpopulated ids are useless across templates). */
 export const m = (v: unknown): any => (v && typeof v === 'object' && (v as any).url ? v : undefined)
-export const link = (label: unknown, url: unknown, newTab?: unknown): Link | undefined =>
-  s(url) ? { label: s(label) || s(url), url: s(url), newTab: Boolean(newTab) } : undefined
+export const link = (label: unknown, url: unknown, newTab?: unknown): Link | undefined => {
+  const href = cleanHref(url)
+  return href ? { label: s(label) || href, url: href, newTab: Boolean(newTab) } : undefined
+}
 /** A button: needs both a label and a URL (no URL-as-label fallback). */
 export const button = (label: unknown, url: unknown, newTab?: unknown): Link | undefined => (s(label) ? link(label, url, newTab) : undefined)
 /** "www.example.com/…" (no scheme) would be a relative link: make it absolute. */

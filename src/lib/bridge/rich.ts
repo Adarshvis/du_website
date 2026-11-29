@@ -105,7 +105,7 @@ const BLOCK_NODE_IN_PARA = new Set([
  *  - unknown custom blocks are dropped instead of rendering as "unknown node";
  *  - block-level nodes (such as horizontalrule) nested inside a paragraph are hoisted out as siblings.
  */
-export function portableRich(data: unknown, to: 'usf' | 'ox' | 'ub' | 'unique'): Rich | undefined {
+export function portableRich(data: unknown, to: 'usf' | 'ox' | 'ub' | 'unique' | 'du'): Rich | undefined {
   if (!isRich(data)) return undefined
   // Template 4 (unique) uses the Template 2 rich-text model with its own block / media names.
   if (to === 'unique') return uniqueRich(portableRich(data, 'ox'))
@@ -137,8 +137,8 @@ export function portableRich(data: unknown, to: 'usf' | 'ox' | 'ub' | 'unique'):
         if (to === 'ox' && (bt === 'oxLead' || bt === 'oxBreakout')) return [n]
         return typeof n.fields?.text === 'string' && n.fields.text.trim() ? [paragraph(inline(n.fields.text.trim()))] : []
       }
-      if (to === 'ox' && n.type === 'heading') {
-        // Clamp heading levels to h2, h3, h4 for Template 2 (oxEditor only enables h2-h4)
+      if ((to === 'ox' || to === 'du') && n.type === 'heading') {
+        // Clamp heading levels to h2, h3, h4 (only h2-h4 are enabled in ox / du prose)
         const tag = n.tag === 'h1' ? 'h2' : (n.tag === 'h5' || n.tag === 'h6') ? 'h4' : (n.tag || 'h2')
         return [{
           ...n,
@@ -146,10 +146,10 @@ export function portableRich(data: unknown, to: 'usf' | 'ox' | 'ub' | 'unique'):
           children: Array.isArray(n.children) ? fix(n.children) : [],
         }]
       }
-      if (to === 'ox' && n.type === 'upload') {
+      if ((to === 'ox' || to === 'du') && n.type === 'upload') {
         return [{
           ...n,
-          relationTo: 'ox-media',
+          relationTo: to === 'du' ? 'du-media' : 'ox-media',
           children: Array.isArray(n.children) ? fix(n.children) : [],
         }]
       }

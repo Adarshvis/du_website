@@ -18,8 +18,9 @@ const DIRS: Record<string, string> = {
   'ox-media': 'public/media-ox',
   'ub-media': 'public/media-ub',
   'uq-media': 'public/media-unique',
+  'du-media': 'public/media-du',
 }
-const URL_RE = /\/api\/(media|ox-media|ub-media|uq-media)\/file\//
+const URL_RE = /\/api\/(media|ox-media|ub-media|uq-media|du-media)\/file\//
 const TTL = 30_000
 const seen = new Map<string, { ok: boolean; at: number }>()
 

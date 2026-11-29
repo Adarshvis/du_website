@@ -4,6 +4,7 @@ import React from 'react'
 import Link from 'next/link'
 import type { Footer as FooterType } from '@/payload-types'
 import { HEX_RE } from '@/globals/fields'
+import { cleanHref, isExternalHref } from '@/lib/url'
 
 export type FooterProps = {
   footerData?: FooterType | Partial<FooterType> | null
@@ -19,13 +20,14 @@ const SOCIAL: Record<string, { label: string; icon: string; d: string }> = {
 }
 
 const FooterLink: React.FC<{ link: { label: string; url: string; newTab?: boolean | null } }> = ({ link }) => {
-  const external = link.newTab || /^https?:/.test(link.url)
+  const href = cleanHref(link.url) || '#'
+  const external = link.newTab || isExternalHref(href)
   return external ? (
-    <a href={link.url} {...(link.newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+    <a href={href} {...(link.newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
       {link.label}
     </a>
   ) : (
-    <Link href={link.url || '#'}>{link.label}</Link>
+    <Link href={href}>{link.label}</Link>
   )
 }
 

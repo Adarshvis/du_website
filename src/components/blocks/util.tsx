@@ -18,26 +18,28 @@ export const mediaUrl = (m: any): string | undefined =>
 export const mediaAlt = (m: any, fallback = ''): string =>
   (m && typeof m === 'object' && typeof m.alt === 'string' && m.alt) || fallback
 
+import { cleanHref, isExternalHref } from '@/lib/url'
+
 /** Safe for use inside CSS url('...'). */
 export const cssUrl = (u: string) => `url("${u.replace(/["\\\n<>]/g, '')}")`
 
 /* ------------------------------------------------------------------ links */
-const isInternal = (href: string) => href.startsWith('/') && !href.startsWith('//')
-
 export const SmartLink: React.FC<
   { href?: string; newTab?: boolean; className?: string; children: React.ReactNode } & Record<string, any>
 > = ({ href, newTab, className, children, ...rest }) => {
-  if (!href) return <span className={className}>{children}</span>
-  if (isInternal(href) && !newTab) {
+  const url = cleanHref(href)
+  if (!url) return <span className={className}>{children}</span>
+  const external = newTab || isExternalHref(url)
+  if (!external && url.startsWith('/') && !url.startsWith('//')) {
     return (
-      <Link href={href} className={className} {...rest}>
+      <Link href={url} className={className} {...rest}>
         {children}
       </Link>
     )
   }
   return (
     <a
-      href={href}
+      href={url}
       className={className}
       target={newTab ? '_blank' : undefined}
       rel={newTab ? 'noopener noreferrer' : undefined}

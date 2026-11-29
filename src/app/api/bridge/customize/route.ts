@@ -329,8 +329,8 @@ async function sanitizeNode(node: any, ctx: Ctx): Promise<any> {
 
   const out: Record<string, any> = {}
   for (const [key, value] of Object.entries(node)) {
-    if (key === 'id' && typeof value === 'string') {
-      out[key] = crypto.randomBytes(12).toString('hex')
+    if (key === 'id') {
+      if (typeof value === 'string' && value) out[key] = crypto.randomBytes(12).toString('hex')
     } else if (looksLikeMedia(value) || (MEDIA_FIELD_NAMES.has(key) && (typeof value === 'number' || (typeof value === 'string' && /^\d+$/.test(value)) || looksLikeMedia(value)))) {
       out[key] = await ensureTargetMedia(ctx, value)
     } else if (looksLikeDoc(value)) {

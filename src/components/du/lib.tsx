@@ -3,6 +3,7 @@
  */
 import React from 'react'
 import Link from 'next/link'
+import { cleanHref, isExternalHref } from '@/lib/url'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export type Any = any
@@ -10,7 +11,7 @@ export type Any = any
 export const cx = (...a: (string | false | null | undefined | 0)[]) => a.filter(Boolean).join(' ')
 export const str = (v: unknown): string => (typeof v === 'string' ? v : typeof v === 'number' ? String(v) : '')
 export const arr = <T = Any,>(v: unknown): T[] => (Array.isArray(v) ? (v as T[]) : [])
-export const isExternalUrl = (u?: string | null) => /^(https?:)?\/\//i.test(str(u))
+export const isExternalUrl = (u?: string | null) => isExternalHref(cleanHref(u))
 
 import { Icon } from './DuIcons'
 
@@ -36,8 +37,8 @@ export function Img({ media, alt, className, loading = 'lazy' }: DuImgProps) {
 
 /** A link that uses next/link for internal paths and <a> for external/mailto/tel. */
 export function A({ href, newTab, className, children, ...rest }: { href?: string | null; newTab?: boolean; className?: string; children: React.ReactNode } & Record<string, unknown>) {
-  const url = str(href) || '#'
-  const external = /^(https?:)?\/\//i.test(url) || /^(mailto:|tel:)/i.test(url)
+  const url = cleanHref(href) || '#'
+  const external = isExternalHref(url)
   const props: Any = { className, ...rest }
   if (newTab || external) {
     return (

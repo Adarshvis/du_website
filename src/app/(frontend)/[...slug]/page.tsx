@@ -7,6 +7,7 @@ import { UbPage } from '@/components/ub/UbPage'
 import { UqPage } from '@/components/unique/UqPage'
 import { DuPage } from '@/components/du/DuPage'
 import { DuSearchView, type DuSearchHit } from '@/components/du/DuBuiltIn'
+import { UsfSearchResults } from '@/components/UsfSearchResults'
 import {
   getLatestNews,
   getSiteSettingsData,
@@ -29,6 +30,10 @@ type PageProps = {
  * translated from another template has no results block (search results are not carried over).
  */
 const SEARCH_PAGE: Partial<Record<TemplateKey, { title: string; layout: any[] }>> = {
+  usf: {
+    title: 'Search',
+    layout: [{ id: 'r', blockType: 'usfSearchResults', param: 'q' }],
+  },
   unique: {
     title: 'Search',
     layout: [
@@ -61,7 +66,8 @@ async function pageFor(clean: string, template: TemplateKey): Promise<any | null
 }
 
 function cleanSlug(segments: string[]) {
-  let parts = segments.map((s) => decodeURIComponent(s))
+  let parts = segments.map((s) => decodeURIComponent(s).trim()).filter(Boolean)
+  if (!parts.length) return ''
   const last = parts.length - 1
   parts[last] = parts[last].replace(/\.html?$/i, '')
   if (parts[last] === 'index') parts = parts.slice(0, last)
@@ -94,13 +100,43 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function DynamicPage({ params, searchParams }: PageProps) {
   const { slug } = await params
   const clean = cleanSlug(slug)
+  const decodedRaw = slug.map((s) => decodeURIComponent(s)).join('/')
 
-  if (clean !== slug.join('/')) redirect(clean ? `/${clean}` : '/')
+  if (clean !== decodedRaw) redirect(clean ? `/${clean}` : '/')
 
   const template = templateOf(await getSiteSettingsData())
   const pageDoc = await pageFor(clean, template)
   // No page anywhere (or `not-found`, which is never borrowed): the active template's own 404.
   if (!pageDoc) notFound()
+
+  if (template === 'usf' && clean === 'search' && pageDoc === SEARCH_PAGE.usf) {
+    const sp = await searchParams
+    const rawQ = sp.q
+    const q = Array.isArray(rawQ) ? rawQ[0] || '' : rawQ || ''
+    const found = await oxSearch(q)
+    return (
+      <UsfSearchResults
+        query={q}
+        pages={found.pages.map((p: any) => ({
+          title: p.title || p.slug,
+          url: p.slug === 'home' ? '/' : `/${p.slug}`,
+          summary: p.metaDescription || undefined,
+        }))}
+        news={found.news.map((n: any) => ({
+          title: n.title,
+          url: n.externalUrl || `/news/${n.slug}`,
+          meta: n.category || 'News',
+          summary: n.excerpt || undefined,
+        }))}
+        events={found.events.map((ev: any) => ({
+          title: ev.title,
+          url: ev.externalUrl || `/events/${ev.slug}`,
+          meta: ev.location || 'Event',
+          summary: ev.description || undefined,
+        }))}
+      />
+    )
+  }
 
   if (template === 'unique') {
     return <UqPage page={pageDoc} searchParams={await searchParams} path={`/${clean}`} feedback={clean !== 'not-found'} />
