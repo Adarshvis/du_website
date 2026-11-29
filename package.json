@@ -11,6 +11,8 @@
     "db:check": "tsx --env-file=.env src/scripts/push-schema-check.ts",
     "sync:export": "tsx --env-file=.env src/scripts/sync-missing.ts export",
     "sync:import": "tsx --env-file=.env src/scripts/sync-missing.ts import",
+    "migrate:export": "tsx --env-file=.env src/scripts/migrate-prod.ts export",
+    "migrate:import": "tsx --env-file=.env src/scripts/migrate-prod.ts import",
     "import:proto": "tsx --env-file=.env src/scripts/import-proto.ts",
     "import:proto-ox": "tsx --env-file=.env src/scripts/import-proto-ox.ts",
     "seed:ub": "tsx --env-file=.env src/scripts/seed-ub.ts",
