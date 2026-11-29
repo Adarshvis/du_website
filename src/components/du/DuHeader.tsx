@@ -54,8 +54,9 @@ export function DuHeader({ data, currentPath }: { data: Any; currentPath?: strin
     if (!groups.length) {
       const target = str(n.url) || '#'
       const isCurr = currentPath ? currentPath === target : target === '/' || i === 0
+      const isHome = target === '/' || /^home$/i.test(str(n.label))
       return (
-        <li key={i}>
+        <li key={i} className={cx(isHome && 'navrow__home')}>
           <A href={target} className={cx(isCurr && 'is-current')}>
             {n.label}
           </A>

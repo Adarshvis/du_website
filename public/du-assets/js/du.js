@@ -134,6 +134,7 @@
   const closeDd = (except) => dds.forEach(b => {
     if (b !== except) {
       b.setAttribute('aria-expanded', 'false')
+      b.closest('.dd')?.classList.remove('is-auto-right')
       const ctrl = b.getAttribute('aria-controls')
       const panel = ctrl ? document.getElementById(ctrl) : null
       if (panel) panel.hidden = true
@@ -146,7 +147,12 @@
     b.setAttribute('aria-expanded', 'true')
     const ctrl = b.getAttribute('aria-controls')
     const panel = ctrl ? document.getElementById(ctrl) : null
-    if (panel) panel.hidden = false
+    if (panel) {
+      const dd = b.closest('.dd')
+      dd?.classList.remove('is-auto-right')
+      panel.hidden = false
+      if (panel.getBoundingClientRect().right > window.innerWidth - 16) dd?.classList.add('is-auto-right')
+    }
   }
   dds.forEach(b => {
     b.addEventListener('click', (e) => {
