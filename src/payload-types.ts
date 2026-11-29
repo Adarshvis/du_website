@@ -79913,7 +79913,7 @@ export interface Footer {
    * Pick a colour or paste a hex value. Leave empty to keep the default.
    */
   bottomBarTextColor?: string | null;
-  mapMode?: ('default' | 'custom' | 'none') | null;
+  mapMode?: ('default' | 'custom' | 'openstreetmap' | 'none') | null;
   /**
    * Transparent PNG/SVG works best. Leave empty to keep the default map.
    */
@@ -79921,6 +79921,22 @@ export interface Footer {
   mapOpacity?: number | null;
   mapPosition?: ('right' | 'left' | 'center') | null;
   mapSize?: ('default' | 'contain' | 'cover') | null;
+  /**
+   * Centre latitude of the map (decimal degrees). University of Delhi North Campus ≈ 28.6889
+   */
+  osmLat?: number | null;
+  /**
+   * Centre longitude of the map (decimal degrees). University of Delhi North Campus ≈ 77.2090
+   */
+  osmLng?: number | null;
+  /**
+   * 15 = neighbourhood, 17 = street, 19 = building level
+   */
+  osmZoom?: number | null;
+  /**
+   * Height of the interactive map panel on mobile / small screens. Desktop fills the footer height automatically.
+   */
+  osmHeight?: number | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -81531,6 +81547,10 @@ export interface FooterSelect<T extends boolean = true> {
   mapOpacity?: T;
   mapPosition?: T;
   mapSize?: T;
+  osmLat?: T;
+  osmLng?: T;
+  osmZoom?: T;
+  osmHeight?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

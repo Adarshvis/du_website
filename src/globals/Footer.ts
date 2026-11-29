@@ -3,7 +3,8 @@ import { colorField, linkFields } from './fields'
 import { gradientDirections } from './Header'
 
 const isGradient = (data: any) => data?.backgroundStyle === 'gradient'
-const hasMap = (data: any) => data?.mapMode !== 'none'
+const hasMap = (data: any) => data?.mapMode !== 'none' && data?.mapMode !== 'openstreetmap'
+const isOsm = (data: any) => data?.mapMode === 'openstreetmap'
 
 export const Footer: GlobalConfig = {
   slug: 'footer',
@@ -74,11 +75,12 @@ export const Footer: GlobalConfig = {
         {
           name: 'mapMode',
           type: 'select',
-          label: 'Side Image (desktop only)',
+          label: 'Side Image / Map (desktop only)',
           defaultValue: 'default',
           options: [
             { label: 'Default (USF Florida locations map)', value: 'default' },
             { label: 'Custom image', value: 'custom' },
+            { label: 'OpenStreetMap (interactive)', value: 'openstreetmap' },
             { label: 'None', value: 'none' },
           ],
         },
@@ -125,6 +127,52 @@ export const Footer: GlobalConfig = {
             { label: 'Cover (fill the footer)', value: 'cover' },
           ],
           admin: { condition: hasMap },
+        },
+        {
+          name: 'osmLat',
+          type: 'number',
+          label: 'OSM Map Latitude',
+          defaultValue: 28.6889,
+          admin: {
+            condition: isOsm,
+            description: 'Centre latitude of the map (decimal degrees). University of Delhi North Campus ≈ 28.6889',
+            step: 0.0001,
+          },
+        },
+        {
+          name: 'osmLng',
+          type: 'number',
+          label: 'OSM Map Longitude',
+          defaultValue: 77.209,
+          admin: {
+            condition: isOsm,
+            description: 'Centre longitude of the map (decimal degrees). University of Delhi North Campus ≈ 77.2090',
+            step: 0.0001,
+          },
+        },
+        {
+          name: 'osmZoom',
+          type: 'number',
+          label: 'OSM Zoom Level (1 – 19)',
+          defaultValue: 15,
+          min: 1,
+          max: 19,
+          admin: {
+            condition: isOsm,
+            description: '15 = neighbourhood, 17 = street, 19 = building level',
+          },
+        },
+        {
+          name: 'osmHeight',
+          type: 'number',
+          label: 'Map Height (px, 150 – 600)',
+          defaultValue: 300,
+          min: 150,
+          max: 600,
+          admin: {
+            condition: isOsm,
+            description: 'Height of the interactive map panel on mobile / small screens. Desktop fills the footer height automatically.',
+          },
         },
       ],
     },

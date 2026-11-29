@@ -95,3 +95,70 @@ footer.footer--map.footer--map-custom:before {
 		opacity: var(--footer-map-opacity, 1);
 	}
 }
+
+/* ── OpenStreetMap interactive block ──────────────────────────────────────
+   On mobile: OSM block is stacked above the footer content (full width).
+   On desktop (≥ 1024 px): OSM block appears as the right column, mirroring
+   the decorative ::before image position used by the default / custom modes.
+   The ::before is hidden via footer--map-none when OSM mode is active.
+   ──────────────────────────────────────────────────────────────────────── */
+footer.footer--map.footer--map-osm .footer__inner {
+	/* Switch the inner grid so OSM column sits beside footer__content */
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-5, 2rem);
+}
+
+/* OSM block – mobile: full width, fixed height from CMS (--osm-height) */
+footer.footer--map .footer__osm {
+	width: 100%;
+	overflow: hidden;
+	border-radius: 4px;
+	line-height: 0; /* collapse gap under iframe */
+}
+footer.footer--map .footer__osm iframe {
+	display: block;
+	width: 100%;
+	height: var(--osm-height, 300px);
+	border: 0;
+}
+/* "View larger map" attribution link */
+footer.footer--map .footer__osm-link {
+	display: block;
+	line-height: 1;
+	font-size: 0.75rem;
+	padding: 0.35rem 0.5rem;
+	text-align: right;
+	opacity: 0.8;
+}
+footer.footer--map .footer__osm-link:hover {
+	opacity: 1;
+}
+
+@media (min-width: 1024px) {
+	/* Row layout: OSM right-column beside footer content */
+	footer.footer--map.footer--map-osm .footer__inner {
+		flex-direction: row;
+		align-items: stretch;
+	}
+	/* footer__content takes remaining space */
+	footer.footer--map.footer--map-osm .footer__content {
+		flex: 1 1 0;
+		min-width: 0;
+	}
+	/* OSM column: same width the ::before pseudo-element occupies (~35%) */
+	footer.footer--map.footer--map-osm .footer__osm {
+		flex: 0 0 35%;
+		max-width: 480px;
+		/* Stretch to fill the footer height */
+		display: flex;
+		flex-direction: column;
+		align-self: stretch;
+	}
+	footer.footer--map.footer--map-osm .footer__osm iframe {
+		/* Fill the column; height from JS / auto on desktop */
+		flex: 1 1 auto;
+		height: 100%;
+		min-height: var(--osm-height, 300px);
+	}
+}

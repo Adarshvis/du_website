@@ -91,6 +91,11 @@ function footerTheme(a: any) {
   const mode = a.mapMode || 'default'
   if (mode === 'none') {
     classes.push('footer--map-none')
+  } else if (mode === 'openstreetmap') {
+    // Interactive OSM iframe — hide the CSS ::before decorative image
+    classes.push('footer--map-none', 'footer--map-osm')
+    const h = typeof a.osmHeight === 'number' ? Math.min(600, Math.max(150, Math.round(a.osmHeight))) : 300
+    set('--osm-height', `${h}px`)
   } else {
     const img = mode === 'custom' ? mediaUrl(a.mapImage) : null
     if (img) {
@@ -117,11 +122,45 @@ export const Footer: React.FC<FooterProps> = ({ footerData, logo }) => {
   const legalLinks = d?.legalLinks || []
   const addressLines = (d?.address || '').split('\n').filter(Boolean)
   // New appearance fields aren't in the generated types yet -> loose access.
-  const theme = footerTheme(footerData as any)
+  const a = footerData as any
+  const theme = footerTheme(a)
+
+  /* ── OpenStreetMap iframe ─────────────────────────────────────────────── */
+  const osmBlock = (() => {
+    if (a?.mapMode !== 'openstreetmap') return null
+    const lat = typeof a.osmLat === 'number' ? a.osmLat : 28.6889
+    const lng = typeof a.osmLng === 'number' ? a.osmLng : 77.209
+    const zoom = typeof a.osmZoom === 'number' ? Math.min(19, Math.max(1, Math.round(a.osmZoom))) : 15
+    // OSM export embed: bbox = [west,south,east,north] centred on (lat,lng)
+    const delta = Math.max(0.004, 0.18 / Math.pow(2, zoom - 12))
+    const bbox = `${lng - delta},${lat - delta},${lng + delta},${lat + delta}`
+    const src = `https://www.openstreetmap.org/export/embed.html?bbox=${encodeURIComponent(bbox)}&layer=mapnik&marker=${lat}%2C${lng}`
+    return (
+      <div className="footer__osm" aria-label="Campus location map">
+        <iframe
+          src={src}
+          title="University location on OpenStreetMap"
+          loading="lazy"
+          referrerPolicy="no-referrer"
+          sandbox="allow-scripts allow-same-origin allow-popups allow-top-navigation"
+          style={{ border: 0, width: '100%', height: 'var(--osm-height, 300px)', display: 'block' }}
+        />
+        <a
+          className="footer__osm-link"
+          href={`https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=${zoom}/${lat}/${lng}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View larger map ↗
+        </a>
+      </div>
+    )
+  })()
 
   return (
     <footer className={theme.className} style={theme.style}>
       <div className="footer__inner container">
+        {osmBlock}
         <div className="footer__content">
           <Link className="footer__logo-link" href="/" aria-label={d?.universityName || undefined}>
             <span className="u-hidden">{d?.universityName}</span>
