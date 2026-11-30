@@ -141,6 +141,19 @@
   const ctrlOf = (b) => { const c = b.getAttribute('aria-controls'); return c ? document.getElementById(c) : null }
   const openBtn = () => dds.find((b) => b.getAttribute('aria-expanded') === 'true')
   const hoverOk = () => matchMedia('(hover: hover) and (pointer: fine)').matches
+  const syncDdMaxH = () => {
+    if (!navEl) return
+    const h = Math.max(220, Math.floor(innerHeight - navEl.getBoundingClientRect().bottom - 8))
+    navEl.style.setProperty('--dd-maxh', h + 'px')
+  }
+  const fitDd = (b, panel) => {
+    syncDdMaxH()
+    if (!panel || panel.classList.contains('mega')) return
+    const dd = b.closest('.dd')
+    if (!dd) return
+    dd.classList.remove('is-auto-right')
+    if (panel.getBoundingClientRect().right > innerWidth - 8) dd.classList.add('is-auto-right')
+  }
   const markSwitch = () => {
     if (!navEl) return
     navEl.classList.add('is-switching')
@@ -176,6 +189,7 @@
     if (!id || !panel) return
     $$('[aria-controls="' + id + '"]').forEach((x) => x.setAttribute('aria-expanded', 'true'))
     panel.hidden = false
+    syncDdMaxH()
     document.documentElement.classList.add('dir-open')
     dirHover = true
     dirOpenedAt = Date.now()
@@ -220,7 +234,11 @@
     if (byHover) hoverOpenedAt = Date.now()
     b.setAttribute('aria-expanded', 'true')
     const panel = ctrlOf(b)
-    if (panel) panel.hidden = false
+    if (panel) {
+      panel.hidden = false
+      panel.scrollTop = 0
+      fitDd(b, panel)
+    }
     setMegaOpen()
   }
   dds.forEach(b => {
@@ -285,8 +303,14 @@
         else if (up) nav.classList.remove('is-hidden')
       }
       if (Math.abs(scrollY - lastY) > 4) lastY = scrollY
+      syncDdMaxH()
     }
     addEventListener('scroll', onScroll, opts ? { ...opts, passive: true } : { passive: true })
+    addEventListener('resize', () => {
+      const cur = openBtn()
+      if (cur) fitDd(cur, ctrlOf(cur))
+      else syncDdMaxH()
+    }, opts)
     onScroll()
   }
 
