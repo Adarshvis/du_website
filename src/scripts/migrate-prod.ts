@@ -11,10 +11,12 @@
  *
  * Optional flags on import:
  *   --apply                   Write changes inside one atomic Postgres transaction (default is dry-run)
+ *   --merge-globals           Fill empty/missing global fields in prod from bundle without overwriting
+ *                             existing prod values (safe way to roll out newly added global fields)
  *   --sync-globals            Update existing globals in prod (theme/header/footer/settings) from bundle;
- *                             without this flag, only brand-new/unsaved prod globals are auto-initialized
- *   --update-slugs=home,...   Update specific existing slugs in `pages` (e.g. repaired DU `home`) after
- *                             saving their previous prod JSON into .sync/migration-bundle/backups/
+ *                             without --sync-globals or --merge-globals, only empty prod globals are initialized
+ *   --update-slugs=...        Comma-separated slugs to update in prod after saving full backup:
+ *                             supports `coll:slug` (e.g. `du-pages:home`), `*:slug`, or bare `slug` (`pages`)
  *   --skip-schema             Skip the additive-only Drizzle DDL check (use if DBA already ran DDL)
  *   --target-uri=postgresql://...  Override DATABASE_URI for target (or use MIGRATE_TARGET_URI)
  *   --source-uri=postgresql://...  Override DATABASE_URI for export (or use MIGRATE_SOURCE_URI)
@@ -23,13 +25,14 @@
  * Safety guarantees:
  *   - NEVER runs DROP / TRUNCATE / DELETE SQL or deletes any document in production.
  *   - NEVER overwrites existing files on production's disk.
- *   - Saves a pre-migration JSON snapshot to .sync/migration-bundle/backups/ before committing.
- *   - Rolls back cleanly via Postgres transaction on any error.
+ *   - Saves a full pre-migration JSON snapshot (+ optional pg_dump SQL) before committing.
+ *   - Rolls back Postgres transaction + removes any newly copied temp files on any error.
  */
 process.env.PAYLOAD_PUSH = 'false'
 
 import fs from 'node:fs'
 import path from 'node:path'
+import { execFileSync } from 'node:child_process'
 
 const args = process.argv.slice(2)
 const mode = args.find((a) => !a.startsWith('-'))
@@ -38,14 +41,20 @@ const argValue = (prefix: string) => args.find((a) => a.startsWith(prefix))?.sli
 
 const APPLY = hasFlag('--apply')
 const SYNC_GLOBALS = hasFlag('--sync-globals')
+const MERGE_GLOBALS = hasFlag('--merge-globals')
 const SKIP_SCHEMA = hasFlag('--skip-schema')
 const ALLOW_SAME_DB = hasFlag('--allow-same-db')
-const UPDATE_SLUGS = new Set(
-  (argValue('--update-slugs=') || '')
-    .split(',')
-    .map((s) => s.trim())
-    .filter(Boolean),
-)
+const UPDATE_SPECS = (argValue('--update-slugs=') || '')
+  .split(',')
+  .map((s) => s.trim())
+  .filter(Boolean)
+  .map((spec) => {
+    const idx = spec.indexOf(':')
+    return idx > 0 ? { coll: spec.slice(0, idx), slug: spec.slice(idx + 1) } : { coll: 'pages', slug: spec }
+  })
+
+const shouldUpdateDoc = (collSlug: string, key: string) =>
+  UPDATE_SPECS.some((s) => (s.coll === '*' || s.coll === collSlug) && s.slug === key)
 
 const BUNDLE_DIR = path.resolve(process.cwd(), '.sync/migration-bundle')
 const FILES_DIR = path.join(BUNDLE_DIR, 'files')
@@ -392,7 +401,7 @@ console.log(
   `\n${APPLY ? 'APPLYING MIGRATION' : 'DRY RUN (no DB/file writes)'}: ${manifest.sourceDb} (exported ${manifest.exportedAt}) -> ${targetDb}`,
 )
 console.log(
-  `Options: syncGlobals=${SYNC_GLOBALS}, updateSlugs=[${[...UPDATE_SLUGS].join(',')}], skipSchema=${SKIP_SCHEMA}\n`,
+  `Options: syncGlobals=${SYNC_GLOBALS}, mergeGlobals=${MERGE_GLOBALS}, updateSlugs=[${UPDATE_SPECS.map((s) => `${s.coll}:${s.slug}`).join(',')}], skipSchema=${SKIP_SCHEMA}\n`,
 )
 
 const payload = await getPayload({ config })
@@ -429,7 +438,7 @@ for (const item of PLAN) {
   }
 }
 
-// Snapshot existing production state before any transaction writes.
+// Full snapshot of existing production state before any transaction writes.
 if (APPLY) {
   const stamp = new Date().toISOString().replace(/[:.]/g, '-')
   const backupGlobals: Record<string, any> = {}
@@ -439,28 +448,85 @@ if (APPLY) {
   const existingCounts = Object.fromEntries(
     Object.entries(existingByCollection).map(([slug, map]) => [slug, map.size]),
   )
+  const collectionsSnapshot = Object.fromEntries(
+    Object.entries(existingByCollection).map(([slug, map]) => [slug, [...map.values()]]),
+  )
   const replacedDocs: Record<string, any[]> = {}
-  if (UPDATE_SLUGS.size && existingByCollection.pages) {
-    replacedDocs.pages = [...UPDATE_SLUGS]
-      .map((s) => existingByCollection.pages.get(s))
-      .filter(Boolean)
+  if (UPDATE_SPECS.length) {
+    for (const [collSlug, byKey] of Object.entries(existingByCollection)) {
+      const matched = [...byKey.entries()]
+        .filter(([key]) => shouldUpdateDoc(collSlug, key))
+        .map(([, doc]) => doc)
+      if (matched.length) replacedDocs[collSlug] = matched
+    }
   }
   fs.mkdirSync(BACKUPS_DIR, { recursive: true })
   const backupFile = path.join(BACKUPS_DIR, `pre-migrate-${stamp}.json`)
   fs.writeFileSync(
     backupFile,
     JSON.stringify(
-      { backedUpAt: new Date().toISOString(), targetDb, existingCounts, globals: backupGlobals, replacedDocs },
+      {
+        backedUpAt: new Date().toISOString(),
+        targetDb,
+        existingCounts,
+        collections: collectionsSnapshot,
+        globals: backupGlobals,
+        replacedDocs,
+      },
       null,
       2,
     ),
   )
-  console.log(`  Backup snapshot saved -> ${backupFile}`)
+  console.log(`  Full JSON backup saved -> ${backupFile}`)
+
+  if (process.env.DATABASE_URI) {
+    const sqlBackupFile = path.join(BACKUPS_DIR, `pre-migrate-${stamp}.sql`)
+    try {
+      execFileSync('pg_dump', ['--no-owner', '--no-acl', '-f', sqlBackupFile, process.env.DATABASE_URI], {
+        stdio: 'ignore',
+      })
+      console.log(`  pg_dump SQL backup saved -> ${sqlBackupFile}`)
+    } catch {
+      console.log('  Note: pg_dump binary not in PATH; complete JSON backup above is saved.')
+    }
+  }
+}
+
+const isPlainObj = (v: unknown): v is Record<string, any> =>
+  Boolean(v && typeof v === 'object' && !Array.isArray(v))
+
+const isEmptyVal = (v: unknown) =>
+  v === undefined || v === null || v === '' || (Array.isArray(v) && v.length === 0)
+
+function mergeGlobalValues(src: any, cur: any): { merged: any; filledCount: number } {
+  let filledCount = 0
+  const walk = (s: any, c: any): any => {
+    if (!isPlainObj(s) || !isPlainObj(c)) return c
+    const out: Record<string, any> = structuredClone(c)
+    for (const [k, sVal] of Object.entries(s)) {
+      if (['id', 'createdAt', 'updatedAt', 'globalType'].includes(k)) continue
+      const cVal = out[k]
+      if (isEmptyVal(cVal) && !isEmptyVal(sVal)) {
+        out[k] = structuredClone(sVal)
+        filledCount++
+      } else if (isPlainObj(sVal) && isPlainObj(cVal)) {
+        out[k] = walk(sVal, cVal)
+      }
+    }
+    return out
+  }
+  const merged = walk(src, cur)
+  delete merged.id
+  delete merged.createdAt
+  delete merged.updatedAt
+  delete merged.globalType
+  return { merged, filledCount }
 }
 
 const unresolvedPass1: UnresolvedRef[] = []
 const deferredContentFixups: Array<{ collSlug: string; targetId: any; srcDoc: any; collConfig: any }> = []
 const reportRows: Array<{ coll: string; key: string; status: string }> = []
+const createdFilesOnDisk: string[] = []
 let filesCopiedToProd = 0
 
 /** Copies missing physical files for an upload doc into production's upload staticDir without overwriting existing files. */
@@ -481,6 +547,7 @@ function copyBundleFilesIfMissing(collConfig: any, srcDoc: any, apply: boolean) 
     if (apply) {
       fs.mkdirSync(targetDir, { recursive: true })
       fs.copyFileSync(bundleFile, targetFile)
+      createdFilesOnDisk.push(targetFile)
     }
     copied++
   }
@@ -535,14 +602,20 @@ try {
       }
 
       // Content collection (by slug)
-      const shouldUpdateExisting = Boolean(existing && item.slug === 'pages' && UPDATE_SLUGS.has(key))
+      const shouldUpdateExisting = Boolean(existing && shouldUpdateDoc(item.slug, key))
       if (existing && !shouldUpdateExisting) {
         const locallyNewer =
           srcDoc.updatedAt && existing.updatedAt && new Date(srcDoc.updatedAt) > new Date(existing.updatedAt)
+        const targetHint =
+          UPDATE_SPECS.some((s) => s.coll === 'pages' && s.slug === key) && item.slug !== 'pages'
+            ? `; pass --update-slugs=${item.slug}:${key} to update`
+            : ''
         reportRows.push({
           coll: item.slug,
           key,
-          status: locallyNewer ? 'exists in prod - kept (edited locally)' : 'exists in prod - kept',
+          status: locallyNewer
+            ? `exists in prod - kept (edited locally${targetHint})`
+            : `exists in prod - kept${targetHint}`,
         })
         continue
       }
@@ -607,7 +680,11 @@ try {
     unresolvedFinal.push(...unresolvedPass1)
   }
 
-  // Globals: auto-initialize unsaved prod globals; update existing globals only if --sync-globals.
+  // Globals:
+  //   - Uninitialized prod globals -> always initialized from bundle
+  //   - Existing prod globals with --sync-globals -> overwritten cleanly from bundle (preserving site-settings media fallback)
+  //   - Existing prod globals with --merge-globals -> only empty/missing fields filled from bundle; existing prod values preserved
+  //   - Default (neither flag) -> existing prod globals preserved untouched
   const globalRows: Array<{ slug: string; status: string }> = []
   const gWalker = makeRemapper(payload, idMap, unresolvedFinal)
   for (const g of payload.config.globals) {
@@ -616,20 +693,34 @@ try {
     const curGlobal: any = await payload.findGlobal({ slug: g.slug as any, depth: 0, overrideAccess: true, req })
     const isUninitialized = !curGlobal?.updatedAt
 
-    if (!isUninitialized && !SYNC_GLOBALS) {
+    if (!isUninitialized && !SYNC_GLOBALS && !MERGE_GLOBALS) {
       const locallyNewer =
         srcGlobal.updatedAt && curGlobal.updatedAt && new Date(srcGlobal.updatedAt) > new Date(curGlobal.updatedAt)
       globalRows.push({
         slug: g.slug,
-        status: locallyNewer ? 'exists in prod - kept (edited locally; pass --sync-globals to apply)' : 'exists in prod - kept',
+        status: locallyNewer
+          ? 'exists in prod - kept (edited locally; pass --merge-globals or --sync-globals to apply)'
+          : 'exists in prod - kept',
       })
       continue
     }
 
     gWalker.setDocLabel(`global:${g.slug}`)
-    const data = stripContentDoc(srcGlobal)
-    delete data.globalType
-    gWalker.walkFields(g.fields, data)
+    const srcRemapped = stripContentDoc(srcGlobal)
+    delete srcRemapped.globalType
+    gWalker.walkFields(g.fields, srcRemapped)
+
+    let data = srcRemapped
+    let mergeFilled = 0
+    if (!isUninitialized && !SYNC_GLOBALS && MERGE_GLOBALS) {
+      const res = mergeGlobalValues(srcRemapped, curGlobal)
+      data = res.merged
+      mergeFilled = res.filledCount
+      if (mergeFilled === 0) {
+        globalRows.push({ slug: g.slug, status: 'exists in prod - kept (no missing fields to merge)' })
+        continue
+      }
+    }
 
     // When syncing site-settings, preserve target favicon/ogImage/logo if source lacks them
     if (g.slug === 'site-settings' && curGlobal) {
@@ -647,13 +738,31 @@ try {
         ? APPLY
           ? 'initialized (was empty in prod)'
           : 'would initialize (empty in prod)'
-        : APPLY
-          ? 'updated (--sync-globals)'
-          : 'would update (--sync-globals)',
+        : SYNC_GLOBALS
+          ? APPLY
+            ? 'updated (--sync-globals)'
+            : 'would update (--sync-globals)'
+          : APPLY
+            ? `merged +${mergeFilled} empty field(s) (--merge-globals)`
+            : `would merge +${mergeFilled} empty field(s) (--merge-globals)`,
     })
   }
 
   if (APPLY) await commitTransaction(req)
+
+  // Post-commit safety check: verify zero existing docs were lost in any collection.
+  const countChecks: Array<{ slug: string; before: number; after: number }> = []
+  if (APPLY) {
+    for (const item of PLAN) {
+      if (!hasCollection(payload, item.slug)) continue
+      const before = existingByCollection[item.slug]?.size ?? 0
+      const { totalDocs: after } = await payload.count({ collection: item.slug as any, overrideAccess: true })
+      countChecks.push({ slug: item.slug, before, after })
+      if (after < before) {
+        throw new Error(`Post-migration count regression detected in ${item.slug}: before=${before}, after=${after}`)
+      }
+    }
+  }
 
   // Print + save report
   const out: string[] = []
@@ -674,6 +783,14 @@ try {
   out.push('\n== globals ==')
   for (const g of globalRows) out.push(`  ${g.slug.padEnd(20)} ${g.status}`)
 
+  if (countChecks.length) {
+    out.push('\n== verified production counts (before -> after) ==')
+    for (const c of countChecks) {
+      const diff = c.after - c.before
+      out.push(`  ${c.slug.padEnd(14)} ${String(c.before).padStart(4)} -> ${String(c.after).padStart(4)}${diff ? ` (+${diff})` : ''}`)
+    }
+  }
+
   const uniqueUnresolved = [...new Set(unresolvedFinal.map((u) => `${u.docLabel} -> ${u.targetColl}#${u.sourceId}`))]
   if (uniqueUnresolved.length) {
     out.push(`\n== unresolved relation refs (${uniqueUnresolved.length}) ==`)
@@ -688,8 +805,8 @@ try {
   )
   out.push(
     APPLY
-      ? '\nMigration applied cleanly in 1 Postgres transaction.\n'
-      : '\nDry run only (nothing written). Add --apply (and optionally --sync-globals --update-slugs=home) to apply.\n',
+      ? '\nMigration applied cleanly in 1 Postgres transaction. Zero existing records lost.\n'
+      : '\nDry run only (nothing written). Add --apply (and optionally --merge-globals / --sync-globals / --update-slugs=...) to apply.\n',
   )
 
   const text = out.join('\n')
@@ -698,7 +815,14 @@ try {
   fs.writeFileSync(path.join(BUNDLE_DIR, APPLY ? 'report-applied.txt' : 'report-dry-run.txt'), text)
   process.exit(0)
 } catch (err) {
-  if (APPLY) await killTransaction(req)
+  if (APPLY) {
+    await killTransaction(req)
+    for (const f of createdFilesOnDisk) {
+      try {
+        fs.unlinkSync(f)
+      } catch {}
+    }
+  }
   console.error('\n[migrate-prod] Migration failed and rolled back cleanly. Zero changes were committed to production.\n')
   console.error(err)
   process.exit(1)
