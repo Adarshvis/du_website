@@ -6,9 +6,11 @@
   const opts = ac ? { signal: ac.signal } : undefined
   let heroTimer = null
   let liveEl = null
+  let langObs = null
   if (typeof window !== 'undefined') {
     window.__duCleanup = () => {
       if (heroTimer) clearTimeout(heroTimer)
+      langObs?.disconnect()
       liveEl?.remove()
       ac?.abort()
       document.body.style.overflow = ''
@@ -19,6 +21,7 @@
     if (!liveEl) {
       liveEl = document.createElement('div')
       liveEl.className = 'sr'
+      liveEl.setAttribute('data-du-live', '1')
       liveEl.setAttribute('aria-live', 'polite')
       liveEl.setAttribute('aria-atomic', 'true')
       document.body.appendChild(liveEl)
@@ -460,52 +463,164 @@
     'Website policies': 'वेबसाइट नीतियां',
     'Back to Home': 'होम पर वापस जाएं',
   }
-  const langStore = (typeof window !== 'undefined' && (window.__duLangStore || (window.__duLangStore = { text: new WeakMap(), attr: new WeakMap() }))) || { text: new WeakMap(), attr: new WeakMap() }
+  const langStore = (typeof window !== 'undefined' && (window.__duLangStore || (window.__duLangStore = { text: new WeakMap(), attr: new WeakMap(), hi: Object.create(null) }))) || { text: new WeakMap(), attr: new WeakMap(), hi: Object.create(null) }
   const origTextMap = langStore.text
   const origAttrMap = langStore.attr
-  const translateString = (str) => {
-    const trimmed = str.trim()
-    if (!trimmed) return str
-    const direct = HI_DICT[trimmed]
-    if (!direct) return str
-    return str.replace(trimmed, direct)
+  const hiCache = langStore.hi
+  try {
+    const rawCache = sessionStorage.getItem('du-hi-cache-v1')
+    if (rawCache) Object.assign(hiCache, JSON.parse(rawCache))
+  } catch {}
+  for (const [k, v] of Object.entries(HI_DICT)) hiCache[k] = v
+
+  const saveHiCache = () => {
+    try {
+      const entries = Object.entries(hiCache).slice(-1500)
+      sessionStorage.setItem('du-hi-cache-v1', JSON.stringify(Object.fromEntries(entries)))
+    } catch {}
   }
-  const applyLangDom = (lang) => {
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
-      acceptNode(node) {
-        const p = node.parentElement
-        if (!p) return NodeFilter.FILTER_REJECT
-        if (['SCRIPT', 'STYLE', 'NOSCRIPT'].includes(p.tagName)) return NodeFilter.FILTER_REJECT
-        if (p.closest('.lang')) return NodeFilter.FILTER_REJECT
-        return node.nodeValue && node.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP
-      },
-    })
-    let curNode
-    while ((curNode = walker.nextNode())) {
-      if (!origTextMap.has(curNode)) origTextMap.set(curNode, curNode.nodeValue)
-      const orig = origTextMap.get(curNode)
-      curNode.nodeValue = lang === 'hi' ? translateString(orig) : orig
+
+  const shouldTranslate = (trimmed) =>
+    trimmed.length > 0 &&
+    trimmed.length <= 1800 &&
+    /[A-Za-z]/.test(trimmed) &&
+    !/^https?:\/\/\S+$/i.test(trimmed) &&
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)
+
+  const withWhitespace = (orig, translated) => {
+    const m = orig.match(/^(\s*)([\s\S]*?)(\s*)$/)
+    return m ? `${m[1]}${translated}${m[3]}` : translated
+  }
+
+  let langApplying = false
+  let langGen = 0
+  let currentLang = 'en'
+
+  const scanAndApplyLang = (lang) => {
+    langApplying = true
+    const misses = new Set()
+    const pendingNodes = []
+    const pendingAttrs = []
+
+    try {
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          const p = node.parentElement
+          if (!p) return NodeFilter.FILTER_REJECT
+          if (['SCRIPT', 'STYLE', 'NOSCRIPT', 'SVG', 'CODE', 'PRE', 'TEXTAREA'].includes(p.tagName) || p.closest('svg')) return NodeFilter.FILTER_REJECT
+          if (p.closest('.lang, [data-du-live]')) return NodeFilter.FILTER_REJECT
+          return node.nodeValue && node.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP
+        },
+      })
+      let curNode
+      while ((curNode = walker.nextNode())) {
+        if (!origTextMap.has(curNode)) origTextMap.set(curNode, curNode.nodeValue)
+        const orig = origTextMap.get(curNode)
+        if (lang !== 'hi') {
+          if (curNode.nodeValue !== orig) curNode.nodeValue = orig
+          continue
+        }
+        const trimmed = orig.trim()
+        if (!shouldTranslate(trimmed)) continue
+        const hit = hiCache[trimmed]
+        if (hit) {
+          const next = withWhitespace(orig, hit)
+          if (curNode.nodeValue !== next) curNode.nodeValue = next
+        } else {
+          misses.add(trimmed)
+          pendingNodes.push({ node: curNode, orig, trimmed })
+        }
+      }
+
+      $$('input[placeholder], [aria-label]').forEach((el) => {
+        if (el.closest('.lang, .tsize, [data-du-live]') || el.classList.contains('contrast')) return
+        if (!origAttrMap.has(el)) {
+          origAttrMap.set(el, {
+            placeholder: el.getAttribute('placeholder'),
+            ariaLabel: el.getAttribute('aria-label'),
+          })
+        }
+        const saved = origAttrMap.get(el)
+        for (const [prop, attrName] of [['placeholder', 'placeholder'], ['ariaLabel', 'aria-label']]) {
+          const orig = saved[prop]
+          if (orig == null) continue
+          if (lang !== 'hi') {
+            if (el.getAttribute(attrName) !== orig) el.setAttribute(attrName, orig)
+            continue
+          }
+          const trimmed = orig.trim()
+          if (!shouldTranslate(trimmed)) continue
+          const hit = hiCache[trimmed]
+          if (hit) {
+            const next = withWhitespace(orig, hit)
+            if (el.getAttribute(attrName) !== next) el.setAttribute(attrName, next)
+          } else {
+            misses.add(trimmed)
+            pendingAttrs.push({ el, attrName, orig, trimmed })
+          }
+        }
+      })
+    } finally {
+      langApplying = false
     }
-    $$('input[placeholder], [aria-label]').forEach((el) => {
-      if (el.closest('.lang') || el.closest('.tsize') || el.classList.contains('contrast')) return
-      if (!origAttrMap.has(el)) {
-        origAttrMap.set(el, {
-          placeholder: el.getAttribute('placeholder'),
-          ariaLabel: el.getAttribute('aria-label'),
+
+    return { misses: [...misses], pendingNodes, pendingAttrs }
+  }
+
+  const translatePageAsync = async (gen) => {
+    const { misses, pendingNodes, pendingAttrs } = scanAndApplyLang('hi')
+    if (!misses.length) {
+      dispatchEvent(new Event('resize'))
+      return
+    }
+    const langWrap = document.querySelector('.lang')
+    langWrap?.setAttribute('aria-busy', 'true')
+    try {
+      for (let i = 0; i < misses.length; i += 80) {
+        if (gen !== langGen || currentLang !== 'hi') return
+        const batch = misses.slice(i, i + 80)
+        const res = await fetch('/api/translate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ target: 'hi', texts: batch }),
+          signal: ac?.signal,
+        })
+        if (!res.ok) continue
+        const data = await res.json()
+        const list = Array.isArray(data?.translations) ? data.translations : []
+        batch.forEach((src, idx) => {
+          const tr = typeof list[idx] === 'string' && list[idx].trim() ? list[idx] : src
+          hiCache[src] = tr
         })
       }
-      const saved = origAttrMap.get(el)
-      if (saved.placeholder != null) {
-        el.setAttribute('placeholder', lang === 'hi' ? translateString(saved.placeholder) : saved.placeholder)
+      saveHiCache()
+      if (gen !== langGen || currentLang !== 'hi') return
+      langApplying = true
+      try {
+        for (const item of pendingNodes) {
+          const tr = hiCache[item.trimmed]
+          if (tr && item.node.isConnected) item.node.nodeValue = withWhitespace(item.orig, tr)
+        }
+        for (const item of pendingAttrs) {
+          const tr = hiCache[item.trimmed]
+          if (tr && item.el.isConnected) item.el.setAttribute(item.attrName, withWhitespace(item.orig, tr))
+        }
+      } finally {
+        langApplying = false
       }
-      if (saved.ariaLabel != null) {
-        el.setAttribute('aria-label', lang === 'hi' ? translateString(saved.ariaLabel) : saved.ariaLabel)
-      }
-    })
+      dispatchEvent(new Event('resize'))
+    } catch {
+      // Keep fast-dict + English fallback silently if aborted or offline
+    } finally {
+      langWrap?.removeAttribute('aria-busy')
+    }
   }
+
   const langBtns = $$('[data-du-lang]')
   const setLang = (lang, shouldAnnounce) => {
     const target = lang === 'hi' ? 'hi' : 'en'
+    currentLang = target
+    const myGen = ++langGen
     document.documentElement.lang = target
     langBtns.forEach((b) => {
       const on = b.dataset.duLang === target
@@ -513,12 +628,28 @@
       if (on) b.setAttribute('aria-current', 'true')
       else b.removeAttribute('aria-current')
     })
-    applyLangDom(target)
+    if (target === 'hi') {
+      translatePageAsync(myGen)
+    } else {
+      scanAndApplyLang('en')
+    }
     try { localStorage.setItem('du-lang', target) } catch {}
     if (shouldAnnounce) announce(target === 'hi' ? 'भाषा हिंदी में बदली गई' : 'Language switched to English')
     dispatchEvent(new Event('resize'))
   }
   if (langBtns.length) {
+    let mutTimer = 0
+    const mainEl = document.getElementById('main')
+    if (mainEl && typeof MutationObserver !== 'undefined') {
+      langObs = new MutationObserver(() => {
+        if (langApplying || currentLang !== 'hi') return
+        clearTimeout(mutTimer)
+        mutTimer = setTimeout(() => {
+          if (currentLang === 'hi') translatePageAsync(langGen)
+        }, 80)
+      })
+      langObs.observe(mainEl, { childList: true, subtree: true })
+    }
     langBtns.forEach((b) => b.addEventListener('click', () => setLang(b.dataset.duLang, true), opts))
     let savedLang = 'en'
     try { if (localStorage.getItem('du-lang') === 'hi') savedLang = 'hi' } catch {}
