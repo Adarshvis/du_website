@@ -211,7 +211,7 @@ export const UqKeyFacts: Block = {
         {
           type: 'row',
           fields: [
-            { ...iconField('icon', 'Icon', 'clock'), admin: { width: '20%' } },
+            iconField('icon', 'Icon', 'clock', undefined, '20%'),
             { name: 'label', type: 'text', required: true, label: 'Label (dt)', admin: { width: '25%' } },
             { name: 'value', type: 'text', required: true, label: 'Value (dd)', admin: { width: '30%' } },
             { name: 'note', type: 'text', label: 'Small note (dd small)', admin: { width: '25%' } },

@@ -7,6 +7,7 @@
  */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { OX_ICONS } from '../../blocks/ox/shared'
+import { LUCIDE_SELECT_OPTIONS } from '../lucideIcons'
 import { hasContent, heading, heroExtras, heroFlat, joinRich, linkNode, linesRich, list, paragraph, plainText, portableRich, rich, richFromText, richLinks, sectionsToRich, textNode } from './rich'
 import type { Card, EventItem, Link, NavLink, Section } from './types'
 import { a, badgeLines, badgeRows, defined, id, link, links, m, metaLines, s, statValue, tags, withKicker } from './util'
@@ -295,7 +296,7 @@ function sidenavLinks(b: any): NavLink[] {
  * sections → OX
  * ========================================================================================== */
 let galleries = 0
-const ICONS = new Set<string>(OX_ICONS)
+const ICONS = new Set<string>([...OX_ICONS, ...LUCIDE_SELECT_OPTIONS.map((o) => o.value)])
 const anchor = (v?: string) => (v && /^[A-Za-z][\w-]*$/.test(v) ? v : undefined)
 const lnk = (l?: Link) => (l?.url ? { label: l.label || l.url, url: l.url, newTab: Boolean(l.newTab) } : undefined)
 const head = (title?: string, intro?: string, l?: Link) => (title || intro || l?.url ? { title, intro, link: lnk(l) } : undefined)

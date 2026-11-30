@@ -4,6 +4,8 @@
  */
 import React from 'react'
 import Link from 'next/link'
+import { isLucideIcon } from '@/lib/lucideIcons'
+import { LucideIcon } from '../LucideIcon'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export type Any = any
@@ -30,6 +32,9 @@ export const ph = (name: string) => `${ASSET}/images/${name}.svg`
  * ---------------------------------------------------------------------------------------- */
 export function Icon({ name, className }: { name?: string | null; className?: string }) {
   if (!name) return null
+  if (isLucideIcon(name)) {
+    return <LucideIcon name={name} className={cx('c-icon', className)} strokeWidth={1.9} />
+  }
   return (
     <svg className={cx('c-icon', className)} aria-hidden="true">
       <use href={`#i-${name}`}></use>

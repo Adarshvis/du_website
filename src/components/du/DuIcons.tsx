@@ -3,8 +3,10 @@
  * `.ico` class the du stylesheet / runtime expect. Names come from DU_ICONS (src/blocks/du/home.ts).
  */
 import React from 'react'
+import { LucideIcon } from '../LucideIcon'
+import { isLucideIcon } from '@/lib/lucideIcons'
 
-const P: Record<string, React.ReactNode> = {
+export const DU_ICON_PATHS: Record<string, React.ReactNode> = {
   'arrow-right': <path d="M5 12h14M13 6l6 6-6 6" />,
   'chevron-right': <path d="M9 6l6 6-6 6" />,
   'chevron-down': <path d="M6 9l6 6 6-6" />,
@@ -46,10 +48,15 @@ const P: Record<string, React.ReactNode> = {
 }
 
 export function Icon({ name, className, size = 20 }: { name?: string | null; className?: string; size?: number }) {
-  if (!name || !P[name]) return null
+  if (!name) return null
+  const cls = ['ico', className].filter(Boolean).join(' ')
+  if (isLucideIcon(name)) {
+    return <LucideIcon name={name} className={cls} size={size} strokeWidth={1.8} />
+  }
+  if (!DU_ICON_PATHS[name]) return null
   return (
-    <svg className={['ico', className].filter(Boolean).join(' ')} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {P[name]}
+    <svg className={cls} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {DU_ICON_PATHS[name]}
     </svg>
   )
 }

@@ -1,7 +1,9 @@
-/** Template 3 icons: inline SVG paths (24×24 viewBox), stroke icons use currentColor. Original artwork. */
+/** Template 3 icons: inline SVG paths (24×24 viewBox) + Lucide support. */
 import React from 'react'
+import { LucideIcon } from '../LucideIcon'
+import { isLucideIcon } from '@/lib/lucideIcons'
 
-const STROKE: Record<string, string> = {
+export const UB_STROKE: Record<string, string> = {
   'chev-r': 'M9 5l7 7-7 7',
   'chev-l': 'M15 5l-7 7 7 7',
   'chev-d': 'M5 9l7 7 7-7',
@@ -32,7 +34,7 @@ const STROKE: Record<string, string> = {
 }
 
 /** Filled brand glyphs for the footer social row (simple original shapes, 24×24). */
-const FILLED: Record<string, string> = {
+export const UB_FILLED: Record<string, string> = {
   facebook: 'M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.8 1.3-3.8 3.8v2.4H8v3h2.5V21z',
   instagram:
     'M12 7.3a4.7 4.7 0 100 9.4 4.7 4.7 0 000-9.4zm0 7.7a3 3 0 110-6 3 3 0 010 6zM17 6a1 1 0 100 2 1 1 0 000-2zM8 3h8a5 5 0 015 5v8a5 5 0 01-5 5H8a5 5 0 01-5-5V8a5 5 0 015-5zm0 1.7A3.3 3.3 0 004.7 8v8A3.3 3.3 0 008 19.3h8a3.3 3.3 0 003.3-3.3V8A3.3 3.3 0 0016 4.7z',
@@ -44,12 +46,16 @@ const FILLED: Record<string, string> = {
 
 export function UbIcon({ name, className, title }: { name?: string | null; className?: string; title?: string }) {
   if (!name) return null
-  const filled = FILLED[name]
-  const d = filled || STROKE[name]
+  const cls = className ? `ub-i ${className}` : 'ub-i'
+  if (isLucideIcon(name)) {
+    return <LucideIcon name={name} className={cls} strokeWidth={2} title={title} />
+  }
+  const filled = UB_FILLED[name]
+  const d = filled || UB_STROKE[name]
   if (!d) return null
   return (
     <svg
-      className={className ? `ub-i ${className}` : 'ub-i'}
+      className={cls}
       viewBox="0 0 24 24"
       aria-hidden={title ? undefined : true}
       role={title ? 'img' : undefined}

@@ -201,23 +201,19 @@ export function DuHeader({ data, currentPath }: { data: Any; currentPath?: strin
                 <Icon name="home" size={16} />
                 <span>{str(u.homeLink?.label) || 'Home'}</span>
               </A>
-              {str(u.srAccess?.url) ? (
-                <A href={u.srAccess.url} className="tools__sr">
-                  {str(u.srAccess?.label) || 'Screen reader access'}
-                </A>
-              ) : null}
-              {str(u.hindiUrl) ? (
-                <span className="lang">
-                  <A href={u.hindiUrl} hrefLang="hi" lang="hi">
-                    {str(u.hindiLabel) || 'हिंदी'}
-                  </A>
-                  <a href="#main" aria-current="true">
-                    {str(u.englishLabel) || 'English'}
-                  </a>
-                </span>
-              ) : null}
+              <A href={str(u.srAccess?.url) || '/screen-reader-access'} className="tools__sr">
+                {str(u.srAccess?.label) || 'Screen reader access'}
+              </A>
+              <span className="lang" role="group" aria-label="Language switch">
+                <button type="button" data-du-lang="hi" lang="hi" aria-pressed="false">
+                  {str(u.hindiLabel) || 'हिंदी'}
+                </button>
+                <button type="button" data-du-lang="en" aria-pressed="true" aria-current="true">
+                  {str(u.englishLabel) || 'English'}
+                </button>
+              </span>
               <span className="tsize" role="group" aria-label="Text size">
-                <button type="button" data-size="0.9" aria-pressed="false" aria-label="Decrease text size">
+                <button type="button" data-size="down" aria-pressed="false" aria-label="Decrease text size">
                   A−
                 </button>
                 <button type="button" data-size="1" aria-pressed="true" aria-label="Normal text size">
@@ -227,7 +223,7 @@ export function DuHeader({ data, currentPath }: { data: Any; currentPath?: strin
                   A+
                 </button>
               </span>
-              <button type="button" className="contrast" aria-pressed="false" aria-label="High contrast">
+              <button type="button" className="contrast" aria-pressed="false" aria-label="Toggle high contrast">
                 ◐
               </button>
             </span>

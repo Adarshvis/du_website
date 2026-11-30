@@ -7,8 +7,9 @@
  */
 import type { Block, SelectField } from 'payload'
 import { DU_MEDIA, duBlockFields, duImage, duLinkGroup, duLinksArray, subTable } from './shared'
+import { ICON_PICKER, withLucideOptions, type LucideOptionValue } from '../../lib/lucideIcons'
 
-/** Inline-SVG icon names available to du blocks (rendered by src/components/du/DuIcons.tsx). */
+/** Inline-SVG + Lucide icon names available to du blocks (rendered by src/components/du/DuIcons.tsx). */
 export const DU_ICONS = [
   'arrow-right', 'chevron-right', 'chevron-down', 'search', 'calendar', 'clock', 'map-pin',
   'play', 'pause', 'menu', 'close', 'home', 'layers', 'columns', 'books', 'credit', 'clip',
@@ -16,15 +17,15 @@ export const DU_ICONS = [
   'award', 'star', 'check', 'building', 'briefcase', 'flask', 'heart', 'facebook', 'x',
   'instagram', 'youtube', 'linkedin',
 ] as const
-export type DuIconName = (typeof DU_ICONS)[number]
+export type DuIconName = (typeof DU_ICONS)[number] | LucideOptionValue
 
 const iconField = (name = 'icon', label = 'Icon', defaultValue?: DuIconName): SelectField => ({
   name,
   type: 'select',
   label,
   defaultValue,
-  options: DU_ICONS.map((v) => ({ label: v, value: v })),
-  admin: { description: 'Icon from the DU icon set (leave empty for none).' },
+  options: withLucideOptions(DU_ICONS.map((v) => ({ label: v, value: v }))),
+  admin: { description: 'Icon from the DU or Lucide icon set (leave empty for none).', ...ICON_PICKER },
 })
 
 /* ---- 1. Hero carousel + quick-access tasks -------------------------------------------------- */

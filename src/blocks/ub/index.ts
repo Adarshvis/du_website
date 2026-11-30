@@ -9,6 +9,7 @@
  */
 import type { ArrayField, Block, Field } from 'payload'
 import { linkSubFields, subTable } from '../ox/shared'
+import { ICON_PICKER, withLucideOptions } from '../../lib/lucideIcons'
 
 export const UB_MEDIA = 'ub-media' as const
 const G = { heroes: 'Template 3 · Heroes', content: 'Template 3 · Content', lists: 'Template 3 · Lists', layout: 'Template 3 · Layout' }
@@ -161,7 +162,18 @@ export const UbIconGrid = block('ubIconGrid', 'Icon grid / carousel', G.content,
     'items',
     'Items',
     'items',
-    [select('icon', 'Icon', UB_ICONS.map((v) => [v, v])), txt('value', 'Number / title', { required: true }), txt('label', 'Label'), area('text', 'More text (carousel "+")')],
+    [
+      {
+        name: 'icon',
+        type: 'select',
+        label: 'Icon',
+        options: withLucideOptions(UB_ICONS.map((v) => ({ label: v, value: v }))),
+        admin: { ...ICON_PICKER },
+      },
+      txt('value', 'Number / title', { required: true }),
+      txt('label', 'Label'),
+      area('text', 'More text (carousel "+")'),
+    ],
     { minRows: 1, maxRows: 12 },
   ),
   link('cta', 'Button'),

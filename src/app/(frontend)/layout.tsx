@@ -283,7 +283,11 @@ export default async function FrontendLayout({
         suppressHydrationWarning
       >
         <head>
-          <script dangerouslySetInnerHTML={{ __html: `document.documentElement.className = document.documentElement.className.replace('no-js','js');` }} />
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `try{var d=document.documentElement;d.className=d.className.replace('no-js','js');var sz=Number(localStorage.getItem('du-size'));if(sz>=0.85&&sz<=1.3){d.style.setProperty('--root',Math.round(sz*100)+'%');d.style.setProperty('--ts',String(sz));}if(localStorage.getItem('du-hc')==='1')d.classList.add('hc');if(localStorage.getItem('du-lang')==='hi')d.lang='hi';}catch(e){}`,
+            }}
+          />
           <link rel="preconnect" href="https://fonts.googleapis.com" />
           <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
           <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Newsreader:opsz,wght@6..72,500&display=swap" precedence="du-fonts" />

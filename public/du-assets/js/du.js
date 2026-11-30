@@ -5,12 +5,26 @@
   const ac = typeof AbortController !== 'undefined' ? new AbortController() : null
   const opts = ac ? { signal: ac.signal } : undefined
   let heroTimer = null
+  let liveEl = null
   if (typeof window !== 'undefined') {
     window.__duCleanup = () => {
       if (heroTimer) clearTimeout(heroTimer)
+      liveEl?.remove()
       ac?.abort()
       document.body.style.overflow = ''
     }
+  }
+  const announce = (msg) => {
+    if (!msg) return
+    if (!liveEl) {
+      liveEl = document.createElement('div')
+      liveEl.className = 'sr'
+      liveEl.setAttribute('aria-live', 'polite')
+      liveEl.setAttribute('aria-atomic', 'true')
+      document.body.appendChild(liveEl)
+    }
+    liveEl.textContent = ''
+    requestAnimationFrame(() => { if (liveEl) liveEl.textContent = msg })
   }
 
   const $$ = (s, r = document) => [...r.querySelectorAll(s)]
@@ -314,23 +328,201 @@
     onScroll()
   }
 
+  // Text size controls (A- / A / A+)
+  const SIZE_STEPS = [0.85, 0.9, 1, 1.15, 1.3]
   let size = 1
-  const setSize = (s) => {
-    size = s
-    document.documentElement.style.setProperty('--root', Math.round(s * 100) + '%')
-    $$('.tsize button').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.size === '0.9' && s === 0.9) || (b.dataset.size === '1' && s === 1) || (b.dataset.size === 'up' && s > 1))))
-    try { localStorage.setItem('du-size', String(s)) } catch {}
+  const setSize = (s, shouldAnnounce) => {
+    size = Math.min(1.3, Math.max(0.85, Number(s) || 1))
+    document.documentElement.style.setProperty('--root', Math.round(size * 100) + '%')
+    document.documentElement.style.setProperty('--ts', String(size))
+    $$('.tsize button').forEach((b) => {
+      const ds = b.dataset.size
+      const active =
+        ((ds === 'down' || ds === '0.9') && size < 1) ||
+        (ds === '1' && size === 1) ||
+        (ds === 'up' && size > 1)
+      b.setAttribute('aria-pressed', String(active))
+    })
+    try { localStorage.setItem('du-size', String(size)) } catch {}
+    if (shouldAnnounce) announce(`Text size set to ${Math.round(size * 100)} percent`)
+    dispatchEvent(new Event('resize'))
   }
-  $$('.tsize button').forEach(b => b.addEventListener('click', () => setSize(b.dataset.size === 'up' ? (size >= 1.15 ? 1.3 : 1.15) : Number(b.dataset.size)), opts))
-  try { const s = Number(localStorage.getItem('du-size')); if (s) setSize(s) } catch {}
+  $$('.tsize button').forEach((b) =>
+    b.addEventListener('click', () => {
+      const ds = b.dataset.size
+      let next = 1
+      if (ds === 'up') {
+        next = SIZE_STEPS.find((x) => x > size + 0.001) ?? SIZE_STEPS[SIZE_STEPS.length - 1]
+      } else if (ds === 'down' || ds === '0.9') {
+        next = [...SIZE_STEPS].reverse().find((x) => x < size - 0.001) ?? SIZE_STEPS[0]
+      } else {
+        next = Number(ds) || 1
+      }
+      setSize(next, true)
+    }, opts),
+  )
+  try {
+    const savedSize = Number(localStorage.getItem('du-size'))
+    if (savedSize >= 0.85 && savedSize <= 1.3) setSize(savedSize, false)
+  } catch {}
 
+  // High contrast toggle (persisted across pages & reloads)
   const hc = document.querySelector('.contrast')
+  const setContrast = (on, shouldAnnounce) => {
+    document.documentElement.classList.toggle('hc', on)
+    if (hc) hc.setAttribute('aria-pressed', String(on))
+    try { localStorage.setItem('du-hc', on ? '1' : '0') } catch {}
+    if (shouldAnnounce) announce(on ? 'High contrast enabled' : 'High contrast disabled')
+  }
   if (hc) {
-    hc.addEventListener('click', () => {
-      const on = hc.getAttribute('aria-pressed') !== 'true'
-      hc.setAttribute('aria-pressed', String(on))
-      document.documentElement.classList.toggle('hc', on)
-    }, opts)
+    let savedHc = document.documentElement.classList.contains('hc')
+    try {
+      const raw = localStorage.getItem('du-hc')
+      if (raw === '1') savedHc = true
+      else if (raw === '0') savedHc = false
+    } catch {}
+    setContrast(savedHc, false)
+    hc.addEventListener('click', () => setContrast(!document.documentElement.classList.contains('hc'), true), opts)
+  }
+
+  // Hindi / English switcher (reversible UI & navigation translation)
+  const HI_DICT = {
+    'Skip to main content': 'मुख्य सामग्री पर जाएं',
+    'Home': 'होम',
+    'Screen reader access': 'स्क्रीन रीडर एक्सेस',
+    'Quick links': 'त्वरित लिंक',
+    'Institution of Eminence': 'उत्कृष्ट संस्थान',
+    'Colleges': 'महाविद्यालय',
+    'Departments': 'विभाग',
+    'Important Links': 'महत्वपूर्ण लिंक',
+    'Search': 'खोजें',
+    'Search du.ac.in': 'du.ac.in में खोजें',
+    'Search University of Delhi': 'दिल्ली विश्वविद्यालय में खोजें',
+    'Apply now': 'अभी आवेदन करें',
+    'Admissions 2026-27': 'प्रवेश 2026-27',
+    'Admissions 2026–27': 'प्रवेश 2026–27',
+    'About DU': 'डीयू के बारे में',
+    'Academics': 'शैक्षणिक',
+    'Courses & Syllabi': 'पाठ्यक्रम एवं पाठ्यविवरण',
+    'Courses Syllabi': 'पाठ्यक्रम एवं पाठ्यविवरण',
+    'Research': 'अनुसंधान',
+    'Libraries': 'पुस्तकालय',
+    'Amenities': 'सुविधाएं',
+    'Alumni': 'पूर्व छात्र',
+    'Administration': 'प्रशासन',
+    'Campuses': 'परिसर',
+    'Tenders': 'निविदाएं',
+    'News & Events': 'समाचार एवं कार्यक्रम',
+    'Highlights': 'मुख्य आकर्षण',
+    'Urgent': 'अत्यावश्यक',
+    'Menu': 'मेनू',
+    'Close': 'बंद करें',
+    'Notifications': 'अधिसूचनाएं',
+    'Notices & Notifications': 'सूचनाएं एवं अधिसूचनाएं',
+    'Events': 'कार्यक्रम',
+    'Upcoming Events': 'आगामी कार्यक्रम',
+    'News': 'समाचार',
+    'Latest News': 'नवीनतम समाचार',
+    'DU in Focus': 'फोकस में डीयू',
+    'University at a Glance': 'एक नज़र में विश्वविद्यालय',
+    'Find a College': 'महाविद्यालय खोजें',
+    'Start your DU journey': 'अपनी डीयू यात्रा शुरू करें',
+    'Explore': 'अन्वेषण करें',
+    'Campus Life': 'परिसर जीवन',
+    'Student Services': 'छात्र सेवाएं',
+    'Services': 'सेवाएं',
+    'Connect with us': 'हमसे जुड़ें',
+    'View all': 'सभी देखें',
+    'View all colleges': 'सभी महाविद्यालय देखें',
+    'All notices': 'सभी सूचनाएं',
+    'All events': 'सभी कार्यक्रम',
+    'Read more': 'और पढ़ें',
+    'Show more': 'और दिखाएं',
+    'University of Delhi': 'दिल्ली विश्वविद्यालय',
+    'North Campus': 'उत्तरी परिसर',
+    'South Campus': 'दक्षिणी परिसर',
+    'Undergraduate': 'स्नातक',
+    'Postgraduate': 'स्नातकोत्तर',
+    'Courses': 'पाठ्यक्रम',
+    'Whole website': 'पूरी वेबसाइट',
+    'Academic calendar': 'शैक्षणिक कैलेंडर',
+    'Overview': 'अवलोकन',
+    'Vision and Mission': 'दृष्टि एवं लक्ष्य',
+    'Annual Reports': 'वार्षिक रिपोर्ट',
+    'DU Ranking': 'डीयू रैंकिंग',
+    'Student Grievance Redressal': 'छात्र शिकायत निवारण',
+    'Accessibility Statement': 'सुगम्यता विवरण',
+    'Sitemap': 'साइटमैप',
+    'Help': 'सहायता',
+    'Feedback': 'प्रतिक्रिया',
+    'Privacy Policy': 'गोपनीयता नीति',
+    'Disclaimer': 'अस्वीकरण',
+    'Website policies': 'वेबसाइट नीतियां',
+    'Back to Home': 'होम पर वापस जाएं',
+  }
+  const langStore = (typeof window !== 'undefined' && (window.__duLangStore || (window.__duLangStore = { text: new WeakMap(), attr: new WeakMap() }))) || { text: new WeakMap(), attr: new WeakMap() }
+  const origTextMap = langStore.text
+  const origAttrMap = langStore.attr
+  const translateString = (str) => {
+    const trimmed = str.trim()
+    if (!trimmed) return str
+    const direct = HI_DICT[trimmed]
+    if (!direct) return str
+    return str.replace(trimmed, direct)
+  }
+  const applyLangDom = (lang) => {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        const p = node.parentElement
+        if (!p) return NodeFilter.FILTER_REJECT
+        if (['SCRIPT', 'STYLE', 'NOSCRIPT'].includes(p.tagName)) return NodeFilter.FILTER_REJECT
+        if (p.closest('.lang')) return NodeFilter.FILTER_REJECT
+        return node.nodeValue && node.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP
+      },
+    })
+    let curNode
+    while ((curNode = walker.nextNode())) {
+      if (!origTextMap.has(curNode)) origTextMap.set(curNode, curNode.nodeValue)
+      const orig = origTextMap.get(curNode)
+      curNode.nodeValue = lang === 'hi' ? translateString(orig) : orig
+    }
+    $$('input[placeholder], [aria-label]').forEach((el) => {
+      if (el.closest('.lang') || el.closest('.tsize') || el.classList.contains('contrast')) return
+      if (!origAttrMap.has(el)) {
+        origAttrMap.set(el, {
+          placeholder: el.getAttribute('placeholder'),
+          ariaLabel: el.getAttribute('aria-label'),
+        })
+      }
+      const saved = origAttrMap.get(el)
+      if (saved.placeholder != null) {
+        el.setAttribute('placeholder', lang === 'hi' ? translateString(saved.placeholder) : saved.placeholder)
+      }
+      if (saved.ariaLabel != null) {
+        el.setAttribute('aria-label', lang === 'hi' ? translateString(saved.ariaLabel) : saved.ariaLabel)
+      }
+    })
+  }
+  const langBtns = $$('[data-du-lang]')
+  const setLang = (lang, shouldAnnounce) => {
+    const target = lang === 'hi' ? 'hi' : 'en'
+    document.documentElement.lang = target
+    langBtns.forEach((b) => {
+      const on = b.dataset.duLang === target
+      b.setAttribute('aria-pressed', String(on))
+      if (on) b.setAttribute('aria-current', 'true')
+      else b.removeAttribute('aria-current')
+    })
+    applyLangDom(target)
+    try { localStorage.setItem('du-lang', target) } catch {}
+    if (shouldAnnounce) announce(target === 'hi' ? 'भाषा हिंदी में बदली गई' : 'Language switched to English')
+    dispatchEvent(new Event('resize'))
+  }
+  if (langBtns.length) {
+    langBtns.forEach((b) => b.addEventListener('click', () => setLang(b.dataset.duLang, true), opts))
+    let savedLang = 'en'
+    try { if (localStorage.getItem('du-lang') === 'hi') savedLang = 'hi' } catch {}
+    if (savedLang === 'hi') setLang('hi', false)
   }
 
   // highlights marquee: constant reading speed (~50 px/s)

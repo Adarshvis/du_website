@@ -10,6 +10,7 @@
  */
 import type { ArrayField, Field, GroupField, SelectField } from 'payload'
 import { COLOR_PICKER, colorField } from '../../globals/fields'
+import { ICON_PICKER, withLucideOptions, type LucideOptionValue } from '../../lib/lucideIcons'
 
 export const OX_MEDIA = 'ox-media' as const
 
@@ -61,7 +62,7 @@ export const OX_ICONS = [
   'rss',
   'podcast',
 ] as const
-export type OxIcon = (typeof OX_ICONS)[number]
+export type OxIcon = (typeof OX_ICONS)[number] | LucideOptionValue
 
 /** Upload to the Template-2 media library. */
 export const oxImage = (name: string, label: string, extra: Record<string, unknown> = {}): Field =>
@@ -84,14 +85,24 @@ export const oxColorField = (name: string, label: string, width?: string): Field
         : 'Must be a hex color like #002147 or #0af',
   } as Field)
 
-/** Icon picker (proto-ox icon sprite names). Empty = no icon / component default. */
-export const iconField = (name = 'icon', label = 'Icon', defaultValue?: OxIcon, description?: string): SelectField => ({
+/** Icon picker (proto-ox + Lucide icons). Empty = no icon / component default. */
+export const iconField = (
+  name = 'icon',
+  label = 'Icon',
+  defaultValue?: OxIcon,
+  description?: string,
+  width?: string,
+): SelectField => ({
   name,
   type: 'select',
   label,
   defaultValue,
-  options: OX_ICONS.map((v) => ({ label: v, value: v })),
-  admin: { description: description ?? 'Icon from the Template 2 icon set (leave empty for none / the component default).' },
+  options: withLucideOptions(OX_ICONS.map((v) => ({ label: v, value: v }))),
+  admin: {
+    description: description ?? 'Icon from the Template 2 or Lucide icon set (leave empty for none / the component default).',
+    ...(width ? { width } : {}),
+    ...ICON_PICKER,
+  },
 })
 
 /** label + url + newTab (+ optional icon). All optional: the renderer skips links without url. */
@@ -199,7 +210,7 @@ export const oxMetaArray = (name = 'meta', label = 'Meta rows (icon + text)', db
   admin: { initCollapsed: true },
   fields: [
     { type: 'row', fields: [
-      { ...iconField('icon', 'Icon', 'calendar'), admin: { width: '25%' } },
+      iconField('icon', 'Icon', 'calendar', undefined, '25%'),
       { name: 'text', type: 'text', required: true, label: 'Text', admin: { width: '45%' } },
       { name: 'url', type: 'text', label: 'Link (mailto:, tel:, URL)', admin: { width: '30%' } },
     ] },
@@ -220,7 +231,7 @@ export const oxShareArray = (name = 'share', label = 'Share buttons (.c-share__l
   admin: { initCollapsed: true, description: 'Round social buttons. Icon = platform; label = aria-label (e.g. "Share on X").' },
   fields: [
     { type: 'row', fields: [
-      { ...iconField('icon', 'Icon', 'x'), admin: { width: '25%' } },
+      iconField('icon', 'Icon', 'x', undefined, '25%'),
       { name: 'label', type: 'text', required: true, label: 'aria-label', admin: { width: '35%' } },
       { name: 'url', type: 'text', required: true, label: 'URL (mailto:?subject=… for email)', admin: { width: '40%' } },
     ] },

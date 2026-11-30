@@ -1,5 +1,6 @@
 import type { GlobalConfig } from 'payload'
 import { colorField, linkFields } from './fields'
+import { ICON_PICKER, withLucideOptions } from '../lib/lucideIcons'
 
 export const gradientDirections = [
   { label: 'Top → bottom', value: 'down' },
@@ -197,11 +198,12 @@ export const Header: GlobalConfig = {
               name: 'icon',
               type: 'select',
               defaultValue: 'none',
-              options: [
+              admin: { ...ICON_PICKER },
+              options: withLucideOptions([
                 { label: 'None', value: 'none' },
                 { label: 'Lock', value: 'lock' },
                 { label: 'Chevron', value: 'chevron' },
-              ],
+              ]),
             },
           ],
         },

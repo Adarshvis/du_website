@@ -12,6 +12,7 @@
  */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { UQ_ICONS } from '../../blocks/unique/shared'
+import { LUCIDE_SELECT_OPTIONS } from '../lucideIcons'
 import { hasContent, heading, heroExtras, heroFlat, joinRich, linkNode, linesRich, list, paragraph, plainText, portableRich, rich, richFromText, richLinks, sectionsToRich, textNode } from './rich'
 import type { Card, EventItem, HeroSlide, Link, NavLink, Section } from './types'
 import { a, badgeLines, badgeRows, defined, id, link, links, m, metaLines, s, tags } from './util'
@@ -435,7 +436,7 @@ function sidenav(b: any): { title?: string; url?: string; links: NavLink[]; toc?
  * sections → Unique
  * ========================================================================================== */
 let galleries = 0
-const ICONS = new Set<string>(UQ_ICONS)
+const ICONS = new Set<string>([...UQ_ICONS, ...LUCIDE_SELECT_OPTIONS.map((o) => o.value)])
 const anchor = (v?: string) => (v && /^[A-Za-z][\w-]*$/.test(v) ? v : undefined)
 const lnk = (l?: Link) => (l?.url ? { label: l.label || l.url, url: l.url, newTab: Boolean(l.newTab) } : undefined)
 const head = (title?: string, intro?: string, l?: Link) => (title || intro || l?.url ? { title, intro, link: lnk(l) } : undefined)

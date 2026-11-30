@@ -1,5 +1,6 @@
 import type { GlobalConfig } from 'payload'
 import { DU_MEDIA } from '../blocks/du/shared'
+import { ICON_PICKER, withLucideOptions } from '../lib/lucideIcons'
 
 export const DuFooter: GlobalConfig = {
   slug: 'du-footer',
@@ -32,13 +33,13 @@ export const DuFooter: GlobalConfig = {
                   type: 'select',
                   label: 'Icon',
                   defaultValue: 'map-pin',
-                  admin: { width: '25%' },
-                  options: [
+                  admin: { width: '25%', ...ICON_PICKER },
+                  options: withLucideOptions([
                     { label: 'Address', value: 'map-pin' },
                     { label: 'Phone', value: 'phone' },
                     { label: 'Email', value: 'mail' },
                     { label: 'Website', value: 'globe' },
-                  ],
+                  ]),
                 },
                 { name: 'title', type: 'text', label: 'Title (bold)', admin: { width: '35%' } },
                 { name: 'text', type: 'text', label: 'Text', required: true, admin: { width: '40%' } },
