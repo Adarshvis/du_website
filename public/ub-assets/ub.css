@@ -2680,3 +2680,201 @@ html.ub-js .ub-tabs__panel:not(.is-active) {
     scroll-behavior: auto !important;
   }
 }
+
+/* long menus: first 5 items in the bar, everything behind a labelled Menu button */
+.ub-nav{flex:1 1 auto;min-width:0}
+.ub-nav__list{flex-wrap:nowrap}
+.ub-nav__link{white-space:nowrap}
+.ub-hd[data-many] .ub-burger{display:inline-flex;align-items:center;gap:8px;width:auto;height:36px;padding:0 14px;border-radius:999px;font:600 14px/1 var(--ub-sans)}
+.ub-hd[data-many] .ub-burger .ub-i{font-size:20px}
+.ub-burger__label{display:none}
+.ub-hd[data-many] .ub-burger .ub-burger__label{display:inline}
+@media (max-width:999px){.ub-burger__label{display:none!important}}
+/* desktop drawer: start below the hanging logo flag so nothing sits under it */
+@media (min-width:1000px){.ub-drawer{padding-top:104px}}
+/* Menu button: a little further in from the right edge */
+.ub-hd[data-many] .ub-burger{margin-right:clamp(16px,2.5vw,40px)}
+
+/* mega panel (buffalo.edu pattern): image card + intro on the left, headed link columns on the right */
+@media (min-width:1000px){
+  .ub-mega{left:calc(16px + var(--ub-flag-w));right:16px;max-width:none}
+  .ub-mega__head{color:var(--ub-blue);font-size:28px}
+  .ub-mega__body{gap:0;align-items:flex-start}
+  .ub-mega__intro{flex:2.2;gap:24px;padding-right:24px;align-items:flex-start}
+  .ub-mega__img{width:min(22vw,322px);height:min(22vw,322px);flex:none}
+  .ub-mega__intro p{font-size:19px;line-height:1.55;margin:0}
+  .ub-mega__group{flex:1;padding:0 18px}
+  .ub-mega__title{font-size:19px;line-height:1.25}
+  .ub-mega__btn{display:inline-block;margin-top:18px;padding:10px 20px;background:#a82a1b;color:#fff!important;font:500 16px/1 var(--ub-sans);text-decoration:none}
+  .ub-mega__btn:hover{background:#8e2316}
+}
+.ub-mega__btn{display:inline-block;margin-top:14px;padding:9px 16px;background:#a82a1b;color:#fff!important;font:500 15px/1 var(--ub-sans);text-decoration:none}
+
+/* =====================================================================================
+ * buffalo.edu parity (desktop). Sizes measured from https://www.buffalo.edu/ at 1440px:
+ * display headings 56–70px, card titles ~30px, body ~22px, 128px date tiles, 95px voice
+ * thumbnails, white round slider controls, mountain-edged stats band, map behind the footer.
+ * ===================================================================================== */
+
+/* header: same 1280px span as buffalo.edu, flag on the container edge, no Menu pill on desktop */
+.ub-hd .ub-wrap{max-width:1280px;padding:0 16px}
+@media (min-width:1000px){
+  .ub-hd .ub-flag{left:0}
+  .ub-hd[data-many] .ub-burger{display:none}
+  .ub-nav{margin-left:calc(var(--ub-flag-w) - 8px)}
+}
+.ub-pill{padding:2px 8px 5px;border-radius:4px;font-size:13px}
+
+/* hero slider: bigger headline, white filled round controls */
+.ub-slide__h{font-size:clamp(34px,5vw,72px);font-weight:700;line-height:1.12}
+.ub-dot{width:14px;height:14px}
+.ub-ctrl{gap:14px}
+.ub-ctrl button{width:46px;height:46px;border:0;font-size:22px;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+
+/* "We have your programme": huge serif heading, big prompts, large blue text, wide buttons,
+   pale line-icon pattern behind (books, globes, flasks, caps) */
+.ub-intro{position:relative;padding:56px 0 72px;background-color:#fff;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%23d9dde3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='46' cy='46' r='26'/%3E%3Cpath d='M20 46h52M46 20c-12 14-12 38 0 52M46 20c12 14 12 38 0 52'/%3E%3Cpath d='M150 24h44v52h-44zM150 24c8 6 8 46 0 52M172 34h14M172 44h14'/%3E%3Cpath d='M40 150v-26h16v26l18 34H22z'/%3E%3Cpath d='M30 172h36'/%3E%3Cpath d='M138 156l36-16 36 16-36 16z'/%3E%3Cpath d='M152 162v18c14 8 30 8 44 0v-18M210 156v20'/%3E%3Cpath d='M100 104l8 16 18 2-13 12 3 18-16-9-16 9 3-18-13-12 18-2z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:240px 240px}
+.ub-intro::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,.7);pointer-events:none}
+.ub-intro>*{position:relative;z-index:1}
+@media (min-width:1000px){
+  .ub-intro__h{font:700 clamp(44px,4.6vw,66px)/1.1 var(--ub-serif);margin-bottom:40px}
+  .ub-intro__prompts li{font-size:30px;line-height:1.65}
+  .ub-intro__text{font-size:24px;line-height:1.65;color:var(--ub-blue)}
+  .ub-intro__text strong{color:var(--ub-blue);font-weight:800}
+  .ub-intro .ub-btns,.ub-intro .ub-btnrow{display:flex;flex-wrap:nowrap;gap:8px}
+  .ub-intro .ub-btn{flex:1 1 0;min-width:0;min-height:64px;border-radius:6px;font-size:19px}
+}
+
+/* story cards: edge to edge, tall blue panel with big white headline and a chevron notch */
+.ub-stories__list{gap:0!important}
+@media (min-width:1000px){
+  .ub-story__cap{padding:44px 56px 52px 68px;font-size:30px;line-height:1.3;font-weight:700;min-height:190px;
+    clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 120px,22px 60px,0 0)}
+  .ub-story__cap{background:linear-gradient(90deg,#00447f 0 22px,var(--ub-blue) 22px)}
+}
+
+/* the line under the cards: bold serif, bigger */
+@media (min-width:1000px){
+  .ub-centerline{padding:34px 0 30px;border-bottom:2px dashed #c9c9c9}
+  .ub-centerline__text{font:700 40px/1.2 var(--ub-serif);color:var(--ub-blue)}
+  .ub-centerline__text a{color:var(--ub-sky)}
+}
+
+/* events: grey paint-splatter backdrop, huge featured title, 128px date tiles, big list titles */
+.ub-events{position:relative;background:#fff}
+.ub-events::before{content:'';position:absolute;left:0;top:0;bottom:0;width:58%;pointer-events:none;
+  background:
+    radial-gradient(circle at 30% 18%,#e4e5e7 0 34px,transparent 35px),
+    radial-gradient(circle at 46% 9%,#e4e5e7 0 18px,transparent 19px),
+    radial-gradient(circle at 62% 26%,#e4e5e7 0 26px,transparent 27px),
+    radial-gradient(circle at 74% 12%,#e4e5e7 0 12px,transparent 13px),
+    radial-gradient(circle at 84% 40%,#e4e5e7 0 20px,transparent 21px),
+    radial-gradient(circle at 78% 70%,#e4e5e7 0 30px,transparent 31px),
+    radial-gradient(circle at 90% 84%,#e4e5e7 0 14px,transparent 15px),
+    linear-gradient(100deg,#eceded 0 55%,transparent 75%)}
+.ub-events>*{position:relative}
+@media (min-width:1000px){
+  .ub-events{padding:90px 0 110px}
+  .ub-event-feature{border-width:14px!important;padding:56px 50px!important;background:#fff}
+  .ub-event-feature__h{font:700 clamp(36px,3.6vw,52px)/1.17 var(--ub-sans);color:var(--ub-blue);margin-bottom:44px}
+  .ub-date{width:128px;height:124px}
+  .ub-date__mon{font-size:22px;letter-spacing:.18em}
+  .ub-date__day{font-size:58px}
+  .ub-date--big{width:180px;height:176px}
+  .ub-date--big .ub-date__mon{font-size:32px}
+  .ub-date--big .ub-date__day{font-size:78px}
+  .ub-event{gap:32px!important;margin-bottom:52px}
+  .ub-event__h{font-size:26px;line-height:1.4}
+  .ub-event__h a{color:var(--ub-blue)}
+  .ub-event__meta{font-size:19px;color:var(--ub-blue)}
+  .ub-event-feature__row .ub-event__meta{font-size:22px}
+  .ub-events .ub-btn{min-height:56px;padding:14px 28px;border-radius:6px;font-size:19px}
+}
+
+/* Faces & Voices: large light-blue serif quote, 95px thumbnails */
+@media (min-width:1000px){
+  .ub-voices{padding:60px 0 80px}
+  .ub-voices .ub-h2,.ub-voices h2{font-size:44px;font-weight:800}
+  .ub-voice blockquote{font:400 clamp(30px,3vw,44px)/1.2 var(--ub-serif);color:var(--ub-sky)}
+  .ub-voice figcaption{font-size:18px}
+  .ub-voices__thumbs{gap:24px;justify-content:flex-end}
+  .ub-voices__thumbs button,.ub-voices__thumbs img{width:95px!important;height:95px!important}
+}
+
+/* stats: mountain-shaped top edge, bigger numbers and labels */
+.ub-stats--net{clip-path:polygon(0 70px,5% 70px,18% 90px,35% 45px,50% 0,62% 98px,70% 88px,79% 70px,100% 85px,100% 100%,0 100%)}
+@media (min-width:1000px){
+  .ub-stats--net{padding-top:150px!important;padding-bottom:110px!important}
+  .ub-stat__num{font-size:clamp(64px,6vw,86px);font-weight:700}
+  .ub-stat__label{font-size:clamp(20px,2vw,28px);line-height:1.15}
+  .ub-stats .ub-btn{min-width:250px;min-height:56px;border-radius:6px;font-size:19px}
+}
+
+/* closing band: bigger headline and buttons */
+@media (min-width:1000px){
+  .ub-ctaband{min-height:500px}
+  .ub-ctaband__h{font-size:clamp(40px,4vw,57px);font-weight:700}
+  .ub-ctaband .ub-btn{min-width:300px;min-height:58px;border-radius:4px;font-size:20px}
+}
+
+/* footer: map/photo faded behind the right-hand side, bigger links, white filled social icons */
+.ub-ft{position:relative;overflow:hidden}
+.ub-ft .ub-wrap{position:relative}
+@media (min-width:1000px){
+  .ub-ft__map{position:absolute;top:-36px;right:calc(50% - 50vw);width:55vw;height:560px;z-index:0;border:0}
+  .ub-ft__map img{width:100%;max-width:none;height:100%;object-fit:cover;border:0;opacity:.28;mix-blend-mode:luminosity;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%)}
+  .ub-ft__grid>*{position:relative;z-index:1}
+  .ub-ft__grid>.ub-ft__col:has(.ub-ft__map){position:static}
+  .ub-ft__grid{grid-template-columns:repeat(4,1fr);padding:48px 0 60px}
+  .ub-ft__h{font-size:19px;margin-bottom:10px}
+  .ub-ft .ub-chev{font-size:18px}
+  .ub-ft__id{position:relative;z-index:1}
+  .ub-ft__contact{font-size:18px}
+}
+.ub-social{gap:10px}
+.ub-social a{width:40px;height:40px;border:0;background:#fff;color:var(--ub-blue)!important;font-size:20px}
+.ub-social a:hover{background:var(--ub-gold)}
+
+/* =====================================================================================
+ * Inner pages (buffalo.edu parity): breadcrumb bar under the header, current section tab,
+ * banner title band, side menu like buffalo.edu's left navigation, larger page text.
+ * ===================================================================================== */
+.ub-nav__item.is-current>.ub-nav__link{background:var(--ub-blue)}
+.ub-crumbbar{background:var(--ub-navy);padding:10px 0 12px}
+.ub-crumbbar .ub-crumbs,.ub-crumbbar .ub-crumbs a{color:#fff}
+@media (min-width:1000px){
+  .ub-crumbbar .ub-wrap,.ub-crumbrow{padding-left:calc(16px + var(--ub-flag-w) + 8px)}
+  .ub-crumbbar{padding:12px 0 14px}
+}
+.ub-crumbs{font-size:13px}
+/* banner: photo with the page title on a blue band (buffalo.edu interior header) */
+@media (min-width:1000px){
+  .ub-banner__band h1{font:700 clamp(40px,4.4vw,60px)/1.1 var(--ub-serif)}
+  .ub-lead,.ub-lead--center{font-size:22px;line-height:1.55;margin-top:28px}
+  .ub-cols{gap:56px}
+  .ub-cols__main .ub-h2{font-size:clamp(28px,2.6vw,36px)}
+  .ub-prose{font-size:18px;line-height:1.7}
+  .ub-prose h2{font-size:28px;color:var(--ub-blue)}
+  .ub-prose h3{font-size:22px}
+}
+/* side menu: white with blue links and a blue title bar, current page marked */
+.ub-sidenav{background:#fff!important;border:1px solid var(--ub-line);border-top:6px solid var(--ub-blue);padding:0!important;color:var(--ub-ink)}
+.ub-sidenav__title{margin:0;padding:16px 18px;font:800 19px/1.25 var(--ub-sans);color:var(--ub-blue)!important;border-bottom:1px solid var(--ub-line)}
+.ub-sidenav__title a{color:var(--ub-blue)!important;text-decoration:none}
+.ub-sidenav__list{margin:0;padding:6px 0;list-style:none}
+.ub-sidenav__list a{display:block;padding:9px 18px;color:var(--ub-blue)!important;font-size:16px;text-decoration:none;background:none!important}
+.ub-sidenav__list a:hover{text-decoration:underline}
+.ub-sidenav__list a[aria-current]{font-weight:800;color:var(--ub-ink)!important;box-shadow:inset 4px 0 0 var(--ub-blue)}
+/* title band for pages without a banner photo (buffalo.edu "Quick Facts About UB" header) */
+.ub-titleband{background:linear-gradient(180deg,var(--ub-navy) 0%,#0049a3 70%,var(--ub-blue) 100%);color:#fff;text-align:center;padding:48px 0 56px}
+.ub-titleband__h{margin:0;color:#fff;font:700 clamp(36px,5.4vw,76px)/1.08 var(--ub-serif)}
+.ub-titleband__lead{max-width:960px;margin:22px auto 0;color:#fff;font:400 clamp(18px,1.7vw,23px)/1.5 var(--ub-serif)}
+.ub-crumbbar+.ub-titleband,.ub-crumbbar+.ub-banner{margin-top:0}
+.ub-crumbbar .ub-crumbs [aria-current],.ub-crumbbar .ub-crumbs li:last-child{color:#fff;font-weight:700}
+/* side menu no longer pulled up under a banner (it overlapped titles when a page had no photo) */
+.ub-cols--nav{margin-top:40px!important}
+.ub-crumbbar .ub-crumbs li+li::before{color:#fff}
+@media (max-width:999px){.ub-crumbbar .ub-wrap,.ub-crumbrow{padding-left:136px}.ub-crumbbar{min-height:40px}}

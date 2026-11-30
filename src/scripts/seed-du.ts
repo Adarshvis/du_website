@@ -85,9 +85,14 @@ const srcOf = (slot: string) => {
   const inRoot = path.join(IMG_DIR, `${slot}.webp`)
   return fs.existsSync(inPhotos) ? inPhotos : inRoot
 }
-const mediaCache = new Map<string, number | string>()
-async function img(slot: string): Promise<number | string | undefined> {
-  if (mediaCache.has(slot)) return mediaCache.get(slot)
+// caches the in-flight promise, so parallel calls (Promise.all) for the same slot share one upload
+// instead of racing to create the same filename twice
+const mediaCache = new Map<string, Promise<number | string | undefined>>()
+function img(slot: string): Promise<number | string | undefined> {
+  if (!mediaCache.has(slot)) mediaCache.set(slot, imgOnce(slot))
+  return mediaCache.get(slot)!
+}
+async function imgOnce(slot: string): Promise<number | string | undefined> {
   const file = srcOf(slot)
   if (!fs.existsSync(file)) {
     log(`  (image missing for slot "${slot}": ${file})`)
@@ -96,7 +101,6 @@ async function img(slot: string): Promise<number | string | undefined> {
   const filename = `${slot}.webp`
   const found = await payload.find({ collection: 'du-media', where: { filename: { equals: filename } }, limit: 1, depth: 0 })
   const doc: any = found.docs[0] || (await payload.create({ collection: 'du-media', data: { alt: ALT[slot] || '' } as any, filePath: file }))
-  mediaCache.set(slot, doc.id)
   return doc.id
 }
 
@@ -162,14 +166,48 @@ const directories = [
   },
 ]
 
-const nav = D.menus
-  .filter((m: any) => m.label)
-  .map((m: any, i: number) => ({
-    label: m.label,
-    url: m.links?.length ? '' : duHref(m.href),
-    alignRight: i >= 7,
-    groups: m.links?.length ? [{ heading: m.label, links: mapLinks(m.links) }] : [],
-  }))
+// Mega panels (29 Nov 2026): same content as the mock-up (docs/du-redesign/mockup/mega.json). Every link
+// of a menu must be placed exactly once, so nothing DU publishes is dropped.
+const MEGA: Record<string, any> = JSON.parse(fs.readFileSync(path.join(MOCKUP_DIR, 'mega.json'), 'utf8'))
+const megaOf = async (m: any) => {
+  const cfg = MEGA[m.label]
+  if (!cfg) return null
+  const pick = (labels: string[]) =>
+    mapLinks(labels.map((lab) => {
+      const l = m.links.find((x: any) => x.label === lab)
+      if (!l) throw new Error(`mega "${m.label}": no link "${lab}"`)
+      return l
+    }))
+  const used = [...cfg.groups.flatMap((g: any) => g[1]), ...(cfg.box?.[1] || []), ...(cfg.also || [])]
+  const missing = m.links.map((l: any) => l.label).filter((l: string) => !used.includes(l))
+  if (missing.length || new Set(used).size !== used.length) throw new Error(`mega "${m.label}": missing ${JSON.stringify(missing)} or duplicate labels`)
+  return {
+    groups: cfg.groups.map(([heading, labels]: [string, string[]]) => ({ heading, links: pick(labels) })),
+    mega: {
+      enabled: true,
+      title: cfg.title,
+      intro: cfg.intro,
+      image: cfg.photo ? await img(cfg.photo) : undefined,
+      imageAlt: cfg.alt || '',
+      box: cfg.box ? { heading: cfg.box[0], links: pick(cfg.box[1]) } : { heading: '', links: [] },
+      also: cfg.also ? pick(cfg.also) : [],
+    },
+  }
+}
+const nav = await Promise.all(
+  D.menus
+    .filter((m: any) => m.label)
+    .map(async (m: any, i: number) => {
+      const mg = m.links?.length ? await megaOf(m) : null
+      return {
+        label: m.label,
+        url: m.links?.length ? '' : duHref(m.href),
+        alignRight: i >= 7,
+        groups: mg ? mg.groups : m.links?.length ? [{ heading: m.label, links: mapLinks(m.links) }] : [],
+        mega: mg ? mg.mega : { enabled: false },
+      }
+    }),
+)
 
 await payload.updateGlobal({
   slug: 'du-header',

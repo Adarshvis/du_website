@@ -97,3 +97,7 @@ _review-ox/
 # third-party design reference screenshots (keep local)
 reference/header-refs-2026-11/
 reference/oxford-live-2026-11/
+
+
+# temporary static deploy copy of the DU mock-up
+deploy-du/

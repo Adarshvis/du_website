@@ -80652,6 +80652,10 @@ export interface UbHeader {
                     id?: string | null;
                   }[]
                 | null;
+              button?: {
+                label?: string | null;
+                url?: string | null;
+              };
               id?: string | null;
             }[]
           | null;
@@ -81275,6 +81279,33 @@ export interface DuHeader {
         label: string;
         url?: string | null;
         alignRight?: boolean | null;
+        /**
+         * Turn on to open this menu as a full-width panel. Its columns are the "Dropdown groups" below (each group heading becomes a column heading). Leave off for the small dropdown.
+         */
+        mega?: {
+          enabled?: boolean | null;
+          title?: string | null;
+          image?: (number | null) | DuMedia;
+          imageAlt?: string | null;
+          intro?: string | null;
+          box?: {
+            heading?: string | null;
+            links?:
+              | {
+                  label: string;
+                  url: string;
+                  id?: string | null;
+                }[]
+              | null;
+          };
+          also?:
+            | {
+                label: string;
+                url: string;
+                id?: string | null;
+              }[]
+            | null;
+        };
         groups?:
           | {
               heading?: string | null;
@@ -81892,6 +81923,12 @@ export interface UbHeaderSelect<T extends boolean = true> {
                     newTab?: T;
                     id?: T;
                   };
+              button?:
+                | T
+                | {
+                    label?: T;
+                    url?: T;
+                  };
               id?: T;
             };
         more?:
@@ -82383,6 +82420,34 @@ export interface DuHeaderSelect<T extends boolean = true> {
         label?: T;
         url?: T;
         alignRight?: T;
+        mega?:
+          | T
+          | {
+              enabled?: T;
+              title?: T;
+              image?: T;
+              imageAlt?: T;
+              intro?: T;
+              box?:
+                | T
+                | {
+                    heading?: T;
+                    links?:
+                      | T
+                      | {
+                          label?: T;
+                          url?: T;
+                          id?: T;
+                        };
+                  };
+              also?:
+                | T
+                | {
+                    label?: T;
+                    url?: T;
+                    id?: T;
+                  };
+            };
         groups?:
           | T
           | {

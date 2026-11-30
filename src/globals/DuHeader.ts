@@ -169,6 +169,66 @@ export const DuHeader: GlobalConfig = {
           ],
         },
         {
+          // Buffalo-style mega panel (29 Nov 2026). Off = the small dropdown. On = a full-width panel under
+          // the purple bar: headline, photo + intro, the "Dropdown groups" below as headed columns, an
+          // optional side box and an optional "Also in …" strip.
+          name: 'mega',
+          type: 'group',
+          label: 'Mega panel (full width)',
+          admin: {
+            description:
+              'Turn on to open this menu as a full-width panel. Its columns are the "Dropdown groups" below (each group heading becomes a column heading). Leave off for the small dropdown.',
+          },
+          fields: [
+            { name: 'enabled', type: 'checkbox', label: 'Show as mega panel', defaultValue: false },
+            {
+              type: 'row',
+              admin: { condition: (_, s) => Boolean(s?.mega?.enabled) },
+              fields: [
+                { name: 'title', type: 'text', label: 'Headline', admin: { width: '50%' } },
+                { name: 'image', type: 'upload', relationTo: 'du-media', label: 'Photo', admin: { width: '25%' } },
+                { name: 'imageAlt', type: 'text', label: 'Photo alt text', admin: { width: '25%' } },
+              ],
+            },
+            { name: 'intro', type: 'textarea', label: 'Intro (2–3 lines)', admin: { condition: (_, s) => Boolean(s?.mega?.enabled) } },
+            {
+              name: 'box',
+              type: 'group',
+              label: 'Side box (optional)',
+              admin: { condition: (_, s) => Boolean(s?.mega?.enabled) },
+              fields: [
+                { name: 'heading', type: 'text', label: 'Box heading' },
+                {
+                  name: 'links',
+                  type: 'array',
+                  label: 'Box links',
+                  dbName: 'du_h_navbx',
+                  admin: { initCollapsed: true },
+                  fields: [
+                    { type: 'row', fields: [
+                      { name: 'label', type: 'text', required: true, admin: { width: '55%' } },
+                      { name: 'url', type: 'text', required: true, admin: { width: '45%' } },
+                    ] },
+                  ],
+                },
+              ],
+            },
+            {
+              name: 'also',
+              type: 'array',
+              label: '"Also in …" strip links (optional)',
+              dbName: 'du_h_navas',
+              admin: { initCollapsed: true, condition: (_, s) => Boolean(s?.mega?.enabled) },
+              fields: [
+                { type: 'row', fields: [
+                  { name: 'label', type: 'text', required: true, admin: { width: '55%' } },
+                  { name: 'url', type: 'text', required: true, admin: { width: '45%' } },
+                ] },
+              ],
+            },
+          ],
+        },
+        {
           name: 'groups',
           type: 'array',
           label: 'Dropdown groups',

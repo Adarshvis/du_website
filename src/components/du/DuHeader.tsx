@@ -64,6 +64,61 @@ export function DuHeader({ data, currentPath }: { data: Any; currentPath?: strin
       )
     }
     const id = `dd-${i}`
+    const linkLi = (l: Any, k: React.Key) => (
+      <li key={k}>
+        <A href={l.url}>
+          <ExtLabel href={l.url} label={l.label} />
+        </A>
+      </li>
+    )
+    const mega = n.mega || {}
+    if (mega.enabled) {
+      // Buffalo-style mega panel (CSS: .dd--mega / .mega* in du.css; hover + animation in du.js)
+      const boxLinks = arr(mega.box?.links).filter((l: Any) => str(l?.label))
+      const also = arr(mega.also).filter((l: Any) => str(l?.label))
+      return (
+        <li key={i} className="dd dd--mega">
+          <button type="button" aria-expanded="false" aria-controls={id}>
+            {n.label}
+            <Icon name="chevron-down" size={14} />
+          </button>
+          <div className="dd__panel mega" id={id} hidden>
+            <div className="wrap mega__in">
+              {str(mega.title) ? <p className="mega__title">{mega.title}</p> : null}
+              <div
+                className={cx('mega__body', boxLinks.length > 0 && 'mega__body--box')}
+                style={{ ['--mega-cols' as string]: groups.length } as React.CSSProperties}
+              >
+                <div className="mega__intro">
+                  {mega.image ? <Img media={mega.image} alt={str(mega.imageAlt)} /> : null}
+                  {str(mega.intro) ? <p>{mega.intro}</p> : null}
+                </div>
+                {groups.map((g: Any, gi: number) => (
+                  <div className="mega__group" key={gi}>
+                    {str(g.heading) ? <p className="mega__h">{g.heading}</p> : null}
+                    <ul>{arr(g.links).filter((l: Any) => str(l?.label)).map((l: Any, li: number) => linkLi(l, li))}</ul>
+                  </div>
+                ))}
+                {boxLinks.length ? (
+                  <div className="mega__box">
+                    {str(mega.box?.heading) ? <p className="mega__boxh">{mega.box.heading}</p> : null}
+                    <ul>{boxLinks.map((l: Any, li: number) => linkLi(l, li))}</ul>
+                  </div>
+                ) : null}
+              </div>
+            </div>
+            {also.length ? (
+              <div className="mega__also">
+                <div className="wrap">
+                  <span>Also in {n.label}:</span>
+                  <ul>{also.map((l: Any, li: number) => linkLi(l, li))}</ul>
+                </div>
+              </div>
+            ) : null}
+          </div>
+        </li>
+      )
+    }
     const totalLinks = groups.reduce((acc: number, g: Any) => acc + arr(g.links).length, 0)
     const twoCols = groups.length > 1 || totalLinks > 10
     return (
