@@ -39,6 +39,14 @@ tsconfig.tsbuildinfo
 
 # Template 2 (Oxford-style) media: explicitly tracked in git so media travels with the repo
 !public/media-ox/**
+# Template 3 (Buffalo-style) media, tracked the same way
+!public/media-ub/**
+# Template 4 (Unique) media, tracked the same way
+!public/media-unique/**
+# Template 5 (DU redesign) media, tracked the same way
+!public/media-du/**
+# Template 3 design reference captures (third-party images: keep local, never commit)
+reference-ub/
 
 # =========================================================================
 # Logs & Process Artifacts
@@ -84,3 +92,12 @@ coverage/
 .turbo/
 _review-ox/
 .sync/
+
+# DU redesign: local captures (regenerate with: pnpm capture:du)
+# third-party design reference screenshots (keep local)
+reference/header-refs-2026-11/
+reference/oxford-live-2026-11/
+
+
+# temporary static deploy copy of the DU mock-up
+deploy-du/

@@ -102,7 +102,7 @@ blockquote {
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: var(--grid-gap);
 }
-.l-grid > * { grid-column: 1 / -1; }
+.l-grid > * { grid-column: 1 / -1; min-width: 0; }
 .l-grid--gap-lg { column-gap: var(--sp-sm-lg); }
 .l-grid--row-gap-md { row-gap: var(--sp-md); }
 .l-grid--row-gap-xl { row-gap: var(--sp-xl); }
@@ -138,6 +138,7 @@ blockquote {
   display: grid; gap: var(--sp-lg);
   grid-template-columns: minmax(0, 1fr);
 }
+.l-sidebar > * { min-width: 0; }
 @media (min-width: 1024px) {
   .l-sidebar { grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); column-gap: var(--sp-sm-lg); }
   .l-sidebar--right { grid-template-columns: minmax(0, 8fr) minmax(0, 3fr); }

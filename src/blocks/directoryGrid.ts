@@ -1,5 +1,6 @@
 import type { Block, Field } from 'payload'
 import { appearance } from './shared'
+import { COLOR_PICKER } from '../globals/fields'
 
 const HEX = /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/
 const validateHex = (v: unknown) =>
@@ -18,9 +19,10 @@ const hexField = (
   validate: validateHex,
   admin: {
     placeholder,
-    description: 'Custom hex color (e.g. #5B1425, #ffffff).',
+    description: 'Custom colour (pick or paste a hex, e.g. #5B1425).',
     ...(cond ? { condition: cond } : {}),
     ...adminExtra,
+    ...COLOR_PICKER,
   },
 })
 

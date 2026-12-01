@@ -1,0 +1,216 @@
+/* ==========================================================================
+   tokens.css — design tokens (CSS custom properties)
+   Measured from the reference site; see DESIGN.md §2 for the full table.
+   Everything fluid is driven by --fluid-bp: 0 at 320px viewport → 1px at 1920px.
+   "calc(Xrem + N * var(--fluid-bp))" = X rem at 320px, X rem + N px at ≥1920px.
+   ========================================================================== */
+
+:root {
+  /* ---- Palette (raw colours) ------------------------------------------
+     Template 4 keeps the Template 2 token NAMES (every component reads them) but uses the Template 1
+     (usf / DU) colour values: navy → evergreen #005432, royal → USF green #006747, cyan → gold
+     #CFC493, sky → seaglass, offwhite / ash → softblack neutrals. */
+  --c-white: #ffffff;
+  --c-black: #000000;
+
+  --c-navy-950: #005432;      /* primary dark surface, footer bar, strong text */
+  --c-navy-900: #007e47;      /* dark-theme border */
+  --c-azure-800: #008056;
+  --c-azure-600: #baa665;     /* dark-theme button hover, placeholder text */
+  --c-azure-500: #dad3ad;     /* dark-theme button focus */
+  --c-cyan-400: #cfc493;      /* dark-theme button / link underline */
+  --c-cyan-100: #edead8;
+
+  --c-royal-950: #002f22;
+  --c-royal-900: #01533b;     /* light-theme headings, button hover */
+  --c-royal-800: #006747;     /* light-theme accent / button */
+  --c-royal-400: #00a068;
+  --c-royal-300: #a2f8cd;
+  --c-royal-100: #cefde4;
+
+  --c-sky-50: #f8f7ee;        /* dark-theme body text */
+  --c-sky-100: #dcebe7;       /* light-theme surface ("bg-primary" bands) */
+  --c-sky-200: #b9d6cf;       /* light-theme border, dark-theme accent */
+  --c-sky-900: #33524e;
+
+  --c-yellow-300: #cfc493;    /* date / meta badge */
+  --c-teal-800: #003b20;      /* date / meta badge text */
+
+  --c-offwhite-50: #fafafa;
+  --c-offwhite-100: #f4f5f5;  /* page background, table stripe */
+  --c-offwhite-200: #e4e7e7;
+  --c-ash-300: #a1aaaa;
+  --c-ash-600: #525b5b;       /* light-theme body text */
+  --c-ash-800: #3f4646;
+
+  --c-error: #9b2d11;
+  --c-warning: #e7c90b;
+  --c-success: #00bf19;
+  --c-high-contrast: #fe6d01;
+
+  /* ---- Typography ----------------------------------------------------- */
+  --font-body: "Open Sans", Arial, Helvetica, sans-serif;
+  /* Template 1 (usf / DU) type: condensed headings, Open Sans body (self-hosted, fonts.css) */
+  --font-heading: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-heading: 600;
+  --lh-body: 1.6;
+  --lh-tight: 1.2;
+
+  /* ---- Fluid engine --------------------------------------------------- */
+  --fluid-min: 320;
+  --fluid-max: 1920;
+  --fluid-screen: 100vw;
+  --fluid-bp: calc((var(--fluid-screen) - 20rem) / 1600);
+
+  /* Fluid type scale (min px @320 → max px @1920) */
+  --fs-xs:  calc(0.79rem   + 1.44  * var(--fluid-bp));  /* 12.64 → 14.08 */
+  --fs-sm:  calc(0.88875rem + 3.38 * var(--fluid-bp));  /* 14.22 → 17.60 */
+  --fs-base:calc(1rem      + 6     * var(--fluid-bp));  /* 16    → 22    */
+  --fs-lg:  calc(1.125rem  + 9.5   * var(--fluid-bp));  /* 18    → 27.5  */
+  --fs-xl:  calc(1.265625rem + 14.13 * var(--fluid-bp));/* 20.25 → 34.38 */
+  --fs-2xl: calc(1.42375rem + 20.19 * var(--fluid-bp)); /* 22.78 → 42.97 */
+  --fs-3xl: calc(1.601875rem + 28.08 * var(--fluid-bp));/* 25.63 → 53.71 */
+  --fs-4xl: calc(1.801875rem + 38.31 * var(--fluid-bp));/* 28.83 → 67.14 */
+  --fs-5xl: calc(2.0275rem + 51.48 * var(--fluid-bp));  /* 32.44 → 83.92 */
+  --fs-6xl: calc(2.280625rem + 68.41 * var(--fluid-bp));/* 36.49 → 104.9 */
+
+  /* Fluid spacing scale */
+  --sp-3xs: calc(0.25rem + 1.5 * var(--fluid-bp));  /*  4 →  5.5 */
+  --sp-2xs: calc(0.5rem  + 3   * var(--fluid-bp));  /*  8 → 11   */
+  --sp-xs:  calc(0.75rem + 4.5 * var(--fluid-bp));  /* 12 → 16.5 */
+  --sp-sm:  calc(1rem    + 6   * var(--fluid-bp));  /* 16 → 22   */
+  --sp-md:  calc(1.5rem  + 9   * var(--fluid-bp));  /* 24 → 33   */
+  --sp-lg:  calc(2rem    + 12  * var(--fluid-bp));  /* 32 → 44   */
+  --sp-xl:  calc(3rem    + 18  * var(--fluid-bp));  /* 48 → 66   */
+  --sp-2xl: calc(4rem    + 24  * var(--fluid-bp));  /* 64 → 88   */
+  --sp-3xl: calc(5rem    + 30  * var(--fluid-bp));  /* 80 → 110  */
+  --sp-4xl: calc(6rem    + 36  * var(--fluid-bp));  /* 96 → 132  */
+  /* Compound ("one-up") steps used by sections/cards */
+  --sp-sm-md: calc(1rem   + 17 * var(--fluid-bp));  /* 16 → 33 */
+  --sp-sm-lg: calc(1rem   + 28 * var(--fluid-bp));  /* 16 → 44 */
+  --sp-sm-xl: calc(1rem   + 50 * var(--fluid-bp));  /* 16 → 66  = container gutter */
+  --sp-lg-xl: calc(2rem   + 34 * var(--fluid-bp));  /* 32 → 66  = section padding  */
+  --sp-md-xl: calc(1.5rem + 42 * var(--fluid-bp));  /* 24 → 66 */
+
+  /* Layout */
+  --container-max: 1920px;
+  --gutter: var(--sp-sm-xl);
+  --grid-gap: var(--sp-sm);
+  --section-pad: var(--sp-lg-xl);
+  --measure: 46rem;                 /* comfortable prose line length */
+
+  /* Radii */
+  --radius-xs: 3px;
+  --radius-tag: 5px;                /* tags, badges, header pills */
+  --radius-md: 0.375rem;            /* buttons, inputs, tiles */
+  --radius-lg: 0.5rem;              /* panels, page-hero image, search band */
+  --radius-fl: clamp(0.5rem, 0.4625rem + 0.1875vw, 0.6875rem); /* cards, feature boxes, carousel */
+  --radius-full: 9999px;
+
+  /* Icon sizes */
+  --icon-2xs: calc(0.5rem  + 3   * var(--fluid-bp));
+  --icon-xs:  calc(0.75rem + 4.5 * var(--fluid-bp));
+  --icon-sm:  calc(1rem    + 6   * var(--fluid-bp));
+  --icon-md:  calc(1.5rem  + 9   * var(--fluid-bp));
+  --icon-lg:  calc(2rem    + 12  * var(--fluid-bp));
+  --icon-xl:  calc(3rem    + 18  * var(--fluid-bp));
+
+  /* Logo sizes */
+  --logo-header: clamp(3.9375rem, 3.625rem + 1.5625vw, 5.5rem);   /* 63 → 88px */
+  --logo-footer: clamp(6rem, 5.55rem + 2.25vw, 8.25rem);          /* 96 → 132px */
+  --logo-watermark: clamp(59.375rem, 50rem + 46.875vw, 106.25rem);
+
+  /* Shadows & focus */
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / .1), 0 1px 2px -1px rgb(0 0 0 / .1);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / .1), 0 2px 4px -2px rgb(0 0 0 / .1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / .1), 0 4px 6px -4px rgb(0 0 0 / .1);
+  --drop-shadow-text: drop-shadow(0 4px 3px rgb(0 0 0 / .07)) drop-shadow(0 2px 2px rgb(0 0 0 / .06));
+  --focus-ring: 0 0 0 4px #000;     /* + 2px solid white outline, offset 0 */
+
+  /* Motion */
+  --ease: cubic-bezier(.4, 0, .2, 1);       /* Tailwind "in-out" — used everywhere */
+  --ease-pulse: cubic-bezier(.4, 0, .6, 1);
+  --ease-carousel: ease;                     /* clip-path / title padding on slides */
+  --dur-fast: 150ms;    /* colour/opacity utilities */
+  --dur-base: 200ms;    /* buttons, chevrons */
+  --dur-slow: 300ms;    /* underline draw, image zoom, panels, toggles */
+  --dur-carousel: 400ms;
+  --dur-reveal: 700ms;  /* scroll reveal (prototype addition) */
+
+  /* Z-index */
+  --z-raised: 10;
+  --z-dropdown: 50;
+  --z-header: 210;
+  --z-skip: 220;
+
+  --header-bottom: 121px;           /* updated at runtime by main.js */
+}
+
+@media (min-width: 1920px) {
+  :root { --fluid-screen: 1920px; }
+}
+
+/* ---- Theme roles -------------------------------------------------------
+   Every component reads ONLY these role tokens, so a block re-themes by
+   setting data-theme="dark" | "light" on any ancestor.
+   ----------------------------------------------------------------------- */
+:root,
+[data-theme="light"] {
+  --surface: var(--c-sky-100);          /* "primary" band / panel background */
+  --accent: var(--c-royal-800);         /* list markers, dots, rules */
+  --border: var(--c-sky-200);
+  --heading: var(--c-royal-900);
+  --text-strong: var(--c-navy-950);     /* "themed text": links, labels, card copy */
+  --text: var(--c-ash-600);             /* body copy */
+  --link-underline: var(--c-royal-800);
+  --tag-bg: var(--c-white);
+  --tag-text: var(--c-royal-900);
+
+  --btn-bg: var(--c-royal-800);
+  --btn-text: var(--c-white);
+  --btn-border: var(--c-royal-800);
+  --btn-hover-bg: var(--c-royal-900);
+  --btn-hover-text: var(--c-white);
+  --btn-hover-border: var(--c-royal-900);
+  --btn-pressed-border: var(--c-royal-400);
+  --btn-focus-bg: var(--c-royal-800);
+  --btn-focus-border: var(--c-royal-800);
+  --btn-disabled-bg: var(--c-royal-100);
+  --btn-disabled-text: var(--c-royal-300);
+  --btn-disabled-border: var(--c-royal-300);
+
+  --caption-bg: var(--c-sky-100);
+  --caption-text: var(--c-sky-900);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --surface: var(--c-navy-950);
+  --accent: var(--c-sky-200);
+  --border: var(--c-navy-900);
+  --heading: var(--c-sky-100);
+  --text-strong: var(--c-white);
+  --text: var(--c-sky-50);
+  --link-underline: var(--c-cyan-400);
+  --tag-bg: var(--c-cyan-400);
+  --tag-text: var(--c-navy-950);
+
+  --btn-bg: var(--c-cyan-400);
+  --btn-text: var(--c-navy-950);
+  --btn-border: var(--c-cyan-400);
+  --btn-hover-bg: var(--c-azure-600);
+  --btn-hover-text: var(--c-navy-950);
+  --btn-hover-border: var(--c-azure-600);
+  --btn-pressed-border: var(--c-azure-800);
+  --btn-focus-bg: var(--c-azure-500);
+  --btn-focus-border: var(--c-azure-500);
+  --btn-disabled-bg: var(--c-cyan-100);
+  --btn-disabled-text: var(--c-cyan-400);
+  --btn-disabled-border: var(--c-cyan-400);
+
+  --caption-bg: var(--c-navy-950);
+  --caption-text: var(--c-white);
+  color-scheme: dark;
+}

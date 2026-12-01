@@ -209,7 +209,7 @@ export const OxContactForm: Block = {
       type: 'row',
       fields: [
         { name: 'submitLabel', type: 'text', label: 'Submit button label', defaultValue: 'Send enquiry', admin: { width: '35%' } },
-        { ...iconField('submitIcon', 'Submit icon', 'chevron-right'), admin: { width: '25%' } } as Field,
+        iconField('submitIcon', 'Submit icon', 'chevron-right', undefined, '25%') as Field,
         { name: 'showReset', type: 'checkbox', label: 'Show "Clear form" button', defaultValue: true, admin: { width: '20%' } },
         { name: 'resetLabel', type: 'text', label: 'Reset button label', defaultValue: 'Clear form', admin: { width: '20%' } },
       ],

@@ -1,0 +1,473 @@
+/**
+ * Template 5 (du) header: skip link, utility bar, logo row (with directory buttons), separate sticky
+ * purple nav row (with search + directory panels), mobile mega-menu overlay, and highlights ticker.
+ * Emits the exact DOM structure expected by /public/du-assets/css/du.css and /public/du-assets/js/du.js.
+ */
+import React from 'react'
+import { A, arr, cx, Img, isExternalUrl, str, type Any } from './lib'
+import { Icon, PausePlay } from './DuIcons'
+
+function ExtLabel({ href, label }: { href?: string | null; label: string }) {
+  return (
+    <>
+      {label}
+      {isExternalUrl(href) ? <span className="sr"> (opens external site)</span> : null}
+    </>
+  )
+}
+
+export function DuHeader({ data, currentPath }: { data: Any; currentPath?: string }) {
+  const b = data?.branding || {}
+  const u = data?.utility || {}
+  const recognitions = arr(u.recognitions).filter((r: Any) => str(r?.label) && str(r?.url))
+  if (!recognitions.length && str(u.recruit?.label) && str(u.recruit?.url)) {
+    recognitions.push(u.recruit)
+  }
+  const quick = arr(u.quickLinks).filter((l: Any) => str(l?.label))
+  const directories = arr(data?.directories).filter((d: Any) => str(d?.panelId) && str(d?.buttonLabel))
+  const nav = arr(data?.nav).filter((n: Any) => str(n?.label))
+  const cta = data?.cta || {}
+  const search = data?.search || {}
+  const hl = data?.highlights || {}
+  const hlItems = arr(hl.items).filter((i: Any) => str(i?.label))
+  const siteName = str(b.siteName) || 'University of Delhi'
+  const logoAlt = `${siteName} — दिल्ली विश्वविद्यालय`
+
+  const BrandLogo = ({ className }: { className?: string }) =>
+    b.logo ? (
+      <Img media={b.logo} alt={className ? '' : logoAlt} className={className} />
+    ) : (
+      <img src="/du-assets/images/logo.png" alt={className ? '' : logoAlt} width={260} height={79} className={className} />
+    )
+
+  const CompactEmblem = () =>
+    b.emblem ? (
+      <Img media={b.emblem} alt="" />
+    ) : b.logo ? (
+      <img src="/du-assets/images/emblem.png" alt="" width={83} height={79} />
+    ) : (
+      <img src="/du-assets/images/emblem.png" alt="" width={83} height={79} />
+    )
+
+  const navItem = (n: Any, i: number) => {
+    const groups = arr(n.groups).filter((g: Any) => arr(g.links).length)
+    if (!groups.length) {
+      const target = str(n.url) || '#'
+      const isCurr = currentPath ? currentPath === target : target === '/' || i === 0
+      const isHome = target === '/' || /^home$/i.test(str(n.label))
+      return (
+        <li key={i} className={cx(isHome && 'navrow__home')}>
+          <A href={target} className={cx(isCurr && 'is-current')}>
+            {n.label}
+          </A>
+        </li>
+      )
+    }
+    const id = `dd-${i}`
+    const linkLi = (l: Any, k: React.Key) => (
+      <li key={k}>
+        <A href={l.url}>
+          <ExtLabel href={l.url} label={l.label} />
+        </A>
+      </li>
+    )
+    const mega = n.mega || {}
+    if (mega.enabled) {
+      // Buffalo-style mega panel (CSS: .dd--mega / .mega* in du.css; hover + animation in du.js)
+      const boxLinks = arr(mega.box?.links).filter((l: Any) => str(l?.label))
+      const also = arr(mega.also).filter((l: Any) => str(l?.label))
+      return (
+        <li key={i} className="dd dd--mega">
+          <button type="button" aria-expanded="false" aria-controls={id}>
+            {n.label}
+            <Icon name="chevron-down" size={14} />
+          </button>
+          <div className="dd__panel mega" id={id} hidden>
+            <div className="wrap mega__in">
+              {str(mega.title) ? <p className="mega__title">{mega.title}</p> : null}
+              <div
+                className={cx('mega__body', boxLinks.length > 0 && 'mega__body--box')}
+                style={{ ['--mega-cols' as string]: groups.length } as React.CSSProperties}
+              >
+                <div className="mega__intro">
+                  {mega.image ? <Img media={mega.image} alt={str(mega.imageAlt)} /> : null}
+                  {str(mega.intro) ? <p>{mega.intro}</p> : null}
+                </div>
+                {groups.map((g: Any, gi: number) => (
+                  <div className="mega__group" key={gi}>
+                    {str(g.heading) ? <p className="mega__h">{g.heading}</p> : null}
+                    <ul>{arr(g.links).filter((l: Any) => str(l?.label)).map((l: Any, li: number) => linkLi(l, li))}</ul>
+                  </div>
+                ))}
+                {boxLinks.length ? (
+                  <div className="mega__box">
+                    {str(mega.box?.heading) ? <p className="mega__boxh">{mega.box.heading}</p> : null}
+                    <ul>{boxLinks.map((l: Any, li: number) => linkLi(l, li))}</ul>
+                  </div>
+                ) : null}
+              </div>
+            </div>
+            {also.length ? (
+              <div className="mega__also">
+                <div className="wrap">
+                  <span>Also in {n.label}:</span>
+                  <ul>{also.map((l: Any, li: number) => linkLi(l, li))}</ul>
+                </div>
+              </div>
+            ) : null}
+          </div>
+        </li>
+      )
+    }
+    const totalLinks = groups.reduce((acc: number, g: Any) => acc + arr(g.links).length, 0)
+    const twoCols = groups.length > 1 || totalLinks > 10
+    return (
+      <li key={i} className={cx('dd', n.alignRight && 'dd--right')}>
+        <button type="button" aria-expanded="false" aria-controls={id}>
+          {n.label}
+          <Icon name="chevron-down" size={14} />
+        </button>
+        <div className={cx('dd__panel', twoCols && 'dd__panel--2')} id={id} hidden>
+          <ul>
+            {groups.flatMap((g: Any, gi: number) =>
+              arr(g.links)
+                .filter((l: Any) => str(l?.label))
+                .map((l: Any, li: number) => (
+                  <li key={`${gi}-${li}`}>
+                    <A href={l.url}>
+                      <ExtLabel href={l.url} label={l.label} />
+                    </A>
+                  </li>
+                )),
+            )}
+          </ul>
+        </div>
+      </li>
+    )
+  }
+
+  return (
+    <>
+      <a className="skip" href="#main">
+        Skip to main content
+      </a>
+
+      <header className="site-header">
+        {/* utility bar */}
+        <div className="ubar">
+          <div className="wrap ubar__in">
+            {recognitions.length ? (
+              <span className="ubar__rec">
+                {recognitions.map((r: Any, i: number) => (
+                  <React.Fragment key={i}>
+                    {i > 0 ? (
+                      <span className="ubar__dot" aria-hidden="true">
+                        ·
+                      </span>
+                    ) : null}
+                    <A href={r.url}>
+                      <ExtLabel href={r.url} label={r.label} />
+                    </A>
+                  </React.Fragment>
+                ))}
+              </span>
+            ) : null}
+
+            <span className="quick">
+              <button type="button" className="utility__toggle" aria-expanded="false" aria-controls="quicklinks">
+                {str(u.quickLinksLabel) || 'Quick links'}
+                <Icon name="chevron-down" size={16} />
+              </button>
+              <ul id="quicklinks" className="quick__menu">
+                {recognitions.map((r: Any, i: number) => (
+                  <li key={`rec-${i}`} className="quick__rec">
+                    <A href={r.url}>
+                      <ExtLabel href={r.url} label={r.label} />
+                    </A>
+                  </li>
+                ))}
+                {quick.map((l: Any, i: number) => (
+                  <li key={i}>
+                    <A href={l.url}>
+                      <ExtLabel href={l.url} label={l.label} />
+                    </A>
+                  </li>
+                ))}
+              </ul>
+            </span>
+
+            <span className="tools" role="group" aria-label="Accessibility and language">
+              <A href={str(u.homeLink?.url) || '/'} className="tools__home">
+                <Icon name="home" size={16} />
+                <span>{str(u.homeLink?.label) || 'Home'}</span>
+              </A>
+              <A href={str(u.srAccess?.url) || '/screen-reader-access'} className="tools__sr">
+                {str(u.srAccess?.label) || 'Screen reader access'}
+              </A>
+              <span className="lang" role="group" aria-label="Language switch">
+                <button type="button" data-du-lang="hi" lang="hi" aria-pressed="false">
+                  {str(u.hindiLabel) || 'हिंदी'}
+                </button>
+                <button type="button" data-du-lang="en" aria-pressed="true" aria-current="true">
+                  {str(u.englishLabel) || 'English'}
+                </button>
+              </span>
+              <span className="tsize" role="group" aria-label="Text size">
+                <button type="button" data-size="down" aria-pressed="false" aria-label="Decrease text size">
+                  A−
+                </button>
+                <button type="button" data-size="1" aria-pressed="true" aria-label="Normal text size">
+                  A
+                </button>
+                <button type="button" data-size="up" aria-pressed="false" aria-label="Increase text size">
+                  A+
+                </button>
+              </span>
+              <button type="button" className="contrast" aria-pressed="false" aria-label="Toggle high contrast">
+                ◐
+              </button>
+            </span>
+          </div>
+        </div>
+
+        {/* logo row */}
+        <div className="logorow">
+          <div className="wrap logorow__in">
+            <A href="/" className="logo" aria-label={`${siteName} — home`}>
+              <BrandLogo />
+            </A>
+            <div className="logorow__right">
+              {directories.length ? (
+                <div className="dirbtns">
+                  {directories.map((d: Any, i: number) => (
+                    <button key={i} type="button" aria-expanded="false" aria-controls={d.panelId}>
+                      {d.buttonLabel}
+                      <Icon name="chevron-down" size={16} />
+                    </button>
+                  ))}
+                </div>
+              ) : null}
+              <form className="hsearch" action={str(search.action) || '/search'} method="get" role="search">
+                <label className="sr" htmlFor="hq">
+                  {str(search.placeholder) || 'Search du.ac.in'}
+                </label>
+                <input id="hq" name="q" type="search" placeholder={str(search.placeholder) || 'Search du.ac.in'} />
+                <button type="submit" aria-label="Search">
+                  <Icon name="search" size={18} />
+                </button>
+              </form>
+              {str(cta.label) && str(cta.url) ? (
+                <A href={cta.url} className="hcta">
+                  <ExtLabel href={cta.url} label={cta.label} />
+                </A>
+              ) : null}
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* purple nav row (sticky direct sibling so header scrolls away cleanly) */}
+      <nav className="navrow" id="navrow" aria-label="Main">
+        <div className="wrap navrow__in">
+          <A href="/" className="navrow__emblem" aria-label={`${siteName} — home`}>
+            <CompactEmblem />
+          </A>
+          <ul className="navrow__menus">{nav.map(navItem)}</ul>
+          <div className="navrow__bar">
+            <button type="button" className="menu-btn" aria-expanded="false" aria-controls="menu">
+              <Icon name="menu" size={20} />
+              Menu
+            </button>
+          </div>
+          <div className="navrow__compact">
+            <button type="button" className="iconbtn iconbtn--light" aria-expanded="false" aria-controls="p-search">
+              <Icon name="search" size={20} />
+              <span className="sr">Search</span>
+            </button>
+            {str(cta.label) && str(cta.url) ? (
+              <A href={cta.url} className="hcta hcta--sm">
+                <ExtLabel href={cta.url} label={cta.label} />
+              </A>
+            ) : null}
+          </div>
+        </div>
+
+        <div className="panel" id="p-search" hidden>
+          <div className="wrap">
+            <form className="search" action={str(search.action) || '/search'} method="get" role="search">
+              <label htmlFor="q">{str(search.placeholder) || `Search ${siteName}`}</label>
+              <div className="search__row">
+                <input id="q" name="q" type="search" placeholder="Admissions, syllabus, a college name…" />
+                <button type="submit" className="btn btn--primary">
+                  <Icon name="search" size={18} /> Search
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        {directories.map((d: Any, di: number) => {
+          const groups = arr(d.groups).filter((g: Any) => str(g?.heading))
+          const cols = str(d.columns) || '4'
+          return (
+            <div key={di} className="panel" id={d.panelId} hidden>
+              <div className="wrap">
+                <div className="panel__head">
+                  <h2>{d.panelTitle}</h2>
+                  <button type="button" className="iconbtn" data-close={d.panelId}>
+                    <Icon name="close" size={20} />
+                    <span className="sr">Close {d.panelTitle}</span>
+                  </button>
+                </div>
+                <div className="panel__grid" style={{ ['--cols' as string]: cols }}>
+                  {groups.map((g: Any, gi: number) => (
+                    <div key={gi} className="panel__group">
+                      <h3>{g.heading}</h3>
+                      <ul>
+                        {arr(g.links)
+                          .filter((l: Any) => str(l?.label))
+                          .map((l: Any, li: number) => (
+                            <li key={li}>
+                              <A href={l.url}>
+                                <ExtLabel href={l.url} label={l.label} />
+                              </A>
+                            </li>
+                          ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )
+        })}
+      </nav>
+
+      {/* mobile mega-menu overlay */}
+      <div className="menu" id="menu" hidden role="dialog" aria-modal="true" aria-label="Main menu">
+        <div className="wrap">
+          <div className="menu__top">
+            <BrandLogo className="menu__logo" />
+            <button type="button" className="iconbtn iconbtn--light" data-close="menu">
+              <Icon name="close" size={22} />
+              <span>Close</span>
+            </button>
+          </div>
+          <div className="menu__body">
+            <ul className="menu__list" role="tablist" aria-orientation="vertical">
+              {directories.map((d: Any, di: number) => (
+                <li key={`dir-${di}`}>
+                  <button type="button" role="tab" id={`mt-d${di}`} aria-controls={`mp-d${di}`} aria-selected={di === 0}>
+                    {d.buttonLabel}
+                    <Icon name="arrow-right" size={22} />
+                  </button>
+                </li>
+              ))}
+              {nav.map((n: Any, ni: number) => (
+                <li key={`nav-${ni}`}>
+                  <button type="button" role="tab" id={`mt-${ni}`} aria-controls={`mp-${ni}`} aria-selected={directories.length === 0 && ni === 0}>
+                    {n.label}
+                    <Icon name="arrow-right" size={22} />
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <div className="menu__panels">
+              {directories.map((d: Any, di: number) => (
+                <div key={`dirp-${di}`} role="tabpanel" id={`mp-d${di}`} aria-labelledby={`mt-d${di}`} hidden={di !== 0}>
+                  <h2>{d.panelTitle}</h2>
+                  {arr(d.groups)
+                    .filter((g: Any) => str(g?.heading))
+                    .map((g: Any, gi: number) => (
+                      <React.Fragment key={gi}>
+                        <h3 className="menu__group">{g.heading}</h3>
+                        <ul>
+                          {arr(g.links)
+                            .filter((l: Any) => str(l?.label))
+                            .map((l: Any, li: number) => (
+                              <li key={li}>
+                                <A href={l.url}>
+                                  <ExtLabel href={l.url} label={l.label} />
+                                </A>
+                              </li>
+                            ))}
+                        </ul>
+                      </React.Fragment>
+                    ))}
+                </div>
+              ))}
+              {nav.map((n: Any, ni: number) => {
+                const groups = arr(n.groups).filter((g: Any) => arr(g.links).length)
+                const isFirst = directories.length === 0 && ni === 0
+                return (
+                  <div key={`navp-${ni}`} role="tabpanel" id={`mp-${ni}`} aria-labelledby={`mt-${ni}`} hidden={!isFirst}>
+                    <h2>{n.label}</h2>
+                    {groups.map((g: Any, gi: number) => (
+                      <React.Fragment key={gi}>
+                        {str(g.heading) ? <h3 className="menu__group">{g.heading}</h3> : null}
+                        <ul>
+                          {arr(g.links)
+                            .filter((l: Any) => str(l?.label))
+                            .map((l: Any, li: number) => (
+                              <li key={li}>
+                                <A href={l.url}>
+                                  <ExtLabel href={l.url} label={l.label} />
+                                </A>
+                              </li>
+                            ))}
+                        </ul>
+                      </React.Fragment>
+                    ))}
+                    {n.url && !groups.length ? (
+                      <p>
+                        <A href={n.url}>Go to {n.label}</A>
+                      </p>
+                    ) : null}
+                  </div>
+                )
+              })}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* highlights ticker */}
+      {hl.enabled !== false && hlItems.length ? (
+        <div className="highlights" role="region" aria-label={str(hl.label) || 'Highlights'}>
+          <div className="wrap highlights__in">
+            <span className="highlights__label">{str(hl.label) || 'Highlights'}</span>
+            <div className="marquee">
+              <div className="marquee__track">
+                {[0, 1].map((copy) => (
+                  <ul
+                    key={copy}
+                    className="marquee__list"
+                    aria-hidden={copy === 1 ? true : undefined}
+                    inert={copy === 1 ? true : undefined}
+                  >
+                    {hlItems.map((it: Any, i: number) => (
+                      <li key={i} className={cx(it.urgent && 'urgent')}>
+                        {it.urgent ? <b className="tag">Urgent</b> : null}
+                        {it.urgent ? ' ' : null}
+                        {str(it.url) ? (
+                          <A href={it.url}>
+                            <ExtLabel href={it.url} label={it.label} />
+                          </A>
+                        ) : (
+                          <span>{it.label}</span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                ))}
+              </div>
+            </div>
+            <button type="button" className="marquee__btn" aria-pressed="false" aria-label="Pause highlights">
+              <PausePlay />
+            </button>
+          </div>
+        </div>
+      ) : null}
+    </>
+  )
+}

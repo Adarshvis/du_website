@@ -20,8 +20,24 @@ export type PaletteKey = keyof typeof PALETTE
 /** Value meaning "no override": the original stylesheet color is used. */
 export const ORIGINAL = 'original'
 
+/** Google Fonts stylesheet for one family (regular, medium, bold + italic). */
+const gf = (family: string) => `https://fonts.googleapis.com/css2?family=${family.replace(/ /g, '+')}:ital,wght@0,400;0,500;0,700;1,400&display=swap`
+
+/** Site-wide font choices (body + headings). Add a family here and it appears in Site Settings → Theme → Font. */
 export const FONTS = {
   default: { label: 'Original (Open Sans / Barlow Condensed)', family: null, href: null },
+  poppins: { label: 'Poppins', family: '"Poppins", Arial, sans-serif', href: gf('Poppins') },
+  inter: { label: 'Inter', family: '"Inter", Arial, sans-serif', href: gf('Inter') },
+  roboto: { label: 'Roboto', family: '"Roboto", Arial, sans-serif', href: gf('Roboto') },
+  lato: { label: 'Lato', family: '"Lato", Arial, sans-serif', href: 'https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap' },
+  montserrat: { label: 'Montserrat', family: '"Montserrat", Arial, sans-serif', href: gf('Montserrat') },
+  sourcesans: { label: 'Source Sans 3', family: '"Source Sans 3", Arial, sans-serif', href: gf('Source Sans 3') },
+  nunito: { label: 'Nunito Sans', family: '"Nunito Sans", Arial, sans-serif', href: gf('Nunito Sans') },
+  worksans: { label: 'Work Sans', family: '"Work Sans", Arial, sans-serif', href: gf('Work Sans') },
+  raleway: { label: 'Raleway', family: '"Raleway", Arial, sans-serif', href: gf('Raleway') },
+  dmsans: { label: 'DM Sans', family: '"DM Sans", Arial, sans-serif', href: gf('DM Sans') },
+  merriweather: { label: 'Merriweather (serif)', family: '"Merriweather", Georgia, serif', href: 'https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap' },
+  sourceserif: { label: 'Source Serif 4 (serif)', family: '"Source Serif 4", Georgia, serif', href: gf('Source Serif 4') },
 } as const
 
 /**

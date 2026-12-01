@@ -3,12 +3,20 @@ import { notFound, redirect } from 'next/navigation'
 import type { Metadata } from 'next'
 import { BlockRenderer } from '@/components/BlockRenderer'
 import { OxPage } from '@/components/ox/OxPage'
+import { UbPage } from '@/components/ub/UbPage'
+import { UqPage } from '@/components/unique/UqPage'
+import { DuPage } from '@/components/du/DuPage'
+import { DuSearchView, type DuSearchHit } from '@/components/du/DuBuiltIn'
+import { UsfSearchResults } from '@/components/UsfSearchResults'
 import {
-  getPageBySlug,
-  getOxPageBySlug,
+  getLatestNews,
   getSiteSettingsData,
+  getUpcomingEvents,
   mediaOf,
+  oxSearch,
+  resolvePage,
 } from '@/lib/payload'
+import { needsFeeds, templateOf, type TemplateKey } from '@/lib/bridge'
 
 type PageProps = {
   params: Promise<{
@@ -17,8 +25,64 @@ type PageProps = {
   searchParams: Promise<Record<string, string | string[] | undefined>>
 }
 
+/**
+ * Built-in /search pages (Templates 2–4), used unless the active template owns a "search" page: a page
+ * translated from another template has no results block (search results are not carried over).
+ */
+const SEARCH_PAGE: Partial<Record<TemplateKey, { title: string; layout: any[] }>> = {
+  usf: {
+    title: 'Search',
+    layout: [{ id: 'r', blockType: 'usfSearchResults', param: 'q' }],
+  },
+  unique: {
+    title: 'Search',
+    layout: [
+      { id: 'h', blockType: 'uqPageHero', variant: 'compact', title: 'Search' },
+      { id: 'r', blockType: 'uqSearchResults', param: 'q' },
+    ],
+  },
+  ub: { title: 'Search', layout: [{ id: 'h', blockType: 'ubPageHeader' }, { id: 'r', blockType: 'ubSearchResults' }] },
+  ox: {
+    title: 'Search',
+    layout: [
+      { id: 'h', blockType: 'oxPageHero', title: 'Search' },
+      { id: 'r', blockType: 'oxSearchResults', param: 'q' },
+    ],
+  },
+  du: {
+    title: 'Search',
+    layout: [{ id: 'r', blockType: 'duSearchResults', param: 'q' }],
+  },
+}
+
+/**
+ * The page for a slug: the active template's own page, else the same slug in another template
+ * translated (content bridge, Template 4 first — see resolvePage), else a built-in search page.
+ */
+async function pageFor(clean: string, template: TemplateKey): Promise<any | null> {
+  const resolved = await resolvePage(clean, template)
+  const search = clean === 'search' ? SEARCH_PAGE[template] : undefined
+  return search && (!resolved || resolved.bridgedFrom) ? search : resolved
+}
+
+/** decodeURIComponent that keeps the raw segment instead of throwing on malformed escapes (e.g. %E0%A4%A). */
+const safeDecode = (s: string) => {
+  try {
+    return decodeURIComponent(s)
+  } catch {
+    return s
+  }
+}
+
 function cleanSlug(segments: string[]) {
-  let parts = segments.map((s) => decodeURIComponent(s))
+  // A decoded segment may contain "/" or "\" (from %2F / %5C). Re-split on them and drop empty parts,
+  // so the result can never start with "/" or "\": otherwise redirect(`/${clean}`) would become a
+  // protocol-relative "//evil.example" and send visitors off-site (open redirect).
+  let parts = segments
+    .flatMap((s) => safeDecode(s).split(/[\\/]+/))
+    .map((s) => s.trim())
+    .filter(Boolean)
+  if (parts.length === 0) return ''
   const last = parts.length - 1
   parts[last] = parts[last].replace(/\.html?$/i, '')
   if (parts[last] === 'index') parts = parts.slice(0, last)
@@ -29,21 +93,18 @@ function cleanSlug(segments: string[]) {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params
   const clean = cleanSlug(slug)
-  const settings = await getSiteSettingsData()
+  const template = templateOf(await getSiteSettingsData())
 
-  if (settings?.siteTemplate === 'ox') {
-    // Template 2 never falls back to Template 1 pages.
-    const oxPage = await getOxPageBySlug(clean)
-    if (!oxPage) return { title: 'Page not found' }
+  // The active template's own page, or another template's page with this slug (content bridge).
+  const pageDoc = await pageFor(clean, template)
+  if (!pageDoc) return template === 'usf' ? {} : { title: 'Page not found' }
+  if (template !== 'usf') {
     return {
-      title: oxPage.title,
-      description: oxPage.metaDescription || undefined,
+      title: pageDoc.title,
+      description: pageDoc.metaDescription || undefined,
     }
   }
-
-  const pageDoc = await getPageBySlug(clean)
-  if (!pageDoc) return {}
-  const og = mediaOf((pageDoc as any).ogImage)
+  const og = mediaOf(pageDoc.ogImage)
   return {
     title: pageDoc.title,
     description: pageDoc.metaDescription || undefined,
@@ -54,26 +115,94 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function DynamicPage({ params, searchParams }: PageProps) {
   const { slug } = await params
   const clean = cleanSlug(slug)
+  const decodedRaw = slug.map((s) => decodeURIComponent(s)).join('/')
 
-  if (clean !== slug.join('/')) redirect(clean ? `/${clean}` : '/')
+  if (clean !== decodedRaw) redirect(clean ? `/${clean}` : '/')
 
-  const settings = await getSiteSettingsData()
-  const isOxford = settings?.siteTemplate === 'ox'
+  const template = templateOf(await getSiteSettingsData())
+  const pageDoc = await pageFor(clean, template)
+  // No page anywhere (or `not-found`, which is never borrowed): the active template's own 404.
+  if (!pageDoc) notFound()
 
-  if (isOxford) {
-    // Template 2 renders ONLY ox-pages data; a missing page is the ox 404 (not-found.tsx).
-    const oxPage = await getOxPageBySlug(clean)
-    if (!oxPage) notFound()
-    return <OxPage page={oxPage} searchParams={await searchParams} path={`/${clean}`} feedback={clean !== 'not-found'} />
+  if (template === 'usf' && clean === 'search' && pageDoc === SEARCH_PAGE.usf) {
+    const sp = await searchParams
+    const rawQ = sp.q
+    const q = Array.isArray(rawQ) ? rawQ[0] || '' : rawQ || ''
+    const found = await oxSearch(q)
+    return (
+      <UsfSearchResults
+        query={q}
+        pages={found.pages.map((p: any) => ({
+          title: p.title || p.slug,
+          url: p.slug === 'home' ? '/' : `/${p.slug}`,
+          summary: p.metaDescription || undefined,
+        }))}
+        news={found.news.map((n: any) => ({
+          title: n.title,
+          url: n.externalUrl || `/news/${n.slug}`,
+          meta: n.category || 'News',
+          summary: n.excerpt || undefined,
+        }))}
+        events={found.events.map((ev: any) => ({
+          title: ev.title,
+          url: ev.externalUrl || `/events/${ev.slug}`,
+          meta: ev.location || 'Event',
+          summary: ev.description || undefined,
+        }))}
+      />
+    )
   }
 
-  const pageDoc = await getPageBySlug(clean)
-  if (!pageDoc) notFound()
+  if (template === 'unique') {
+    return <UqPage page={pageDoc} searchParams={await searchParams} path={`/${clean}`} feedback={clean !== 'not-found'} />
+  }
+  if (template === 'ub') {
+    return <UbPage page={pageDoc} path={`/${clean}`} searchParams={await searchParams} />
+  }
+  if (template === 'ox') {
+    return <OxPage page={pageDoc} searchParams={await searchParams} path={`/${clean}`} feedback={clean !== 'not-found'} />
+  }
+  if (template === 'du') {
+    const sp = await searchParams
+    const hasSearchBlock = Array.isArray(pageDoc.layout) && pageDoc.layout.some((b: any) => b?.blockType === 'duSearchResults')
+    if (clean === 'search' && (!pageDoc || pageDoc === SEARCH_PAGE.du || hasSearchBlock)) {
+      const rawQ = sp.q
+      const q = Array.isArray(rawQ) ? rawQ[0] || '' : rawQ || ''
+      const rawScope = sp.scope
+      const scope = Array.isArray(rawScope) ? rawScope[0] : rawScope
+      const found = await oxSearch(q)
+      const pages: DuSearchHit[] = found.pages.map((p: any) => ({
+        title: p.title || p.slug,
+        url: p.slug === 'home' ? '/' : `/${p.slug}`,
+        summary: p.metaDescription || undefined,
+      }))
+      const news: DuSearchHit[] = found.news.map((n: any) => ({
+        title: n.title,
+        url: n.externalUrl || `/news/${n.slug}`,
+        meta: n.category || 'News',
+        summary: n.excerpt || undefined,
+      }))
+      const events: DuSearchHit[] = found.events.map((ev: any) => ({
+        title: ev.title,
+        url: ev.externalUrl || `/events/${ev.slug}`,
+        meta: ev.location || 'Event',
+        summary: ev.description || undefined,
+      }))
+      return <DuSearchView query={q} scope={scope} pages={pages} news={news} events={events} />
+    }
+    return <DuPage page={pageDoc} path={`/${clean}`} />
+  }
+
+  // Pages translated from another template (any of 2–4) may carry live news / events sections.
+  const feeds = pageDoc.bridgedFrom && needsFeeds(pageDoc.layout)
+  const [latestNews, upcomingEvents] = feeds ? await Promise.all([getLatestNews(4), getUpcomingEvents(3)]) : [[], []]
 
   return (
     <BlockRenderer
       blocks={pageDoc.layout || []}
       breadcrumbs={pageDoc.breadcrumbs || []}
+      latestNews={latestNews}
+      upcomingEvents={upcomingEvents}
       wrap
       pageSlug={clean}
     />

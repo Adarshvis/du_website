@@ -1,0 +1,230 @@
+{
+ "overrides": {
+  "uploads/images/20112026_Banner3.png": "img/photos/hero-1.webp",
+  "uploads/images/29102026_1.png": "img/photos/hero-2.webp",
+  "uploads/images/tnp_fot_banner_final.png": "img/photos/hero-3.webp",
+  "uploads/images/08092026_Banner_1.png": "img/photos/hero-4.webp",
+  "uploads/images/02112026_Banner.png": "img/photos/hero-5.webp",
+  "uploads/news/id19113/Untitled Design (19).png": "img/photos/act-recent-2.webp",
+  "uploads/du/images/homeslider-1.jpg": "img/photos/gallery-1.webp",
+  "uploads/du/images/homeslider-2.jpg": "img/photos/gallery-2.webp",
+  "uploads/du/images/homeslider-3.jpg": "img/photos/gallery-3.webp",
+  "uploads/new-web/IT-services-2.jpeg": "img/photos/service-1.webp",
+  "uploads/new-web/images/training-placements-1.png": "img/photos/service-2.webp",
+  "uploads/du/images/cta-image/students-portal.png": "img/photos/service-3.webp",
+  "uploads/new-web/11102023_Cyber-security.jpeg": "img/photos/service-4.webp",
+  "photo:mosaic-1": "img/photos/mosaic-1.webp",
+  "photo:mosaic-2": "img/photos/mosaic-2.webp",
+  "photo:mosaic-3": "img/photos/mosaic-3.webp",
+  "photo:college": "img/photos/college.webp",
+  "photo:spot-1": "img/photos/spot-1.webp",
+  "photo:spot-2": "img/photos/spot-2.webp",
+  "photo:aud-1": "img/photos/aud-1.webp",
+  "photo:aud-2": "img/photos/aud-2.webp",
+  "photo:aud-3": "img/photos/aud-3.webp",
+  "photo:aud-4": "img/photos/aud-4.webp",
+  "photo:aud-5": "img/photos/aud-5.webp",
+  "photo:aud-6": "img/photos/aud-6.webp",
+  "photo:pride-1": "img/photos/pride-1.webp",
+  "photo:pride-2": "img/photos/pride-2.webp",
+  "photo:pride-3": "img/photos/pride-3.webp"
+ },
+ "credits": [
+  {
+   "slot": "hero-1",
+   "id": 2344,
+   "page": "https://glimpses.du.ac.in/picture.php?/2344",
+   "note": "stand-in: Vice Regal Lodge illuminated (103rd Convocation not yet on glimpses)",
+   "kb": 68
+  },
+  {
+   "slot": "hero-2",
+   "id": 1253,
+   "page": "https://glimpses.du.ac.in/picture.php?/1253",
+   "note": "stand-in: students in the library (Campus Life)",
+   "kb": 131
+  },
+  {
+   "slot": "hero-3",
+   "id": 1237,
+   "page": "https://glimpses.du.ac.in/picture.php?/1237",
+   "note": "stand-in: students (Campus Life)",
+   "kb": 71
+  },
+  {
+   "slot": "hero-4",
+   "id": 11654,
+   "page": "https://glimpses.du.ac.in/picture.php?/11654",
+   "note": "event: Viksit Bharat: Hindi bhasha aur sahitya, 8 Sep 2026",
+   "kb": 137
+  },
+  {
+   "slot": "hero-5",
+   "id": 11688,
+   "page": "https://glimpses.du.ac.in/picture.php?/11688",
+   "note": "event: Cyber Satarkta 1.0, Oct 2026",
+   "kb": 90
+  },
+  {
+   "slot": "act-recent-2",
+   "id": 11689,
+   "page": "https://glimpses.du.ac.in/picture.php?/11689",
+   "note": "event: Cyber Satarkta 1.0",
+   "kb": 33
+  },
+  {
+   "slot": "gallery-1",
+   "id": 2596,
+   "page": "https://glimpses.du.ac.in/picture.php?/2596",
+   "note": "Vice Regal Lodge, side view (DU Photo Album)",
+   "kb": 89
+  },
+  {
+   "slot": "gallery-2",
+   "id": 1250,
+   "page": "https://glimpses.du.ac.in/picture.php?/1250",
+   "note": "Department of Zoology",
+   "kb": 175
+  },
+  {
+   "slot": "gallery-3",
+   "id": 1235,
+   "page": "https://glimpses.du.ac.in/picture.php?/1235",
+   "note": "heritage corridor (Campus Life)",
+   "kb": 51
+  },
+  {
+   "slot": "service-1",
+   "id": 1254,
+   "page": "https://glimpses.du.ac.in/picture.php?/1254",
+   "note": "library computers (Campus Life)",
+   "kb": 39
+  },
+  {
+   "slot": "service-2",
+   "id": 1242,
+   "page": "https://glimpses.du.ac.in/picture.php?/1242",
+   "note": "students (Campus Life)",
+   "kb": 43
+  },
+  {
+   "slot": "service-3",
+   "id": 1239,
+   "page": "https://glimpses.du.ac.in/picture.php?/1239",
+   "note": "students (Campus Life)",
+   "kb": 38
+  },
+  {
+   "slot": "service-4",
+   "id": 11680,
+   "page": "https://glimpses.du.ac.in/picture.php?/11680",
+   "note": "event: Cyber Satarkta 1.0 demo",
+   "kb": 23
+  },
+  {
+   "slot": "mosaic-1",
+   "id": 2597,
+   "page": "https://glimpses.du.ac.in/picture.php?/2597",
+   "note": "aerial view of the campus (DU Photo Album 2011)",
+   "kb": 100
+  },
+  {
+   "slot": "mosaic-2",
+   "id": 1241,
+   "page": "https://glimpses.du.ac.in/picture.php?/1241",
+   "note": "students on campus (Campus Life)",
+   "kb": 65
+  },
+  {
+   "slot": "mosaic-3",
+   "id": 1987,
+   "page": "https://glimpses.du.ac.in/picture.php?/1987",
+   "note": "event: DU Centenary Run, 18 Nov 2022",
+   "kb": 86
+  },
+  {
+   "slot": "college",
+   "id": 2342,
+   "page": "https://glimpses.du.ac.in/picture.php?/2342",
+   "note": "Vice Regal Lodge, front lawns (Campus Life)",
+   "kb": 246
+  },
+  {
+   "slot": "spot-1",
+   "id": 135,
+   "page": "https://glimpses.du.ac.in/picture.php?/135",
+   "note": "event: Centenary Year commemorative coin",
+   "kb": 41
+  },
+  {
+   "slot": "spot-2",
+   "id": 2599,
+   "page": "https://glimpses.du.ac.in/picture.php?/2599",
+   "note": "NCC cadets on parade (DU Photo Album)",
+   "kb": 156
+  },
+  {
+   "slot": "aud-1",
+   "id": 1240,
+   "page": "https://glimpses.du.ac.in/picture.php?/1240",
+   "note": "campus gate (Campus Life)",
+   "kb": 91
+  },
+  {
+   "slot": "aud-2",
+   "id": 1243,
+   "page": "https://glimpses.du.ac.in/picture.php?/1243",
+   "note": "students on campus (Campus Life)",
+   "kb": 39
+  },
+  {
+   "slot": "aud-3",
+   "id": 6410,
+   "page": "https://glimpses.du.ac.in/picture.php?/6410",
+   "note": "event: International Students' Fair, 2019",
+   "kb": 45
+  },
+  {
+   "slot": "aud-4",
+   "id": 1255,
+   "page": "https://glimpses.du.ac.in/picture.php?/1255",
+   "note": "students in the library (Campus Life)",
+   "kb": 51
+  },
+  {
+   "slot": "aud-5",
+   "id": 1233,
+   "page": "https://glimpses.du.ac.in/picture.php?/1233",
+   "note": "reading hall (Campus Life)",
+   "kb": 41
+  },
+  {
+   "slot": "aud-6",
+   "id": 9321,
+   "page": "https://glimpses.du.ac.in/picture.php?/9321",
+   "note": "event: Centenary Alumni Meet, 21 Apr 2023",
+   "kb": 72
+  },
+  {
+   "slot": "pride-1",
+   "id": 2589,
+   "page": "https://glimpses.du.ac.in/picture.php?/2589",
+   "note": "students (DU Photo Album)",
+   "kb": 33
+  },
+  {
+   "slot": "pride-2",
+   "id": 1252,
+   "page": "https://glimpses.du.ac.in/picture.php?/1252",
+   "note": "students in the library (Campus Life)",
+   "kb": 69
+  },
+  {
+   "slot": "pride-3",
+   "id": 1256,
+   "page": "https://glimpses.du.ac.in/picture.php?/1256",
+   "note": "heritage archway (Campus Life)",
+   "kb": 26
+  }
+ ]
+}

@@ -1,0 +1,126 @@
+/* ==========================================================================
+   pages/utility.css — page-level additions for the utility templates
+   (careers, search, contact, courses, course detail, profile, A–Z, 404).
+   Linked only from those layouts, right after shared/head.html.
+   Built purely from tokens.css roles — no hard-coded colours.
+   Prefix .p-* = page-level pattern not (yet) promoted to components.css.
+   ========================================================================== */
+
+/* --- Split hero (careers): text left, tall portrait image right ------------ */
+.p-split-hero {
+  --p-overhang: var(--sp-2xl);
+  background-image: linear-gradient(to bottom, var(--surface) calc(100% - var(--p-overhang)), transparent calc(100% - var(--p-overhang)));
+  color: var(--text-strong);
+}
+.p-split-hero__inner { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: var(--sp-lg); padding-top: var(--sp-xl); }
+.p-split-hero__title { text-wrap: balance; margin-bottom: var(--sp-sm); }
+.p-split-hero__intro { font-size: var(--fs-base); line-height: var(--lh-body); color: var(--text-strong); max-width: var(--measure); margin-bottom: var(--sp-lg); }
+.p-split-hero__figure { position: relative; overflow: hidden; border-radius: var(--radius-lg); aspect-ratio: 4 / 3; }
+.p-split-hero__figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 1024px) {
+  .p-split-hero { --p-overhang: var(--sp-3xl); }
+  .p-split-hero__inner { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--sp-sm-lg); align-items: center; }
+  .p-split-hero__content { padding-bottom: calc(var(--p-overhang) + var(--sp-md)); }
+  .p-split-hero__figure { aspect-ratio: 4 / 5; }
+}
+
+/* --- White panel (contact cards, apply box, details) ---------------------- */
+.p-panel {
+  background: var(--c-white); color: var(--text-strong);
+  border-radius: var(--radius-fl);
+  padding: var(--sp-md);
+}
+@media (min-width: 768px) { .p-panel { padding: var(--sp-lg); } }
+.p-panel--rule { box-shadow: inset 0 6px 0 var(--surface); padding-top: calc(var(--sp-lg) + 6px); }
+.p-panel .c-tag { background-color: var(--surface); }
+.p-panel__title { font-size: var(--fs-xl); color: var(--heading); margin-bottom: var(--sp-sm); }
+.p-panel .c-btn { margin-top: var(--sp-md); }
+.p-panel > :last-child { margin-bottom: 0; }
+
+/* Icon in a circle (contact cards, features) */
+.p-icon-badge {
+  display: inline-grid; place-items: center; flex-shrink: 0;
+  width: var(--sp-2xl); height: var(--sp-2xl); margin-bottom: var(--sp-sm);
+  border-radius: var(--radius-full);
+  background: var(--surface); color: var(--heading);
+}
+.p-icon-badge .c-icon { width: var(--icon-md); height: var(--icon-md); }
+
+/* --- Contact cards / feature grid ---------------------------------------- */
+.p-grid-3, .p-grid-4 { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-sm-lg); }
+@media (min-width: 768px)  { .p-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .p-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1280px) { .p-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.p-contact-card { display: flex; flex-direction: column; align-items: flex-start; }
+.p-contact-card__title { font-size: var(--fs-lg); color: var(--heading); margin-bottom: var(--sp-2xs); }
+.p-contact-card__value { font-size: var(--fs-base); font-weight: var(--fw-medium); line-height: 1.4; color: var(--text-strong); margin-bottom: var(--sp-2xs); overflow-wrap: anywhere; }
+.p-contact-card__value a { text-decoration: none; }
+address.p-contact-card__value { font-style: normal; }
+.p-contact-card__text { font-size: var(--fs-sm); line-height: var(--lh-body); color: var(--text); }
+
+.p-feature-item__title { font-size: var(--fs-lg); color: var(--heading); margin-bottom: var(--sp-2xs); }
+.p-feature-item__text { font-size: var(--fs-sm); line-height: var(--lh-body); color: var(--text-strong); }
+
+
+/* --- Form helpers --------------------------------------------------------- */
+.p-error-summary { flex-direction: column; gap: var(--sp-xs); }
+.p-error-summary__title { display: flex; gap: var(--sp-2xs); align-items: center; font-family: var(--font-body); font-size: var(--fs-base); font-weight: 700; color: inherit; margin: 0; }
+.p-error-summary ul { display: flex; flex-direction: column; gap: var(--sp-3xs); padding-left: calc(1.25rem + var(--sp-2xs)); }
+.p-error-summary a { color: inherit; }
+.p-error-summary:focus-visible, .p-form-success:focus-visible { box-shadow: var(--focus-ring); }
+.p-form-success { flex-direction: column; gap: var(--sp-2xs); padding: var(--sp-lg); }
+.p-form-success__title { display: flex; gap: var(--sp-2xs); align-items: center; font-size: var(--fs-xl); color: var(--heading); margin: 0; }
+.p-form-success p { font-weight: var(--fw-regular); }
+.p-form-success .c-icon { color: var(--c-success); }
+.c-field__error[hidden], .p-error-summary[hidden], .p-form-success[hidden] { display: none; }
+.p-file .c-input { padding-block: calc(var(--sp-sm) - .25rem); }
+.p-file .c-input::file-selector-button {
+  margin-right: var(--sp-sm); padding: var(--sp-2xs) var(--sp-sm); border: 0; border-radius: var(--radius-md);
+  background: var(--btn-bg); color: var(--btn-text); font: inherit; cursor: pointer;
+}
+.p-checks { display: flex; flex-direction: column; gap: var(--sp-xs); border: 0; padding: 0; font-size: var(--fs-sm); line-height: var(--lh-tight); }
+.p-form-note { font-size: var(--fs-xs); color: var(--text); }
+
+/* --- Key facts bar (course detail) --------------------------------------- */
+.p-keyfacts {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-md) var(--sp-sm);
+  background: var(--c-white); border-radius: var(--radius-fl); padding: var(--sp-md);
+}
+@media (min-width: 1024px) {
+  .p-keyfacts { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: var(--sp-lg) 0; gap: 0; }
+  .p-keyfacts > div { padding-inline: var(--sp-lg); }
+  .p-keyfacts > div + div { border-left: 1px solid var(--border); }
+}
+.p-keyfacts dt { display: flex; gap: var(--sp-2xs); align-items: center; font-size: var(--fs-sm); font-weight: var(--fw-medium); color: var(--heading); margin-bottom: var(--sp-2xs); }
+.p-keyfacts dt .c-icon { width: var(--icon-sm); height: var(--icon-sm); }
+.p-keyfacts dd { font-family: var(--font-heading); font-weight: var(--fw-heading); font-size: var(--fs-xl); line-height: var(--lh-tight); color: var(--text-strong); }
+.p-keyfacts dd small { display: block; margin-top: var(--sp-3xs); font-family: var(--font-body); font-size: var(--fs-xs); color: var(--text); }
+
+/* Simple definition list (apply box, job details) */
+.p-dl { display: flex; flex-direction: column; font-size: var(--fs-sm); line-height: var(--lh-tight); border-top: 1px solid var(--border); }
+.p-dl > div { display: flex; justify-content: space-between; gap: var(--sp-sm); padding-block: var(--sp-xs); border-bottom: 1px solid var(--border); }
+.p-dl dt { color: var(--text); }
+.p-dl dd { font-weight: var(--fw-medium); color: var(--text-strong); text-align: right; }
+
+/* Sticky aside on wide screens */
+@media (min-width: 1024px) {
+  .p-sticky {
+    position: sticky; top: var(--sp-md);
+    max-height: calc(100dvh - var(--sp-xl));
+    overflow-y: auto; overscroll-behavior: contain;
+  }
+}
+
+/* --- A–Z quick jump (course finder) — letter bar used as filter links ---- */
+.p-az-filter { margin-bottom: var(--sp-lg); }
+.p-az-filter .c-az__nav { margin-bottom: 0; }
+.p-az-filter__label { font-size: var(--fs-sm); font-weight: var(--fw-medium); color: var(--heading); margin-bottom: var(--sp-2xs); }
+.p-az-filter .c-az__letter[aria-current="true"] { background: var(--btn-bg); color: var(--btn-text); }
+
+/* --- Search page --------------------------------------------------------- */
+.p-search-form { max-width: 56rem; margin-top: var(--sp-lg); }
+.p-result-type { display: inline-block; margin-bottom: var(--sp-3xs); }
+.p-no-results { max-width: var(--measure); }
+.p-tab-count { font-weight: var(--fw-regular); color: var(--text); margin-left: .25em; }
+
+/* --- Error page ---------------------------------------------------------- */
+.p-error-code { display: block; margin-bottom: var(--sp-sm); color: var(--heading); }

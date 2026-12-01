@@ -23,7 +23,13 @@
 
 /* --- Info panel (event key facts, article aside): white rounded box ----- */
 .c-info-panel { display: flex; flex-direction: column; gap: var(--sp-md); padding: var(--sp-md); border-radius: var(--radius-fl); background: var(--c-white); }
-@media (min-width: 1024px) { .c-info-panel--sticky { position: sticky; top: var(--sp-md); } }
+@media (min-width: 1024px) {
+  .c-info-panel--sticky {
+    position: sticky; top: var(--sp-md);
+    max-height: calc(100dvh - var(--sp-xl));
+    overflow-y: auto; overscroll-behavior: contain;
+  }
+}
 .c-info-panel__title { margin: 0; font-size: var(--fs-lg); color: var(--heading); }
 .c-info-panel__heading { margin: 0 0 var(--sp-xs); font-family: var(--font-body); font-size: var(--fs-sm); line-height: var(--lh-tight); font-weight: var(--fw-medium); color: var(--text-strong); }
 .c-info-panel .c-tag { background-color: var(--surface); }

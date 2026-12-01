@@ -33,11 +33,15 @@ export function OxFooter({ data }: { data?: Any }) {
             </div>
             {columns.map((c: Any, i) => {
               const id = `footer-${slugify(str(c.heading)) || i + 1}`
+              // Columns built from Template 1 footer links (content bridge) have no heading.
+              const titled = Boolean(str(c.heading))
               return (
-                <nav className="col-12 md-col-6 lg-col-3" aria-labelledby={id} key={c.id || i}>
-                  <h2 className="h4 c-footer__heading" id={id}>
-                    {c.heading}
-                  </h2>
+                <nav className="col-12 md-col-6 lg-col-3" aria-labelledby={titled ? id : undefined} aria-label={titled ? undefined : 'Footer links'} key={c.id || i}>
+                  {titled && (
+                    <h2 className="h4 c-footer__heading" id={id}>
+                      {c.heading}
+                    </h2>
+                  )}
                   <ul className="c-footer__links">
                     {arr(c.links).map((l: Any, j) => (
                       <li key={l.id || j}>

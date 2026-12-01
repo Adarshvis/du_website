@@ -1,0 +1,62 @@
+/**
+ * Template 5 block dispatcher: du-pages `layout` → DU markup. Unknown block types render nothing
+ * (and warn in dev).
+ */
+import React from 'react'
+import { str, type Any } from './lib'
+import {
+  DuAudienceBlock,
+  DuCtaBlock,
+  DuExploreBlock,
+  DuFindBlock,
+  DuFindCollegeBlock,
+  DuFocusBlock,
+  DuHeadingBlock,
+  DuHeroBlock,
+  DuMosaicBlock,
+  DuNoticesBlock,
+  DuPrideBlock,
+  DuRichBlock,
+  DuSearchResultsBlock,
+  DuServicesBlock,
+  DuSocialBlock,
+  DuSpotlightBlock,
+  DuStatsBlock,
+} from './blocks'
+
+const COMPONENTS: Record<string, (p: { block: Any; uid: string }) => React.ReactNode> = {
+  duHero: DuHeroBlock,
+  duFind: DuFindBlock,
+  duNotices: DuNoticesBlock,
+  duFocus: DuFocusBlock,
+  duStats: DuStatsBlock,
+  duSpot: DuSpotlightBlock,
+  duCollege: DuFindCollegeBlock,
+  duExplore: DuExploreBlock,
+  duCta: DuCtaBlock,
+  duAud: DuAudienceBlock,
+  duMosaic: DuMosaicBlock,
+  duPride: DuPrideBlock,
+  duSvc: DuServicesBlock,
+  duSocial: DuSocialBlock,
+  duRich: DuRichBlock,
+  duHeading: DuHeadingBlock,
+  duSearchResults: DuSearchResultsBlock,
+}
+
+export function DuBlocks({ blocks }: { blocks: Any[] }) {
+  const list = Array.isArray(blocks) ? blocks : []
+  return (
+    <>
+      {list.map((block, i) => {
+        const Comp = COMPONENTS[str(block?.blockType)]
+        if (!Comp) {
+          if (process.env.NODE_ENV !== 'production') console.warn(`[du] no renderer for block "${block?.blockType}"`)
+          return null
+        }
+        const uid = str(block?.sec?.anchor) || str(block?.id) || `b${i + 1}`
+        return <Comp key={block?.id || i} block={block} uid={uid} />
+      })}
+    </>
+  )
+}

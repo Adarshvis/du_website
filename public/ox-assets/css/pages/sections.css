@@ -7,7 +7,11 @@
 /* Content page: keep "On this page" in view while reading long prose (>=1024px,
    where .l-sidebar is two columns; the <aside> stretches to the row height). */
 @media (min-width: 1024px) {
-  .l-sidebar > aside .c-toc { position: sticky; top: var(--sp-lg); }
+  .l-sidebar > aside .c-toc {
+    position: sticky; top: var(--sp-lg);
+    max-height: calc(100dvh - var(--sp-xl));
+    overflow-y: auto; overscroll-behavior: contain;
+  }
 }
 
 /* WORKAROUND (shared base.css bug, reported): below 1024px .l-sidebar has no explicit

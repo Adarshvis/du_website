@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Template 4 (Unique) — style guide</title>
+  <link rel="stylesheet" href="../public/unique-assets/css/fonts.css">
+  <link rel="stylesheet" href="../public/unique-assets/css/tokens.css">
+  <link rel="stylesheet" href="../public/unique-assets/css/base.css">
+  <link rel="stylesheet" href="../public/unique-assets/css/components.css">
+  <link rel="stylesheet" href="../public/unique-assets/css/unique.css">
+  <link rel="stylesheet" href="../public/unique-assets/css/look.css">
+  <style>
+    /* style-guide layout only */
+    .sg-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: var(--sp-sm); list-style: none; padding: 0; }
+    .sg-swatch { border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; background: var(--c-white); font-size: var(--fs-xs); }
+    .sg-swatch span { display: block; height: 4rem; }
+    .sg-swatch code { display: block; padding: var(--sp-2xs) var(--sp-xs); }
+    .sg-row { display: flex; flex-wrap: wrap; gap: var(--sp-sm); align-items: center; }
+    .sg-src { font-size: var(--fs-xs); color: var(--text); }
+  </style>
+</head>
+<body>
+  <main id="main-content">
+    <section class="l-section s-white"><div class="l-container c-prose">
+      <h1>Template 4 (Unique) — style guide</h1>
+      <p>One design system for every block: the Template 1 (usf / DU) look — evergreen, USF green and gold, Barlow Condensed headings with the diagonal hatch, Open Sans body — on the Template 2 (ox) component library, with Template 3 (ub) blocks. Tokens: <code>tokens.css</code>; look: <code>look.css</code>. Back to the <a class="u-ul" href="index.html">page index</a>.</p>
+    </div></section>
+
+    <section class="l-section"><div class="l-container">
+      <h2>Colour <span class="sg-src">(Template 1 / DU values on the Template 2 token names)</span></h2>
+      <ul class="sg-swatches">
+        <li class="sg-swatch"><span style="background:var(--c-navy-950)"></span><code>--c-navy-950</code></li>
+        <li class="sg-swatch"><span style="background:var(--c-royal-800)"></span><code>--c-royal-800</code></li>
+        <li class="sg-swatch"><span style="background:var(--c-cyan-400)"></span><code>--c-cyan-400</code></li>
+        <li class="sg-swatch"><span style="background:var(--c-sky-100)"></span><code>--c-sky-100</code></li>
+        <li class="sg-swatch"><span style="background:var(--c-offwhite-100)"></span><code>--c-offwhite-100</code></li>
+        <li class="sg-swatch"><span style="background:var(--c-yellow-300)"></span><code>--c-yellow-300</code></li>
+        <li class="sg-swatch"><span style="background:var(--c-teal-800)"></span><code>--c-teal-800</code></li>
+        <li class="sg-swatch"><span style="background:var(--c-error)"></span><code>--c-error</code></li>
+      </ul>
+      <div class="uq-stripe" style="margin-top:var(--sp-md)" aria-hidden="true"></div>
+      <p class="sg-src">Colour stripe (Template 3 idea, Template 2 colours).</p>
+    </div></section>
+
+    <section class="l-section s-white"><div class="l-container">
+      <h2>Type <span class="sg-src">(Barlow Condensed headings + Open Sans body, Template 1, self-hosted)</span></h2>
+      <p class="h1">Heading 1</p><p class="h2">Heading 2</p><p class="h3">Heading 3</p><p class="h4">Heading 4</p><p class="h5">Heading 5</p>
+      <p>Body text — <a class="u-ul" href="#">a link</a>, <strong>strong</strong> and <em>emphasis</em>.</p>
+    </div></section>
+
+    <section class="l-section"><div class="l-container">
+      <h2>Buttons, tags, badge</h2>
+      <div class="sg-row">
+        <a class="c-btn c-btn--primary" href="#">Primary <svg class="c-icon" aria-hidden="true"></svg></a>
+        <a class="c-btn c-btn--secondary" href="#">Secondary</a>
+        <button class="c-btn c-btn--primary c-btn--round" type="button" aria-label="Next">›</button>
+      </div>
+      <ul class="c-tags" style="margin-top:var(--sp-md)"><li><span class="c-tag">Research</span></li><li><a class="c-tag" href="#">Campus life</a></li></ul>
+      <dl class="c-badge" style="margin-top:var(--sp-md)"><div><dt>Published</dt><dd>25 November 2026</dd></div><div><dt>Reading time</dt><dd>3 minutes</dd></div></dl>
+    </div></section>
+
+    <section class="l-section s-white"><div class="l-container">
+      <h2>Form input, notice, pagination</h2>
+      <label class="c-label" for="sg-q">Search the website</label>
+      <input class="c-input" id="sg-q" type="search" placeholder="Search">
+      <div class="c-notice" role="note" style="margin-top:var(--sp-md)"><p><strong>Information.</strong> Notices come in info, warning, error and success.</p></div>
+      <nav class="c-pagination" aria-label="Pagination example" style="margin-top:var(--sp-md)"><ul class="c-pagination__list">
+        <li><a class="c-pagination__link" href="#" aria-current="page" aria-label="Page 1">1</a></li>
+        <li><a class="c-pagination__link" href="#" aria-label="Page 2">2</a></li>
+        <li><a class="c-pagination__link" href="#" aria-label="Page 3">3</a></li>
+      </ul></nav>
+    </div></section>
+
+    <section class="l-section"><div class="l-container">
+      <h2>Borrowed components on the shared tokens</h2>
+      <div class="uq-alert uq-alert--warning" role="status"><div class="l-container uq-alert__inner"><p class="uq-alert__text"><strong>Advisory</strong><span>Alert banner — Template 1.</span></p></div></div>
+      <ul class="uq-chev uq-chev--cols"><li><a class="u-ul" href="#">Chevron link list</a></li><li><a class="u-ul" href="#">Template 1 / Template 3</a></li></ul>
+      <ul class="uq-files" style="margin-top:var(--sp-md)"><li><a class="u-ul" href="#">Document list — Template 3</a><span class="uq-files__size">PDF, 2.2 MB</span></li></ul>
+      <div style="width:8rem;margin-top:var(--sp-md)"><span class="uq-avatar" aria-hidden="true">JD</span></div>
+      <p class="sg-src">Initials avatar for people without a portrait — Template 1.</p>
+    </div></section>
+  </main>
+</body>
+</html>

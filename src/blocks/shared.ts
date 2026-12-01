@@ -1,4 +1,5 @@
 import type { Field } from 'payload'
+import { COLOR_PICKER } from '../globals/fields'
 
 const HEX = /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/
 const validateHex = (v: unknown) =>
@@ -25,7 +26,7 @@ const hexField = (name: string, label: string): Field => ({
   type: 'text',
   label,
   validate: validateHex,
-  admin: { description: 'Optional custom hex (e.g. #006747). Overrides the preset above.' },
+  admin: { description: 'Optional custom colour (pick or paste a hex). Overrides the preset above.', ...COLOR_PICKER },
 })
 
 const appearanceFields: Field[] = [

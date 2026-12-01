@@ -1,6 +1,8 @@
 'use client'
 
 import React, { useState, useMemo } from 'react'
+import { LucideIcon } from '../LucideIcon'
+import { isLucideIcon } from '@/lib/lucideIcons'
 
 export interface EbookItem {
   id?: string
@@ -231,6 +233,9 @@ export const EbookCatalog: React.FC<EbookCatalogProps> = (props) => {
 
   // Render SVG graphic for book covers
   const renderCoverGraphic = (theme: string, icon?: string) => {
+    if (isLucideIcon(icon)) {
+      return <LucideIcon name={icon} size={42} strokeWidth={1.65} />
+    }
     switch (icon) {
       case 'atom':
         return (

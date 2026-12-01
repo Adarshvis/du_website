@@ -51,8 +51,9 @@
     const resetMegamenu = (panel) => {
       const nav = $('[data-megamenu]', panel);
       if (!nav) return;
-      $$('.c-megamenu__level', nav).forEach(l => l.classList.remove('is-active', 'is-behind'));
+      $$('.c-megamenu__level', nav).forEach(l => l.classList.remove('is-active', 'is-behind', 'is-leaving'));
       nav.style.height = '';
+      nav.scrollTop = 0;
       nav._stack = [];
     };
 
@@ -71,10 +72,15 @@
 
     const open = (panel, toggle) => {
       if (openPanel && openPanel !== panel) close(false);
+      header.classList.remove('is-hidden');
       if (header.getBoundingClientRect().bottom < 0 || (!header.classList.contains('is-pinned') && window.scrollY > header.offsetHeight)) {
         window.scrollTo({ top: 0, behavior: 'instant' });
       }
       setHeaderBottom();
+      const scroller = $('.c-panel__scroll', panel);
+      if (scroller) scroller.scrollTop = 0;
+      const nav = $('[data-megamenu]', panel);
+      if (nav) nav.scrollTop = 0;
       panel.inert = false;
       panel.classList.add('is-open');
       toggle.setAttribute('aria-expanded', 'true');
@@ -100,13 +106,27 @@
     });
 
     // Mega-menu drill-down
+    const desktopMq = window.matchMedia('(min-width: 1280px)');
+    const mmNavs = [];
     $$('[data-megamenu]', header).forEach(nav => {
       nav._stack = [];
+      mmNavs.push(nav);
       const levelOf = (id) => document.getElementById(id);
+      const measureLevel = (level) => Math.max(level.offsetHeight, level.scrollHeight);
       const sizeTo = (level) => {
-        if (!level || level.classList.contains('c-megamenu__level--root')) { nav.style.height = ''; return; }
-        nav.style.height = level.offsetHeight + 'px';
+        if (desktopMq.matches || !level || level.classList.contains('c-megamenu__level--root')) { nav.style.height = ''; return; }
+        nav.style.height = measureLevel(level) + 'px';
       };
+      nav._sync = () => {
+        const top = nav._stack.length ? levelOf(nav._stack[nav._stack.length - 1].id) : $('.c-megamenu__level--root', nav);
+        sizeTo(top);
+      };
+      if ('ResizeObserver' in window) {
+        const levelRo = new ResizeObserver(() => {
+          if (!desktopMq.matches && nav._stack.length) nav._sync();
+        });
+        $$('.c-megamenu__level', nav).forEach(lvl => levelRo.observe(lvl));
+      }
       nav.addEventListener('click', (e) => {
         const opener = e.target.closest('[data-mm-open]');
         const back = e.target.closest('[data-mm-back]');
@@ -115,27 +135,42 @@
           const current = nav._stack.length ? levelOf(nav._stack[nav._stack.length - 1].id) : $('.c-megamenu__level--root', nav);
           const target = levelOf(opener.getAttribute('data-mm-open'));
           if (!target) return;
-          if (!nav.style.height) nav.style.height = nav.offsetHeight + 'px';
+          const fromH = nav.offsetHeight;
+          target.classList.remove('is-leaving', 'is-behind');
           current.classList.add('is-behind');
-          current.classList.remove('is-active');
+          current.classList.remove('is-active', 'is-leaving');
           target.classList.add('is-active');
           nav._stack.push({ id: target.id, opener });
-          requestAnimationFrame(() => sizeTo(target));
+          if (!desktopMq.matches) {
+            nav.style.height = fromH + 'px';
+            void nav.offsetHeight;
+            sizeTo(target);
+          } else {
+            nav.style.height = '';
+          }
           const backBtn = $('[data-mm-back]', target);
           backBtn && setTimeout(() => backBtn.focus({ preventScroll: true }), reduceMotion.matches ? 0 : 60);
+          nav.scrollTo({ top: 0 });
           const scroller = nav.closest('.c-panel__scroll'); scroller && scroller.scrollTo({ top: 0 });
         } else if (back) {
           e.preventDefault();
           const entry = nav._stack.pop();
           if (!entry) return;
-          levelOf(entry.id).classList.remove('is-active');
+          const closing = levelOf(entry.id);
+          closing.classList.add('is-leaving');
+          closing.classList.remove('is-active');
+          afterTransition(closing, 'transform', () => closing.classList.remove('is-leaving'));
           const prev = nav._stack.length ? levelOf(nav._stack[nav._stack.length - 1].id) : $('.c-megamenu__level--root', nav);
-          prev.classList.remove('is-behind');
+          prev.classList.remove('is-behind', 'is-leaving');
           if (!prev.classList.contains('c-megamenu__level--root')) prev.classList.add('is-active');
-          if (prev.classList.contains('c-megamenu__level--root')) {
-            nav.style.height = $('.c-megamenu__level--root', nav).offsetHeight + 'px';
+          if (desktopMq.matches) {
+            nav.style.height = '';
+          } else if (prev.classList.contains('c-megamenu__level--root')) {
+            nav.style.height = measureLevel($('.c-megamenu__level--root', nav)) + 'px';
             afterTransition(nav, 'height', () => { if (!nav._stack.length) nav.style.height = ''; });
           } else sizeTo(prev);
+          nav.scrollTo({ top: 0 });
+          const scroller = nav.closest('.c-panel__scroll'); scroller && scroller.scrollTo({ top: 0 });
           entry.opener && entry.opener.focus({ preventScroll: true });
         }
       });
@@ -165,7 +200,10 @@
     }
 
     setHeaderBottom();
-    window.addEventListener('resize', setHeaderBottom);
+    window.addEventListener('resize', () => {
+      setHeaderBottom();
+      mmNavs.forEach(n => n._sync && n._sync());
+    });
   }
 
   /* ------------------------------------------------------------------------
@@ -354,7 +392,26 @@
   const dropdowns = $$('[data-dropdown]');
   const closeDropdown = (dd) => {
     const t = $('.c-dropdown__trigger', dd), p = $('.c-dropdown__panel', dd);
-    t.setAttribute('aria-expanded', 'false'); p.classList.remove('is-open');
+    t.setAttribute('aria-expanded', 'false');
+    p.classList.remove('is-open', 'is-align-end', 'is-above');
+    p.style.maxHeight = '';
+  };
+  const fitDropdown = (trigger, panel) => {
+    panel.classList.remove('is-align-end', 'is-above');
+    panel.style.maxHeight = '';
+    const tRect = trigger.getBoundingClientRect();
+    const pRect = panel.getBoundingClientRect();
+    if (pRect.right > window.innerWidth - 16 && tRect.right - pRect.width >= 16) {
+      panel.classList.add('is-align-end');
+    }
+    const below = window.innerHeight - tRect.bottom - 16;
+    const above = tRect.top - 16;
+    if (below < 220 && above > below) {
+      panel.classList.add('is-above');
+      panel.style.maxHeight = Math.max(140, Math.min(352, above)) + 'px';
+    } else if (below > 0 && below < 352) {
+      panel.style.maxHeight = Math.max(140, below) + 'px';
+    }
   };
   dropdowns.forEach(dd => {
     const trigger = $('.c-dropdown__trigger', dd), panel = $('.c-dropdown__panel', dd), count = $('.c-dropdown__count', dd);
@@ -363,8 +420,13 @@
       const isOpen = trigger.getAttribute('aria-expanded') === 'true';
       dropdowns.forEach(o => o !== dd && closeDropdown(o));
       trigger.setAttribute('aria-expanded', String(!isOpen));
-      panel.classList.toggle('is-open', !isOpen);
-      if (!isOpen) { const f = panel.querySelector(FOCUSABLE); f && f.focus(); }
+      if (!isOpen) {
+        panel.classList.add('is-open');
+        fitDropdown(trigger, panel);
+        const f = panel.querySelector(FOCUSABLE); f && f.focus();
+      } else {
+        closeDropdown(dd);
+      }
     });
     const recount = () => { if (count) { const n = $$('input:checked', panel).length; count.textContent = n ? String(n) : ''; } };
     panel.addEventListener('change', recount); recount();

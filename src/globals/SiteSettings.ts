@@ -16,13 +16,17 @@ export const SiteSettings: GlobalConfig = {
       type: 'select',
       label: 'Site template',
       required: true,
-      defaultValue: 'usf',
+      defaultValue: 'du',
       options: [
-        { label: 'Template 1 — USF (default)', value: 'usf' },
-        { label: 'Template 2 — Oxford-style (proto-ox)', value: 'ox' },
+        { label: 'Template 1', value: 'usf' },
+        { label: 'Template 2', value: 'ox' },
+        { label: 'Template 3', value: 'ub' },
+        { label: 'Template 4', value: 'unique' },
+        { label: 'Template 5', value: 'du' },
       ],
       admin: {
-        description: 'Switches the active website design template. Template 1 uses USF styling and layout blocks; Template 2 uses Oxford-style (proto-ox) blocks and settings. Both maintain independent content in each page.',
+        description:
+          'Switches the active website design. Content is shared: write a page once in any template (Pages, Template 2 Pages or Template 3 Pages) and the other templates show it automatically, re-built from its own blocks — images, text, links, cards, stats, accordions, news/events feeds. A page that exists in the active template with the same slug always wins, so create one only where you want that template to look different. Header/Footer menus, logo, social and legal links also fill in from the other template when left empty.',
       },
     },
     { name: 'siteTitle', type: 'text', label: 'Default Site Title' },
@@ -77,6 +81,10 @@ export const SiteSettings: GlobalConfig = {
           type: 'select',
           label: 'Font',
           defaultValue: 'default',
+          admin: {
+            description:
+              'Applies to every template (body and headings). "Original" keeps each template’s own fonts, including the Template 2 / Template 3 Theme font settings.',
+          },
           options: Object.entries(FONTS).map(([value, f]) => ({ label: f.label, value })),
         },
         ...THEME_ROLES.flatMap((r) => themeColorFields(r.name, r.label)),

@@ -1,5 +1,6 @@
 import type { Block, Field } from 'payload'
 import { ctaIconNames } from '../components/blocks/icons'
+import { ICON_PICKER, withLucideOptions } from '../lib/lucideIcons'
 import { appearance, media, newTab } from './shared'
 
 const link = (name = 'links', label = 'Links'): Field => ({
@@ -13,7 +14,7 @@ const link = (name = 'links', label = 'Links'): Field => ({
   ],
 })
 
-const iconOptions = ctaIconNames.map((n) => ({ label: n, value: n }))
+const iconOptions = withLucideOptions(ctaIconNames.map((n) => ({ label: n, value: n })))
 const whenType = (t: string) => ({ condition: (_: unknown, s: any) => s?.type === t })
 
 /* ---------- prose ---------- */
@@ -275,7 +276,7 @@ export const CtaGridBlock: Block = {
       type: 'array',
       label: 'Tiles',
       fields: [
-        { name: 'icon', type: 'select', label: 'Built-in icon', options: iconOptions },
+        { name: 'icon', type: 'select', label: 'Built-in / Lucide icon', options: iconOptions, admin: { ...ICON_PICKER } },
         media('iconImage', 'Or upload icon (overrides built-in)'),
         { name: 'headline', type: 'text', required: true },
         { name: 'text', type: 'text' },
@@ -379,7 +380,7 @@ export const FeatureRegionBlock: Block = {
       type: 'array',
       label: 'CTA tiles (right column)',
       fields: [
-        { name: 'icon', type: 'select', options: iconOptions },
+        { name: 'icon', type: 'select', options: iconOptions, admin: { ...ICON_PICKER } },
         media('iconImage', 'Or upload icon'),
         { name: 'headline', type: 'text', required: true },
         { name: 'text', type: 'text' },

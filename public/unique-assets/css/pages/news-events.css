@@ -1,0 +1,58 @@
+/* ==========================================================================
+   News & events page helpers (phase 2)
+   Only what the shared system lacks. Linked from news/, news/article/, events/,
+   events/event/ and gallery/ layouts, right after the head include.
+   Uses theme role tokens only — no hard-coded colours.
+   ========================================================================== */
+
+/* --- Byline (article hero): round author portrait + name / role -------- */
+.c-byline { display: flex; align-items: center; gap: var(--sp-xs); margin-top: var(--sp-sm); font-size: var(--fs-sm); line-height: var(--lh-tight); color: var(--text-strong); }
+.c-byline__img { width: calc(2.75rem + 8 * var(--fluid-bp)); height: calc(2.75rem + 8 * var(--fluid-bp)); border-radius: var(--radius-full); object-fit: cover; flex-shrink: 0; }
+.c-byline__name { display: block; font-weight: var(--fw-medium); }
+.c-byline__role { display: block; margin-top: .2em; color: var(--text); }
+
+/* --- Caption under the page-hero figure -------------------------------- */
+.c-hero-caption { display: flex; gap: var(--sp-2xs); align-items: flex-start; margin-top: var(--sp-xs); font-size: var(--fs-xs); line-height: 1.4; color: var(--caption-text); }
+.c-hero-caption .c-icon { flex-shrink: 0; width: var(--icon-xs); height: var(--icon-xs); margin-top: .1em; color: var(--accent); }
+
+/* --- Share row (article footer + aside) -------------------------------- */
+.c-share { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-sm); }
+.c-share__title { margin: 0; font-family: var(--font-body); font-size: var(--fs-sm); line-height: var(--lh-tight); font-weight: var(--fw-medium); color: var(--text-strong); }
+.c-share__list { display: flex; flex-wrap: wrap; gap: var(--sp-2xs); }
+.c-share--rule { margin-top: var(--sp-lg); padding-top: var(--sp-md); border-top: 1px solid var(--border); }
+
+/* --- Info panel (event key facts, article aside): white rounded box ----- */
+.c-info-panel { display: flex; flex-direction: column; gap: var(--sp-md); padding: var(--sp-md); border-radius: var(--radius-fl); background: var(--c-white); }
+@media (min-width: 1024px) {
+  .c-info-panel--sticky {
+    position: sticky; top: var(--sp-md);
+    max-height: calc(100dvh - var(--sp-xl));
+    overflow-y: auto; overscroll-behavior: contain;
+  }
+}
+.c-info-panel__title { margin: 0; font-size: var(--fs-lg); color: var(--heading); }
+.c-info-panel__heading { margin: 0 0 var(--sp-xs); font-family: var(--font-body); font-size: var(--fs-sm); line-height: var(--lh-tight); font-weight: var(--fw-medium); color: var(--text-strong); }
+.c-info-panel .c-tag { background-color: var(--surface); }
+.c-info-panel__facts { border-top: 1px solid var(--border); }
+.c-info-panel__fact {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--sp-xs); row-gap: .2em;
+  padding-block: var(--sp-xs); border-bottom: 1px solid var(--border);
+  font-size: var(--fs-sm); line-height: var(--lh-tight); color: var(--text-strong);
+}
+.c-info-panel__fact .c-icon { grid-row: span 2; width: var(--icon-sm); height: var(--icon-sm); color: var(--heading); margin-top: .1em; }
+.c-info-panel__fact dt { font-weight: var(--fw-medium); color: var(--heading); }
+.c-info-panel__fact dd { margin: 0; line-height: var(--lh-body); }
+/* Event detail: key information panel sits above the description below 1024px */
+@media (max-width: 1023px) { .c-info-aside--first { order: -1; } }
+.c-info-panel .c-link-list--rules { border-top: 0; }
+.c-info-panel .c-link-list--rules li:last-child { border-bottom: 0; }
+
+
+/* --- Video teaser card: decorative play button over the card image ------ */
+.c-card__play {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: var(--sp-xl); height: var(--sp-xl); padding: 0; pointer-events: none;
+}
+.c-card__play .c-icon { width: var(--icon-md); height: var(--icon-md); }
+.c-card:hover .c-card__play { background-color: var(--btn-hover-bg); box-shadow: inset 0 0 0 2px var(--btn-hover-border); }
+

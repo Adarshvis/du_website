@@ -1,11 +1,13 @@
 import React from 'react'
 import Link from 'next/link'
-import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { RichText } from '@payloadcms/richtext-lexical/react'
-import { getNewsBySlug, getOxPageBySlug, getSiteSettingsData, mediaOf } from '@/lib/payload'
-import { OxPage } from '@/components/ox/OxPage'
+import { getNewsBySlug, getSiteSettingsData, mediaOf } from '@/lib/payload'
+import { UbNewsArticle } from '@/components/ub/UbDetail'
 import { OxNewsArticle } from '@/components/ox/OxNewsArticle'
+import { UqNewsArticle } from '@/components/unique/UqNewsArticle'
+import { DuNewsArticle } from '@/components/du/DuBuiltIn'
+import CatchAllPage, { generateMetadata as catchAllMetadata } from '../../[...slug]/page'
 
 type ArticleProps = {
   params: Promise<{ slug: string }>
@@ -13,18 +15,20 @@ type ArticleProps = {
 }
 
 const cleanSlug = (s: string) => decodeURIComponent(s).replace(/\.html?$/i, '')
+/**
+ * No News doc with this slug: a page at news/<slug> in any template (own page first, else translated
+ * through the content bridge) via the catch-all route, which renders the active template's 404 when
+ * there is none.
+ */
+const asCatchAll = async (props: ArticleProps) => ({
+  params: Promise.resolve({ slug: ['news', (await props.params).slug] }),
+  searchParams: props.searchParams,
+})
 
-export async function generateMetadata({ params }: ArticleProps): Promise<Metadata> {
-  const slug = cleanSlug((await params).slug)
+export async function generateMetadata(props: ArticleProps): Promise<Metadata> {
+  const slug = cleanSlug((await props.params).slug)
   const article = await getNewsBySlug(slug)
-  if (!article) {
-    const settings = await getSiteSettingsData()
-    if (settings?.siteTemplate === 'ox') {
-      const oxPage = await getOxPageBySlug(`news/${slug}`)
-      return oxPage ? { title: oxPage.title, description: oxPage.metaDescription || undefined } : { title: 'Page not found' }
-    }
-    return {}
-  }
+  if (!article) return catchAllMetadata(await asCatchAll(props))
   const img = mediaOf(article.featuredImage)
   return {
     title: article.title,
@@ -33,17 +37,15 @@ export async function generateMetadata({ params }: ArticleProps): Promise<Metada
   }
 }
 
-export default async function NewsArticlePage({ params, searchParams }: ArticleProps) {
-  const slug = cleanSlug((await params).slug)
+export default async function NewsArticlePage(props: ArticleProps) {
+  const slug = cleanSlug((await props.params).slug)
   const [article, settings] = await Promise.all([getNewsBySlug(slug), getSiteSettingsData()])
-  if (settings?.siteTemplate === 'ox') {
-    // Template 2: News doc → proto-ox news-article design; else an ox-pages doc at news/<slug>; else ox 404.
-    if (article) return <OxNewsArticle article={article} searchParams={await searchParams} />
-    const oxPage = await getOxPageBySlug(`news/${slug}`)
-    if (!oxPage) notFound()
-    return <OxPage page={oxPage} searchParams={await searchParams} path={`/news/${slug}`} />
-  }
-  if (!article) notFound()
+  if (!article) return CatchAllPage(await asCatchAll(props))
+  if (settings?.siteTemplate === 'du') return <DuNewsArticle article={article} />
+  if (settings?.siteTemplate === 'unique') return <UqNewsArticle article={article} searchParams={await props.searchParams} />
+  if (settings?.siteTemplate === 'ub') return <UbNewsArticle article={article} />
+  // Template 2: News doc → proto-ox news-article design.
+  if (settings?.siteTemplate === 'ox') return <OxNewsArticle article={article} searchParams={await props.searchParams} />
   const cfg = settings?.newsListing
   const split = (s?: string | null) => (s || '').split(',').map((t) => t.trim()).filter(Boolean)
   const cats = split(article.category)

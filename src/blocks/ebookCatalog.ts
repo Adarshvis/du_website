@@ -1,5 +1,7 @@
 import type { Block, Field } from 'payload'
 import { appearance, media } from './shared'
+import { COLOR_PICKER } from '../globals/fields'
+import { ICON_PICKER, withLucideOptions } from '../lib/lucideIcons'
 
 const HEX = /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/
 const validateHex = (v: unknown) =>
@@ -18,9 +20,10 @@ const hexField = (
   validate: validateHex,
   admin: {
     placeholder,
-    description: 'Custom hex color (e.g. #5B1425, #ffffff).',
+    description: 'Custom colour (pick or paste a hex, e.g. #5B1425).',
     ...(cond ? { condition: cond } : {}),
     ...adminExtra,
+    ...COLOR_PICKER,
   },
 })
 
@@ -261,7 +264,8 @@ export const EbookCatalogBlock: Block = {
               type: 'select',
               label: 'Cover Icon / Graphic',
               defaultValue: 'auto',
-              options: [
+              admin: { ...ICON_PICKER },
+              options: withLucideOptions([
                 { label: 'Auto (Matches category)', value: 'auto' },
                 { label: 'Network Mesh (Data Science / AI)', value: 'network' },
                 { label: 'Atom Orbit (Physics / Science)', value: 'atom' },
@@ -272,7 +276,7 @@ export const EbookCatalogBlock: Block = {
                 { label: 'Trophy & Books (Exam Guide)', value: 'trophy' },
                 { label: 'Bar Chart & Magnifier (Research)', value: 'chart' },
                 { label: 'Open Book', value: 'book' },
-              ],
+              ]),
             },
           ],
         },

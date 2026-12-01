@@ -12,23 +12,84 @@ import { HEX_RE } from '@/globals/fields'
 import { FONTS, THEME_ROLES, resolveColor } from '@/globals/palette'
 import { buttonTextFor, contentLinkFor, themeContrastCss } from '@/components/blocks/util'
 import {
-  getHeaderData,
-  getFooterData,
   getAlertsData,
+  getChrome,
   getSiteSettingsData,
-  getOxHeaderData,
-  getOxFooterData,
   getOxThemeSettings,
+  getUbThemeSettings,
   mediaOf,
 } from '@/lib/payload'
+import { UbFooter, UbHeader } from '@/components/ub/UbChrome'
+import { UbReady } from '@/components/ub/UbReady'
+import { ubThemeCss } from '@/components/ub/theme'
+import { UqHeader } from '@/components/unique/UqHeader'
+import { UqFooter } from '@/components/unique/UqFooter'
+import { UqHeaderRuntime } from '@/components/unique/UqRuntime'
+import { uqFontLinks, uqThemeCss } from '@/components/unique/theme'
+import { getUqThemeSettings } from '@/lib/unique'
+import { withoutMissingMedia } from '@/lib/unique-media'
+import { DuHeader } from '@/components/du/DuHeader'
+import { DuFooter } from '@/components/du/DuFooter'
+import { duFontLinks, duLookAttrs, duThemeCss } from '@/components/du/theme'
+import { getDuThemeSettings } from '@/lib/payload'
 
 const hex = (v?: string | null) => (v && HEX_RE.test(v) ? v : null)
 const fontKey = (v: unknown): keyof typeof FONTS => (typeof v === 'string' && v in FONTS ? (v as keyof typeof FONTS) : 'default')
 
+/**
+ * Site Settings → Font applies to every template. "Original" (default) leaves each template's own fonts.
+ * Older stylesheets hard-code families on many elements (and form controls never inherit), so a chosen
+ * font must win everywhere; code keeps its monospace face. Values come from the fixed FONTS map only.
+ */
+const SITE_FONT_SEL = 'body :where(:not(code, pre, kbd, samp, code *, pre *))'
+function siteFont(settings: any) {
+  const f = FONTS[fontKey(settings?.theme?.font)]
+  return { href: f.href, family: f.family, css: f.family ? `${SITE_FONT_SEL}{font-family:${f.family} !important}` : '' }
+}
+
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettingsData()
+  if (settings?.siteTemplate === 'unique') {
+    const header: any = (await getChrome('unique')).header
+    const og = mediaOf(settings?.ogImage)
+    const name = header?.branding?.siteName || 'University Name'
+    return {
+      title: { default: name, template: `%s – ${name}` },
+      description: settings?.metaDescription || undefined,
+      icons: { icon: mediaOf(settings?.favicon)?.url || '/unique-assets/images/logo.svg' },
+      openGraph: og?.url ? { images: [og.url] } : undefined,
+    }
+  }
+  if (settings?.siteTemplate === 'ub') {
+    const name = (await getChrome('ub')).header?.siteName || 'University Name'
+    const og = mediaOf(settings?.ogImage)
+    return {
+      title: { default: name, template: `%s – ${name}` },
+      description: settings?.metaDescription || undefined,
+      icons: { icon: mediaOf(settings?.favicon)?.url || '/ub-assets/favicon.svg' },
+      openGraph: og?.url ? { images: [og.url] } : undefined,
+    }
+  }
+  if (settings?.siteTemplate === 'du') {
+    const duHeader: any = (await getChrome('du')).header
+    const og = mediaOf(settings?.ogImage)
+    const name = duHeader?.branding?.siteName || 'University of Delhi'
+    const duFavicon = mediaOf(settings?.favicon)?.url
+    return {
+      title: { default: name, template: `%s – ${name}` },
+      description: settings?.metaDescription || undefined,
+      icons: {
+        icon: duFavicon || [
+          { url: '/du-assets/images/favicon-32.png', sizes: '32x32', type: 'image/png' },
+          { url: '/du-assets/images/favicon.png', sizes: '64x64', type: 'image/png' },
+        ],
+        apple: duFavicon || '/du-assets/images/favicon-180.png',
+      },
+      openGraph: og?.url ? { images: [og.url] } : undefined,
+    }
+  }
   if (settings?.siteTemplate === 'ox') {
-    const oxHeader: any = await getOxHeaderData()
+    const oxHeader: any = (await getChrome('ox')).header
     const og = mediaOf(settings?.ogImage)
     const favicon = mediaOf(settings?.favicon)
     const name = oxHeader?.branding?.siteName || 'University Name'
@@ -127,6 +188,7 @@ function themeCss(settings: any, header: any, footer: any) {
     ['--font-family-secondary', family],
   ])
   rule('body', [['background-color', color.background], ['font-family', family]])
+  if (family) rule(SITE_FONT_SEL, [['font-family', `${family} !important`]])
   const plain = ':where(:not(.section--dark *,.u-contrast *,[class*="button"],[class*="btn"]))'
   rule(
     [
@@ -157,15 +219,139 @@ export default async function FrontendLayout({
   const isOxford = settings?.siteTemplate === 'ox'
 
   // =========================================================================
+  // Template 4 — Unique (best of Templates 1–3 on the Template 2 design system)
+  // =========================================================================
+  if (settings?.siteTemplate === 'unique') {
+    // Header / footer content falls back to the Template 2 (then Template 1) globals where empty.
+    const [chrome, theme] = await Promise.all([getChrome('unique'), getUqThemeSettings()])
+    // uploads whose file is missing on disk are dropped, so the logo falls back to the site name
+    const { header, footer } = withoutMissingMedia({ header: chrome.header, footer: chrome.footer })
+    const css = uqThemeCss(theme, header, footer)
+    const site = siteFont(settings)
+    return (
+      <html lang="en" className="no-js" data-template="unique" suppressHydrationWarning>
+        <head>
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `document.documentElement.className = document.documentElement.className.replace('no-js', 'js');`,
+            }}
+          />
+          {/* Barlow Condensed + Open Sans, self-hosted (Template 1 fonts, copied into unique-assets) */}
+          <link rel="stylesheet" href="/unique-assets/css/fonts.css" precedence="uq-fonts" />
+          {uqFontLinks(theme).map((href) => (
+            <link key={href} rel="stylesheet" href={href} precedence="uq-fonts" />
+          ))}
+          <link rel="stylesheet" href="/unique-assets/css/tokens.css" precedence="uq" />
+          <link rel="stylesheet" href="/unique-assets/css/base.css" precedence="uq" />
+          <link rel="stylesheet" href="/unique-assets/css/components.css" precedence="uq" />
+          <link rel="stylesheet" href="/unique-assets/css/pages/sections.css" precedence="uq" />
+          <link rel="stylesheet" href="/unique-assets/css/pages/news-events.css" precedence="uq" />
+          <link rel="stylesheet" href="/unique-assets/css/pages/utility.css" precedence="uq" />
+          <link rel="stylesheet" href="/unique-assets/css/unique.css" precedence="uq" />
+          <link rel="stylesheet" href="/unique-assets/css/look.css" precedence="uq" />
+          {/* generated from validated hex values / fixed font maps only (components/unique/theme.ts) */}
+          {css && <style href={`uq-theme-${css.length}-${[...css].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 0)}`} precedence="uq-theme" dangerouslySetInnerHTML={{ __html: css }} />}
+          {site.href && <link rel="stylesheet" href={site.href} precedence="site-font" />}
+          {site.css && <style href={`site-font-${fontKey(settings?.theme?.font)}`} precedence="site-font" dangerouslySetInnerHTML={{ __html: site.css }} />}
+        </head>
+        <body>
+          <UqHeader data={header} />
+          {children}
+          <UqFooter data={footer} />
+          <UqHeaderRuntime />
+        </body>
+      </html>
+    )
+  }
+
+  // =========================================================================
+  // Template 5 — DU redesign (du)
+  // =========================================================================
+  if (settings?.siteTemplate === 'du') {
+    const [{ header: duHeaderData, footer: duFooterData }, duTheme] = await Promise.all([getChrome('du'), getDuThemeSettings()])
+    const duCss = duThemeCss(duTheme)
+    const look = duLookAttrs(duTheme)
+    const site = siteFont(settings)
+    return (
+      <html
+        lang="en"
+        className="no-js"
+        data-template="du"
+        data-hero={look.hero}
+        data-bar={look.bar}
+        data-sticky={look.sticky}
+        suppressHydrationWarning
+      >
+        <head>
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `try{var d=document.documentElement;d.className=d.className.replace('no-js','js');var sz=Number(localStorage.getItem('du-size'));if(sz>=0.85&&sz<=1.3){d.style.setProperty('--root',Math.round(sz*100)+'%');d.style.setProperty('--ts',String(sz));}if(localStorage.getItem('du-hc')==='1')d.classList.add('hc');if(localStorage.getItem('du-lang')==='hi')d.lang='hi';}catch(e){}`,
+            }}
+          />
+          <link rel="preconnect" href="https://fonts.googleapis.com" />
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+          <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Newsreader:opsz,wght@6..72,500&display=swap" precedence="du-fonts" />
+          {duFontLinks(duTheme).map((href) => (
+            <link key={href} rel="stylesheet" href={href} precedence="du-fonts" />
+          ))}
+          <link rel="stylesheet" href="/du-assets/css/du.css" precedence="du" />
+          {duCss && <style href={`du-theme-${duCss.length}`} precedence="du-theme" dangerouslySetInnerHTML={{ __html: duCss }} />}
+          {site.href && <link rel="stylesheet" href={site.href} precedence="site-font" />}
+          {site.css && <style href={`site-font-${fontKey(settings?.theme?.font)}`} precedence="site-font" dangerouslySetInnerHTML={{ __html: site.css }} />}
+        </head>
+        <body>
+          <DuHeader data={duHeaderData} />
+          {children}
+          <DuFooter data={duFooterData} />
+        </body>
+      </html>
+    )
+  }
+
+  // =========================================================================
+  // Template 3 — Buffalo-style
+  // =========================================================================
+  if (settings?.siteTemplate === 'ub') {
+    // Header / footer content falls back to the Template 4 (hub), then Template 2 / 1 globals where empty.
+    const [chrome, theme] = await Promise.all([getChrome('ub'), getUbThemeSettings()])
+    // uploads whose file is missing on disk are dropped, so the logo / footer map fall back cleanly
+    const { header, footer } = withoutMissingMedia({ header: chrome.header, footer: chrome.footer })
+    const { fontsHref, css } = ubThemeCss(theme)
+    const site = siteFont(settings)
+    return (
+      <html lang="en" data-template="ub" suppressHydrationWarning>
+        <head>
+          <link rel="preconnect" href="https://fonts.googleapis.com" />
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+          <link rel="stylesheet" href={fontsHref} precedence="ub-fonts" />
+          <link rel="stylesheet" href="/ub-assets/ub.css" precedence="ub" />
+          {/* generated from validated hex values / a fixed font map only (components/ub/theme.ts) */}
+          {css && <style href={`ub-theme-${css.length}`} precedence="ub-theme" dangerouslySetInnerHTML={{ __html: css }} />}
+          {site.href && <link rel="stylesheet" href={site.href} precedence="site-font" />}
+          {site.css && <style href={`site-font-${fontKey(settings?.theme?.font)}`} precedence="site-font" dangerouslySetInnerHTML={{ __html: site.css }} />}
+          <script src="/ub-assets/ub.js" defer />
+        </head>
+        <body className="ub-body">
+          <UbHeader h={header} />
+          {children}
+          <UbFooter f={footer} h={header} />
+          <UbReady />
+        </body>
+      </html>
+    )
+  }
+
+  // =========================================================================
   // Template 2 — Oxford-Style (proto-ox)
   // =========================================================================
   if (isOxford) {
-    const [oxHeaderData, oxFooterData, oxThemeSettings] = await Promise.all([
-      getOxHeaderData(),
-      getOxFooterData(),
+    // Header / footer content falls back to the Template 4 (hub), then Template 1 globals where the ox globals are empty.
+    const [{ header: oxHeaderData, footer: oxFooterData }, oxThemeSettings] = await Promise.all([
+      getChrome('ox'),
       getOxThemeSettings(),
     ])
     const oxCss = oxThemeCss(oxThemeSettings, oxHeaderData, oxFooterData)
+    const site = siteFont(settings)
 
     return (
       <html lang="en-GB" className="no-js" data-template="ox" suppressHydrationWarning>
@@ -195,6 +381,8 @@ export default async function FrontendLayout({
             // generated from validated hex values / fixed font maps only (see components/ox/theme.ts)
             <style href={`ox-theme-${oxCss.length}-${[...oxCss].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 0)}`} precedence="ox-theme" dangerouslySetInnerHTML={{ __html: oxCss }} />
           )}
+          {site.href && <link rel="stylesheet" href={site.href} precedence="site-font" />}
+          {site.css && <style href={`site-font-${fontKey(settings?.theme?.font)}`} precedence="site-font" dangerouslySetInnerHTML={{ __html: site.css }} />}
         </head>
         <body>
           <OxHeader data={oxHeaderData} />
@@ -209,9 +397,9 @@ export default async function FrontendLayout({
   // =========================================================================
   // Template 1 — USF (Default)
   // =========================================================================
-  const [headerData, footerData, alertsData] = await Promise.all([
-    getHeaderData(),
-    getFooterData(),
+  // Header / footer content falls back to the Template 4 (hub), then Template 2 globals where these are empty.
+  const [{ header: headerData, footer: footerData, otherLogo }, alertsData] = await Promise.all([
+    getChrome('usf'),
     getAlertsData(),
   ])
   const css = themeCss(settings, headerData, footerData)
@@ -250,12 +438,12 @@ export default async function FrontendLayout({
         <AlertBanner alertData={alertsData || undefined} />
         <HeaderNav
           headerData={headerData || undefined}
-          logo={mediaOf(headerData?.customLogo) || mediaOf(settings?.logo)}
+          logo={mediaOf(headerData?.customLogo) || mediaOf(settings?.logo) || otherLogo}
         />
         {children}
         <Footer
           footerData={footerData || undefined}
-          logo={mediaOf(footerData?.logo) || mediaOf(settings?.logo)}
+          logo={mediaOf(footerData?.logo) || mediaOf(settings?.logo) || otherLogo}
         />
         <ScrollAnimator />
         <script src="/assets/js/jquery.min.js" defer></script>

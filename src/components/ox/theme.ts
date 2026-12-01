@@ -91,7 +91,10 @@ export function oxThemeCss(theme: any, header: any, footer: any): string {
     ['--text-strong', hex(hs.customText)],
   ])
   if (hex(hs.customText)) rule('.c-header__pill,.c-header__toggle', [['color', hex(hs.customText)]])
-  if (typeof hb.logoWidth === 'number' && hb.logoWidth > 0 && hb.logoWidth !== 88) rule('.c-header__logo img', [['width', `${hb.logoWidth}px`]])
+  // 88 is the CMS default and means "original size"; any other value is an explicit override.
+  // An explicit size lifts the default height cap so the logo is never distorted.
+  if (typeof hb.logoWidth === 'number' && hb.logoWidth > 0 && hb.logoWidth !== 88) rule('.c-header__logo img', [['width', `${hb.logoWidth}px`], ['max-height', 'none']])
+  if (typeof hb.logoHeight === 'number' && hb.logoHeight > 0 && hb.logoHeight !== 88) rule('.c-header__logo img', [['height', `${hb.logoHeight}px`], ['max-height', 'none']])
   if (hs.overlayOnHero === false) {
     rules.push('body:has(.c-hero) .c-header:not(.is-pinned){position:relative;background-color:var(--surface)}')
     rules.push('.c-hero__stage{padding-top:0}')

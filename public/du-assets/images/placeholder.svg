@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-label="Placeholder">
+  <rect width="800" height="600" fill="#efe4f5"/>
+  <path d="M0 440l180-150 150 110 190-210 280 250v160H0z" fill="#dcc5e9"/>
+  <circle cx="610" cy="150" r="70" fill="#f5c84c"/>
+  <text x="400" y="560" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="26" fill="#652b7c">University of Delhi</text>
+</svg>

@@ -12,6 +12,7 @@ This document defines the **exact schema names, field keys, collection slugs, an
   * `usf` (Default): Public frontend renders Template 1 (USF styles, layouts, and components).
   * `ox`: Public frontend renders Template 2 (Oxford-style design from `proto-ox`).
 * **Non-destructive**: Both templates store their content independently. Switching templates in `Site Settings` does not overwrite or delete any data.
+* **Shared content (content bridge)**: a slug with no page in the active template renders the other template's page, translated into the active template's blocks at request time; empty header/footer content fields fall back the same way. Nothing is copied. See `docs/CONTENT-BRIDGE.md`.
 
 ### 1.2 Dedicated Media Collection (`ox-media`)
 * **Collection slug**: `ox-media`

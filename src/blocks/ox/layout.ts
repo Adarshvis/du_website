@@ -96,7 +96,7 @@ export const OxPanel: Block = {
           {
             type: 'row',
             fields: [
-              { ...iconField('icon', 'Icon (info panel only)'), admin: { width: '20%' } },
+              iconField('icon', 'Icon (info panel only)', undefined, undefined, '20%'),
               { name: 'label', type: 'text', required: true, label: 'Label (dt)', admin: { width: '25%' } },
               { name: 'value', type: 'text', required: true, label: 'Value (dd)', admin: { width: '35%' } },
               { name: 'datetime', type: 'text', label: 'datetime (→ <time>)', admin: { width: '20%' } },
@@ -169,7 +169,7 @@ export const OxPanel: Block = {
                 fields: [
                   { name: 'label', type: 'text', required: true, admin: { width: '35%' } },
                   { name: 'url', type: 'text', required: true, admin: { width: '30%' } },
-                  { ...iconField('icon', 'Icon', 'chevron-right'), admin: { width: '15%' } },
+                  iconField('icon', 'Icon', 'chevron-right', undefined, '15%'),
                   { name: 'newTab', type: 'checkbox', label: 'New tab', defaultValue: false, admin: { width: '10%' } },
                   { name: 'download', type: 'checkbox', label: 'Download', defaultValue: false, admin: { width: '10%' } },
                 ],
@@ -215,7 +215,7 @@ export const OxTabs: Block = {
           type: 'row',
           fields: [
             { name: 'label', type: 'text', required: true, label: 'Tab button label', admin: { width: '50%' } },
-            { ...iconField('icon', 'Tab icon (optional)'), admin: { width: '50%' } } as Field,
+            iconField('icon', 'Tab icon (optional)', undefined, undefined, '50%') as Field,
           ],
         },
         {

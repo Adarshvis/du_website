@@ -11,12 +11,16 @@ html {
   -moz-text-size-adjust: 100%;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  max-width: 100%;
+  overflow-x: clip;
 }
 body {
 	position: relative;
 	color: var(--color-text-dark);
 	font-family: var(--font-family-primary);
 	line-height: var(--line-height-normal);
+	max-width: 100%;
+	overflow-x: clip;
 }
 img, picture, video, canvas, svg {
 	display: block;
@@ -1184,6 +1188,7 @@ p a:focus {
 ==========================================================================  */
 /* Grid Utilities */
 .grid { display:grid; }
+.grid > * { min-width: 0; }
 
 .grid-col-12 { grid-template-columns: repeat(12, 1fr); }
 .grid-col-11 { grid-template-columns: repeat(11, 1fr); }

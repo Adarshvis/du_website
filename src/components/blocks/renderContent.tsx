@@ -1,5 +1,7 @@
 import React from 'react'
 import { ctaIcons, miscIcons } from './icons'
+import { LucideIcon } from '../LucideIcon'
+import { isLucideIcon } from '@/lib/lucideIcons'
 import { LandingHeroMedia, Rotator, SectionNav, Toggle } from './Interactive'
 import { DirectoryGrid } from './DirectoryGrid'
 import { EbookCatalog } from './EbookCatalog'
@@ -42,12 +44,19 @@ const CtaTiles: React.FC<{ items: any[] }> = ({ items }) => (
   <>
     {items.map((it, i) => {
       const iconSrc = mediaUrl(it.iconImage)
-      const svg = it.icon ? ctaIcons[it.icon] : undefined
+      const isLucide = !iconSrc && isLucideIcon(it.icon)
+      const svg = !isLucide && it.icon ? ctaIcons[it.icon] : undefined
       const inner = (
         <>
-          {(iconSrc || svg) && (
-            <span className={`${it.icon ? `cta_icon-${it.icon} ` : ''}cta_icon u-icon`}>
-              {iconSrc ? <img src={iconSrc} alt="" /> : <Svg html={svg!} />}
+          {(iconSrc || isLucide || svg) && (
+            <span className={`${it.icon ? `cta_icon-${String(it.icon).replace(':', '-')} ` : ''}cta_icon u-icon`}>
+              {iconSrc ? (
+                <img src={iconSrc} alt="" />
+              ) : isLucide ? (
+                <LucideIcon name={it.icon} size="1em" strokeWidth={1.85} />
+              ) : (
+                <Svg html={svg!} />
+              )}
             </span>
           )}
           <span className="cta_headline"> {it.headline} </span>

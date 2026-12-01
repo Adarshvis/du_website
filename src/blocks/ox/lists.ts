@@ -252,7 +252,7 @@ export const OxLinkList: Block = {
             fields: [
               { name: 'em', type: 'text', label: 'Italic part after the label (em — e.g. journal title)', admin: { width: '40%' } },
               { name: 'suffix', type: 'text', label: 'Plain text after (e.g. ", 41(2), pp. 112–134.")', admin: { width: '35%' } },
-              { ...iconField('icon', 'Trailing icon', 'chevron-right'), admin: { width: '25%' } },
+              iconField('icon', 'Trailing icon', 'chevron-right', undefined, '25%'),
             ],
           },
           {
@@ -607,7 +607,7 @@ export const OxContactCards: Block = {
         {
           type: 'row',
           fields: [
-            { ...iconField('icon', 'Icon (.p-icon-badge)', 'phone'), admin: { width: '30%' } },
+            iconField('icon', 'Icon (.p-icon-badge)', 'phone', undefined, '30%'),
             { name: 'title', type: 'text', required: true, label: 'Title (h3)', admin: { width: '70%' } },
           ],
         },

@@ -1,0 +1,242 @@
+/* ==========================================================================
+   Template 4 "Unique" — components borrowed from Template 1 (usf) and Template 3 (ub), restyled
+   on the shared design system in tokens.css (Template 2 base). Only tokens are used here: colours,
+   type, spacing, radii, shadows, motion and breakpoints (768 / 1024 / 1280) all come from tokens.css.
+   ========================================================================== */
+
+.uq-center { text-align: center; }
+.uq-center .c-btn { margin-inline: auto; }
+
+/* --------------------------------------------------------------------------
+   Alert banner (Template 1 emergency / advisory alert)
+   -------------------------------------------------------------------------- */
+.uq-alert { position: relative; z-index: calc(var(--z-header) + 1); padding-block: var(--sp-xs); font-size: var(--fs-sm); line-height: var(--lh-body); }
+.uq-alert--info { background-color: var(--c-sky-100); color: var(--c-navy-950); }
+.uq-alert--warning { background-color: var(--c-yellow-300); color: var(--c-navy-950); }
+.uq-alert--error { background-color: var(--c-error); color: var(--c-white); }
+.uq-alert__inner { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2xs) var(--sp-sm); }
+.uq-alert__icon { flex-shrink: 0; width: var(--icon-sm); height: var(--icon-sm); }
+.uq-alert__text { flex: 1 1 18rem; margin: 0; display: flex; flex-wrap: wrap; gap: 0 var(--sp-xs); }
+.uq-alert__date { opacity: .85; }
+.uq-alert__link { font-weight: var(--fw-medium); color: inherit; }
+/* the overlay header sits below the banner instead of on top of it */
+body:has(.uq-alert):has(.c-hero) .c-header:not(.is-pinned) { position: relative; background-color: var(--surface); }
+
+/* --------------------------------------------------------------------------
+   Header extras: "Info for" audience menu + call-to-action pills (Template 3)
+   -------------------------------------------------------------------------- */
+.uq-header__extra { display: none; align-items: center; gap: var(--sp-xs); }
+@media (min-width: 1024px) { .uq-header__extra { display: flex; } }
+.uq-header__cta { padding-block: var(--sp-2xs); font-size: var(--fs-sm); }
+
+.uq-infofor { position: relative; }
+.uq-infofor > summary { list-style: none; cursor: pointer; padding: var(--sp-2xs) var(--sp-xs); border-radius: var(--radius-tag); font-size: var(--fs-sm); }
+.uq-infofor > summary::-webkit-details-marker { display: none; }
+.uq-infofor > summary .c-icon { transition: transform var(--dur-fast) var(--ease); }
+.uq-infofor[open] > summary .c-icon { transform: rotate(180deg); }
+.uq-infofor > summary:focus-visible { outline: 2px solid var(--c-white); box-shadow: var(--focus-ring); }
+.uq-infofor__menu {
+  position: absolute; right: 0; top: calc(100% + var(--sp-2xs)); z-index: var(--z-dropdown);
+  min-width: 14rem; max-height: min(22rem, 70dvh); overflow-y: auto; overscroll-behavior: contain;
+  margin: 0; padding: var(--sp-xs) 0; list-style: none;
+  background-color: var(--c-white); color: var(--c-navy-950);
+  border-radius: var(--radius-md); box-shadow: var(--shadow-lg);
+}
+.uq-infofor__menu a { display: block; padding: var(--sp-2xs) var(--sp-sm); color: inherit; white-space: nowrap; }
+.uq-infofor__menu a:hover, .uq-infofor__menu a:focus-visible { background-color: var(--c-sky-100); }
+
+/* --------------------------------------------------------------------------
+   Footer: colour stripe + address / contact row (Template 3)
+   -------------------------------------------------------------------------- */
+.uq-stripe {
+  height: var(--sp-2xs);
+  background: linear-gradient(90deg,
+    var(--c-navy-950) 0 30%, var(--c-cyan-400) 30% 50%, var(--c-royal-800) 50% 70%,
+    var(--c-yellow-300) 70% 85%, var(--c-teal-800) 85% 100%);
+}
+.uq-footer__contact { border-top: 1px solid var(--border); padding-block: var(--sp-md); }
+.uq-footer__contact-inner { display: flex; flex-direction: column; gap: var(--sp-sm); }
+@media (min-width: 768px) { .uq-footer__contact-inner { flex-direction: row; align-items: center; flex-wrap: wrap; gap: var(--sp-sm) var(--sp-lg); } }
+.uq-footer__contact address, .uq-footer__contact p { display: flex; gap: var(--sp-xs); align-items: flex-start; margin: 0; font-style: normal; white-space: pre-line; }
+.uq-footer__contact .c-icon { flex-shrink: 0; margin-top: .2em; color: var(--accent); }
+@media (min-width: 768px) { .uq-footer__contact .c-btn { margin-left: auto; } }
+
+/* --------------------------------------------------------------------------
+   Hero slider (Template 3 slider + Template 1 height / focus + Template 2 buttons)
+   -------------------------------------------------------------------------- */
+.uq-slider { position: relative; overflow: hidden; background-color: var(--surface); color: var(--text-strong); min-height: 28rem; }
+.uq-slider--full { height: min(100svh, 60rem); }
+.uq-slider--tall { height: 70svh; }
+.uq-slider--medium { height: 55svh; }
+.uq-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity var(--dur-carousel) var(--ease), visibility 0s linear var(--dur-carousel); }
+.uq-slide.is-active { opacity: 1; visibility: visible; transition: opacity var(--dur-carousel) var(--ease); }
+.uq-slide__media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.uq-slide::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(0 33 71 / .85), rgb(0 33 71 / 0) 65%); pointer-events: none; }
+.uq-slide__body { position: absolute; inset: auto 0 calc(var(--sp-2xl) + var(--sp-md)) 0; z-index: 1; }
+.uq-slide__box { max-width: 40rem; }
+.uq-slide__kicker { margin: 0 0 var(--sp-2xs); font-size: var(--fs-sm); font-weight: var(--fw-medium); color: var(--accent); text-transform: uppercase; letter-spacing: .06em; }
+.uq-slide__heading { margin: 0; color: var(--heading); filter: var(--drop-shadow-text); }
+.uq-slide__text { margin: var(--sp-xs) 0 0; font-size: var(--fs-lg); color: var(--text-strong); }
+.uq-slide__box .c-btn-group { margin-top: var(--sp-md); }
+.uq-slider__nav { position: absolute; inset: auto 0 var(--sp-md) 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-sm); }
+.uq-dots { display: flex; gap: var(--sp-2xs); }
+.uq-dot { width: var(--sp-sm); height: var(--sp-sm); padding: 0; border-radius: var(--radius-full); border: 2px solid var(--c-white); background: transparent; cursor: pointer; }
+.uq-dot.is-active { background-color: var(--c-cyan-400); border-color: var(--c-cyan-400); }
+.uq-slider__ctrl { display: flex; gap: var(--sp-2xs); }
+.uq-i--play { display: none; }
+[data-uq-paused] .uq-i--pause, [aria-pressed="true"] > .uq-i--pause { display: none; }
+[data-uq-paused] .uq-i--play, [aria-pressed="true"] > .uq-i--play { display: inline-block; }
+/* without JS every slide stays reachable: stacked, first one on top */
+.no-js .uq-slider { height: auto; }
+.no-js .uq-slide { position: relative; opacity: 1; visibility: visible; min-height: 28rem; }
+.no-js .uq-slider__nav { display: none; }
+@media (prefers-reduced-motion: reduce) { .uq-slide, .uq-slide.is-active { transition: none; } }
+
+/* --------------------------------------------------------------------------
+   Stats: affixes, source line, big-number band with photo (Template 3)
+   -------------------------------------------------------------------------- */
+.uq-stat__affix { font-size: .55em; vertical-align: .35em; margin-inline: .05em; }
+.uq-stat__source { display: block; margin-top: var(--sp-2xs); font-size: var(--fs-xs); color: var(--text); opacity: .85; }
+.l-section:has(.uq-band-media) { position: relative; overflow: hidden; isolation: isolate; }
+.uq-band-media { position: absolute; inset: 0; z-index: -1; }
+.uq-band-media img { width: 100%; height: 100%; object-fit: cover; }
+.uq-band-media::after { content: ""; position: absolute; inset: 0; background-color: rgb(0 33 71 / .82); }
+.uq-stats--band .c-stat { border-top-color: var(--c-cyan-400); text-align: left; }
+.uq-stats--band .c-stat__value { color: var(--c-yellow-300); font-size: var(--fs-6xl); }
+
+/* --------------------------------------------------------------------------
+   CTA band with photo / video (Template 3)
+   -------------------------------------------------------------------------- */
+.uq-cta-band--media { position: relative; overflow: hidden; isolation: isolate; padding-block: var(--sp-2xl); }
+.uq-cta-band__media { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.uq-cta-band--media::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(0 33 71 / .92), rgb(0 33 71 / .6)); }
+.c-cta-band__body .c-btn-group { margin-top: var(--sp-md); }
+.c-cta-band__body .c-btn-group .c-btn { margin-top: 0; }
+.uq-media-toggle {
+  position: absolute; right: var(--sp-sm); bottom: var(--sp-sm);
+  display: grid; place-items: center; width: var(--icon-xl); height: var(--icon-xl); padding: 0;
+  border-radius: var(--radius-full); border: 1px solid var(--c-white);
+  background-color: rgb(0 33 71 / .6); color: var(--c-white); cursor: pointer;
+}
+.uq-media-toggle:focus-visible, .uq-dot:focus-visible, .uq-thumb:focus-visible { outline: 2px solid var(--c-white); box-shadow: var(--focus-ring); }
+
+/* --------------------------------------------------------------------------
+   Chevron link list (Template 1 / Template 3)
+   -------------------------------------------------------------------------- */
+.uq-chev { list-style: none; margin: var(--sp-md) 0 0; padding: 0; display: grid; gap: var(--sp-2xs) var(--sp-md); width: 100%; align-self: stretch; }
+@media (min-width: 768px) { .uq-chev--cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.uq-chev li { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-xs); padding-block: var(--sp-2xs); border-bottom: 1px solid var(--border); }
+.uq-chev .c-icon { flex-shrink: 0; color: var(--accent); }
+
+/* --------------------------------------------------------------------------
+   Testimonials (Template 3 "Faces & voices")
+   -------------------------------------------------------------------------- */
+.uq-quotes { position: relative; }
+.uq-quote { display: none; margin: 0; gap: var(--sp-lg); align-items: center; }
+.uq-quote.is-active, .no-js .uq-quote { display: grid; }
+.no-js .uq-quote + .uq-quote { margin-top: var(--sp-xl); }
+@media (min-width: 768px) { .uq-quote { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } .uq-quote--text { grid-template-columns: minmax(0, 1fr); } }
+.uq-quote__photo { position: relative; width: min(22rem, 80%); }
+@media (min-width: 768px) { .uq-quote__photo { width: 100%; max-width: 22rem; } }
+.uq-quote__photo::before { content: ""; position: absolute; inset: var(--sp-sm) calc(var(--sp-sm) * -1) calc(var(--sp-sm) * -1) var(--sp-sm); border: 2px solid var(--accent); border-radius: var(--radius-full); }
+.uq-quote__photo img { position: relative; aspect-ratio: 1; width: 100%; object-fit: cover; border-radius: var(--radius-full); }
+.uq-quote__mark { width: var(--icon-lg); height: var(--icon-lg); color: var(--accent); }
+.uq-quote blockquote { margin: var(--sp-xs) 0 0; }
+.uq-quote blockquote p { margin: 0; font-family: var(--font-heading); font-weight: var(--fw-heading); font-size: var(--fs-2xl); line-height: var(--lh-tight); color: var(--heading); }
+.uq-quote figcaption { margin-top: var(--sp-sm); color: var(--text); }
+.uq-quote figcaption strong { color: var(--text-strong); font-weight: var(--fw-medium); }
+.uq-quotes__thumbs { display: flex; flex-wrap: wrap; gap: var(--sp-xs); margin-top: var(--sp-lg); }
+.no-js .uq-quotes__thumbs { display: none; }
+.uq-thumb { width: var(--sp-xl); height: var(--sp-xl); padding: 0; overflow: hidden; border-radius: var(--radius-full); border: 2px solid transparent; background-color: var(--c-sky-100); color: var(--c-navy-950); cursor: pointer; opacity: .65; }
+.uq-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.uq-thumb.is-active { border-color: var(--accent); opacity: 1; }
+
+/* --------------------------------------------------------------------------
+   Divider (Template 1)
+   -------------------------------------------------------------------------- */
+.uq-divider { margin: 0; border: 0; border-top: 1px solid var(--border); }
+
+/* --------------------------------------------------------------------------
+   Events: first event in a framed feature box (Template 3)
+   -------------------------------------------------------------------------- */
+.uq-event--feature { padding: var(--sp-md); border: 2px solid var(--accent); border-radius: var(--radius-fl); background-color: var(--c-white); }
+@media (min-width: 1024px) { .uq-event--feature .c-event__title { font-size: var(--fs-2xl); } }
+
+/* --------------------------------------------------------------------------
+   A–Z filter box (Template 1 directory search)
+   -------------------------------------------------------------------------- */
+.uq-az-filter { display: grid; gap: var(--sp-2xs); max-width: 28rem; margin-bottom: var(--sp-md); }
+.c-az__group[hidden], .c-az__list > li[hidden] { display: none; }
+
+/* --------------------------------------------------------------------------
+   Document list (Template 3)
+   -------------------------------------------------------------------------- */
+.uq-files { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-xs); }
+.uq-files li { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-xs); padding: var(--sp-xs) var(--sp-sm); border: 1px solid var(--border); border-radius: var(--radius-md); background-color: var(--c-white); }
+.uq-files .c-icon { flex-shrink: 0; color: var(--accent); }
+.uq-files__size { margin-left: auto; font-size: var(--fs-sm); color: var(--text); }
+
+/* --------------------------------------------------------------------------
+   Initials avatar for people without a portrait (Template 1 profile cards)
+   -------------------------------------------------------------------------- */
+.uq-avatar {
+  display: grid; place-items: center; aspect-ratio: 1; width: 100%;
+  background-color: var(--c-sky-100); color: var(--c-navy-950);
+  font-family: var(--font-heading); font-weight: var(--fw-heading); font-size: var(--fs-4xl); line-height: 1;
+}
+.c-profile__img.uq-avatar { max-width: 16rem; border-radius: var(--radius-fl); }
+.uq-card__avatar .uq-avatar { border-radius: var(--radius-fl) var(--radius-fl) 0 0; }
+
+/* --------------------------------------------------------------------------
+   Sticky section navigation (Template 1 side navbar option)
+   -------------------------------------------------------------------------- */
+@media (min-width: 1024px) { .uq-sticky { position: sticky; top: var(--sp-lg); } }
+
+/* --------------------------------------------------------------------------
+   Text wordmark when there is no usable logo upload (Template 3 site-name idea)
+   -------------------------------------------------------------------------- */
+.uq-wordmark {
+  display: block; max-width: 22ch;
+  font-family: var(--font-heading); font-weight: var(--fw-heading);
+  font-size: var(--fs-xl); line-height: var(--lh-tight); color: var(--text-strong);
+}
+@media (min-width: 1024px) { .uq-wordmark { font-size: var(--fs-2xl); } }
+.uq-wordmark--footer { color: var(--heading); }
+.c-header__logo:has(.uq-wordmark), .c-footer__logo:has(.uq-wordmark) { text-decoration: none; }
+
+.uq-header__extra { flex-wrap: nowrap; }
+.uq-header__cta { white-space: nowrap; }
+
+/* --------------------------------------------------------------------------
+   Home hero without media: compact navy banner (no empty full-screen stage)
+   -------------------------------------------------------------------------- */
+.uq-hero--plain { padding-bottom: 0; }
+.uq-hero--plain .c-hero__stage { padding-top: var(--sp-lg); }
+.uq-hero--plain .c-hero__grid { min-height: 0; }
+.uq-hero--plain .c-hero__body { margin-bottom: 0; padding-block: var(--sp-xl) var(--sp-2xl); }
+body:has(.uq-hero--plain) .c-header:not(.is-pinned) { position: relative; background-color: var(--surface); }
+
+/* --------------------------------------------------------------------------
+   Content without an image (none chosen, or its file is missing)
+   -------------------------------------------------------------------------- */
+/* Card: Template 2 info panel (white box) so text-only cards read as separate items */
+.c-card:not(:has(.c-card__media)) { height: 100%; }
+.c-card:not(:has(.c-card__media)) .c-card__inner {
+  height: 100%; padding: var(--sp-md);
+  background-color: var(--c-white); color: var(--text-strong);
+  border: 1px solid var(--border); border-radius: var(--radius-fl);
+  transition: box-shadow var(--dur-fast) var(--ease);
+}
+.c-card:not(:has(.c-card__media)):hover .c-card__inner { box-shadow: var(--shadow-md); }
+[data-theme="dark"] .c-card:not(:has(.c-card__media)) .c-card__inner { background-color: transparent; }
+
+/* Wordmark shrinks / wraps on small screens instead of pushing past the gutter */
+.c-header__logo:has(.uq-wordmark) { flex-shrink: 1; min-width: 0; }
+@media (max-width: 767px) { .uq-wordmark { font-size: var(--fs-lg); max-width: 14ch; } }
+
+/* Media heroes: a top scrim behind the transparent header keeps it readable over any photo and
+   hides embedded-player chrome (e.g. a YouTube title bar) under the header */
+.c-hero:not(.uq-hero--plain) .c-hero__media::after {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 14rem; z-index: 1; pointer-events: none;
+  background: linear-gradient(to bottom, var(--surface) 0, var(--surface) 4.5rem, transparent 100%);
+}

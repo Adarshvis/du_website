@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="75.8" height="61.5" viewBox="0 0 75.8 61.5">
+  <defs>
+    <clipPath id="clip-path">
+      <path id="Path_53" data-name="Path 53" d="M28.1.4H7.5A7.49,7.49,0,0,0,0,7.9v45a7.555,7.555,0,0,0,7.5,7.5h60A7.555,7.555,0,0,0,75,52.9V15.4a7.555,7.555,0,0,0-7.5-7.5h-30C33.8,7.9,37.1.4,28.1.4Z" fill="#d15cff"/>
+    </clipPath>
+  </defs>
+  <g id="open-folder" transform="translate(0 -0.4)">
+    <g id="Group_5_1_" opacity="0.6">
+      <path id="open-computer-folder_1_" d="M.1,7.8V47.6L4.7,20.9c.9-4.9,4.5-8.4,8.8-8.4h57c-.2-2.6-2.1-4.6-4.3-4.6H36.1" fill="#d15cff"/>
+      <g id="Group_4_1_">
+        <g id="Group_2" data-name="Group 2">
+          <g id="Group_3_1_" clip-path="url(#clip-path)">
+            <g id="Group_3-2">
+              <path id="Rectangle_245_1_" d="M0,.4H37.5V8.3H.1Z" fill="#d15cff"/>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+    <path id="Path_56_1_" d="M61.4,60.4H12.2a8.579,8.579,0,0,1-8.6-8.5h0a6.6,6.6,0,0,1,.1-1.4L8,24.2A8.774,8.774,0,0,1,16.6,17H65.7a8.6,8.6,0,0,1,8.6,8.6,6.6,6.6,0,0,1-.1,1.4L69.9,53.3A8.773,8.773,0,0,1,61.4,60.4Z" fill="#d15cff" stroke="#d15cff" stroke-width="3" opacity="0.32"/>
+  </g>
+</svg>

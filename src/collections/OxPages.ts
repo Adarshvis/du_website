@@ -11,7 +11,11 @@ export const OxPages: CollectionConfig = {
     group: 'Template 2',
     useAsTitle: 'title',
     defaultColumns: ['title', 'slug', 'updatedAt'],
-    description: 'Pages for Template 2 (Oxford-style / proto-ox). Each page is independently managed here.',
+    description:
+      'Pages built with Template 2 blocks. Pages from Template 4 (the central hub), Template 1 and Template 3 are also shown on the Template 2 site, translated into Template 2 blocks — those shared pages are listed in the box below. Create a page here only to give Template 2 its own version of a slug; it then replaces the shared one.',
+    components: {
+      beforeList: ['/components/admin/SharedPages#SharedIntoOx'],
+    },
   },
   access: {
     read: () => true,
