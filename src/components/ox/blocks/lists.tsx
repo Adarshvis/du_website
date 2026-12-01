@@ -344,7 +344,7 @@ export function LinkList({ b, id, extraClass }: { b: Any; id?: string; extraClas
     <div
       className={cx('c-directory', isDirectory && 'c-directory--cards')}
       data-link-directory={canExpand || searchable ? '' : undefined}
-      data-initial-count={canExpand ? String(limit) : undefined}
+      data-initial-count={hasMoreItems ? String(limit) : undefined}
       data-total={items.length}
       data-label-more={viewMoreLabel}
       data-label-less="Show less"
@@ -381,7 +381,7 @@ export function LinkList({ b, id, extraClass }: { b: Any; id?: string; extraClas
             </div>
           )}
           <p className="c-directory__status" data-list-status="" aria-live="polite">
-            {canExpand ? `Showing ${Math.min(limit, items.length)} of ${items.length}` : `${items.length} items`}
+            {hasMoreItems ? `Showing ${Math.min(limit, items.length)} of ${items.length}` : `${items.length} items`}
           </p>
         </div>
       )}
@@ -398,7 +398,7 @@ export function LinkList({ b, id, extraClass }: { b: Any; id?: string; extraClas
         data-list-items=""
       >
         {renderedItems.map((l: Any, i) => {
-          const isExtra = canExpand && i >= limit
+          const isExtra = hasMoreItems && i >= limit
           const label = l.em && l.emInside ? (
             <span className="u-ul">
               {l.label} <em>{l.em}</em>
