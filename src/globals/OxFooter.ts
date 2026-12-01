@@ -25,10 +25,22 @@ export const OxFooter: GlobalConfig = {
         {
           type: 'row',
           fields: [
-            { name: 'logoAlt', type: 'text', label: 'Logo alt text', defaultValue: 'University Name — home', admin: { width: '40%' } },
-            { name: 'logoUrl', type: 'text', label: 'Logo link URL', defaultValue: '/', admin: { width: '30%' } },
-            { name: 'logoWidth', type: 'number', label: 'Width (px)', defaultValue: 132, admin: { width: '15%' } },
-            { name: 'logoHeight', type: 'number', label: 'Height (px)', defaultValue: 132, admin: { width: '15%' } },
+            { name: 'logoAlt', type: 'text', label: 'Logo alt text', defaultValue: 'University Name — home', admin: { width: '34%' } },
+            { name: 'logoUrl', type: 'text', label: 'Logo link URL', defaultValue: '/', admin: { width: '24%' } },
+            { name: 'logoWidth', type: 'number', label: 'Width (px, 132 = auto)', defaultValue: 132, admin: { width: '14%' } },
+            { name: 'logoHeight', type: 'number', label: 'Height (px, 132 = auto)', defaultValue: 132, admin: { width: '14%' } },
+            {
+              name: 'logoSurface',
+              type: 'select',
+              label: 'Dark-bg plate',
+              defaultValue: 'auto',
+              admin: { width: '14%' },
+              options: [
+                { label: 'Auto', value: 'auto' },
+                { label: 'None', value: 'none' },
+                { label: 'Light badge', value: 'light' },
+              ],
+            },
           ],
         },
       ],
@@ -60,8 +72,8 @@ export const OxFooter: GlobalConfig = {
     {
       name: 'columns',
       type: 'array',
-      label: 'Navigation Link Columns (default: 3)',
-      maxRows: 4,
+      label: 'Navigation Link Columns (up to 6)',
+      maxRows: 6,
       admin: { initCollapsed: true },
       fields: [
         { name: 'heading', type: 'text', required: true, label: 'Column Heading (e.g. "Information about")' },

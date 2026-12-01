@@ -58042,6 +58042,7 @@ export interface OxCardGridBlock {
   category?: string | null;
   columns?: ('4' | '3' | '2') | null;
   variant?: ('default' | 'person') | null;
+  mediaFit?: ('cover' | 'framed') | null;
   tight?: boolean | null;
   rules?: boolean | null;
   items?:
@@ -58367,12 +58368,23 @@ export interface OxLinkGridBlock {
 export interface OxLinkListBlock {
   title?: string | null;
   titleStyle?: ('h2' | 'h3small' | 'panel') | null;
-  style?: ('rules' | 'plain' | 'textLinks') | null;
+  intro?: string | null;
+  style?: ('rules' | 'plain' | 'textLinks' | 'directory') | null;
+  columns?: ('1' | '2' | '3') | null;
+  panel?: boolean | null;
+  initialCount?: number | null;
+  viewMoreMode?: ('link' | 'expand') | null;
+  viewMoreLabel?: string | null;
+  searchable?: boolean | null;
+  searchPlaceholder?: string | null;
   items?:
     | {
         label: string;
         url: string;
         newTab?: boolean | null;
+        date?: string | null;
+        tag?: string | null;
+        isNew?: boolean | null;
         em?: string | null;
         suffix?: string | null;
         /**
@@ -58585,6 +58597,7 @@ export interface OxEventListBlock {
   limit?: number | null;
   category?: string | null;
   showImages?: boolean | null;
+  layout?: ('list' | 'grid' | 'compact') | null;
   items?:
     | {
         day: string;
@@ -59675,6 +59688,7 @@ export interface OxTabsBlock {
    * Read by screen readers when navigating the tablist.
    */
   ariaLabel?: string | null;
+  panel?: boolean | null;
   filters?: OxFilters;
   items: {
     label: string;
@@ -66056,6 +66070,12 @@ export interface DuFindCollegeBlock {
   placeholder?: string | null;
   buttonLabel?: string | null;
   browseAll?: DuLink;
+  /**
+   * Controls how many items show initially on bridged directory pages (e.g. Template 2).
+   */
+  initialCount?: number | null;
+  viewMoreMode?: ('expand' | 'link') | null;
+  viewMoreLabel?: string | null;
   /**
    * Filtered live as the visitor types.
    */
@@ -87742,6 +87762,7 @@ export interface OxCardGridBlockSelect<T extends boolean = true> {
   category?: T;
   columns?: T;
   variant?: T;
+  mediaFit?: T;
   tight?: T;
   rules?: T;
   items?:
@@ -87882,13 +87903,24 @@ export interface OxLinkGridBlockSelect<T extends boolean = true> {
 export interface OxLinkListBlockSelect<T extends boolean = true> {
   title?: T;
   titleStyle?: T;
+  intro?: T;
   style?: T;
+  columns?: T;
+  panel?: T;
+  initialCount?: T;
+  viewMoreMode?: T;
+  viewMoreLabel?: T;
+  searchable?: T;
+  searchPlaceholder?: T;
   items?:
     | T
     | {
         label?: T;
         url?: T;
         newTab?: T;
+        date?: T;
+        tag?: T;
+        isNew?: T;
         em?: T;
         suffix?: T;
         icon?: T;
@@ -87939,6 +87971,7 @@ export interface OxEventListBlockSelect<T extends boolean = true> {
   limit?: T;
   category?: T;
   showImages?: T;
+  layout?: T;
   items?:
     | T
     | {
@@ -88389,6 +88422,7 @@ export interface OxShareBlockSelect<T extends boolean = true> {
  */
 export interface OxTabsBlockSelect<T extends boolean = true> {
   ariaLabel?: T;
+  panel?: T;
   filters?: T | OxFiltersSelect<T>;
   items?:
     | T
@@ -91433,6 +91467,9 @@ export interface DuFindCollegeBlockSelect<T extends boolean = true> {
   placeholder?: T;
   buttonLabel?: T;
   browseAll?: T | DuLinkSelect<T>;
+  initialCount?: T;
+  viewMoreMode?: T;
+  viewMoreLabel?: T;
   colleges?:
     | T
     | {
@@ -93133,6 +93170,7 @@ export interface OxFooter {
     logoUrl?: string | null;
     logoWidth?: number | null;
     logoHeight?: number | null;
+    logoSurface?: ('auto' | 'none' | 'light') | null;
   };
   styling?: {
     theme?: ('light' | 'dark') | null;
@@ -94543,6 +94581,7 @@ export interface OxFooterSelect<T extends boolean = true> {
         logoUrl?: T;
         logoWidth?: T;
         logoHeight?: T;
+        logoSurface?: T;
       };
   styling?:
     | T

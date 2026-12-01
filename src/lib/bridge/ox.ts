@@ -480,6 +480,7 @@ function oxFrom(sec: Section, level: 0 | 1 | 2): any[] {
           source: 'manual',
           columns: cols(sec.items.length, sec.columns),
           variant: sec.style === 'person' ? 'person' : 'default',
+          mediaFit: sec.mediaFit || 'cover',
           items: sec.items.map((c) => {
             const meta = c.meta || []
             const rows = defined([c.linkLabel && c.url && { id: id(), icon: 'chevron-right', text: c.linkLabel }, ...meta.filter((t) => !isBadge(t)).map((t) => ({ id: id(), icon: 'info', text: t }))])
@@ -530,15 +531,33 @@ function oxFrom(sec: Section, level: 0 | 1 | 2): any[] {
         if (sec.intro) out.push(B('oxRichText', { body: joinRich(sec.title ? rich([heading(sec.title)]) : undefined, richFromText(sec.intro)), width: level === 0 ? 'col8' : 'full' }))
         return [...out, B('oxLinkGrid', { title: sec.intro ? '' : sec.title || '', links: items.map((l) => ({ id: id(), ...lnk(l), label: label(l) })) }), ...textLinks([sec.more])]
       }
-      if (sec.intro) {
+      if (sec.intro && sec.style !== 'directory') {
         out.push(B('oxRichText', { body: joinRich(sec.title ? rich([heading(sec.title)]) : undefined, richFromText(sec.intro)), width: level === 0 ? 'col8' : 'full' }))
       }
+      const listStyle = sec.style === 'directory' ? 'directory' : 'rules'
       out.push(
         B('oxLinkList', {
-          title: sec.intro ? undefined : sec.title,
+          title: sec.intro && sec.style !== 'directory' ? undefined : sec.title,
+          intro: sec.style === 'directory' ? sec.intro : undefined,
           titleStyle: 'h2',
-          style: 'rules',
-          items: items.map((l) => ({ id: id(), ...lnk(l), suffix: l.badge ? ` (${l.badge})` : undefined, icon: sec.style === 'files' ? 'download' : 'chevron-right', download: sec.style === 'files' || undefined })),
+          style: listStyle,
+          columns: sec.columns || (sec.style === 'directory' ? '3' : '1'),
+          panel: Boolean(sec.panel),
+          searchable: Boolean(sec.searchable),
+          searchPlaceholder: sec.searchPlaceholder,
+          initialCount: sec.initialCount ?? 0,
+          viewMoreMode: sec.viewMoreMode || (sec.initialCount ? 'expand' : 'link'),
+          viewMoreLabel: sec.viewMoreLabel,
+          items: items.map((l) => ({
+            id: id(),
+            ...lnk(l),
+            date: l.date,
+            tag: l.tag,
+            isNew: l.isNew,
+            suffix: l.badge ? ` (${l.badge})` : undefined,
+            icon: sec.style === 'files' ? 'download' : 'chevron-right',
+            download: sec.style === 'files' || undefined,
+          })),
           more: lnk(sec.more),
         }),
       )
@@ -583,6 +602,7 @@ function oxFrom(sec: Section, level: 0 | 1 | 2): any[] {
       return [
         B('oxTabs', {
           head: head(sec.title),
+          panel: Boolean(sec.panel),
           ariaLabel: sec.title || 'Tab navigation',
           items: sec.items.map((t) => ({ id: id(), label: t.label, content: portableRich(t.body, 'ox'), blocks: sectionsToOx(t.children, 2) })),
         }),
@@ -605,12 +625,13 @@ function oxFrom(sec: Section, level: 0 | 1 | 2): any[] {
       const h = head(sec.title, sec.intro, sec.link)
       const more = (sec.links || []).filter((l) => l.url)
       const extra = more.length ? [B('oxLinkList', { style: 'textLinks', items: more.map((l) => ({ id: id(), ...lnk(l), icon: 'chevron-right' })) })] : []
-      if (!sec.items?.length) return [B('oxEventList', { head: h, source: sec.past ? 'past' : 'upcoming', limit: sec.limit || 6, category: sec.category, showImages: true }), ...extra]
+      if (!sec.items?.length) return [B('oxEventList', { head: h, source: sec.past ? 'past' : 'upcoming', limit: sec.limit || 6, category: sec.category, showImages: true, layout: sec.layout || 'list' }), ...extra]
       return [
         B('oxEventList', {
           head: h,
           source: 'manual',
           showImages: true,
+          layout: sec.layout || 'list',
           items: sec.items.map((e) => {
             const parsed = (e.date || '').match(/([A-Za-z]{3,})\.?\s+(\d{1,2})/)
             return {
@@ -669,10 +690,11 @@ function oxFrom(sec: Section, level: 0 | 1 | 2): any[] {
       if (!aside.length) return [...heading0, ...sectionsToOx(sec.main, 0)]
       return [
         B('oxColumns', {
-          layout: nav.length || sec.asideSide === 'left' ? 'sidebar' : 'wide',
+          head: level === 0 && sec.heading ? head(sec.heading) : undefined,
+          layout: nav.length || sec.asideSide === 'left' ? 'sidebar' : sec.layout || 'wide',
           mainTag: 'div',
           asideLabel: nav.length ? 'Section navigation' : undefined,
-          main: [...heading0, ...sectionsToOx(sec.main, 1)],
+          main: [...(level > 0 ? heading0 : []), ...sectionsToOx(sec.main, 1)],
           aside,
         }),
       ]

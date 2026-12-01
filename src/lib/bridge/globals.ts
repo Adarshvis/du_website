@@ -316,7 +316,10 @@ export function oxFooterWithFallback(ox: any, usf: any, settings: any, uq?: any,
   const duName = realName(du?.bottomBar?.copyrightText) || altName(du?.branding?.logoAlt)
   const name = uqName || duName || realName(usf?.universityName) || s(settings?.siteTitle)
   const logo = m(uq?.branding?.logo) || m(du?.branding?.logo) || m(usf?.logo) || m(settings?.logo)
-  if (logo && !m(out.branding.logo)) out.branding.logo = logo
+  if (logo && !m(out.branding.logo)) {
+    out.branding.logo = logo
+    out.branding._bridgedLightLogo = true
+  }
   if (!altName(out.branding.logoAlt)) {
     if (altName(uq?.branding?.logoAlt)) out.branding.logoAlt = s(uq.branding.logoAlt)
     else if (altName(du?.branding?.logoAlt)) out.branding.logoAlt = s(du.branding.logoAlt)

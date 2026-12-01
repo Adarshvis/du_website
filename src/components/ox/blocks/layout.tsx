@@ -82,7 +82,7 @@ export function OxTabsBlock({ block: b, ctx }: P) {
   return (
     <Section sec={b.sec} head={b.head} ctx={ctx}>
       <Filters filters={b.filters} ctx={ctx} count={-1} state={fs} hash={str(b.sec?.anchor) || undefined} />
-      <div className="c-tabs" data-tabs="" {...rv(revealOn(b.sec) && !ctx.nested)}>
+      <div className={cx('c-tabs', Boolean(b.panel) && 'c-tabs--panel p-panel')} data-tabs="" {...rv(revealOn(b.sec) && !ctx.nested)}>
         <div className="c-tabs__list" role="tablist" aria-label={b.ariaLabel || 'Tab navigation'}>
           {items.map((t: Any, i) => (
             <button
