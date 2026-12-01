@@ -358,6 +358,7 @@ function ubFrom(sec: Section, level: 0 | 1): any[] {
           intro: sec.intro || '',
           columns: cardCols(sec.columns, sec.items.length),
           style: sec.style === 'text' ? 'text' : 'cards',
+          mediaFit: sec.mediaFit || 'cover',
           items: sec.items.map((c) => ({ id: id(), image: m(c.image), title: c.title, text: cardText(c), url: c.url || c.video || '', kicker: c.kicker || '', buttons: btnRows(tagLinks(c.tags)) })),
           more: lnk(sec.link) || {},
         }),
@@ -378,7 +379,6 @@ function ubFrom(sec: Section, level: 0 | 1): any[] {
       ]
     }
     case 'links': {
-      const label = (l: Link & { badge?: string }) => (l.badge ? { ...l, label: `${l.label || l.url} (${l.badge})` } : l)
       const intro = sec.intro ? [B('ubRichText', { heading: sec.title || '', body: richFromText(sec.intro), width: 'normal' })] : []
       if (sec.style === 'files') {
         return [
@@ -398,8 +398,26 @@ function ubFrom(sec: Section, level: 0 | 1): any[] {
         B('ubLinkColumns', {
           heading: sec.title || '',
           intro: sec.intro || '',
-          columns: sec.items.length > 8 ? '2' : '1',
-          links: rows([...sec.items.map(label), sec.more]),
+          style: sec.style === 'directory' ? 'cards' : 'rules',
+          columns: sec.columns || (sec.style === 'directory' ? '3' : sec.items.length > 8 ? '2' : '1'),
+          panel: Boolean(sec.panel),
+          searchable: Boolean(sec.searchable),
+          searchPlaceholder: sec.searchPlaceholder,
+          initialCount: sec.initialCount ?? 0,
+          viewMoreMode: sec.viewMoreMode || (sec.initialCount ? 'expand' : 'link'),
+          viewMoreLabel: sec.viewMoreLabel,
+          more: lnk(sec.more) || {},
+          links: sec.items
+            .filter((l) => l.url)
+            .map((l) => ({
+              id: id(),
+              label: l.label || l.url,
+              url: l.url,
+              newTab: Boolean(l.newTab),
+              date: l.date || '',
+              tag: l.tag || l.badge || '',
+              isNew: Boolean(l.isNew),
+            })),
         }),
       ]
     }
@@ -420,11 +438,20 @@ function ubFrom(sec: Section, level: 0 | 1): any[] {
         B('ubTabs', {
           heading: sec.title || '',
           style: 'strip',
+          panel: Boolean(sec.panel),
           items: sec.items.map((t) => {
-            const img = t.children.find((c) => c.kind === 'image') as any
-            const rest = t.children.filter((c) => c !== img)
-            const imgText = img ? linesRich([img.url ? undefined : img.caption, img.url ? { label: img.caption || img.url, url: img.url } : undefined]) : undefined
-            return { id: id(), label: t.label, image: m(img?.image), body: rich(joinRich(t.body, imgText, rest.length ? sectionsToRich(rest) : undefined)) }
+            const singleImg = t.children.length === 1 && t.children[0].kind === 'image' ? (t.children[0] as any) : null
+            const blocks = singleImg ? [] : sectionsToUb(t.children, 1)
+            const imgText = singleImg
+              ? linesRich([singleImg.url ? undefined : singleImg.caption, singleImg.url ? { label: singleImg.caption || singleImg.url, url: singleImg.url } : undefined])
+              : undefined
+            return {
+              id: id(),
+              label: t.label,
+              image: m(singleImg?.image),
+              body: rich(joinRich(t.body, imgText)),
+              blocks,
+            }
           }),
         }),
       ]
@@ -478,7 +505,7 @@ function ubFrom(sec: Section, level: 0 | 1): any[] {
       const more = sec.link || sec.links?.[0]
       return [
         ...(sec.intro ? [...bar(sec.title), B('ubRichText', { body: richFromText(sec.intro) })] : []),
-        B('ubEvents', { heading: sec.intro ? '' : sec.title || '', limit: sec.limit || 4, featureFirst: sec.feature ?? true, more: lnk(more) || {}, items: rowsOut }),
+        B('ubEvents', { heading: sec.intro ? '' : sec.title || '', layout: sec.layout === 'compact' ? 'compact' : 'auto', limit: sec.limit || 4, featureFirst: sec.feature ?? true, more: lnk(more) || {}, items: rowsOut }),
         ...buttonRow((sec.links || []).filter((l) => l !== more)),
       ]
     }
@@ -493,6 +520,7 @@ function ubFrom(sec: Section, level: 0 | 1): any[] {
       if (!nav.length && !aside.length) return [...bar(sec.heading), ...main]
       return [
         B('ubColumns', {
+          layout: sec.layout === 'split' ? 'split' : 'sidebar',
           nav: { title: sec.nav?.title || '', url: sec.nav?.url || '', links: rows(nav.map((l) => ({ label: l.label, url: l.url }))), related: [] },
           main: [...bar(sec.heading), ...main],
           aside,

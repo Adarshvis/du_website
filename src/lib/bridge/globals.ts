@@ -126,16 +126,28 @@ const duNavToUbNav = (nav: unknown) =>
   a(nav)
     .filter((n: any) => s(n?.label))
     .map((n: any) => {
+      const mega = n.mega || {}
       const groups = a(n.groups)
         .map((g: any) => ({ id: id(), title: s(g?.heading), links: rows(g?.links) }))
         .filter((g) => g.links.length)
+      const boxLinks = rows(mega.box?.links)
+      if (boxLinks.length) {
+        groups.push({ id: id(), title: s(mega.box?.heading) || 'Featured', links: boxLinks })
+      }
+      const image = m(mega.image)
+      const intro = s(mega.intro)
+      const also = rows(mega.also)
+      const headline = s(mega.title) || (groups.length || image || intro || also.length ? s(n.label) : '')
       return {
         id: id(),
         label: s(n.label),
         url: cleanHref(n.url) || groups[0]?.links?.[0]?.url || '',
-        headline: groups.length ? s(n.label) : '',
+        headline,
+        image,
+        imageAlt: s(mega.imageAlt) || '',
+        intro,
         groups,
-        more: [],
+        more: also,
       }
     })
 
@@ -198,12 +210,12 @@ const linksToColumns = (v: unknown) => {
   }))
 }
 
-/** Template 2 / 4 columns → Template 3 columns (up to 2 columns of groups). */
-const columnsToUb = (cols: unknown) => {
-  const groups = cloneColumns(cols).map((c) => ({ id: id(), heading: c.heading, url: '', links: c.links }))
-  const half = Math.ceil(groups.length / 2)
-  return [groups.slice(0, half), groups.slice(half)].filter((g) => g.length).map((g) => ({ id: id(), groups: g }))
-}
+/** Template 2 / 4 / 5 columns → Template 3 columns (one column per group so columns align in a single row). */
+const columnsToUb = (cols: unknown) =>
+  cloneColumns(cols).map((c) => ({
+    id: id(),
+    groups: [{ id: id(), heading: c.heading, url: '', links: c.links }],
+  }))
 
 /** Template 2 / 4 social rows (platform / label / url) cloned. */
 const cloneSocial = (v: unknown) =>
@@ -463,8 +475,11 @@ export function ubHeaderWithFallback(ub: any, ox: any, uq?: any, du?: any): any 
     if (name) out.siteName = name
   }
   if (!m(out.logo)) {
-    const logo = m(uq?.branding?.logoReverse) || m(uq?.branding?.logoFilled) || m(ox?.branding?.logoReverse) || m(ox?.branding?.logoFilled) || m(du?.branding?.logo)
-    if (logo) out.logo = logo
+    const logo = m(uq?.branding?.logoReverse) || m(du?.branding?.emblem) || m(uq?.branding?.logoFilled) || m(ox?.branding?.logoReverse) || m(ox?.branding?.logoFilled) || m(du?.branding?.logo)
+    if (logo) {
+      out.logo = logo
+      out._bridgedHeaderLogo = !m(uq?.branding?.logoReverse) && !m(ox?.branding?.logoReverse)
+    }
   }
   if (!a(out.nav).length) {
     const nav = menuToUbNav(uq?.megaMenu?.items).length
@@ -492,6 +507,13 @@ export function ubHeaderWithFallback(ub: any, ox: any, uq?: any, du?: any): any 
 export function ubFooterWithFallback(ub: any, ox: any, uq?: any, usf?: any, du?: any): any {
   const out = { ...(ub || {}), social: { ...(ub?.social || {}) }, contact: { ...(ub?.contact || {}) } }
   const duCt = duContactsInfo(du)
+  if (!m(out.logo)) {
+    const logo = m(uq?.branding?.logo) || m(du?.branding?.logo) || m(ox?.branding?.logo) || m(usf?.logo)
+    if (logo) {
+      out.logo = logo
+      out._bridgedLightLogo = true
+    }
+  }
   if (!a(out.columns).length) {
     const cols = columnsToUb(uq?.columns).length ? columnsToUb(uq.columns) : columnsToUb(du?.columns).length ? columnsToUb(du.columns) : columnsToUb(ox?.columns)
     if (cols.length) out.columns = cols

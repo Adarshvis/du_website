@@ -7,7 +7,8 @@ import { linkSubFields, oxColorField, subTable } from '../blocks/ox/shared'
 import { UB_MEDIA } from '../blocks/ub'
 
 const G = 'Template 3'
-const img = (name: string, label: string): Field => ({ name, type: 'upload', relationTo: UB_MEDIA, label }) as unknown as Field
+const img = (name: string, label: string, extra: Record<string, unknown> = {}): Field =>
+  ({ name, type: 'upload', relationTo: UB_MEDIA, label, ...extra }) as unknown as Field
 const links = (name: string, label: string, db: string, maxRows?: number): ArrayField => ({
   name,
   type: 'array',
@@ -106,10 +107,28 @@ export const UbFooter: GlobalConfig = {
   access: { read: () => true },
   fields: [
     {
+      type: 'row',
+      fields: [
+        img('logo', 'Footer logo (optional; inherits site logo)', { admin: { width: '65%' } }),
+        {
+          name: 'logoSurface',
+          type: 'select',
+          label: 'Logo background plate',
+          defaultValue: 'auto',
+          admin: { width: '35%' },
+          options: [
+            { label: 'Auto (plate for bridged light logos)', value: 'auto' },
+            { label: 'None', value: 'none' },
+            { label: 'White badge', value: 'light' },
+          ],
+        },
+      ],
+    },
+    {
       name: 'columns',
       type: 'array',
-      label: 'Link columns (yellow headings; a column may hold several groups)',
-      maxRows: 3,
+      label: 'Link columns (yellow headings; up to 6 columns)',
+      maxRows: 6,
       dbName: subTable('cols'),
       admin: { initCollapsed: true },
       fields: [

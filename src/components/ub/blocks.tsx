@@ -618,7 +618,8 @@ async function Events({ b, ctx }: { b: Any; ctx: UbCtx }) {
     ? manual.map((e: Any) => ({ title: e.title, url: e.url, date: e.date, time: e.time, place: e.place }))
     : (await getOxEvents('upcoming', Number(b.limit) || 4)).map((e: Any) => ({ title: e.title, url: eventHref(e), date: e.startDate, time: e.timeString, place: e.location }))
   if (!list.length) return null
-  const [first, ...rest] = b.featureFirst === false ? [null, ...list] : list
+  const compact = Boolean(ctx.inCol || b.layout === 'compact')
+  const [first, ...rest] = compact || b.featureFirst === false ? [null, ...list] : list
   const Meta = ({ e }: { e: Any }) => (
     <p className="ub-event__meta">
       {e.time && <span>{e.time}</span>}
@@ -626,7 +627,7 @@ async function Events({ b, ctx }: { b: Any; ctx: UbCtx }) {
     </p>
   )
   return (
-    <section className="ub-events" data-ub-reveal>
+    <section className={cx('ub-events', compact && 'ub-events--compact')} data-ub-reveal>
       <Wrap ctx={ctx}>
         <H>{b.heading}</H>
         <div className={cx('ub-events__grid', !first && 'ub-events__grid--list')}>
@@ -646,7 +647,7 @@ async function Events({ b, ctx }: { b: Any; ctx: UbCtx }) {
               {rest.map((e: Any, i) => (
                 <li key={i} className="ub-event">
                   <DateTile date={e.date} />
-                  <div>
+                  <div className="ub-event__content">
                     <h3 className="ub-event__h">
                       <A href={e.url}>{e.title}</A>
                     </h3>
@@ -692,25 +693,32 @@ function CardRow({ b, ctx }: { b: Any; ctx: UbCtx }) {
       </section>
     )
   }
+  const framed = b.mediaFit === 'framed'
   return (
-    <section className="ub-sec">
+    <section className={cx('ub-sec', ctx.inCol && 'ub-sec--incol')}>
       <Wrap ctx={ctx}>
         <H>{b.heading}</H>
         {b.intro && <p className="ub-lead">{b.intro}</p>}
-        <ul className={cx('ub-cards', `ub-cards--${['3', '4', '5', '6'].includes(b.columns) ? b.columns : '4'}`, b.style === 'text' && 'ub-cards--text')}>
+        <ul className={cx('ub-cards', `ub-cards--${['3', '4', '5', '6'].includes(b.columns) ? b.columns : '4'}`, b.style === 'text' && 'ub-cards--text', framed && 'ub-cards--framed')}>
           {items.map((c: Any, i) => (
             <li key={c.id || i} className="ub-card">
-              {b.style !== 'text' && mediaDoc(c.image) && <Img media={c.image} className="ub-card__img" decorative />}
-              {c.kicker && <p className="ub-kicker">{c.kicker}</p>}
-              <h3 className="ub-card__h">{c.url && !c.text ? <A href={c.url}>{c.title}</A> : c.title}</h3>
-              {c.text &&
-                (c.url ? (
-                  <A href={c.url} className="ub-card__link">
-                    {c.text}
-                  </A>
-                ) : (
-                  <p className="ub-card__text">{c.text}</p>
-                ))}
+              {b.style !== 'text' && mediaDoc(c.image) && (
+                <div className="ub-card__media">
+                  <Img media={c.image} className="ub-card__img" decorative />
+                </div>
+              )}
+              <div className="ub-card__body">
+                {c.kicker && <p className="ub-kicker">{c.kicker}</p>}
+                <h3 className="ub-card__h">{c.url ? <A href={c.url}>{c.title}</A> : c.title}</h3>
+                {c.text &&
+                  (c.url ? (
+                    <A href={c.url} className="ub-card__link">
+                      {c.text}
+                    </A>
+                  ) : (
+                    <p className="ub-card__text">{c.text}</p>
+                  ))}
+              </div>
             </li>
           ))}
         </ul>
@@ -786,12 +794,113 @@ function AzList({ b, ctx }: { b: Any; ctx: UbCtx }) {
 }
 
 function LinkColumns({ b, ctx }: { b: Any; ctx: UbCtx }) {
+  const items = arr(b.links).filter((l: Any) => l?.url)
+  const style = str(b.style) || 'chevrons'
+  const cols = ['1', '2', '3'].includes(str(b.columns)) ? str(b.columns) : '2'
+  const limit = Number(b.initialCount) > 0 ? Number(b.initialCount) : 0
+  const hasMoreItems = limit > 0 && items.length > limit
+  const more = b.more
+  const mode = b.viewMoreMode === 'expand' ? 'expand' : 'link'
+  const canExpand = hasMoreItems && (mode === 'expand' || !more?.url)
+  const canLinkMore = mode === 'link' && Boolean(more?.url)
+  const searchable = Boolean(b.searchable) && items.length > 0
+  const viewMoreLabel = str(b.viewMoreLabel) || str(more?.label) || 'View more'
+  const rendered = hasMoreItems && !canExpand && !searchable ? items.slice(0, limit) : items
+  const simpleChev = style === 'chevrons' && !hasMoreItems && !searchable && !b.panel && !items.some((l: Any) => l.date || l.tag || l.isNew)
+  const searchId = `${ctx.uid}-dir-q`
+
+  if (simpleChev) {
+    return (
+      <section className={cx('ub-sec', ctx.inCol && 'ub-sec--incol')}>
+        <Wrap ctx={ctx}>
+          {b.heading && <h2 className="ub-h2 ub-h2--sm">{b.heading}</h2>}
+          {b.intro && <p>{b.intro}</p>}
+          <ChevList items={items} className={`ub-chev--${cols}`} />
+          {more?.url && more?.label && <Btn l={more} style="outline" className="ub-btn--sm" />}
+        </Wrap>
+      </section>
+    )
+  }
+
   return (
-    <section className="ub-sec">
+    <section className={cx('ub-sec', ctx.inCol && 'ub-sec--incol')}>
       <Wrap ctx={ctx}>
-        {b.heading && <h2 className="ub-h2 ub-h2--sm">{b.heading}</h2>}
-        {b.intro && <p>{b.intro}</p>}
-        <ChevList items={b.links} className={`ub-chev--${['1', '2', '3'].includes(b.columns) ? b.columns : '2'}`} />
+        <div
+          className={cx('ub-dir', b.panel && 'ub-dir--panel')}
+          data-ub-dir={canExpand || searchable ? '' : undefined}
+          data-initial-count={hasMoreItems ? String(limit) : undefined}
+          data-label-more={viewMoreLabel}
+          data-label-less="Show less"
+        >
+          {(b.intro || b.heading || (canLinkMore && more?.url)) && (
+            <div className="ub-dir__head">
+              <div>
+                {b.intro && <p className="ub-kicker">{b.intro}</p>}
+                {b.heading && <h2 className="ub-h2 ub-h2--sm">{b.heading}</h2>}
+              </div>
+              {canLinkMore && more?.url && (
+                <A href={more.url} newTab={more.newTab} className="ub-btn ub-btn--outline ub-btn--sm">
+                  {viewMoreLabel}
+                </A>
+              )}
+            </div>
+          )}
+          {(searchable || (canExpand && items.length > limit)) && (
+            <div className="ub-dir__bar">
+              {searchable && (
+                <div className="ub-dir__searchwrap">
+                  <label className="ub-sr" htmlFor={searchId}>
+                    {str(b.searchPlaceholder) || 'Type to filter'}
+                  </label>
+                  <UbIcon name="search" className="ub-dir__searchicon" />
+                  <input
+                    id={searchId}
+                    type="search"
+                    className="ub-dir__search"
+                    placeholder={str(b.searchPlaceholder) || 'Type to filter…'}
+                    data-ub-list-filter=""
+                    autoComplete="off"
+                  />
+                </div>
+              )}
+              <p className="ub-dir__status" data-ub-list-status="" aria-live="polite">
+                {hasMoreItems ? `Showing ${Math.min(limit, items.length)} of ${items.length}` : `${items.length} items`}
+              </p>
+            </div>
+          )}
+          <ul className={cx('ub-dir__list', `ub-dir__list--${style}`, cols !== '1' && `ub-dir__list--${cols}`)} data-ub-list-items="">
+            {rendered.map((l: Any, i) => {
+              const hidden = hasMoreItems && i >= limit
+              return (
+                <li key={l.id || i} className="ub-dir__item" hidden={hidden || undefined} data-ub-extra={hidden ? '' : undefined}>
+                  <A href={l.url} newTab={l.newTab} className="ub-dir__link">
+                    <span className="ub-dir__main">
+                      {(str(l.date) || l.isNew || str(l.tag)) && (
+                        <span className="ub-dir__meta">
+                          {str(l.date) && <span className="ub-dir__date">{l.date}</span>}
+                          {l.isNew && <span className="ub-dir__new">New</span>}
+                          {str(l.tag) && <span className="ub-dir__tag">{l.tag}</span>}
+                        </span>
+                      )}
+                      <span className="ub-dir__label">{l.label || l.url}</span>
+                    </span>
+                    <span className="ub-dir__chev" aria-hidden="true" />
+                  </A>
+                </li>
+              )
+            })}
+          </ul>
+          {(canExpand || (more?.url && more?.label && !canLinkMore)) && (
+            <div className="ub-dir__actions">
+              {canExpand && (
+                <button type="button" className="ub-btn ub-btn--outline ub-btn--sm" data-ub-list-expand="" aria-expanded="false">
+                  {`${viewMoreLabel} (${items.length - limit} more)`}
+                </button>
+              )}
+              {more?.url && more?.label && !canLinkMore && <ChevList items={[more]} className="ub-dir__more" />}
+            </div>
+          )}
+        </div>
       </Wrap>
     </section>
   )
@@ -845,16 +954,21 @@ function TabSet({ ctx, labels, panels, panelStyle }: { ctx: UbCtx; labels: strin
 function Tabs({ b, ctx }: { b: Any; ctx: UbCtx }) {
   const items = arr(b.items).filter((t: Any) => t.label)
   if (!items.length) return null
-  const panels = items.map((t: Any) => (
-    <div className={cx('ub-tabpanel', mediaDoc(t.image) && 'ub-tabpanel--img')}>
-      {mediaDoc(t.image) && <Img media={t.image} className="ub-tabpanel__img" decorative />}
-      <Rich data={t.body} />
-    </div>
-  ))
+  const panels = items.map((t: Any, i) => {
+    const blocks = arr(t.blocks)
+    return (
+      <div className={cx('ub-tabpanel', mediaDoc(t.image) && 'ub-tabpanel--img')}>
+        {mediaDoc(t.image) && <Img media={t.image} className="ub-tabpanel__img" decorative />}
+        {t.body && <Rich data={t.body} />}
+        {blocks.length > 0 && <UbBlocks blocks={blocks} ctx={{ ...ctx, inCol: true, uid: `${ctx.uid}-t${i}` }} />}
+      </div>
+    )
+  })
   const panelStyle = b.style === 'panel'
+  const stripCard = !panelStyle && Boolean(b.panel)
   return (
-    <section className={cx('ub-sec', panelStyle && 'ub-panelsec')}>
-      <Wrap ctx={ctx} className={panelStyle ? 'ub-panelcard' : undefined}>
+    <section className={cx('ub-sec', panelStyle && 'ub-panelsec', ctx.inCol && 'ub-sec--incol')}>
+      <Wrap ctx={ctx} className={panelStyle ? 'ub-panelcard' : stripCard ? 'ub-dir ub-dir--panel' : undefined}>
         {b.heading && <h2 className={cx('ub-h2', panelStyle && 'ub-h2--arrow')}>{b.heading}</h2>}
         <TabSet ctx={ctx} labels={items.map((t: Any) => t.label)} panels={panels} panelStyle={panelStyle} />
       </Wrap>
@@ -971,7 +1085,7 @@ function Columns({ b, ctx }: { b: Any; ctx: UbCtx }) {
   const aside = arr(b.aside)
   const inner = { ...ctx, inCol: true }
   return (
-    <div className={cx('ub-wrap', 'ub-cols', hasNav && 'ub-cols--nav', aside.length > 0 && 'ub-cols--rail')}>
+    <div className={cx('ub-wrap', 'ub-cols', hasNav && 'ub-cols--nav', aside.length > 0 && 'ub-cols--rail', b.layout === 'split' && aside.length > 0 && 'ub-cols--split')}>
       {hasNav && (
         <nav className="ub-sidenav" aria-label={str(nav.title) || 'Section'}>
           {nav.title && <p className="ub-sidenav__title">{nav.url ? <A href={nav.url}>{nav.title}</A> : nav.title}</p>}
