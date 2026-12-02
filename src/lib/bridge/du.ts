@@ -63,23 +63,137 @@ function duBlock(b: any): Section[] {
       return [{ kind: 'links', title: s(b.heading) || undefined, intro: s(b.kicker) || undefined, items: [...tasks, ...chips] as any }]
     }
     case 'duNotices': {
-      const events = a(b.events).filter((e: any) => s(e.title)).map((e: any) => ({ title: s(e.title), url: s(e.url) || undefined, day: s(e.day) || undefined, month: s(e.month) || undefined }))
-      const notices = a(b.tabs).flatMap((t: any) => a(t.notices)).filter((n: any) => s(n.title)).map((n: any) => ({ label: s(n.title), url: s(n.url) || undefined }))
+      const events = a(b.events)
+        .filter((e: any) => s(e.title))
+        .map((e: any) => ({
+          title: s(e.title),
+          url: s(e.url) || undefined,
+          day: s(e.day) || undefined,
+          month: s(e.month) || undefined,
+        }))
+      const tabItems = a(b.tabs)
+        .map((t: any) => {
+          const items = a(t.notices)
+            .filter((n: any) => s(n.title))
+            .map((n: any) => ({
+              label: s(n.title),
+              url: s(n.url) || '#',
+              date: [s(n.day), s(n.month)].filter(Boolean).join(' ') || undefined,
+              tag: s(n.tag) || undefined,
+              isNew: Boolean(n.isNew) || undefined,
+            }))
+          const more = link(t.viewAll?.label, t.viewAll?.url, t.viewAll?.newTab)
+          return {
+            label: s(t.label) || 'Notices',
+            section: {
+              kind: 'links',
+              style: 'list',
+              panel: false,
+              initialCount: 7,
+              viewMoreMode: 'expand',
+              viewMoreLabel: 'View more',
+              items,
+              more,
+            } as Section,
+          }
+        })
+        .filter((t) => t.section.kind === 'links' && t.section.items.length > 0)
+
+      const noticesSec: Section | null =
+        tabItems.length > 1
+          ? { kind: 'tabs', panel: true, items: tabItems.map((t) => ({ label: t.label, children: [t.section] })) }
+          : tabItems.length === 1
+            ? { ...(tabItems[0].section as Extract<Section, { kind: 'links' }>), title: tabItems[0].label, panel: true }
+            : null
+
+      if (noticesSec && events.length) {
+        return [
+          {
+            kind: 'columns',
+            heading: head.title || undefined,
+            layout: 'split',
+            main: [noticesSec],
+            aside: [
+              {
+                kind: 'events',
+                title: s(b.eventsTitle) || 'Latest events',
+                layout: 'compact',
+                items: events,
+                link: link(b.eventsMore?.label, b.eventsMore?.url, b.eventsMore?.newTab),
+              },
+            ],
+          },
+        ]
+      }
       return withHead([
-        ...(notices.length ? [{ kind: 'links', title: 'Notices', items: notices } as Section] : []),
-        ...(events.length ? [{ kind: 'events', title: s(b.eventsTitle) || 'Latest events', items: events, link: link(b.eventsMore?.label, b.eventsMore?.url) } as Section] : []),
+        ...(noticesSec ? [noticesSec] : []),
+        ...(events.length
+          ? [{ kind: 'events', title: s(b.eventsTitle) || 'Latest events', layout: 'grid', items: events, link: link(b.eventsMore?.label, b.eventsMore?.url, b.eventsMore?.newTab) } as Section]
+          : []),
       ])
     }
     case 'duFocus': {
-      const items = a(b.tabs).flatMap((t: any) => [t.feature, ...a(t.items)]).filter((it: any) => s(it?.title))
-      return withHead([{ kind: 'cards', style: 'teaser', items: cardsOf(items) }])
+      const tabs = a(b.tabs)
+        .map((t: any) => {
+          const feat = s(t?.feature?.title)
+            ? [
+                {
+                  title: s(t.feature.title),
+                  kicker: [s(t.feature.tag), s(t.feature.date)].filter(Boolean).join(' · ') || 'Featured',
+                  image: m(t.feature.image),
+                  url: s(t.feature.url) || undefined,
+                } as Card,
+              ]
+            : []
+          const rest = cardsOf(t.items)
+          const cards = [...feat, ...rest]
+          return {
+            label: s(t.label) || 'Highlights',
+            cards,
+          }
+        })
+        .filter((t) => t.cards.length > 0)
+      if (!tabs.length) return []
+      if (tabs.length === 1) {
+        return withHead([{ kind: 'cards', style: 'teaser', mediaFit: 'framed', items: tabs[0].cards }])
+      }
+      return [
+        {
+          kind: 'tabs',
+          title: head.title || undefined,
+          items: tabs.map((t) => ({
+            label: t.label,
+            children: [{ kind: 'cards', style: 'teaser', mediaFit: 'framed', items: t.cards }],
+          })),
+        },
+      ]
     }
     case 'duStats':
       return [{ kind: 'stats', title: s(b.kicker) || undefined, items: a(b.items).filter((i: any) => s(i.value)).map((i: any) => ({ value: s(i.value), label: s(i.label) })) }]
     case 'duSpot':
       return withHead([{ kind: 'cards', style: 'teaser', items: a(b.items).filter((i: any) => s(i.heading)).map((i: any) => ({ title: s(i.heading), text: s(i.text) || undefined, image: m(i.image), url: s(i.url) || undefined })) }])
-    case 'duCollege':
-      return [{ kind: 'links', title: s(b.heading) || 'Find a college', style: 'list', items: a(b.colleges).filter((c: any) => s(c.name)).map((c: any) => ({ label: s(c.name), url: s(c.url) })), more: link(b.browseAll?.label, b.browseAll?.url) }]
+    case 'duCollege': {
+      const items = a(b.colleges).filter((c: any) => s(c.name)).map((c: any) => ({ label: s(c.name), url: s(c.url) }))
+      const limit = typeof b.initialCount === 'number' ? b.initialCount : 12
+      const mode = b.viewMoreMode === 'link' ? 'link' : 'expand'
+      return [
+        {
+          kind: 'links',
+          title: s(b.heading) || 'Find a college',
+          intro: s(b.kicker) && s(b.kicker) !== s(b.heading) ? s(b.kicker) : undefined,
+          style: 'directory',
+          columns: '3',
+          panel: true,
+          searchable: true,
+          searchPlaceholder: s(b.placeholder) || 'Type a college name…',
+          initialCount: limit > 0 ? limit : 0,
+          viewMoreMode: mode,
+          viewMoreLabel: s(b.viewMoreLabel) || 'View more',
+          items,
+          more: link(b.browseAll?.label, b.browseAll?.url, b.browseAll?.newTab),
+        },
+      ]
+    }
     case 'duExplore':
       return withHead([{ kind: 'cards', style: 'teaser', items: cardsOf(b.items) }])
     case 'duCta':

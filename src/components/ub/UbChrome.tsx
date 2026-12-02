@@ -5,13 +5,19 @@
  */
 import React from 'react'
 import { UbIcon, UbMark } from './icons'
-import { A, ChevList, Img, arr, mediaDoc, str, type Any } from './parts'
+import { A, ChevList, Img, arr, cx, mediaDoc, str, type Any } from './parts'
 
 function Brand({ h }: { h: Any }) {
   const name = str(h?.siteName) || 'University Name'
+  const logo = mediaDoc(h?.logo)
+  const isRound = Boolean(logo?.width && logo?.height && Number(logo.width) / Number(logo.height) < 1.25)
   return (
     <A href="/" className="ub-flag" aria-label={`${name} home`}>
-      {mediaDoc(h?.logo) ? <Img media={h.logo} className="ub-flag__logo" decorative /> : <UbMark className="ub-flag__mark" />}
+      {logo ? (
+        <Img media={logo} className={cx('ub-flag__logo', h?._bridgedHeaderLogo && 'ub-flag__logo--badge', h?._bridgedHeaderLogo && isRound && 'ub-flag__logo--round')} alt="" />
+      ) : (
+        <UbMark className="ub-flag__mark" />
+      )}
       <span className="ub-flag__name">{name}</span>
       {h?.tagline && <span className="ub-flag__tag">{h.tagline}</span>}
     </A>
@@ -41,7 +47,7 @@ function Mega({ n }: { n: Any }) {
       <div className="ub-mega__body">
         {(mediaDoc(n.image) || n.intro) && (
           <div className="ub-mega__intro">
-            {mediaDoc(n.image) && <Img media={n.image} className="ub-mega__img" decorative size="thumbnail" />}
+            {mediaDoc(n.image) && <Img media={n.image} className="ub-mega__img" alt={str(n.imageAlt)} decorative={!str(n.imageAlt)} size="thumbnail" />}
             {n.intro && <p>{n.intro}</p>}
           </div>
         )}
@@ -74,7 +80,7 @@ export function UbHeader({ h }: { h: Any }) {
   const nav = arr(h?.nav).filter((n: Any) => n.label)
   const info = arr(h?.infoFor?.links).filter((l: Any) => l.url)
   const ctas = arr(h?.ctas).filter((l: Any) => l.url)
-  const hasPanel = (n: Any) => Boolean(n.headline || arr(n.groups).length)
+  const hasPanel = (n: Any) => Boolean(n.headline || arr(n.groups).length || mediaDoc(n.image) || str(n.intro))
   return (
     <header className="ub-hd" data-many="true">
       <a className="ub-skip" href="#main">
@@ -190,91 +196,116 @@ export function UbFooter({ f, h }: { f: Any; h: Any }) {
   const extra = arr(f?.extra?.links).filter((l: Any) => l.url)
   const legal = arr(f?.legal).filter((l: Any) => l.url)
   const name = str(h?.siteName) || 'University Name'
+  const logoDoc = mediaDoc(f?.logo) || mediaDoc(h?.logo)
+  const surfaceMode = str(f?.logoSurface) || 'auto'
+  const lightPlate = Boolean(logoDoc) && (surfaceMode === 'light' || (surfaceMode === 'auto' && Boolean(f?._bridgedLightLogo || !mediaDoc(f?.logo))))
+  const hasMapCol = Boolean(mediaDoc(f?.map?.image) || f?.map?.url)
+  const hasExtraCol = extra.length > 0
+  const totalCols = cols.length + (hasMapCol ? 1 : 0) + (hasExtraCol ? 1 : 0)
+
   return (
     <footer className="ub-ft">
       <div className="ub-stripe" aria-hidden="true" />
       <div className="ub-wrap">
-        <div className="ub-ft__grid">
-          {cols.map((c: Any, i) => (
-            <div key={c.id || i} className="ub-ft__col">
-              {arr(c.groups).map((g: Any, k) => (
-                <div key={g.id || k} className="ub-ft__group">
-                  {g.heading && <h2 className="ub-ft__h">{g.url ? <A href={g.url}>{g.heading}</A> : g.heading}</h2>}
-                  <ChevList items={g.links} />
+        <div className="ub-ft__layout">
+          <div className="ub-ft__brandcol">
+            <A href="/" className={cx('ub-ft__logo', lightPlate && 'ub-ft__logo--plate')}>
+              {logoDoc ? (
+                <Img media={logoDoc} className="ub-ft__logoimg" alt={`${name} — home`} />
+              ) : (
+                <span className="ub-ft__brand">
+                  <UbMark className="ub-ft__mark" />
+                  <span>
+                    <strong>{name}</strong>
+                    {h?.tagline && <small>{h.tagline}</small>}
+                  </span>
+                </span>
+              )}
+            </A>
+          </div>
+          {totalCols > 0 && (
+            <div className="ub-ft__cols" style={{ '--ub-ft-cols': Math.min(Math.max(totalCols, 1), 6) } as React.CSSProperties}>
+              {cols.map((c: Any, i) => (
+                <div key={c.id || i} className="ub-ft__col">
+                  {arr(c.groups).map((g: Any, k) => (
+                    <div key={g.id || k} className="ub-ft__group">
+                      {g.heading && <h2 className="ub-ft__h">{g.url ? <A href={g.url}>{g.heading}</A> : g.heading}</h2>}
+                      <ChevList items={g.links} />
+                    </div>
+                  ))}
                 </div>
               ))}
-              {i === cols.length - 1 && social.length > 0 && (
-                <div className="ub-ft__group">
-                  <h2 className="ub-ft__h">{str(f?.social?.heading) || 'Social Media'}</h2>
-                  <ul className="ub-social">
-                    {social.map((l: Any, k) => (
-                      <li key={l.id || k}>
-                        <a href={l.url} target="_blank" rel="noopener noreferrer">
-                          <UbIcon name={l.network} title={l.network} />
-                        </a>
-                      </li>
+              {hasMapCol && (
+                <div className="ub-ft__col">
+                  {f.map.heading && <h2 className="ub-ft__h">{f.map.heading}</h2>}
+                  <A href={f.map.url || '#'} className="ub-ft__map">
+                    {mediaDoc(f.map.image) ? <Img media={f.map.image} alt={str(f.map.heading) || 'Map'} /> : f.map.heading}
+                  </A>
+                </div>
+              )}
+              {hasExtraCol && (
+                <div className="ub-ft__col">
+                  {f.extra.heading && <h2 className="ub-ft__h">{f.extra.heading}</h2>}
+                  <div className="ub-ft__extra">
+                    {extra.map((l: Any, k) => (
+                      <A key={l.id || k} href={l.url} newTab={l.newTab} className="ub-btn ub-btn--ghost">
+                        {l.label}
+                      </A>
                     ))}
-                  </ul>
+                  </div>
                 </div>
               )}
             </div>
-          ))}
-          {(mediaDoc(f?.map?.image) || f?.map?.url) && (
-            <div className="ub-ft__col">
-              {f.map.heading && <h2 className="ub-ft__h">{f.map.heading}</h2>}
-              <A href={f.map.url || '#'} className="ub-ft__map">
-                {mediaDoc(f.map.image) ? <Img media={f.map.image} alt={str(f.map.heading) || 'Map'} /> : f.map.heading}
-              </A>
-            </div>
-          )}
-          {extra.length > 0 && (
-            <div className="ub-ft__col">
-              {f.extra.heading && <h2 className="ub-ft__h">{f.extra.heading}</h2>}
-              <div className="ub-ft__extra">
-                {extra.map((l: Any, k) => (
-                  <A key={l.id || k} href={l.url} newTab={l.newTab} className="ub-btn ub-btn--ghost">
-                    {l.label}
-                  </A>
-                ))}
-              </div>
-            </div>
           )}
         </div>
-        <div className="ub-ft__id">
-          <A href="/" className="ub-ft__brand">
-            <UbMark className="ub-ft__mark" />
-            <span>
-              <strong>{name}</strong>
-              {h?.tagline && <small>{h.tagline}</small>}
-            </span>
-          </A>
-          <div className="ub-ft__contact">
-            {f?.address && (
-              <p>
-                <strong>Address</strong> {f.address}
-              </p>
+        {(social.length > 0 || f?.address || f?.phone || f?.contact?.url) && (
+          <div className="ub-ft__id">
+            {social.length > 0 && (
+              <div className="ub-ft__socialbar">
+                <h2 className="ub-ft__h">{str(f?.social?.heading) || 'Social Media'}</h2>
+                <ul className="ub-social">
+                  {social.map((l: Any, k) => (
+                    <li key={l.id || k}>
+                      <a href={l.url} target="_blank" rel="noopener noreferrer">
+                        <UbIcon name={l.network} title={l.network} />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             )}
-            {f?.phone && (
-              <p>
-                <strong>Phone</strong> <a href={`tel:${str(f.phone).replace(/[^\d+]/g, '')}`}>{f.phone}</a>
-              </p>
-            )}
-            {f?.contact?.url && (
-              <A href={f.contact.url} className="ub-btn ub-btn--red ub-btn--sm">
-                {f.contact.label || 'Contact Us'}
-              </A>
+            {(f?.address || f?.phone || f?.contact?.url) && (
+              <div className="ub-ft__contact">
+                {f?.address && (
+                  <p>
+                    <strong>Address</strong> {f.address}
+                  </p>
+                )}
+                {f?.phone && (
+                  <p>
+                    <strong>Phone</strong> <a href={`tel:${str(f.phone).replace(/[^\d+]/g, '')}`}>{f.phone}</a>
+                  </p>
+                )}
+                {f?.contact?.url && (
+                  <A href={f.contact.url} className="ub-btn ub-btn--red ub-btn--sm">
+                    {f.contact.label || 'Contact Us'}
+                  </A>
+                )}
+              </div>
             )}
           </div>
-        </div>
+        )}
         <div className="ub-ft__legal">
           <span>
             © {new Date().getFullYear()} {str(f?.copyright) || name}. All rights reserved.
           </span>
-          {legal.map((l: Any, i) => (
-            <A key={l.id || i} href={l.url} newTab={l.newTab}>
-              {l.label}
-            </A>
-          ))}
+          <div className="ub-ft__legallinks">
+            {legal.map((l: Any, i) => (
+              <A key={l.id || i} href={l.url} newTab={l.newTab}>
+                {l.label}
+              </A>
+            ))}
+          </div>
         </div>
       </div>
     </footer>

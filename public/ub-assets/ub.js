@@ -133,10 +133,54 @@
     })
   }
 
+  /* ---------------------------------------------------------------- directory list expand & filter */
+  function syncDir(dir, expanded) {
+    var list = dir.querySelector('[data-ub-list-items]')
+    if (!list) return
+    var items = Array.prototype.slice.call(list.children)
+    var limit = Number(dir.getAttribute('data-initial-count') || 0)
+    var inp = dir.querySelector('[data-ub-list-filter]')
+    var btn = dir.querySelector('[data-ub-list-expand]')
+    var status = dir.querySelector('[data-ub-list-status]')
+    var q = inp ? String(inp.value || '').trim().toLowerCase() : ''
+    var filtering = q.length > 0
+    var shown = 0
+    items.forEach(function (li, i) {
+      var show = filtering ? String(li.textContent || '').toLowerCase().indexOf(q) !== -1 : expanded || !limit || i < limit
+      li.hidden = !show
+      if (show) shown += 1
+    })
+    if (btn) {
+      var canToggle = !filtering && limit > 0 && items.length > limit
+      btn.hidden = !canToggle
+      if (canToggle) {
+        var moreText = dir.getAttribute('data-label-more') || 'View more'
+        var lessText = dir.getAttribute('data-label-less') || 'Show less'
+        btn.setAttribute('aria-expanded', expanded ? 'true' : 'false')
+        btn.textContent = expanded ? lessText : moreText + ' (' + (items.length - limit) + ' more)'
+      }
+    }
+    if (status) {
+      status.textContent = filtering
+        ? shown > 0
+          ? 'Matching ' + shown + ' of ' + items.length
+          : 'No matches in ' + items.length + ' items'
+        : limit > 0 && items.length > limit
+          ? 'Showing ' + shown + ' of ' + items.length
+          : items.length + ' items'
+    }
+  }
+  document.addEventListener('input', function (e) {
+    var inp = e.target && e.target.closest && e.target.closest('[data-ub-list-filter]')
+    if (!inp) return
+    var dir = inp.closest('[data-ub-dir]')
+    if (dir) syncDir(dir, dir.getAttribute('data-ub-expanded') === 'true')
+  })
+
   /* ---------------------------------------------------------------- clicks */
   document.addEventListener('click', function (e) {
     var t = e.target.closest
-      ? e.target.closest('[data-ub-toggle],[data-ub-open],[data-ub-go],[data-ub-prev],[data-ub-next],[data-ub-pause],[data-ub-tab],[data-ub-scroll],[data-ub-video-toggle],[data-ub-print]')
+      ? e.target.closest('[data-ub-toggle],[data-ub-open],[data-ub-go],[data-ub-prev],[data-ub-next],[data-ub-pause],[data-ub-tab],[data-ub-scroll],[data-ub-video-toggle],[data-ub-print],[data-ub-list-expand]')
       : null
     if (!t) {
       if (!e.target.closest || !e.target.closest('[data-ub-menu]')) closeMenus()
@@ -178,6 +222,14 @@
       }
     }
     if (t.hasAttribute('data-ub-tab')) return selectTab(t)
+    if (t.hasAttribute('data-ub-list-expand')) {
+      var dir = t.closest('[data-ub-dir]')
+      if (!dir) return
+      var next = dir.getAttribute('data-ub-expanded') !== 'true'
+      dir.setAttribute('data-ub-expanded', next ? 'true' : 'false')
+      syncDir(dir, next)
+      return
+    }
     if (t.hasAttribute('data-ub-scroll')) {
       var row = t.parentElement.querySelector('[data-ub-scroller]')
       if (row) row.scrollBy({ left: Number(t.getAttribute('data-ub-scroll')) * row.clientWidth * 0.8, behavior: reduced ? 'auto' : 'smooth' })

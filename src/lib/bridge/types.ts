@@ -154,6 +154,7 @@ export type Section =
       /** teaser = image cards, person = portrait cards, tiles = big image tiles, text = no images */
       style?: 'teaser' | 'person' | 'tiles' | 'text'
       columns?: '2' | '3' | '4'
+      mediaFit?: 'cover' | 'framed'
     }
   | {
       kind: 'stats'
@@ -175,9 +176,16 @@ export type Section =
       title?: string
       intro?: string
       /** badge = small note after the label (file size / type, count …); file = the uploaded document */
-      items: (Link & { badge?: string; file?: Media })[]
-      /** az = A–Z index (grouped by letter), files = document downloads */
-      style?: 'list' | 'grid' | 'az' | 'files'
+      items: (Link & { badge?: string; file?: Media; date?: string; tag?: string; isNew?: boolean })[]
+      /** az = A–Z index (grouped by letter), files = document downloads, directory = multi-column directory cards */
+      style?: 'list' | 'grid' | 'az' | 'files' | 'directory'
+      columns?: '1' | '2' | '3'
+      panel?: boolean
+      searchable?: boolean
+      searchPlaceholder?: string
+      initialCount?: number
+      viewMoreMode?: 'expand' | 'link'
+      viewMoreLabel?: string
       more?: Link
       /** A–Z letter groups (items holds every link too) */
       groups?: { title: string; items: Link[] }[]
@@ -190,7 +198,7 @@ export type Section =
       intro?: Rich
       items: { title: string; open?: boolean; body?: Rich; children?: Section[] }[]
     }
-  | { kind: 'tabs'; title?: string; items: { label: string; body?: Rich; children: Section[] }[] }
+  | { kind: 'tabs'; title?: string; panel?: boolean; items: { label: string; body?: Rich; children: Section[] }[] }
   | { kind: 'table'; caption?: string; columns: string[]; rows: { text: string; url?: string }[][]; rowHeaders?: boolean }
   /** live news feed (items = manual cards that replace the feed) */
   | { kind: 'news'; title?: string; intro?: string; limit?: number; category?: string; link?: Link; items?: Card[] }
@@ -204,6 +212,7 @@ export type Section =
       category?: string
       /** first event shown as a large framed box */
       feature?: boolean
+      layout?: 'list' | 'grid' | 'compact'
       link?: Link
       links?: Link[]
       items?: EventItem[]
@@ -212,6 +221,7 @@ export type Section =
   | {
       kind: 'columns'
       heading?: string
+      layout?: 'sidebar' | 'wide' | 'split'
       nav?: { title?: string; url?: string; links: NavLink[]; toc?: { title?: string; links: Link[] } }
       main: Section[]
       aside: Section[]

@@ -72,8 +72,19 @@ export const OxCardGrid: Block = {
             { label: 'Person (1:1 image + role, .c-card--person)', value: 'person' },
           ],
         },
-        { name: 'tight', type: 'checkbox', label: 'Tight gap (.c-card-grid--tight)', defaultValue: false, admin: { width: '25%' } },
-        { name: 'rules', type: 'checkbox', label: 'Rules between cards on mobile (hr.c-card-grid__rule)', defaultValue: false, admin: { width: '25%' } },
+        {
+          name: 'mediaFit',
+          type: 'select',
+          label: 'Image framing',
+          defaultValue: 'cover',
+          admin: { width: '25%' },
+          options: [
+            { label: 'Cover (edge-to-edge photo)', value: 'cover' },
+            { label: 'Framed poster / flyer (no crop)', value: 'framed' },
+          ],
+        },
+        { name: 'tight', type: 'checkbox', label: 'Tight gap (.c-card-grid--tight)', defaultValue: false, admin: { width: '12%' } },
+        { name: 'rules', type: 'checkbox', label: 'Mobile rules', defaultValue: false, admin: { width: '13%' } },
       ],
     },
     {
@@ -222,15 +233,87 @@ export const OxLinkList: Block = {
           },
         ],
       },
+      { name: 'intro', type: 'text', label: 'Kicker / subtitle above list (optional)' },
       {
-        name: 'style',
-        type: 'select',
-        label: 'List style',
-        defaultValue: 'rules',
-        options: [
-          { label: 'Ruled rows with trailing icon (.c-link-list--rules)', value: 'rules' },
-          { label: 'Stacked links (.c-link-list)', value: 'plain' },
-          { label: 'Text links with icon (.c-link-list > a.c-text-link)', value: 'textLinks' },
+        type: 'row',
+        fields: [
+          {
+            name: 'style',
+            type: 'select',
+            label: 'List style',
+            defaultValue: 'rules',
+            admin: { width: '45%' },
+            options: [
+              { label: 'Ruled rows with trailing icon (.c-link-list--rules)', value: 'rules' },
+              { label: 'Stacked links (.c-link-list)', value: 'plain' },
+              { label: 'Text links with icon (.c-link-list > a.c-text-link)', value: 'textLinks' },
+              { label: 'Directory cards (.c-link-list--directory)', value: 'directory' },
+            ],
+          },
+          {
+            name: 'columns',
+            type: 'select',
+            label: 'Columns (desktop)',
+            defaultValue: '1',
+            admin: { width: '30%' },
+            options: [
+              { label: '1 column', value: '1' },
+              { label: '2 columns', value: '2' },
+              { label: '3 columns', value: '3' },
+            ],
+          },
+          {
+            name: 'panel',
+            type: 'checkbox',
+            label: 'White card surface (.p-panel)',
+            defaultValue: false,
+            admin: { width: '25%' },
+          },
+        ],
+      },
+      {
+        type: 'row',
+        fields: [
+          {
+            name: 'initialCount',
+            type: 'number',
+            label: 'Items shown initially (0 = all)',
+            defaultValue: 0,
+            min: 0,
+            max: 500,
+            admin: { width: '30%' },
+          },
+          {
+            name: 'viewMoreMode',
+            type: 'select',
+            label: '"View more" behaviour',
+            defaultValue: 'link',
+            admin: { width: '40%' },
+            options: [
+              { label: 'Open footer link URL (another page)', value: 'link' },
+              { label: 'Expand remaining items in place', value: 'expand' },
+            ],
+          },
+          {
+            name: 'viewMoreLabel',
+            type: 'text',
+            label: '"View more" button label',
+            defaultValue: 'View more',
+            admin: { width: '30%' },
+          },
+        ],
+      },
+      {
+        type: 'row',
+        fields: [
+          { name: 'searchable', type: 'checkbox', label: 'Show live search/filter bar', defaultValue: false, admin: { width: '35%' } },
+          {
+            name: 'searchPlaceholder',
+            type: 'text',
+            label: 'Search placeholder',
+            defaultValue: 'Type to filter…',
+            admin: { width: '65%', condition: (_: any, s: any) => Boolean(s?.searchable) },
+          },
         ],
       },
       {
@@ -242,9 +325,17 @@ export const OxLinkList: Block = {
           {
             type: 'row',
             fields: [
-              { name: 'label', type: 'text', required: true, label: 'Label (underlined)', admin: { width: '50%' } },
+              { name: 'label', type: 'text', required: true, label: 'Label', admin: { width: '50%' } },
               { name: 'url', type: 'text', required: true, label: 'URL', admin: { width: '35%' } },
               { name: 'newTab', type: 'checkbox', label: 'New tab', defaultValue: false, admin: { width: '15%' } },
+            ],
+          },
+          {
+            type: 'row',
+            fields: [
+              { name: 'date', type: 'text', label: 'Date badge (optional, e.g. 20 Nov)', admin: { width: '35%' } },
+              { name: 'tag', type: 'text', label: 'Category tag (optional)', admin: { width: '40%' } },
+              { name: 'isNew', type: 'checkbox', label: 'New badge', defaultValue: false, admin: { width: '25%' } },
             ],
           },
           {
@@ -346,7 +437,24 @@ export const OxEventList: Block = {
         { name: 'category', type: 'text', label: 'Only this category / tag', admin: { width: '33%', condition: autoOnly } },
       ],
     },
-    { name: 'showImages', type: 'checkbox', label: 'Show images when available (.c-event--media)', defaultValue: true },
+    {
+      type: 'row',
+      fields: [
+        { name: 'showImages', type: 'checkbox', label: 'Show images when available (.c-event--media)', defaultValue: true, admin: { width: '50%' } },
+        {
+          name: 'layout',
+          type: 'select',
+          label: 'Event list layout',
+          defaultValue: 'list',
+          admin: { width: '50%' },
+          options: [
+            { label: 'Editorial rows (.c-event-list)', value: 'list' },
+            { label: 'Two-column card grid (.c-event-list--grid)', value: 'grid' },
+            { label: 'Compact sidebar / panel (.c-event-list--compact)', value: 'compact' },
+          ],
+        },
+      ],
+    },
     {
       name: 'items',
       type: 'array',

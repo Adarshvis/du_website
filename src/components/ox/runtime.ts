@@ -400,6 +400,67 @@ export function initPage(scope: ParentNode = document): Cleanup {
     tabsEl.classList.add('is-ready')
   })
 
+  /* 3b. Expandable & searchable link directories — [data-link-directory] */
+  $$('[data-link-directory]', scope).forEach((dir) => {
+    const list = $('[data-list-items]', dir)
+    if (!list) return
+    const items = Array.from(list.children) as HTMLElement[]
+    const limit = Number(dir.getAttribute('data-initial-count')) || 0
+    const search = $<HTMLInputElement>('[data-list-filter]', dir)
+    const toggle = $<HTMLButtonElement>('[data-list-expand]', dir)
+    const status = $('[data-list-status]', dir)
+    const moreText = dir.getAttribute('data-label-more') || 'View more'
+    const lessText = dir.getAttribute('data-label-less') || 'Show less'
+    let expanded = false
+
+    const setToggleLabel = (isExpanded: boolean, remaining: number) => {
+      if (!toggle) return
+      toggle.setAttribute('aria-expanded', String(isExpanded))
+      const textNode = Array.from(toggle.childNodes).find((n) => n.nodeType === Node.TEXT_NODE)
+      const label = isExpanded ? `${lessText} ` : `${moreText} (${remaining} more) `
+      if (textNode) textNode.textContent = label
+      else toggle.prepend(label)
+      const icon = $('.c-icon', toggle)
+      if (icon) icon.style.transform = isExpanded ? 'rotate(180deg)' : ''
+    }
+
+    const sync = () => {
+      const q = (search?.value || '').trim().toLowerCase()
+      const filtering = q.length > 0
+      let visible = 0
+      items.forEach((li, i) => {
+        const show = filtering
+          ? (li.textContent || '').toLowerCase().includes(q)
+          : expanded || !limit || i < limit
+        li.hidden = !show
+        if (show) visible += 1
+      })
+      if (toggle) {
+        const showBtn = !filtering && limit > 0 && items.length > limit
+        toggle.hidden = !showBtn
+        if (showBtn) setToggleLabel(expanded, items.length - limit)
+      }
+      if (status) {
+        status.textContent = filtering
+          ? visible > 0
+            ? `Matching ${visible} of ${items.length}`
+            : `No matches in ${items.length} items`
+          : limit > 0 && items.length > limit
+            ? `Showing ${visible} of ${items.length}`
+            : `${items.length} items`
+      }
+    }
+
+    if (toggle) {
+      b.on(toggle, 'click', () => {
+        expanded = !expanded
+        sync()
+      })
+    }
+    if (search) b.on(search, 'input', sync)
+    sync()
+  })
+
   /* 4. Carousel — [data-carousel] */
   $$('[data-carousel]', scope).forEach((car) => {
     const viewport = $('.c-carousel__viewport', car)

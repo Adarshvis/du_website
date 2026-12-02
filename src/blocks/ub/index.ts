@@ -249,8 +249,23 @@ export const UbNewsGrid = block('ubNewsGrid', 'News grid (feature + cards + page
 
 export const UbEvents = block('ubEvents', 'Events (featured + date list)', G.lists, [
   heading('Heading (optional)'),
-  { name: 'limit', type: 'number', label: 'Number of events', defaultValue: 4 },
-  { name: 'featureFirst', type: 'checkbox', label: 'Show the first event as a large framed box', defaultValue: true },
+  {
+    type: 'row',
+    fields: [
+      { name: 'limit', type: 'number', label: 'Number of events', defaultValue: 4, admin: { width: '35%' } },
+      select(
+        'layout',
+        'Layout',
+        [
+          ['auto', 'Featured + list (compact inside columns)'],
+          ['compact', 'Compact sidebar / card list'],
+        ],
+        'auto',
+        { admin: { width: '40%' } },
+      ),
+      { name: 'featureFirst', type: 'checkbox', label: 'Feature first event', defaultValue: true, admin: { width: '25%' } },
+    ],
+  },
   link('more', 'Button (e.g. "See more events")'),
   arr(
     'items',
@@ -264,17 +279,44 @@ export const UbEvents = block('ubEvents', 'Events (featured + date list)', G.lis
 export const UbCardRow = block('ubCardRow', 'Card row (image + title + text)', G.lists, [
   heading('Heading (optional)'),
   area('intro', 'Intro'),
-  select('columns', 'Cards per row', [
-    ['3', '3'],
-    ['4', '4'],
-    ['5', '5'],
-    ['6', '6'],
-  ], '4'),
-  select('style', 'Style', [
-    ['cards', 'Image cards'],
-    ['banner', 'Blue title bar + image + buttons'],
-    ['text', 'Text only'],
-  ]),
+  {
+    type: 'row',
+    fields: [
+      select(
+        'columns',
+        'Cards per row',
+        [
+          ['3', '3'],
+          ['4', '4'],
+          ['5', '5'],
+          ['6', '6'],
+        ],
+        '4',
+        { admin: { width: '33%' } },
+      ),
+      select(
+        'style',
+        'Style',
+        [
+          ['cards', 'Image cards'],
+          ['banner', 'Blue title bar + image + buttons'],
+          ['text', 'Text only'],
+        ],
+        'cards',
+        { admin: { width: '34%' } },
+      ),
+      select(
+        'mediaFit',
+        'Image framing',
+        [
+          ['cover', 'Crop to card tile'],
+          ['framed', 'Framed poster / flyer (no crop)'],
+        ],
+        'cover',
+        { admin: { width: '33%' } },
+      ),
+    ],
+  },
   arr(
     'items',
     'Cards',
@@ -302,30 +344,79 @@ export const UbAzList = block('ubAzList', 'A–Z link list (with tabs)', G.lists
   arr('tabs', 'Tabs (one tab = no tab strip)', 'tabs', [txt('label', 'Tab label', { required: true }), links('links', 'Links (grouped by first letter automatically)', 'azl')], { minRows: 1, maxRows: 4 }),
 ])
 
-export const UbLinkColumns = block('ubLinkColumns', 'Link list (chevrons)', G.lists, [
+export const UbLinkColumns = block('ubLinkColumns', 'Link list / directory', G.lists, [
   heading('Heading'),
-  area('intro', 'Intro'),
-  select('columns', 'Columns', [
-    ['1', '1'],
-    ['2', '2'],
-    ['3', '3'],
-  ], '2'),
-  links('links', 'Links', 'lnks'),
+  area('intro', 'Intro / kicker'),
+  {
+    type: 'row',
+    fields: [
+      select(
+        'style',
+        'Style',
+        [
+          ['chevrons', 'Chevron links'],
+          ['rules', 'Ruled notice/document rows'],
+          ['cards', 'Directory cards'],
+        ],
+        'chevrons',
+        { admin: { width: '38%' } },
+      ),
+      select(
+        'columns',
+        'Columns',
+        [
+          ['1', '1'],
+          ['2', '2'],
+          ['3', '3'],
+        ],
+        '2',
+        { admin: { width: '32%' } },
+      ),
+      { name: 'panel', type: 'checkbox', label: 'White panel card', defaultValue: false, admin: { width: '30%' } },
+    ],
+  },
+  {
+    type: 'row',
+    fields: [
+      { name: 'initialCount', type: 'number', label: 'Items shown on this page (0 = all)', defaultValue: 0, min: 0, max: 500, admin: { width: '34%' } },
+      select(
+        'viewMoreMode',
+        '"View more" action',
+        [
+          ['link', 'Open footer link URL (another page)'],
+          ['expand', 'Expand remaining items in place'],
+        ],
+        'link',
+        { admin: { width: '36%' } },
+      ),
+      txt('viewMoreLabel', '"View more" button label', { defaultValue: 'View more', admin: { width: '30%' } }),
+    ],
+  },
+  {
+    type: 'row',
+    fields: [
+      { name: 'searchable', type: 'checkbox', label: 'Show live search/filter bar', defaultValue: false, admin: { width: '35%' } },
+      txt('searchPlaceholder', 'Search placeholder', { defaultValue: 'Type to filter…', admin: { width: '65%', condition: (_: unknown, s: Record<string, unknown>) => Boolean(s?.searchable) } }),
+    ],
+  },
+  arr('links', 'Links', 'lnks', [
+    ...linkSubFields({ required: true }),
+    {
+      type: 'row',
+      fields: [
+        txt('date', 'Date badge (optional)', { admin: { width: '35%' } }),
+        txt('tag', 'Category tag (optional)', { admin: { width: '40%' } }),
+        { name: 'isNew', type: 'checkbox', label: 'New badge', defaultValue: false, admin: { width: '25%' } },
+      ],
+    },
+  ]),
+  link('more', 'Footer / "View more" link (optional)'),
 ])
 
 /* ------------------------------------------------------------------ layout / interactive */
 export const UbAccordion = block('ubAccordion', 'Accordion (red +)', G.layout, [
   heading('Heading'),
   arr('items', 'Items', 'items', [txt('title', 'Title', { required: true }), body(), { name: 'open', type: 'checkbox', label: 'Open by default' }], { minRows: 1 }),
-])
-
-export const UbTabs = block('ubTabs', 'Tabs', G.layout, [
-  heading('Heading'),
-  select('style', 'Style', [
-    ['strip', 'Blue tab strip'],
-    ['panel', 'White panel (dotted-arrow heading, tabs on the right)'],
-  ]),
-  arr('items', 'Tabs', 'items', [txt('label', 'Tab label', { required: true }), img('image', 'Image (left of the text)'), body()], { minRows: 1, maxRows: 8 }),
 ])
 
 export const UbContactForm = block('ubContactForm', 'Contact form', G.layout, [
@@ -340,8 +431,8 @@ export const UbContactForm = block('ubContactForm', 'Contact form', G.layout, [
 
 export const UbSearchResults = block('ubSearchResults', 'Search results', G.layout, [heading('Heading'), txt('param', 'Query parameter', { defaultValue: 'q' })])
 
-/** Blocks allowed inside columns (no sliders, no nested columns; the page title header is fine). */
-export const UB_L1: Block[] = [
+/** Blocks allowed inside tabs (no nested tabs or columns). */
+export const UB_L2: Block[] = [
   UbPageHeader,
   UbRichText,
   UbIntro,
@@ -365,12 +456,55 @@ export const UB_L1: Block[] = [
   UbAzList,
   UbLinkColumns,
   UbAccordion,
-  UbTabs,
   UbContactForm,
   UbSearchResults,
 ]
 
+export const UbTabs = block('ubTabs', 'Tabs', G.layout, [
+  heading('Heading'),
+  {
+    type: 'row',
+    fields: [
+      select(
+        'style',
+        'Style',
+        [
+          ['strip', 'Blue tab strip'],
+          ['panel', 'White panel (dotted-arrow heading, tabs on the right)'],
+        ],
+        'strip',
+        { admin: { width: '70%' } },
+      ),
+      { name: 'panel', type: 'checkbox', label: 'Card container around strip tabs', defaultValue: false, admin: { width: '30%' } },
+    ],
+  },
+  arr(
+    'items',
+    'Tabs',
+    'items',
+    [
+      txt('label', 'Tab label', { required: true }),
+      img('image', 'Image (left of the text)'),
+      body(),
+      { name: 'blocks', type: 'blocks', label: 'Tab content blocks (cards, link lists, notices, etc.)', blocks: UB_L2 },
+    ],
+    { minRows: 1, maxRows: 8 },
+  ),
+])
+
+/** Blocks allowed inside columns (no sliders, no nested columns; the page title header is fine). */
+export const UB_L1: Block[] = [...UB_L2, UbTabs]
+
 export const UbColumns = block('ubColumns', 'Sidebar layout (section nav + content + rail)', G.layout, [
+  select(
+    'layout',
+    'Column proportions',
+    [
+      ['sidebar', 'Standard (main + 240px right rail)'],
+      ['split', 'Balanced split (~58% main + ~42% aside panel)'],
+    ],
+    'sidebar',
+  ),
   {
     name: 'nav',
     type: 'group',

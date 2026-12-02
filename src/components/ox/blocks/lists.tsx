@@ -42,14 +42,15 @@ export function OxTilesBlock({ block: b, ctx }: P) {
  * ---------------------------------------------------------------------------------------- */
 export type CardItem = OxListItem & { role?: string; play?: boolean }
 
-export function Card({ item: c, person, level = 'h3' }: { item: CardItem; person?: boolean; level?: 'h2' | 'h3' }) {
+export function Card({ item: c, person, mediaFit, level = 'h3' }: { item: CardItem; person?: boolean; mediaFit?: string; level?: 'h2' | 'h3' }) {
   const H = level
   const hasMedia = Boolean(mediaUrl(c.image))
+  const framed = mediaFit === 'framed'
   return (
-    <article className={cx('c-card', person && 'c-card--person')}>
+    <article className={cx('c-card', person && 'c-card--person', framed && 'c-card--framed')}>
       <div className="c-card__inner">
         {hasMedia && (
-          <div className="c-card__media">
+          <div className={cx('c-card__media', framed && 'c-card__media--framed')}>
             <Img media={c.image} className="c-card__img" size="card" />
             {c.play && (
               <span className="c-btn c-btn--primary c-btn--round c-card__play" aria-hidden="true">
@@ -91,6 +92,7 @@ export function CardGrid({
   tight,
   rules,
   person,
+  mediaFit,
   reveal,
   className,
   level,
@@ -101,6 +103,7 @@ export function CardGrid({
   tight?: boolean
   rules?: boolean
   person?: boolean
+  mediaFit?: string
   reveal?: boolean
   className?: string
   level?: 'h2' | 'h3'
@@ -115,7 +118,7 @@ export function CardGrid({
       {items.map((c, i) => (
         <React.Fragment key={c.id ?? i}>
           {rules && i > 0 && <hr className="c-card-grid__rule" />}
-          <Card item={c} person={person} level={level} />
+          <Card item={c} person={person} mediaFit={mediaFit} level={level} />
         </React.Fragment>
       ))}
     </div>
@@ -203,6 +206,7 @@ export async function OxCardGridBlock({ block: b, ctx }: P) {
           tight={b.tight}
           rules={b.rules}
           person={b.variant === 'person'}
+          mediaFit={b.mediaFit}
           reveal={reveal}
         />
       ) : (
@@ -300,11 +304,13 @@ export function OxLinkGridBlock({ block: b, ctx }: P) {
 }
 
 /* ------------------------------------------------------------------------------------------
- * oxLinkList (.c-link-list / --rules / text links)
+ * oxLinkList (.c-link-list / --rules / --directory / text links + limit & "View more")
  * ---------------------------------------------------------------------------------------- */
 export function LinkList({ b, id, extraClass }: { b: Any; id?: string; extraClass?: string }) {
   const style = str(b.style) || 'rules'
+  const cols = str(b.columns)
   const title = str(b.title)
+  const intro = str(b.intro)
   const ts = str(b.titleStyle) || 'h2'
   const heading = !title ? null : ts === 'h3small' ? (
     <h3 className="h5 u-heading" id={id}>
@@ -319,12 +325,80 @@ export function LinkList({ b, id, extraClass }: { b: Any; id?: string; extraClas
       {title}
     </h2>
   )
+
+  const items = arr(b.items)
+  const limit = Number(b.initialCount) > 0 ? Number(b.initialCount) : 0
+  const hasMoreItems = limit > 0 && items.length > limit
   const more = b.more
-  return (
-    <>
-      {heading}
-      <ul className={cx('c-link-list', style === 'rules' && 'c-link-list--rules', ((title && ts === 'h2') || extraClass) && 'u-mt-sm')}>
-        {arr(b.items).map((l: Any, i) => {
+  const mode = b.viewMoreMode === 'expand' ? 'expand' : 'link'
+  const canExpand = hasMoreItems && (mode === 'expand' || !more?.url)
+  const canLinkMore = mode === 'link' && Boolean(more?.url)
+  const searchable = Boolean(b.searchable) && items.length > 0
+  const viewMoreLabel = str(b.viewMoreLabel) || str(more?.label) || 'View more'
+  const renderedItems = hasMoreItems && !canExpand && !searchable ? items.slice(0, limit) : items
+  const isDirectory = style === 'directory'
+  const hasMeta = renderedItems.some((l: Any) => str(l.date) || str(l.tag) || Boolean(l.isNew))
+  const searchId = `${id || 'dir'}-q`
+
+  const inner = (
+    <div
+      className={cx('c-directory', isDirectory && 'c-directory--cards')}
+      data-link-directory={canExpand || searchable ? '' : undefined}
+      data-initial-count={hasMoreItems ? String(limit) : undefined}
+      data-total={items.length}
+      data-label-more={viewMoreLabel}
+      data-label-less="Show less"
+    >
+      {(intro || heading) && (
+        <div className="c-directory__header">
+          <div>
+            {intro && <p className="c-directory__kicker">{intro}</p>}
+            {heading}
+          </div>
+          {canLinkMore && more?.url && (
+            <A className="c-btn c-btn--secondary" href={more.url} newTab={more.newTab}>
+              {viewMoreLabel} <Icon name={more.icon || 'chevron-right'} />
+            </A>
+          )}
+        </div>
+      )}
+      {(searchable || (canExpand && items.length > limit)) && (
+        <div className="c-directory__toolbar">
+          {searchable && (
+            <div className="c-directory__search-wrap">
+              <label className="u-sr-only" htmlFor={searchId}>
+                {str(b.searchPlaceholder) || 'Filter list'}
+              </label>
+              <Icon name="search" className="c-directory__search-icon" />
+              <input
+                id={searchId}
+                type="search"
+                className="c-input c-directory__search"
+                placeholder={str(b.searchPlaceholder) || 'Type to filter…'}
+                data-list-filter=""
+                autoComplete="off"
+              />
+            </div>
+          )}
+          <p className="c-directory__status" data-list-status="" aria-live="polite">
+            {hasMoreItems ? `Showing ${Math.min(limit, items.length)} of ${items.length}` : `${items.length} items`}
+          </p>
+        </div>
+      )}
+      <ul
+        className={cx(
+          'c-link-list',
+          style === 'rules' && 'c-link-list--rules',
+          isDirectory && 'c-link-list--directory',
+          hasMeta && 'c-link-list--rich',
+          cols === '2' && 'c-link-list--2',
+          cols === '3' && 'c-link-list--3',
+          ((title && ts === 'h2') || extraClass || searchable) && 'u-mt-sm',
+        )}
+        data-list-items=""
+      >
+        {renderedItems.map((l: Any, i) => {
+          const isExtra = hasMoreItems && i >= limit
           const label = l.em && l.emInside ? (
             <span className="u-ul">
               {l.label} <em>{l.em}</em>
@@ -347,18 +421,45 @@ export function LinkList({ b, id, extraClass }: { b: Any; id?: string; extraClas
             ) : (
               label
             )
+          const date = str(l.date)
+          const tag = str(l.tag)
+          const isNew = Boolean(l.isNew)
           const icon = l.icon || (style === 'textLinks' ? 'chevron-circle-right' : 'chevron-right')
           return (
-            <li key={l.id || i}>
+            <li key={l.id || i} hidden={isExtra || undefined} data-extra-item={isExtra ? '' : undefined}>
               <A className={style === 'textLinks' ? 'c-text-link' : undefined} href={l.url} newTab={l.newTab} download={l.download ? '' : undefined}>
-                {body}
+                <span className="c-link-row__main">
+                  {(date || isNew || tag) && (
+                    <span className="c-link-row__meta">
+                      {date && <span className="c-link-row__date">{date}</span>}
+                      {isNew && <span className="c-link-row__new">New</span>}
+                      {tag && <span className="c-link-row__tag">{tag}</span>}
+                    </span>
+                  )}
+                  <span className="c-link-row__label">{body}</span>
+                </span>
                 <Icon name={icon} />
               </A>
             </li>
           )
         })}
       </ul>
-      {more?.url && more?.label && (
+      {(canExpand || (more?.url && more?.label && !canLinkMore)) && (
+        <div className="c-directory__actions u-mt-md">
+          {canExpand && (
+            <button type="button" className="c-btn c-btn--secondary" data-list-expand="" aria-expanded="false">
+              {`${viewMoreLabel} (${items.length - limit} more)`} <Icon name="chevron-down" />
+            </button>
+          )}
+          {more?.url && more?.label && !canLinkMore && (
+            <A className="c-text-link" href={more.url} newTab={more.newTab}>
+              <span className="u-ul">{more.label}</span>
+              <Icon name={more.icon || 'chevron-circle-right'} />
+            </A>
+          )}
+        </div>
+      )}
+      {!canExpand && more?.url && more?.label && !heading && canLinkMore && (
         <p className="u-mt-lg">
           <A className="c-text-link" href={more.url} newTab={more.newTab}>
             <span className="u-ul">{more.label}</span>
@@ -366,8 +467,9 @@ export function LinkList({ b, id, extraClass }: { b: Any; id?: string; extraClas
           </A>
         </p>
       )}
-    </>
+    </div>
   )
+  return b.panel ? <div className="p-panel c-directory-panel">{inner}</div> : inner
 }
 export function OxLinkListBlock({ block: b, ctx }: P) {
   const id = b.title ? `${ctx.uid}-title` : undefined
@@ -449,13 +551,15 @@ export async function OxNewsListBlock({ block: b, ctx }: P) {
  * ---------------------------------------------------------------------------------------- */
 export type EventItem = OxListItem & { inlineMeta?: boolean }
 
-export function EventList({ items, showImages = true, reveal }: { items: EventItem[]; showImages?: boolean; reveal?: boolean }) {
+export function EventList({ items, showImages = true, layout = 'list', reveal }: { items: EventItem[]; showImages?: boolean; layout?: string; reveal?: boolean }) {
+  const compact = layout === 'compact'
+  const grid = layout === 'grid'
   return (
-    <div className="c-event-list" {...rvs(Boolean(reveal))}>
+    <div className={cx('c-event-list', compact && 'c-event-list--compact', grid && 'c-event-list--grid')} {...rvs(Boolean(reveal))}>
       {items.map((e, i) => {
-        const media = showImages && mediaUrl(e.image)
+        const media = !compact && showImages && mediaUrl(e.image)
         return (
-          <article className={cx('c-event', media && 'c-event--media')} key={e.id ?? i}>
+          <article className={cx('c-event', compact && 'c-event--compact', media && 'c-event--media')} key={e.id ?? i}>
             <div className="c-event__date" aria-hidden="true">
               <span className="c-event__day">{e.day}</span>
               <span className="c-event__month">{e.month}</span>
@@ -463,7 +567,7 @@ export function EventList({ items, showImages = true, reveal }: { items: EventIt
             <div className="c-event__body">
               <h3 className="c-event__title">
                 <A href={e.url || '#'} newTab={e.newTab}>
-                  <span className="u-ul">{e.title}</span>
+                  <span>{e.title}</span>
                 </A>
               </h3>
               <MetaList rows={e.meta} inline={e.inlineMeta} />
@@ -528,7 +632,7 @@ export async function OxEventListBlock({ block: b, ctx }: P) {
     <Section sec={b.sec} head={b.head} ctx={ctx}>
       <Filters filters={b.filters} ctx={ctx} count={total} state={fs} hash={anchor} />
       {pageItems.length ? (
-        <EventList items={pageItems} showImages={b.showImages !== false} reveal={revealOn(b.sec)} />
+        <EventList items={pageItems} showImages={b.showImages !== false} layout={str(b.layout) || 'list'} reveal={revealOn(b.sec)} />
       ) : (
         <p className="c-results-summary">{b.emptyText || 'No events match your filters.'}</p>
       )}

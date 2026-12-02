@@ -7,41 +7,39 @@
 
 :root {
   /* ---- Palette (raw colours) ------------------------------------------
-     Template 4 keeps the Template 2 token NAMES (every component reads them) but uses the Template 1
-     (usf / DU) colour values: navy → evergreen #005432, royal → USF green #006747, cyan → gold
-     #CFC493, sky → seaglass, offwhite / ash → softblack neutrals. */
+     Template 4's own warm editorial palette: ink blue, muted teal, terracotta and parchment. */
   --c-white: #ffffff;
   --c-black: #000000;
 
-  --c-navy-950: #005432;      /* primary dark surface, footer bar, strong text */
-  --c-navy-900: #007e47;      /* dark-theme border */
-  --c-azure-800: #008056;
-  --c-azure-600: #baa665;     /* dark-theme button hover, placeholder text */
-  --c-azure-500: #dad3ad;     /* dark-theme button focus */
-  --c-cyan-400: #cfc493;      /* dark-theme button / link underline */
-  --c-cyan-100: #edead8;
+  --c-navy-950: #182d3b;      /* ink blue: primary dark surface and strong text */
+  --c-navy-900: #274657;
+  --c-azure-800: #547783;
+  --c-azure-600: #c16a4a;
+  --c-azure-500: #e3a184;
+  --c-cyan-400: #d47b59;      /* terracotta accent */
+  --c-cyan-100: #f4e2d8;
 
-  --c-royal-950: #002f22;
-  --c-royal-900: #01533b;     /* light-theme headings, button hover */
-  --c-royal-800: #006747;     /* light-theme accent / button */
-  --c-royal-400: #00a068;
-  --c-royal-300: #a2f8cd;
-  --c-royal-100: #cefde4;
+  --c-royal-950: #142633;
+  --c-royal-900: #254657;
+  --c-royal-800: #315e70;     /* muted teal accent / button */
+  --c-royal-400: #628b91;
+  --c-royal-300: #b8d0ca;
+  --c-royal-100: #dce9e4;
 
-  --c-sky-50: #f8f7ee;        /* dark-theme body text */
-  --c-sky-100: #dcebe7;       /* light-theme surface ("bg-primary" bands) */
-  --c-sky-200: #b9d6cf;       /* light-theme border, dark-theme accent */
-  --c-sky-900: #33524e;
+  --c-sky-50: #fbf7ef;
+  --c-sky-100: #e9efeb;       /* pale sage surface */
+  --c-sky-200: #cbd9d3;
+  --c-sky-900: #344e52;
 
-  --c-yellow-300: #cfc493;    /* date / meta badge */
-  --c-teal-800: #003b20;      /* date / meta badge text */
+  --c-yellow-300: #e6b18f;    /* warm date / meta badge */
+  --c-teal-800: #182d3b;
 
-  --c-offwhite-50: #fafafa;
-  --c-offwhite-100: #f4f5f5;  /* page background, table stripe */
-  --c-offwhite-200: #e4e7e7;
-  --c-ash-300: #a1aaaa;
-  --c-ash-600: #525b5b;       /* light-theme body text */
-  --c-ash-800: #3f4646;
+  --c-offwhite-50: #fffdf8;
+  --c-offwhite-100: #f6f2e9;  /* parchment page background */
+  --c-offwhite-200: #e8e1d5;
+  --c-ash-300: #aaa69e;
+  --c-ash-600: #515b5d;
+  --c-ash-800: #303c40;
 
   --c-error: #9b2d11;
   --c-warning: #e7c90b;
@@ -50,8 +48,8 @@
 
   /* ---- Typography ----------------------------------------------------- */
   --font-body: "Open Sans", Arial, Helvetica, sans-serif;
-  /* Template 1 (usf / DU) type: condensed headings, Open Sans body (self-hosted, fonts.css) */
-  --font-heading: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  /* A bookish serif display face gives Template 4 its own editorial voice. */
+  --font-heading: Georgia, "Times New Roman", serif;
   --fw-regular: 400;
   --fw-medium: 500;
   --fw-heading: 600;

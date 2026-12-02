@@ -325,7 +325,39 @@ export const DuFindCollege: Block = {
           { name: 'buttonLabel', type: 'text', label: 'Submit button label', defaultValue: 'Find', admin: { width: '35%' } },
         ],
       },
-      duLinkGroup('browseAll', 'Browse all link'),
+      duLinkGroup('browseAll', 'Browse all / target page link'),
+      {
+        type: 'row',
+        fields: [
+          {
+            name: 'initialCount',
+            type: 'number',
+            label: 'Colleges to show on this page (0 = all)',
+            defaultValue: 12,
+            min: 0,
+            max: 200,
+            admin: { width: '34%', description: 'Controls how many items show initially on bridged directory pages (e.g. Template 2).' },
+          },
+          {
+            name: 'viewMoreMode',
+            type: 'select',
+            label: 'When clicking "View more"',
+            defaultValue: 'expand',
+            admin: { width: '36%' },
+            options: [
+              { label: 'Expand remaining items on this page', value: 'expand' },
+              { label: 'Open another page (uses Browse all link)', value: 'link' },
+            ],
+          },
+          {
+            name: 'viewMoreLabel',
+            type: 'text',
+            label: '"View more" button label',
+            defaultValue: 'View more',
+            admin: { width: '30%' },
+          },
+        ],
+      },
       {
         name: 'colleges',
         type: 'array',
