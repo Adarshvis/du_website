@@ -65220,6 +65220,7 @@ export interface UqCardGridBlock {
   category?: string | null;
   columns?: ('4' | '3' | '2') | null;
   variant?: ('default' | 'person') | null;
+  mediaFit?: ('cover' | 'framed') | null;
   tight?: boolean | null;
   rules?: boolean | null;
   items?:
@@ -65545,12 +65546,23 @@ export interface UqLinkGridBlock {
 export interface UqLinkListBlock {
   title?: string | null;
   titleStyle?: ('h2' | 'h3small' | 'panel') | null;
-  style?: ('rules' | 'plain' | 'textLinks') | null;
+  intro?: string | null;
+  style?: ('rules' | 'plain' | 'textLinks' | 'directory') | null;
+  columns?: ('1' | '2' | '3') | null;
+  panel?: boolean | null;
+  initialCount?: number | null;
+  viewMoreMode?: ('link' | 'expand') | null;
+  viewMoreLabel?: string | null;
+  searchable?: boolean | null;
+  searchPlaceholder?: string | null;
   items?:
     | {
         label: string;
         url: string;
         newTab?: boolean | null;
+        date?: string | null;
+        tag?: string | null;
+        isNew?: boolean | null;
         em?: string | null;
         suffix?: string | null;
         /**
@@ -65762,6 +65774,7 @@ export interface UqEventListBlock {
   source?: ('upcoming' | 'past' | 'manual') | null;
   limit?: number | null;
   category?: string | null;
+  layout?: ('list' | 'grid' | 'compact') | null;
   showImages?: boolean | null;
   featureFirst?: boolean | null;
   items?:
@@ -66946,6 +66959,7 @@ export interface UqTabsBlock {
    * Read by screen readers when navigating the tablist.
    */
   ariaLabel?: string | null;
+  panel?: boolean | null;
   filters?: UqFilters;
   items: {
     label: string;
@@ -93781,6 +93795,7 @@ export interface UqCardGridBlockSelect<T extends boolean = true> {
   category?: T;
   columns?: T;
   variant?: T;
+  mediaFit?: T;
   tight?: T;
   rules?: T;
   items?:
@@ -93921,13 +93936,24 @@ export interface UqLinkGridBlockSelect<T extends boolean = true> {
 export interface UqLinkListBlockSelect<T extends boolean = true> {
   title?: T;
   titleStyle?: T;
+  intro?: T;
   style?: T;
+  columns?: T;
+  panel?: T;
+  initialCount?: T;
+  viewMoreMode?: T;
+  viewMoreLabel?: T;
+  searchable?: T;
+  searchPlaceholder?: T;
   items?:
     | T
     | {
         label?: T;
         url?: T;
         newTab?: T;
+        date?: T;
+        tag?: T;
+        isNew?: T;
         em?: T;
         suffix?: T;
         icon?: T;
@@ -93977,6 +94003,7 @@ export interface UqEventListBlockSelect<T extends boolean = true> {
   source?: T;
   limit?: T;
   category?: T;
+  layout?: T;
   showImages?: T;
   featureFirst?: T;
   items?:
@@ -94432,6 +94459,7 @@ export interface UqShareLinksSelect<T extends boolean = true> {
  */
 export interface UqTabsBlockSelect<T extends boolean = true> {
   ariaLabel?: T;
+  panel?: T;
   filters?: T | UqFiltersSelect<T>;
   items?:
     | T
@@ -96490,6 +96518,20 @@ export interface OxFooter {
         }[]
       | null;
   };
+  osm?: {
+    /**
+     * Choose whether to inherit OpenStreetMap settings from Template 1 / fallback, configure a custom OpenStreetMap here, or disable the map in this footer.
+     */
+    mode?: ('inherit' | 'openstreetmap' | 'disabled') | null;
+    /**
+     * Heading shown above the interactive map.
+     */
+    title?: string | null;
+    lat?: number | null;
+    lng?: number | null;
+    zoom?: number | null;
+    height?: number | null;
+  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -96685,6 +96727,20 @@ export interface UbFooter {
         id?: string | null;
       }[]
     | null;
+  osm?: {
+    /**
+     * Choose whether to inherit OpenStreetMap settings from Template 1 / fallback, configure a custom OpenStreetMap here, or disable the map in this footer.
+     */
+    mode?: ('inherit' | 'openstreetmap' | 'disabled') | null;
+    /**
+     * Heading shown above the interactive map.
+     */
+    title?: string | null;
+    lat?: number | null;
+    lng?: number | null;
+    zoom?: number | null;
+    height?: number | null;
+  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -96961,8 +97017,18 @@ export interface UqFooter {
     logo?: (number | null) | UqMedia;
     logoAlt?: string | null;
     logoUrl?: string | null;
+    /**
+     * Leave at 132 to keep natural dimensions.
+     */
     logoWidth?: number | null;
+    /**
+     * Leave at 132 to keep natural dimensions.
+     */
     logoHeight?: number | null;
+    /**
+     * Adds a clean light badge behind dark-ink logos when the footer background is dark.
+     */
+    logoSurface?: ('auto' | 'light' | 'none') | null;
   };
   styling?: {
     theme?: ('light' | 'dark') | null;
@@ -97019,6 +97085,20 @@ export interface UqFooter {
           id?: string | null;
         }[]
       | null;
+  };
+  osm?: {
+    /**
+     * Choose whether to inherit OpenStreetMap settings from Template 1 / fallback, configure a custom OpenStreetMap here, or disable the map in this footer.
+     */
+    mode?: ('inherit' | 'openstreetmap' | 'disabled') | null;
+    /**
+     * Heading shown above the interactive map.
+     */
+    title?: string | null;
+    lat?: number | null;
+    lng?: number | null;
+    zoom?: number | null;
+    height?: number | null;
   };
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -97442,6 +97522,20 @@ export interface DuFooter {
         }[]
       | null;
     lastUpdated?: string | null;
+  };
+  osm?: {
+    /**
+     * Choose whether to inherit OpenStreetMap settings from Template 1 / fallback, configure a custom OpenStreetMap here, or disable the map in this footer.
+     */
+    mode?: ('inherit' | 'openstreetmap' | 'disabled') | null;
+    /**
+     * Heading shown above the interactive map.
+     */
+    title?: string | null;
+    lat?: number | null;
+    lng?: number | null;
+    zoom?: number | null;
+    height?: number | null;
   };
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -97905,6 +97999,16 @@ export interface OxFooterSelect<T extends boolean = true> {
               id?: T;
             };
       };
+  osm?:
+    | T
+    | {
+        mode?: T;
+        title?: T;
+        lat?: T;
+        lng?: T;
+        zoom?: T;
+        height?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -98072,6 +98176,16 @@ export interface UbFooterSelect<T extends boolean = true> {
         url?: T;
         newTab?: T;
         id?: T;
+      };
+  osm?:
+    | T
+    | {
+        mode?: T;
+        title?: T;
+        lat?: T;
+        lng?: T;
+        zoom?: T;
+        height?: T;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -98264,6 +98378,7 @@ export interface UqFooterSelect<T extends boolean = true> {
         logoUrl?: T;
         logoWidth?: T;
         logoHeight?: T;
+        logoSurface?: T;
       };
   styling?:
     | T
@@ -98321,6 +98436,16 @@ export interface UqFooterSelect<T extends boolean = true> {
               newTab?: T;
               id?: T;
             };
+      };
+  osm?:
+    | T
+    | {
+        mode?: T;
+        title?: T;
+        lat?: T;
+        lng?: T;
+        zoom?: T;
+        height?: T;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -98598,6 +98723,16 @@ export interface DuFooterSelect<T extends boolean = true> {
               id?: T;
             };
         lastUpdated?: T;
+      };
+  osm?:
+    | T
+    | {
+        mode?: T;
+        title?: T;
+        lat?: T;
+        lng?: T;
+        zoom?: T;
+        height?: T;
       };
   updatedAt?: T;
   createdAt?: T;

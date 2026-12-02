@@ -4,6 +4,7 @@
  * outside-click closing. Everything is plain links without JS.
  */
 import React from 'react'
+import { FooterOsmMap } from '../FooterOsmMap'
 import { UbIcon, UbMark } from './icons'
 import { A, ChevList, Img, arr, cx, mediaDoc, str, type Any } from './parts'
 
@@ -258,6 +259,7 @@ export function UbFooter({ f, h }: { f: Any; h: Any }) {
             </div>
           )}
         </div>
+        <FooterOsmMap osm={f?.osm} />
         {(social.length > 0 || f?.address || f?.phone || f?.contact?.url) && (
           <div className="ub-ft__id">
             {social.length > 0 && (

@@ -1,5 +1,6 @@
 import type { GlobalConfig } from 'payload'
 import { UQ_MEDIA, uqColorField } from '../blocks/unique/shared'
+import { osmFooterGroup } from './fields'
 
 export const UqFooter: GlobalConfig = {
   slug: 'uq-footer',
@@ -25,10 +26,34 @@ export const UqFooter: GlobalConfig = {
         {
           type: 'row',
           fields: [
-            { name: 'logoAlt', type: 'text', label: 'Logo alt text', defaultValue: 'University Name — home', admin: { width: '40%' } },
-            { name: 'logoUrl', type: 'text', label: 'Logo link URL', defaultValue: '/', admin: { width: '30%' } },
-            { name: 'logoWidth', type: 'number', label: 'Width (px)', defaultValue: 132, admin: { width: '15%' } },
-            { name: 'logoHeight', type: 'number', label: 'Height (px)', defaultValue: 132, admin: { width: '15%' } },
+            { name: 'logoAlt', type: 'text', label: 'Logo alt text', defaultValue: 'University Name — home', admin: { width: '34%' } },
+            { name: 'logoUrl', type: 'text', label: 'Logo link URL', defaultValue: '/', admin: { width: '26%' } },
+            {
+              name: 'logoWidth',
+              type: 'number',
+              label: 'Width (px)',
+              defaultValue: 132,
+              admin: { width: '20%', description: 'Leave at 132 to keep natural dimensions.' },
+            },
+            {
+              name: 'logoHeight',
+              type: 'number',
+              label: 'Height (px)',
+              defaultValue: 132,
+              admin: { width: '20%', description: 'Leave at 132 to keep natural dimensions.' },
+            },
+          ],
+        },
+        {
+          name: 'logoSurface',
+          type: 'select',
+          label: 'Logo surface contrast',
+          defaultValue: 'auto',
+          admin: { description: 'Adds a clean light badge behind dark-ink logos when the footer background is dark.' },
+          options: [
+            { label: 'Auto (light badge for bridged dark logos)', value: 'auto' },
+            { label: 'Always light badge', value: 'light' },
+            { label: 'Transparent (no badge)', value: 'none' },
           ],
         },
       ],
@@ -79,7 +104,7 @@ export const UqFooter: GlobalConfig = {
       name: 'columns',
       type: 'array',
       label: 'Navigation Link Columns (default: 3)',
-      maxRows: 4,
+      maxRows: 6,
       admin: { initCollapsed: true },
       fields: [
         { name: 'heading', type: 'text', required: true, label: 'Column Heading (e.g. "Information about")' },
@@ -174,5 +199,6 @@ export const UqFooter: GlobalConfig = {
         },
       ],
     },
+    osmFooterGroup(),
   ],
 }

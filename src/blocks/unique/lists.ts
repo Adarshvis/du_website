@@ -60,20 +60,31 @@ export const UqCardGrid: Block = {
     {
       type: 'row',
       fields: [
-        { ...columnsField('4'), admin: { width: '25%' } },
+        { ...columnsField('4'), admin: { width: '20%' } },
         {
           name: 'variant',
           type: 'select',
           label: 'Card style',
           defaultValue: 'default',
-          admin: { width: '25%' },
+          admin: { width: '20%' },
           options: [
             { label: 'Teaser (3:2 image)', value: 'default' },
             { label: 'Person (1:1 image + role, .c-card--person)', value: 'person' },
           ],
         },
-        { name: 'tight', type: 'checkbox', label: 'Tight gap (.c-card-grid--tight)', defaultValue: false, admin: { width: '25%' } },
-        { name: 'rules', type: 'checkbox', label: 'Rules between cards on mobile (hr.c-card-grid__rule)', defaultValue: false, admin: { width: '25%' } },
+        {
+          name: 'mediaFit',
+          type: 'select',
+          label: 'Image fit',
+          defaultValue: 'cover',
+          admin: { width: '20%' },
+          options: [
+            { label: 'Fill & crop (cover)', value: 'cover' },
+            { label: 'Show full image / poster (framed contain)', value: 'framed' },
+          ],
+        },
+        { name: 'tight', type: 'checkbox', label: 'Tight gap (.c-card-grid--tight)', defaultValue: false, admin: { width: '20%' } },
+        { name: 'rules', type: 'checkbox', label: 'Rules between cards on mobile (hr.c-card-grid__rule)', defaultValue: false, admin: { width: '20%' } },
       ],
     },
     {
@@ -222,15 +233,87 @@ export const UqLinkList: Block = {
           },
         ],
       },
+      { name: 'intro', type: 'text', label: 'Kicker / subtitle above list (optional)' },
       {
-        name: 'style',
-        type: 'select',
-        label: 'List style',
-        defaultValue: 'rules',
-        options: [
-          { label: 'Ruled rows with trailing icon (.c-link-list--rules)', value: 'rules' },
-          { label: 'Stacked links (.c-link-list)', value: 'plain' },
-          { label: 'Text links with icon (.c-link-list > a.c-text-link)', value: 'textLinks' },
+        type: 'row',
+        fields: [
+          {
+            name: 'style',
+            type: 'select',
+            label: 'List style',
+            defaultValue: 'rules',
+            admin: { width: '45%' },
+            options: [
+              { label: 'Ruled rows with trailing icon (.c-link-list--rules)', value: 'rules' },
+              { label: 'Stacked links (.c-link-list)', value: 'plain' },
+              { label: 'Text links with icon (.c-link-list > a.c-text-link)', value: 'textLinks' },
+              { label: 'Directory cards (.c-link-list--directory)', value: 'directory' },
+            ],
+          },
+          {
+            name: 'columns',
+            type: 'select',
+            label: 'Columns (desktop)',
+            defaultValue: '1',
+            admin: { width: '30%' },
+            options: [
+              { label: '1 column', value: '1' },
+              { label: '2 columns', value: '2' },
+              { label: '3 columns', value: '3' },
+            ],
+          },
+          {
+            name: 'panel',
+            type: 'checkbox',
+            label: 'White card surface (.p-panel)',
+            defaultValue: false,
+            admin: { width: '25%' },
+          },
+        ],
+      },
+      {
+        type: 'row',
+        fields: [
+          {
+            name: 'initialCount',
+            type: 'number',
+            label: 'Items shown initially (0 = all)',
+            defaultValue: 0,
+            min: 0,
+            max: 500,
+            admin: { width: '30%' },
+          },
+          {
+            name: 'viewMoreMode',
+            type: 'select',
+            label: '"View more" behaviour',
+            defaultValue: 'link',
+            admin: { width: '40%' },
+            options: [
+              { label: 'Open footer link URL (another page)', value: 'link' },
+              { label: 'Expand remaining items in place', value: 'expand' },
+            ],
+          },
+          {
+            name: 'viewMoreLabel',
+            type: 'text',
+            label: '"View more" button label',
+            defaultValue: 'View more',
+            admin: { width: '30%' },
+          },
+        ],
+      },
+      {
+        type: 'row',
+        fields: [
+          { name: 'searchable', type: 'checkbox', label: 'Show live search/filter bar', defaultValue: false, admin: { width: '35%' } },
+          {
+            name: 'searchPlaceholder',
+            type: 'text',
+            label: 'Search placeholder',
+            defaultValue: 'Type to filter…',
+            admin: { width: '65%', condition: (_: any, s: any) => Boolean(s?.searchable) },
+          },
         ],
       },
       {
@@ -245,6 +328,14 @@ export const UqLinkList: Block = {
               { name: 'label', type: 'text', required: true, label: 'Label (underlined)', admin: { width: '50%' } },
               { name: 'url', type: 'text', required: true, label: 'URL', admin: { width: '35%' } },
               { name: 'newTab', type: 'checkbox', label: 'New tab', defaultValue: false, admin: { width: '15%' } },
+            ],
+          },
+          {
+            type: 'row',
+            fields: [
+              { name: 'date', type: 'text', label: 'Date badge (optional, e.g. 20 Nov)', admin: { width: '35%' } },
+              { name: 'tag', type: 'text', label: 'Category tag (optional)', admin: { width: '40%' } },
+              { name: 'isNew', type: 'checkbox', label: 'New badge', defaultValue: false, admin: { width: '25%' } },
             ],
           },
           {
@@ -349,8 +440,20 @@ export const UqEventList: Block = {
     {
       type: 'row',
       fields: [
-        { name: 'showImages', type: 'checkbox', label: 'Show images when available (.c-event--media)', defaultValue: true, admin: { width: '50%' } },
-        { name: 'featureFirst', type: 'checkbox', label: 'Show the first event as a large framed box', defaultValue: false, admin: { width: '50%' } },
+        {
+          name: 'layout',
+          type: 'select',
+          label: 'Display layout',
+          defaultValue: 'list',
+          admin: { width: '34%' },
+          options: [
+            { label: 'Standard list (1 column)', value: 'list' },
+            { label: 'Grid cards (2 columns)', value: 'grid' },
+            { label: 'Compact column (for sidebars)', value: 'compact' },
+          ],
+        },
+        { name: 'showImages', type: 'checkbox', label: 'Show images when available (.c-event--media)', defaultValue: true, admin: { width: '33%' } },
+        { name: 'featureFirst', type: 'checkbox', label: 'Show the first event as a large framed box', defaultValue: false, admin: { width: '33%' } },
       ],
     },
     {

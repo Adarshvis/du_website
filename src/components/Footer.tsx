@@ -2,6 +2,7 @@
 
 import React from 'react'
 import Link from 'next/link'
+import { buildOsmUrls } from './FooterOsmMap'
 import type { Footer as FooterType } from '@/payload-types'
 import { HEX_RE } from '@/globals/fields'
 import { cleanHref, isExternalHref } from '@/lib/url'
@@ -128,17 +129,11 @@ export const Footer: React.FC<FooterProps> = ({ footerData, logo }) => {
   /* ── OpenStreetMap iframe ─────────────────────────────────────────────── */
   const osmBlock = (() => {
     if (a?.mapMode !== 'openstreetmap') return null
-    const lat = typeof a.osmLat === 'number' ? a.osmLat : 28.6889
-    const lng = typeof a.osmLng === 'number' ? a.osmLng : 77.209
-    const zoom = typeof a.osmZoom === 'number' ? Math.min(19, Math.max(1, Math.round(a.osmZoom))) : 15
-    // OSM export embed: bbox = [west,south,east,north] centred on (lat,lng)
-    const delta = Math.max(0.004, 0.18 / Math.pow(2, zoom - 12))
-    const bbox = `${lng - delta},${lat - delta},${lng + delta},${lat + delta}`
-    const src = `https://www.openstreetmap.org/export/embed.html?bbox=${encodeURIComponent(bbox)}&layer=mapnik&marker=${lat}%2C${lng}`
+    const { embedUrl, largerUrl } = buildOsmUrls(a.osmLat, a.osmLng, a.osmZoom)
     return (
       <div className="footer__osm" aria-label="Campus location map">
         <iframe
-          src={src}
+          src={embedUrl}
           title="University location on OpenStreetMap"
           loading="lazy"
           referrerPolicy="no-referrer"
@@ -147,7 +142,7 @@ export const Footer: React.FC<FooterProps> = ({ footerData, logo }) => {
         />
         <a
           className="footer__osm-link"
-          href={`https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=${zoom}/${lat}/${lng}`}
+          href={largerUrl}
           target="_blank"
           rel="noopener noreferrer"
         >

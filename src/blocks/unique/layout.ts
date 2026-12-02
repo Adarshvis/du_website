@@ -176,11 +176,23 @@ export const UqTabs: Block = {
   admin: { group: G },
   fields: uqBlockFields([
     {
-      name: 'ariaLabel',
-      type: 'text',
-      label: 'Tabs aria-label',
-      defaultValue: 'Tab navigation',
-      admin: { description: 'Read by screen readers when navigating the tablist.' },
+      type: 'row',
+      fields: [
+        {
+          name: 'ariaLabel',
+          type: 'text',
+          label: 'Tabs aria-label',
+          defaultValue: 'Tab navigation',
+          admin: { width: '70%', description: 'Read by screen readers when navigating the tablist.' },
+        },
+        {
+          name: 'panel',
+          type: 'checkbox',
+          label: 'Frame in white card panel (.p-panel)',
+          defaultValue: false,
+          admin: { width: '30%' },
+        },
+      ],
     },
     { ...uqFiltersGroup(), label: 'Filters bar above the tabs (.c-filters)' },
     {

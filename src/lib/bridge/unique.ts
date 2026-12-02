@@ -633,6 +633,7 @@ function uqFrom(sec: Section, level: 0 | 1 | 2): any[] {
           source: 'manual',
           columns: cols(sec.items.length, sec.columns),
           variant: sec.style === 'person' ? 'person' : 'default',
+          mediaFit: sec.mediaFit || 'cover',
           items: sec.items.map((c) => {
             const meta = c.meta || []
             return {
@@ -694,13 +695,31 @@ function uqFrom(sec: Section, level: 0 | 1 | 2): any[] {
           ...textLinks([sec.more], B),
         ]
       }
+      const listStyle = sec.style === 'directory' ? 'directory' : 'rules'
+      const useIntroBlock = Boolean(sec.intro && sec.style !== 'directory')
       return [
-        ...intro,
+        ...(useIntroBlock ? intro : []),
         B('uqLinkList', {
-          title: sec.intro ? undefined : sec.title,
+          title: useIntroBlock ? undefined : sec.title,
+          intro: sec.style === 'directory' ? sec.intro : undefined,
           titleStyle: 'h2',
-          style: 'rules',
-          items: items.map((l) => ({ id: id(), ...lnk(l), suffix: l.badge ? ` (${l.badge})` : undefined, icon: 'chevron-right' })),
+          style: listStyle,
+          columns: sec.columns || (sec.style === 'directory' ? '3' : '1'),
+          panel: Boolean(sec.panel),
+          searchable: Boolean(sec.searchable),
+          searchPlaceholder: sec.searchPlaceholder,
+          initialCount: sec.initialCount ?? 0,
+          viewMoreMode: sec.viewMoreMode || (sec.initialCount ? 'expand' : 'link'),
+          viewMoreLabel: sec.viewMoreLabel,
+          items: items.map((l) => ({
+            id: id(),
+            ...lnk(l),
+            date: l.date,
+            tag: l.tag,
+            isNew: l.isNew,
+            suffix: l.badge ? ` (${l.badge})` : undefined,
+            icon: 'chevron-right',
+          })),
           more: lnk(sec.more),
         }),
       ]
@@ -730,6 +749,7 @@ function uqFrom(sec: Section, level: 0 | 1 | 2): any[] {
       return [
         B('uqTabs', {
           head: head(sec.title),
+          panel: Boolean(sec.panel),
           ariaLabel: sec.title || 'Tab navigation',
           items: sec.items.map((t) => ({ id: id(), label: t.label, content: portableRich(t.body, 'unique'), blocks: sectionsToUq(t.children, 2) })),
         }),
@@ -751,12 +771,13 @@ function uqFrom(sec: Section, level: 0 | 1 | 2): any[] {
     case 'events': {
       const h = head(sec.title, sec.intro, sec.link)
       const extra = textLinks(sec.links || [], B)
-      if (!sec.items?.length) return [B('uqEventList', { head: h, source: sec.past ? 'past' : 'upcoming', limit: sec.limit || 6, category: sec.category, showImages: true, featureFirst: Boolean(sec.feature) }), ...extra]
+      if (!sec.items?.length) return [B('uqEventList', { head: h, source: sec.past ? 'past' : 'upcoming', limit: sec.limit || 6, category: sec.category, showImages: true, layout: sec.layout || 'list', featureFirst: Boolean(sec.feature) }), ...extra]
       return [
         B('uqEventList', {
           head: h,
           source: 'manual',
           showImages: true,
+          layout: sec.layout || 'list',
           featureFirst: Boolean(sec.feature),
           items: sec.items.map((e) => {
             const parsed = (e.date || '').match(/([A-Za-z]{3,})\.?\s+(\d{1,2})/)
@@ -816,10 +837,11 @@ function uqFrom(sec: Section, level: 0 | 1 | 2): any[] {
       if (!aside.length) return [...heading0, ...sectionsToUq(sec.main, 0)]
       return [
         B('uqColumns', {
-          layout: nav.length || sec.asideSide === 'left' ? 'sidebar' : 'wide',
+          head: level === 0 && sec.heading ? head(sec.heading) : undefined,
+          layout: nav.length || sec.asideSide === 'left' ? 'sidebar' : sec.layout || 'wide',
           mainTag: 'div',
           asideLabel: nav.length ? 'Section navigation' : undefined,
-          main: [...heading0, ...sectionsToUq(sec.main, 1)],
+          main: [...(level > 0 ? heading0 : []), ...sectionsToUq(sec.main, 1)],
           aside,
         }),
       ]

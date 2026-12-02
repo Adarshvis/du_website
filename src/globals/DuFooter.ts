@@ -1,4 +1,5 @@
 import type { GlobalConfig } from 'payload'
+import { osmFooterGroup } from './fields'
 import { DU_MEDIA } from '../blocks/du/shared'
 import { ICON_PICKER, withLucideOptions } from '../lib/lucideIcons'
 
@@ -183,5 +184,6 @@ export const DuFooter: GlobalConfig = {
         { name: 'lastUpdated', type: 'text', label: 'Last updated text', defaultValue: 'Last updated: Nov 2026' },
       ],
     },
+    osmFooterGroup(),
   ],
 }

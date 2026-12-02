@@ -5,6 +5,7 @@
 import type { ArrayField, Field, GlobalConfig } from 'payload'
 import { linkSubFields, oxColorField, subTable } from '../blocks/ox/shared'
 import { UB_MEDIA } from '../blocks/ub'
+import { osmFooterGroup } from './fields'
 
 const G = 'Template 3'
 const img = (name: string, label: string, extra: Record<string, unknown> = {}): Field =>
@@ -190,6 +191,7 @@ export const UbFooter: GlobalConfig = {
     { name: 'contact', type: 'group', label: 'Red contact button', interfaceName: 'UbLink', fields: linkSubFields() },
     { name: 'copyright', type: 'text', label: 'Copyright holder', defaultValue: 'University Name' },
     links('legal', 'Legal links', 'legal', 6),
+    osmFooterGroup(),
   ],
 }
 
