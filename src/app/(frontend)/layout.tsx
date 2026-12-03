@@ -244,6 +244,7 @@ export default async function FrontendLayout({
           <link rel="stylesheet" href="/unique-assets/css/tokens.css?v=3" precedence="uq" />
           <link rel="stylesheet" href="/unique-assets/css/base.css?v=3" precedence="uq" />
           <link rel="stylesheet" href="/unique-assets/css/components.css?v=4" precedence="uq" />
+          <link rel="stylesheet" href="/assets/css/footer-osm.css?v=1" precedence="uq" />
           <link rel="stylesheet" href="/unique-assets/css/pages/sections.css?v=3" precedence="uq" />
           <link rel="stylesheet" href="/unique-assets/css/pages/news-events.css?v=3" precedence="uq" />
           <link rel="stylesheet" href="/unique-assets/css/pages/utility.css?v=3" precedence="uq" />
@@ -295,6 +296,7 @@ export default async function FrontendLayout({
             <link key={href} rel="stylesheet" href={href} precedence="du-fonts" />
           ))}
           <link rel="stylesheet" href="/du-assets/css/du.css?v=2" precedence="du" />
+          <link rel="stylesheet" href="/assets/css/footer-osm.css?v=1" precedence="du" />
           {duCss && <style href={`du-theme-${duCss.length}`} precedence="du-theme" dangerouslySetInnerHTML={{ __html: duCss }} />}
           {site.href && <link rel="stylesheet" href={site.href} precedence="site-font" />}
           {site.css && <style href={`site-font-${fontKey(settings?.theme?.font)}`} precedence="site-font" dangerouslySetInnerHTML={{ __html: site.css }} />}
@@ -325,6 +327,7 @@ export default async function FrontendLayout({
           <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
           <link rel="stylesheet" href={fontsHref} precedence="ub-fonts" />
           <link rel="stylesheet" href="/ub-assets/ub.css?v=2" precedence="ub" />
+          <link rel="stylesheet" href="/assets/css/footer-osm.css?v=1" precedence="ub" />
           {/* generated from validated hex values / a fixed font map only (components/ub/theme.ts) */}
           {css && <style href={`ub-theme-${css.length}`} precedence="ub-theme" dangerouslySetInnerHTML={{ __html: css }} />}
           {site.href && <link rel="stylesheet" href={site.href} precedence="site-font" />}
@@ -374,6 +377,7 @@ export default async function FrontendLayout({
           <link rel="stylesheet" href="/ox-assets/css/tokens.css" precedence="ox" />
           <link rel="stylesheet" href="/ox-assets/css/base.css" precedence="ox" />
           <link rel="stylesheet" href="/ox-assets/css/components.css?v=2" precedence="ox" />
+          <link rel="stylesheet" href="/assets/css/footer-osm.css?v=1" precedence="ox" />
           <link rel="stylesheet" href="/ox-assets/css/pages/sections.css" precedence="ox" />
           <link rel="stylesheet" href="/ox-assets/css/pages/news-events.css" precedence="ox" />
           <link rel="stylesheet" href="/ox-assets/css/pages/utility.css" precedence="ox" />

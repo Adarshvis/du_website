@@ -1,4 +1,5 @@
 import React from 'react'
+import { OsmSlippyMap } from './OsmSlippyMap'
 
 export interface OsmFooterConfig {
   mode?: 'inherit' | 'openstreetmap' | 'disabled' | string | null
@@ -35,10 +36,10 @@ export function buildOsmUrls(rawLat: unknown, rawLng: unknown, rawZoom: unknown)
 
 export function resolveOsmDisplay(osm?: OsmFooterConfig | null) {
   if (!osm || osm.mode !== 'openstreetmap') return null
-  const { embedUrl, largerUrl } = buildOsmUrls(osm.lat, osm.lng, osm.zoom)
+  const { lat, lng, zoom, embedUrl, largerUrl } = buildOsmUrls(osm.lat, osm.lng, osm.zoom)
   const height = Math.round(clampNum(osm.height, DEFAULT_HEIGHT, 150, 600))
   const title = typeof osm.title === 'string' && osm.title.trim() ? osm.title.trim() : DEFAULT_TITLE
-  return { title, height, embedUrl, largerUrl }
+  return { title, lat, lng, zoom, height, embedUrl, largerUrl }
 }
 
 /** Shared configurable OpenStreetMap embed panel for template footers. */
@@ -59,15 +60,16 @@ export function FooterOsmMap({ osm, className }: { osm?: OsmFooterConfig | null;
           View larger map ↗
         </a>
       </div>
-      <div className="footer-osm__frame-wrap">
-        <iframe
-          className="footer-osm__frame"
-          src={resolved.embedUrl}
+      <div
+        className="footer-osm__frame-wrap"
+        style={{ '--osm-height': `${resolved.height}px`, height: `${resolved.height}px`, width: '100%' } as React.CSSProperties}
+      >
+        <OsmSlippyMap
+          lat={resolved.lat}
+          lng={resolved.lng}
+          zoom={resolved.zoom}
+          height={resolved.height}
           title={resolved.title}
-          loading="lazy"
-          referrerPolicy="no-referrer"
-          sandbox="allow-scripts allow-same-origin allow-popups allow-top-navigation"
-          style={{ '--osm-height': `${resolved.height}px` } as React.CSSProperties}
         />
       </div>
     </section>

@@ -347,8 +347,7 @@ html[data-bar=gold] .marquee__btn{border-color:rgb(41 16 54/.25);background:rgb(
 .footer .footer-osm__title{margin:0;font-size:var(--fs-lg,1.125rem);font-weight:700;color:var(--c-purple-900)}
 .footer .footer-osm__link{font-size:var(--fs-sm);font-weight:600;color:var(--c-purple-700);text-decoration:none}
 .footer .footer-osm__link:hover{text-decoration:underline}
-.footer .footer-osm__frame-wrap{border-radius:var(--r,10px);overflow:hidden;border:1px solid var(--c-line);background:var(--c-purple-50,#f7f4fb)}
-.footer .footer-osm__frame{display:block;width:100%;height:var(--osm-height,300px);border:0}
+.footer .footer-osm__frame-wrap{border-radius:var(--r,10px);overflow:hidden;border:1px solid var(--c-line);background:#e6e3da}
 html.hc .footer .footer-osm,html.hc .footer .footer-osm__frame-wrap{border-color:#fff!important}
 html.hc .footer .footer-osm__title{color:#fff!important}
 

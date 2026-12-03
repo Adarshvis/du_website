@@ -135,8 +135,8 @@ export const Footer: React.FC<FooterProps> = ({ footerData, logo }) => {
         <iframe
           src={embedUrl}
           title="University location on OpenStreetMap"
-          loading="lazy"
-          referrerPolicy="no-referrer"
+          width="100%"
+          referrerPolicy="strict-origin-when-cross-origin"
           sandbox="allow-scripts allow-same-origin allow-popups allow-top-navigation"
           style={{ border: 0, width: '100%', height: 'var(--osm-height, 300px)', display: 'block' }}
         />

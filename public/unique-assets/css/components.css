@@ -1324,13 +1324,7 @@ a.c-az__letter:hover { background: var(--btn-bg); color: var(--btn-text); }
   border-radius: 6px;
   overflow: hidden;
   border: 1px solid var(--border, rgb(15 35 66 / .16));
-  background: var(--c-offwhite-50, #f4f6f8);
-}
-.footer-osm__frame {
-  display: block;
-  width: 100%;
-  height: var(--osm-height, 300px);
-  border: 0;
+  background: #e6e3da;
 }
 .c-footer[data-theme="dark"] .footer-osm { border-top-color: rgb(255 255 255 / .12); }
 .c-footer[data-theme="dark"] .footer-osm__title { color: var(--c-cyan-400, #7dd3fc); }
