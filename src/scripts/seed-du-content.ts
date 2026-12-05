@@ -73,6 +73,7 @@ const MENU_SECTION: Record<string, [string, Kind]> = {
 /** Pages that already have structured directories built by seed-du-pages (kept as they are). */
 const KEEP_SLUGS = new Set(['academics/colleges', 'departments'])
 const D: any = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'docs/du-redesign/mockup/data.json'), 'utf8'))
+const slugOf = (page: string) => duHref(`${BASE}?page=${page}`).replace(/^\//, '')
 const pageParam = (href?: string) => decodeURIComponent((href || '').match(/[?&]page=([^&#]+)/)?.[1] || '')
 
 const SOURCES: Src[] = []
@@ -124,9 +125,30 @@ async function fetchText(url: string, file: string): Promise<string> {
 }
 const fetchPage = (page: string) => fetchText(`${BASE}?page=${encodeURIComponent(page)}`, path.join(CACHE, `${page.replace(/[^\w.-]/g, '_')}.html`))
 
+// Footer / utility pages on www.du.ac.in that were placeholders until now.
+for (const page of ['students-grievance-redressal', 'samarthdu', 'university-of-delhi-foundation', 'udhmodya-foundation', 'du-kulgeet', 'privacy-policy', 'disclaimer', 'examination-results'])
+  if (!SOURCES.some((s) => s.page.toLowerCase() === page)) SOURCES.push({ page, section: 'important', kind: 'rich' })
+// Second level: www.du.ac.in sub-pages linked from the body of a copied page join that page's section.
+// ponytail: one level deep only; third-level links stay pointing at du.ac.in.
+{
+  const seen = new Set(SOURCES.map((s) => s.page.toLowerCase()))
+  for (const s of [...SOURCES]) {
+    if (s.kind === 'tenders' || s.kind === 'news') continue
+    const $ = cheerio.load(await fetchPage(s.page).catch(() => ''))
+    const body = $('#generic .main-body').length ? $('#generic .main-body') : $('.search-light-cont')
+    body.find('a[href]').each((_, a) => {
+      const h = $(a).attr('href') || ''
+      if (/^https?:/i.test(h) && !/\/\/(www\.)?du\.ac\.in\/index\.php/i.test(h)) return
+      const page = pageParam(h).trim().replace(/\.+$/, '')
+      if (!page || seen.has(page.toLowerCase()) || KEEP_SLUGS.has(slugOf(page))) return
+      seen.add(page.toLowerCase())
+      SOURCES.push({ page, section: s.section, kind: s.kind === 'docs' ? 'docs' : 'rich' })
+    })
+  }
+}
+
 /* ------------------------------------------------------------------ links */
 const existing = new Set((await payload.find({ collection: 'du-pages', limit: 5000, depth: 0, pagination: false, select: { slug: true } as any })).docs.map((d: any) => d.slug))
-const slugOf = (page: string) => duHref(`${BASE}?page=${page}`).replace(/^\//, '')
 const ours = new Set(SOURCES.map((s) => slugOf(s.page)))
 
 /** Absolute du.ac.in URL → local route when that page exists here, else the original URL. */
@@ -249,22 +271,57 @@ function tableData($: $T, t: any): { columns: string[]; rows: Cell[][] } | null 
   const hasHead = $(trs[0]).find('th').length > 0 || head.every((c) => $(c).find('a').length === 0 && clean($(c).text()))
   const columns = hasHead && head.length === width ? head.map((c, i) => clean($(c).text()) || `Column ${i + 1}`) : Array.from({ length: width }, (_, i) => (i === 0 ? 'Item' : `Details ${i}`))
   const rows: Cell[][] = []
+  const valOf = (c: any): Cell => {
+    const as = $(c).find('a[href]').toArray().filter((a) => mapHref($(a).attr('href')))
+    const tx = clean($(c).text())
+    if (as.length === 1) return { text: tx || clean($(as[0]).text()), url: mapHref($(as[0]).attr('href')) }
+    return tx
+  }
+  const spans: ({ v: Cell; left: number } | undefined)[] = [] // rowspan cells still covering rows below
   for (const r of hasHead ? trs.slice(1) : trs) {
     const cells = cellsOf(r)
-    if (cells.length === 1 && width > 1) {
+    const spanning = spans.some((s) => s && s.left > 0)
+    if (cells.length === 1 && width > 1 && !spanning) {
       // single spanning cell = group label row; keep it as a row with the text in column 1
       const tx = clean($(cells[0]).text())
       if (tx) rows.push([tx])
       continue
     }
-    rows.push(
-      cells.map((c) => {
-        const as = $(c).find('a[href]').toArray().filter((a) => mapHref($(a).attr('href')))
-        const tx = clean($(c).text())
-        if (as.length === 1) return { text: tx || clean($(as[0]).text()), url: mapHref($(as[0]).attr('href')) }
-        return tx
-      }),
-    )
+    const out: Cell[] = []
+    const own = new Set<number>()
+    for (let col = 0, ci = 0; ci < cells.length || (spans[col]?.left ?? 0) > 0; ) {
+      const s = spans[col]
+      if (s && s.left > 0) {
+        out[col++] = s.v
+        s.left--
+        continue
+      }
+      const c = cells[ci++]
+      const v = valOf(c)
+      const rs = Number($(c).attr('rowspan')) || 1
+      for (let k = 0; k < (Number($(c).attr('colspan')) || 1); k++) {
+        spans[col] = rs > 1 ? { v, left: rs - 1 } : undefined
+        own.add(col)
+        out[col++] = k ? '' : v
+      }
+    }
+    const txt = (c: Cell | undefined) => (typeof c === 'string' ? c : c?.text || '')
+    const prev = rows[rows.length - 1]
+    if (width > 1 && txt(out[0]) && out.slice(1).every((c) => !txt(c))) {
+      rows.push([txt(out[0])]) // only the first cell filled = group label row
+      continue
+    }
+    if ((!own.has(0) || (!txt(out[0]) && !$(cells[0]).find('img,a').length)) && prev && prev.length > 1) {
+      // continuation of the row above (first cell empty or spanning down): append the extra values there
+      for (const i of own) {
+        const t = txt(out[i])
+        if (!t) continue
+        const p = prev[i]
+        prev[i] = !p ? out[i] : typeof p === 'string' ? `${p}, ${t}` : { ...p, text: `${p.text}, ${t}` }
+      }
+      continue
+    }
+    rows.push(Array.from(out, (x) => x ?? ''))
   }
   return rows.length ? { columns, rows } : null
 }
