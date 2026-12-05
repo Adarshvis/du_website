@@ -128,13 +128,34 @@ const fetchPage = (page: string) => fetchText(`${BASE}?page=${encodeURIComponent
 // Footer / utility pages on www.du.ac.in that were placeholders until now.
 for (const page of ['students-grievance-redressal', 'samarthdu', 'university-of-delhi-foundation', 'udhmodya-foundation', 'du-kulgeet', 'privacy-policy', 'disclaimer', 'examination-results'])
   if (!SOURCES.some((s) => s.page.toLowerCase() === page)) SOURCES.push({ page, section: 'important', kind: 'rich' })
-// Third-level pages worth keeping: Executive Council annexures.
-for (const page of ['3_appendix-iii-syllabi-ec-meeting-minutes-dated-18.08.2022', 'annexures-of-meeting-of-executive-council-of-july-2021-2019'])
-  SOURCES.push({ page, section: 'admin', kind: 'rich' })
+// Deeper pages found by a headless crawl of www.du.ac.in (empty shells on du.ac.in left out).
+const DEEP: [string, string, string?][] = [
+  ['3_appendix-iii-syllabi-ec-meeting-minutes-dated-18.08.2022', 'admin'],
+  ['annexures-of-meeting-of-executive-council-of-july-2021-2019', 'admin'],
+  ['academics-2', 'academics', 'Academics at DU'],
+  ['list-of-department', 'academics'],
+  ['centre-for-science-education-communication', 'academics'],
+  ['developing-countries-research-centre', 'academics'],
+  ['women-studies-development-centre-wsdc', 'academics'],
+  ['dr.-b.r.-ambedkar-center-for-biomedical-research-acbr', 'academics'],
+  ['Amenities-2', 'amenities', 'Amenities at DU'],
+  ['ambedkar-ganguly-students-house-for-women', 'amenities'],
+  ['Visitors-Gallery', 'about'],
+  ['innovations-du', 'research'],
+  ['notifications', 'important'],
+  ['special-summary-revision-of-electoral-rolls-2021', 'important'],
+  ['sanctioned-posts', 'important'],
+  ['application-form-for-refund-of-fees', 'important'],
+  ['regarding-book-swachh-bharat-sankalp-se-siddhi', 'important'],
+  ['welfare-measure-2', 'important'],
+  ['evm-vvpat-election-commission-of-india', 'important'],
+  ['financial-estimatesannual-accountsexpenditure-details-notificationsminutesrulese-procurement-integrity-pledge-central-vigilance-commission', 'important'],
+]
+for (const [page, section, title] of DEEP) SOURCES.push({ page, section, kind: 'rich', title })
 // Second level: www.du.ac.in sub-pages linked from the body of a copied page join that page's section.
 // ponytail: one level deep only; third-level links stay pointing at du.ac.in.
 {
-  const seen = new Set(SOURCES.map((s) => s.page.toLowerCase()))
+  const seen = new Set(SOURCES.map((s) => slugOf(s.page)))
   for (const s of [...SOURCES]) {
     if (s.kind === 'tenders' || s.kind === 'news') continue
     const $ = cheerio.load(await fetchPage(s.page).catch(() => ''))
@@ -142,9 +163,9 @@ for (const page of ['3_appendix-iii-syllabi-ec-meeting-minutes-dated-18.08.2022'
     body.find('a[href]').each((_, a) => {
       const h = $(a).attr('href') || ''
       if (/^https?:/i.test(h) && !/\/\/(www\.)?du\.ac\.in\/index\.php/i.test(h)) return
-      const page = pageParam(h).trim().replace(/\.+$/, '')
-      if (!page || seen.has(page.toLowerCase()) || KEEP_SLUGS.has(slugOf(page))) return
-      seen.add(page.toLowerCase())
+      const page = pageParam(h).trim()
+      if (!page || seen.has(slugOf(page)) || KEEP_SLUGS.has(slugOf(page))) return
+      seen.add(slugOf(page))
       SOURCES.push({ page, section: s.section, kind: s.kind === 'docs' ? 'docs' : 'rich' })
     })
   }
@@ -648,7 +669,8 @@ async function upsert(slug: string, data: any) {
 
 function related(section: string, self: string) {
   if (SECTIONS[section].related === false) return []
-  const sibs = (bySection.get(section) || []).filter((s) => slugOf(s.page) !== self)
+  // only pages that exist here (skips du.ac.in 404s)
+  const sibs = (bySection.get(section) || []).filter((s) => slugOf(s.page) !== self && (titles.has(slugOf(s.page)) || existing.has(slugOf(s.page))))
   if (!sibs.length) return []
   return [
     {

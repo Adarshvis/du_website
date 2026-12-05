@@ -25,6 +25,13 @@ const L = (label: string, url: string, newTab = false) => ({ label, url, newTab 
 const MOCKUP_DIR = path.resolve(process.cwd(), 'docs/du-redesign/mockup')
 const IMG_DIR = path.join(MOCKUP_DIR, 'img')
 const D: any = JSON.parse(fs.readFileSync(path.join(MOCKUP_DIR, 'data.json'), 'utf8'))
+const DU_NEWS = 'https://www.du.ac.in/index.php?mact=News,cntnt01,detail,0&cntnt01returnid=219&cntnt01articleid='
+/** Ticker targets (the scraped data.json has the NAAC / Refund article links swapped). */
+const TICKER_URL: Record<string, string> = {
+  'Anti-Ragging': '/anti-ragging',
+  'NAAC A++': '/about-du/du-naac',
+  'Refund of Fee 2026-27': `${DU_NEWS}19155`,
+}
 
 /* -------- restore template option -------- */
 const tIdx = process.argv.indexOf('--template')
@@ -233,7 +240,8 @@ await payload.updateGlobal({
       label: 'Highlights',
       items: D.ticker.map((t: any) => ({
         label: t.label,
-        url: duHref(t.href),
+        // local page where one exists; otherwise the specific news article (not the generic /news list)
+        url: TICKER_URL[t.label] || (/mact=News/i.test(t.href) ? t.href : duHref(t.href)),
         urgent: /Refund/i.test(t.label),
       })),
     },
