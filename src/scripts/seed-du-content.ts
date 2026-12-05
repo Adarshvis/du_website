@@ -128,6 +128,9 @@ const fetchPage = (page: string) => fetchText(`${BASE}?page=${encodeURIComponent
 // Footer / utility pages on www.du.ac.in that were placeholders until now.
 for (const page of ['students-grievance-redressal', 'samarthdu', 'university-of-delhi-foundation', 'udhmodya-foundation', 'du-kulgeet', 'privacy-policy', 'disclaimer', 'examination-results'])
   if (!SOURCES.some((s) => s.page.toLowerCase() === page)) SOURCES.push({ page, section: 'important', kind: 'rich' })
+// Third-level pages worth keeping: Executive Council annexures.
+for (const page of ['3_appendix-iii-syllabi-ec-meeting-minutes-dated-18.08.2022', 'annexures-of-meeting-of-executive-council-of-july-2021-2019'])
+  SOURCES.push({ page, section: 'admin', kind: 'rich' })
 // Second level: www.du.ac.in sub-pages linked from the body of a copied page join that page's section.
 // ponytail: one level deep only; third-level links stay pointing at du.ac.in.
 {
