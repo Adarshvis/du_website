@@ -4,6 +4,7 @@
  * global is unconfigured.
  */
 import React from 'react'
+import { FooterOsmMap } from '../FooterOsmMap'
 import { A, Icon, arr, cx, mediaUrl, slugify, str, type Any } from './lib'
 import { DEFAULT_FOOTER_COLUMNS, DEFAULT_LEGAL, DEFAULT_SOCIAL } from './defaults'
 
@@ -63,6 +64,7 @@ export function OxFooter({ data }: { data?: Any }) {
               </div>
             )}
           </div>
+          <FooterOsmMap osm={data?.osm} />
         </div>
       </div>
       {social.length > 0 && (

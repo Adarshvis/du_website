@@ -315,9 +315,39 @@ export function oxHeaderWithFallback(ox: any, usf: any, settings: any, uq?: any,
   return out
 }
 
+function usfFooterToOsm(usf: any) {
+  if (!usf || usf.mapMode !== 'openstreetmap') return null
+  return {
+    mode: 'openstreetmap',
+    title: 'Campus Location Map',
+    lat: typeof usf.osmLat === 'number' ? usf.osmLat : 28.6889,
+    lng: typeof usf.osmLng === 'number' ? usf.osmLng : 77.209,
+    zoom: typeof usf.osmZoom === 'number' ? usf.osmZoom : 15,
+    height: typeof usf.osmHeight === 'number' ? usf.osmHeight : 300,
+  }
+}
+
+function osmFooterWithFallback(ownOsm: any, usf: any, ...peers: any[]) {
+  const own = ownOsm && typeof ownOsm === 'object' ? { ...ownOsm } : {}
+  if (own.mode === 'disabled') return { ...own, mode: 'disabled' }
+  if (own.mode === 'openstreetmap') return own
+  const fromUsf = usfFooterToOsm(usf)
+  if (fromUsf) {
+    return {
+      ...fromUsf,
+      ...(typeof own.title === 'string' && own.title.trim() ? { title: own.title } : {}),
+    }
+  }
+  for (const peer of peers) {
+    const p = peer?.osm
+    if (p?.mode === 'openstreetmap') return { ...p }
+  }
+  return { mode: 'disabled' }
+}
+
 /** `ox-footer` with gaps filled from Template 5 `du-footer` / Template 4 `uq-footer` first, then the Template 1 `footer` global. */
 export function oxFooterWithFallback(ox: any, usf: any, settings: any, uq?: any, du?: any): any {
-  if (!usf && !settings && !uq && !du) return ox
+  if (!usf && !settings && !uq && !du) return ox ? { ...ox, osm: osmFooterWithFallback(ox?.osm, usf) } : ox
   const out = {
     ...(ox || {}),
     branding: { ...(ox?.branding || {}) },
@@ -360,6 +390,7 @@ export function oxFooterWithFallback(ox: any, usf: any, settings: any, uq?: any,
     const legal = firstRows(uq?.bottomBar?.legalLinks, du?.bottomBar?.legalLinks, usf?.legalLinks)
     if (validRows(legal).length) out.bottomBar.legalLinks = rows(legal)
   }
+  out.osm = osmFooterWithFallback(ox?.osm, usf, uq, du)
   return out
 }
 
@@ -544,6 +575,7 @@ export function ubFooterWithFallback(ub: any, ox: any, uq?: any, usf?: any, du?:
       out.contact.label = s(out.contact.label) || s(uq?.contact?.linkLabel) || 'Contact us'
     }
   }
+  out.osm = osmFooterWithFallback(ub?.osm, usf, uq, du, ox)
   return out
 }
 
@@ -627,7 +659,10 @@ export function uqFooterWithFallback(uq: any, ox: any, usf?: any, ub?: any, du?:
 
   if (!m(out.branding.logo)) {
     const logo = m(ox?.branding?.logo) || m(du?.branding?.logo) || m(usf?.logo)
-    if (logo) out.branding.logo = logo
+    if (logo) {
+      out.branding.logo = logo
+      out.branding._bridgedLightLogo = true
+    }
   }
   if (!altName(out.branding.logoAlt)) {
     if (altName(ox?.branding?.logoAlt)) out.branding.logoAlt = s(ox.branding.logoAlt)
@@ -662,6 +697,7 @@ export function uqFooterWithFallback(uq: any, ox: any, usf?: any, ub?: any, du?:
     if (validRows(legal).length) out.bottomBar.legalLinks = rows(legal)
   }
   if (ub) fillUqFooterFromUb(out, ub)
+  out.osm = osmFooterWithFallback(uq?.osm, usf, ub, du, ox)
   return out
 }
 
@@ -749,6 +785,7 @@ export function duFooterWithFallback(du: any, usf?: any, ox?: any, uq?: any): an
     const name = realName(usf?.universityName) || realName(uq?.bottomBar?.copyrightText) || realName(ox?.bottomBar?.copyrightText)
     if (name) out.bottomBar.copyrightText = name
   }
+  out.osm = osmFooterWithFallback(du?.osm, usf, uq, ox)
   return out
 }
 

@@ -1,5 +1,6 @@
 import type { GlobalConfig } from 'payload'
 import { OX_MEDIA, oxColorField } from '../blocks/ox/shared'
+import { osmFooterGroup } from './fields'
 
 export const OxFooter: GlobalConfig = {
   slug: 'ox-footer',
@@ -168,5 +169,6 @@ export const OxFooter: GlobalConfig = {
         },
       ],
     },
+    osmFooterGroup(),
   ],
 }

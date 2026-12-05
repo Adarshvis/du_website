@@ -133,7 +133,16 @@ export function uqThemeCss(theme: any, header: any, footer: any): string {
     ['--text-strong', hex(fs.customText)],
     ['--heading', hex(fs.customText)],
   ])
-  if (typeof fb.logoWidth === 'number' && fb.logoWidth > 0 && fb.logoWidth !== 132) rule('.c-footer__logo img', [['width', `${fb.logoWidth}px`]])
+  const hasCustomW = typeof fb.logoWidth === 'number' && fb.logoWidth > 0 && fb.logoWidth !== 132
+  const hasCustomH = typeof fb.logoHeight === 'number' && fb.logoHeight > 0 && fb.logoHeight !== 132
+  if (hasCustomW || hasCustomH) {
+    rule('.c-footer__logo img', [
+      ['width', hasCustomW ? `${fb.logoWidth}px` : 'auto'],
+      ['height', hasCustomH ? `${fb.logoHeight}px` : 'auto'],
+      ['max-width', 'none'],
+      ['max-height', 'none'],
+    ])
+  }
 
   return rules.join('')
 }

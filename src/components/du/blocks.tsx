@@ -3,6 +3,7 @@
  * docs/du-redesign/mockup/index.html 1:1, with /public/du-assets/js/du.js handling
  * tabs, show-more, carousel, college filter, and marquee controls.
  */
+import { DuDataTable } from './DuDataTable'
 import React from 'react'
 import { A, arr, cx, Head, Img, isExternalUrl, Section, str, type Any } from './lib'
 import { Icon, PausePlay } from './DuIcons'
@@ -52,7 +53,20 @@ export function DuHeroBlock({ block }: P) {
                   ) : null}
                 </div>
                 <div className="slide__media">
-                  <Img media={s.image} className="slide__img" loading={i === 0 ? 'eager' : 'lazy'} />
+                  {str(s.image?.mimeType).startsWith('video/') && str(s.image?.url) ? (
+                    // du.js plays the active slide's video and pauses the rest (and honours the pause button)
+                    <video
+                      className="slide__img"
+                      src={s.image.url}
+                      muted
+                      playsInline
+                      autoPlay={i === 0}
+                      preload={i === 0 ? 'auto' : 'metadata'}
+                      aria-label={str(s.image.alt) || undefined}
+                    />
+                  ) : (
+                    <Img media={s.image} className="slide__img" loading={i === 0 ? 'eager' : 'lazy'} />
+                  )}
                 </div>
               </div>
             </div>
@@ -788,6 +802,26 @@ export function DuSearchResultsBlock({ block }: P) {
     <Section sec={block?.sec}>
       <Head head={block?.head} />
       {str(block?.emptyMessage) ? <p>{block.emptyMessage}</p> : null}
+    </Section>
+  )
+}
+
+export function DuTableBlock({ block, uid }: P) {
+  const columns = arr<Any>(block?.columns).filter((c) => str(c?.label)).map((c) => ({ label: str(c.label), filter: Boolean(c.filter) }))
+  const rows = arr<Any[]>(block?.rows).filter(Array.isArray)
+  if (!columns.length) return null
+  return (
+    <Section sec={block?.sec}>
+      <Head head={block?.head} id={`${uid}-table-h`} />
+      <DuDataTable
+        columns={columns}
+        rows={rows}
+        searchable={block?.searchable !== false}
+        exportable={block?.exportable !== false}
+        pageSize={Number(block?.pageSize) || 25}
+        noun={str(block?.noun) || 'entries'}
+        title={str(block?.head?.title) || 'table'}
+      />
     </Section>
   )
 }

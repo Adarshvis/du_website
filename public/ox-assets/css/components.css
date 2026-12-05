@@ -1265,3 +1265,50 @@ a.c-az__letter:hover { background: var(--btn-bg); color: var(--btn-text); }
 .s-surface .c-notice:not(.c-notice--warning, .c-notice--error) { background: var(--c-white); }
 [data-theme="dark"] .s-surface .c-notice:not(.c-notice--warning, .c-notice--error),
 .s-surface[data-theme="dark"] .c-notice:not(.c-notice--warning, .c-notice--error) { background: var(--caption-bg); }
+
+/* Footer OpenStreetMap embed */
+.footer-osm {
+  margin-top: var(--sp-xl);
+  padding-top: var(--sp-lg);
+  border-top: 1px solid var(--c-offwhite-100);
+}
+.footer-osm__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-xs) var(--sp-md);
+  margin-bottom: var(--sp-sm);
+}
+.footer-osm__title {
+  margin: 0;
+  font-size: clamp(1rem, 0.94rem + 0.35vw, 1.1875rem);
+  font-weight: var(--fw-semibold, 600);
+  color: var(--c-navy-950);
+}
+.footer-osm__link {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold, 600);
+  color: var(--c-royal-800, var(--c-navy-950));
+  text-decoration: none;
+}
+.footer-osm__link:hover,
+.footer-osm__link:focus-visible { text-decoration: underline; }
+.footer-osm__frame-wrap {
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--border, rgb(15 35 66 / .16));
+  background: #e6e3da;
+}
+.c-footer[data-theme="dark"] .footer-osm { border-top-color: rgb(255 255 255 / .12); }
+.c-footer[data-theme="dark"] .footer-osm__title { color: var(--c-cyan-400, #7dd3fc); }
+.c-footer[data-theme="dark"] .footer-osm__link { color: var(--c-white); }
+.c-footer[data-theme="dark"] .footer-osm__frame-wrap {
+  border-color: rgb(255 255 255 / .18);
+  background: var(--c-navy-900, #0b1b33);
+}
+
+/* footer map location tabs (FooterOsmMap → OsmPlacesMap) */
+.footer-osm__tabs{display:inline-flex;gap:.25rem;padding:.25rem;border-radius:999px;border:1px solid rgba(0,0,0,.15);margin-left:auto}
+.footer-osm__tab{border:0;background:transparent;color:inherit;font:inherit;font-size:.875rem;font-weight:600;padding:.35rem .9rem;border-radius:999px;cursor:pointer}
+.footer-osm__tab[aria-selected=true]{background:#222;color:#fff}

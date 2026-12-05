@@ -1368,6 +1368,113 @@ ${social}
 ${footer}
 <div class="mockflag" aria-hidden="true">Mock-up · not the live site</div>
 <script>${js}</script>
+<!-- Accessibility button (4 Dec 2026): own, no third-party script. Text size and contrast reuse the
+     header's controls; every choice is remembered on this device (localStorage "du-a11y"). -->
+<div class="a11y" id="a11y">
+  <button class="a11y__fab" type="button" aria-expanded="false" aria-controls="a11y-panel" aria-label="Accessibility options">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.2" r="1.9"/><path d="M4.5 8.2c2.4.7 4.9 1 7.5 1s5.1-.3 7.5-1"/><path d="M12 9.2v5.3"/><path d="M8.6 21l3.4-6.5 3.4 6.5"/></svg>
+  </button>
+  <div class="a11y__panel" id="a11y-panel" role="dialog" aria-label="Accessibility options" hidden>
+    <div class="a11y__head"><p class="a11y__title">Accessibility</p><button type="button" class="a11y__close" aria-label="Close accessibility options">&times;</button></div>
+    <div class="a11y__row"><span class="a11y__label" id="a11y-size-l">Text size</span>
+      <div class="a11y__seg" role="group" aria-labelledby="a11y-size-l"><button type="button" data-size="0.9" aria-label="Smaller text">A&minus;</button><button type="button" data-size="1" aria-label="Normal text">A</button><button type="button" data-size="1.15" aria-label="Larger text">A+</button><button type="button" data-size="1.3" aria-label="Largest text">A++</button></div></div>
+    <div class="a11y__grid">
+      <button type="button" class="a11y__opt" data-opt="hc" aria-pressed="false"><span aria-hidden="true">◐</span>High contrast</button>
+      <button type="button" class="a11y__opt" data-opt="dys" aria-pressed="false"><span aria-hidden="true">Aa</span>Readable font</button>
+      <button type="button" class="a11y__opt" data-opt="space" aria-pressed="false"><span aria-hidden="true">↔</span>Text spacing</button>
+      <button type="button" class="a11y__opt" data-opt="links" aria-pressed="false"><span aria-hidden="true">🔗</span>Underline links</button>
+      <button type="button" class="a11y__opt" data-opt="cursor" aria-pressed="false"><span aria-hidden="true">➤</span>Big cursor</button>
+      <button type="button" class="a11y__opt" data-opt="still" aria-pressed="false"><span aria-hidden="true">⏸</span>Stop animations</button>
+      <button type="button" class="a11y__opt" data-opt="guide" aria-pressed="false"><span aria-hidden="true">▭</span>Reading guide</button>
+      <button type="button" class="a11y__opt" data-opt="gray" aria-pressed="false"><span aria-hidden="true">◑</span>Greyscale</button>
+    </div>
+    <div class="a11y__foot"><button type="button" class="a11y__reset">Reset all</button><a href="#">Screen reader access</a></div>
+  </div>
+</div>
+<div class="a11y-rguide" aria-hidden="true" hidden></div>
+<style>
+.a11y{position:fixed;right:20px;bottom:20px;z-index:400;font-family:var(--font-body)}
+.a11y__fab{width:56px;height:56px;border-radius:50%;border:0;background:var(--c-purple-700);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 24px rgb(41 16 54/.35),0 0 0 3px #fff;transition:transform .2s cubic-bezier(.2,.8,.2,1),background .2s}
+.a11y__fab:hover,.a11y__fab[aria-expanded=true]{background:var(--c-purple-900);transform:scale(1.06)}
+.a11y__fab:focus-visible{outline:3px solid var(--c-gold-300);outline-offset:3px}
+.a11y__panel{position:absolute;right:0;bottom:70px;width:340px;max-width:calc(100vw - 32px);max-height:calc(100vh - 110px);overflow:auto;background:#fff;color:var(--c-ink);border-radius:16px;box-shadow:0 24px 48px rgb(41 16 54/.3);border-top:4px solid var(--c-gold-300);padding:1rem 1.1rem 1.1rem;transform-origin:bottom right;transition:opacity .2s ease,transform .24s cubic-bezier(.2,.8,.2,1),display .24s allow-discrete;transition-behavior:allow-discrete}
+.a11y__panel[hidden]{display:none;opacity:0;transform:translateY(8px) scale(.97)}
+@starting-style{.a11y__panel:not([hidden]){opacity:0;transform:translateY(8px) scale(.97)}}
+.a11y__head{display:flex;justify-content:space-between;align-items:center;margin-bottom:.7rem}
+.a11y__title{margin:0;font-family:var(--font-heading);font-weight:700;font-size:1.25rem;color:var(--c-purple-900)}
+.a11y__close{border:0;background:var(--c-purple-50);color:var(--c-purple-900);width:34px;height:34px;border-radius:50%;font-size:1.4rem;line-height:1;cursor:pointer}
+.a11y__row{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.8rem}
+.a11y__label{font-weight:600;font-size:.9rem;color:var(--c-purple-900)}
+.a11y__seg{display:flex;background:var(--c-purple-50);border-radius:999px;padding:3px}
+.a11y__seg button{border:0;background:none;border-radius:999px;padding:.35rem .7rem;font-weight:600;color:var(--c-purple-900);cursor:pointer;min-width:40px}
+.a11y__seg button[aria-pressed=true]{background:var(--c-purple-700);color:#fff}
+.a11y__grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.a11y__opt{display:flex;flex-direction:column;align-items:center;gap:.3rem;padding:.75rem .4rem;border:1.5px solid var(--c-line);border-radius:12px;background:#fff;color:var(--c-ink);font-size:.85rem;font-weight:500;cursor:pointer;transition:border-color .15s,background .15s}
+.a11y__opt span{font-size:1.2rem;line-height:1;color:var(--c-purple-700)}
+.a11y__opt:hover{border-color:var(--c-purple-200);background:var(--c-purple-50)}
+.a11y__opt[aria-pressed=true]{border-color:var(--c-purple-700);background:var(--c-purple-100);color:var(--c-purple-900);box-shadow:inset 0 0 0 1px var(--c-purple-700)}
+.a11y__foot{display:flex;justify-content:space-between;align-items:center;margin-top:.9rem;font-size:.85rem}
+.a11y__reset{border:0;background:var(--c-gold-300);color:var(--c-purple-950);font-weight:700;border-radius:999px;padding:.5rem 1rem;cursor:pointer}
+.a11y__foot a{color:var(--c-purple-800)}
+/* the effects */
+html.a11y-dys body{font-family:"Atkinson Hyperlegible",Verdana,Arial,sans-serif}
+html.a11y-dys :is(h1,h2,h3,h4,p,a,li,span,button,input){font-family:"Atkinson Hyperlegible",Verdana,Arial,sans-serif!important}
+html.a11y-space body :is(p,li,a,span,h1,h2,h3,h4){letter-spacing:.06em!important;word-spacing:.16em!important;line-height:1.8!important}
+html.a11y-links main a,html.a11y-links footer a{text-decoration:underline!important;text-underline-offset:3px}
+html.a11y-cursor,html.a11y-cursor *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 24 24'%3E%3Cpath d='M4 2l15 11-7 1 4 8-3 1-4-8-5 5z' fill='%23000' stroke='%23fff' stroke-width='1.3'/%3E%3C/svg%3E") 6 3,auto!important}
+html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html.a11y-gray body > *:not(.a11y){filter:grayscale(1)}
+.a11y-rguide{position:fixed;left:0;right:0;height:44px;z-index:390;pointer-events:none;border-top:2px solid var(--c-gold-300);border-bottom:2px solid var(--c-gold-300);background:rgb(245 200 76/.1);box-shadow:0 0 0 100vmax rgb(20 10 30/.35)}
+@media (max-width:767px){.a11y{right:12px;bottom:12px}.a11y__fab{width:50px;height:50px}}
+</style>
+<script>
+(() => {
+  const root = document.documentElement, box = document.getElementById('a11y')
+  const fab = box.querySelector('.a11y__fab'), panel = document.getElementById('a11y-panel'), guide = document.querySelector('.a11y-rguide')
+  const KEY = 'du-a11y'
+  let st = {}; try { st = JSON.parse(localStorage.getItem(KEY) || '{}') || {} } catch {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)) } catch {} }
+  const hcBtn = document.querySelector('.contrast')
+  const fontOnce = () => { if (document.getElementById('a11y-font')) return; const l = document.createElement('link'); l.id = 'a11y-font'; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap'; document.head.appendChild(l) }
+  const moveGuide = (e) => { guide.style.top = (e.clientY - 22) + 'px' }
+  const apply = (opt, on) => {
+    if (opt === 'hc') { root.classList.toggle('hc', on); hcBtn?.setAttribute('aria-pressed', String(on)) }
+    else root.classList.toggle('a11y-' + opt, on)
+    if (opt === 'dys' && on) fontOnce()
+    if (opt === 'still') {
+      const hl = document.querySelector('.highlights'), mb = hl && hl.querySelector('.marquee__btn')
+      if (mb && on !== hl.classList.contains('is-paused')) mb.click()
+      const hp = document.querySelector('.hero__pause')
+      if (hp && on && !/play/i.test(hp.getAttribute('aria-label') || '')) hp.click()
+    }
+    if (opt === 'guide') { guide.hidden = !on; if (on) addEventListener('mousemove', moveGuide); else removeEventListener('mousemove', moveGuide) }
+    const b = box.querySelector('[data-opt="' + opt + '"]'); if (b) b.setAttribute('aria-pressed', String(on))
+  }
+  const setSize = (s) => {
+    const hb = [...document.querySelectorAll('.tsize button')]
+    // reuse the header's A- A A+ logic where it exists, else set the root size directly
+    root.style.setProperty('--root', (s * 100) + '%')
+    hb.forEach((x) => x.setAttribute('aria-pressed', String((x.dataset.size === '0.9' && s === 0.9) || (x.dataset.size === '1' && s === 1) || (x.dataset.size === 'up' && s > 1))))
+    try { localStorage.setItem('du-size', s) } catch {}
+    box.querySelectorAll('[data-size]').forEach((x) => x.setAttribute('aria-pressed', String(Number(x.dataset.size) === s)))
+  }
+  const curSize = () => { try { return Number(localStorage.getItem('du-size')) || 1 } catch { return 1 } }
+  Object.keys(st).forEach((k) => { if (st[k]) apply(k, true) })
+  setSize(curSize())
+  const open = (o) => { panel.hidden = !o; fab.setAttribute('aria-expanded', String(o)); if (o) panel.querySelector('.a11y__close').focus() }
+  fab.addEventListener('click', (e) => { e.stopPropagation(); open(panel.hidden) })
+  panel.querySelector('.a11y__close').addEventListener('click', () => { open(false); fab.focus() })
+  panel.addEventListener('click', (e) => e.stopPropagation())
+  document.addEventListener('click', (e) => { if (e.isTrusted && !panel.hidden) open(false) })
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) { open(false); fab.focus() } })
+  box.querySelectorAll('[data-opt]').forEach((b) => b.addEventListener('click', () => { const o = b.dataset.opt, on = b.getAttribute('aria-pressed') !== 'true'; st[o] = on; save(); apply(o, on) }))
+  box.querySelectorAll('[data-size]').forEach((b) => b.addEventListener('click', () => setSize(Number(b.dataset.size))))
+  // keep the panel in step when the header's own contrast / text-size buttons are used
+  hcBtn?.addEventListener('click', () => setTimeout(() => { const on = root.classList.contains('hc'); st.hc = on; save(); box.querySelector('[data-opt="hc"]').setAttribute('aria-pressed', String(on)) }))
+  document.querySelectorAll('.tsize button').forEach((b) => b.addEventListener('click', () => setTimeout(() => { const s = curSize(); box.querySelectorAll('[data-size]').forEach((x) => x.setAttribute('aria-pressed', String(Number(x.dataset.size) === s))) })))
+  box.querySelector('.a11y__reset').addEventListener('click', () => { Object.keys(st).forEach((k) => apply(k, false)); st = {}; save(); setSize(1) })
+})()
+</script>
 </body>
 </html>`
 // keep-all check: every link label from the current DU home page must appear in the mock-up

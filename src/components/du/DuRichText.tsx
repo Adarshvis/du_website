@@ -66,7 +66,7 @@ function block(node: Any, key: React.Key): React.ReactNode {
       const caption = str(node.fields?.caption)
       const alt = caption || str(val?.alt)
       return (
-        <figure key={key} className="du-figure">
+        <figure key={key} className={Number(val?.width) > 0 && (Number(val?.width) <= 520 || Number(val?.height) >= Number(val?.width) * 0.8) ? 'du-figure du-figure--inline' : 'du-figure'}>
           <img src={src} alt={alt} loading="lazy" />
           {caption ? <figcaption>{caption}</figcaption> : null}
         </figure>
@@ -133,5 +133,19 @@ export function DuRichText({ data }: { data: Any }) {
   const root = data?.root || data
   const children: Any[] = Array.isArray(root?.children) ? root.children : []
   if (!children.length) return null
-  return <div className="du-prose">{children.map((n, i) => block(n, i))}</div>
+  // runs of 2+ consecutive images render as a photo grid instead of a stack of figures
+  const out: React.ReactNode[] = []
+  for (let i = 0; i < children.length; i++) {
+    let j = i
+    while (children[j]?.type === 'upload') j++
+    if (j - i >= 2) {
+      out.push(
+        <div key={`g${i}`} className="du-gallery">
+          {children.slice(i, j).map((n, k) => block({ ...n, value: { ...n.value, width: 0 } }, k))}
+        </div>,
+      )
+      i = j - 1
+    } else out.push(block(children[i], i))
+  }
+  return <div className="du-prose">{out}</div>
 }

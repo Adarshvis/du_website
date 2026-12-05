@@ -51,9 +51,9 @@ export function UqColumnsBlock({ block: b, ctx }: P) {
       break
     case 'split':
       grid = (
-        <div className="l-grid l-grid--gap-lg l-grid--row-gap-xl">
-          <Main className="lg-col-7">{main}</Main>
-          {aside('lg-col-5 l-stack l-stack--lg')}
+        <div className="l-grid l-grid--gap-lg l-grid--row-gap-xl c-columns--split">
+          <Main className="lg-col-7 c-columns__main">{main}</Main>
+          {aside('lg-col-5 c-columns__aside')}
         </div>
       )
       break
@@ -82,7 +82,7 @@ export function UqTabsBlock({ block: b, ctx }: P) {
   return (
     <Section sec={b.sec} head={b.head} ctx={ctx}>
       <Filters filters={b.filters} ctx={ctx} count={-1} state={fs} hash={str(b.sec?.anchor) || undefined} />
-      <div className="c-tabs" data-tabs="" {...rv(revealOn(b.sec) && !ctx.nested)}>
+      <div className={cx('c-tabs', Boolean(b.panel) && 'c-tabs--panel p-panel')} data-tabs="" {...rv(revealOn(b.sec) && !ctx.nested)}>
         <div className="c-tabs__list" role="tablist" aria-label={b.ariaLabel || 'Tab navigation'}>
           {items.map((t: Any, i) => (
             <button

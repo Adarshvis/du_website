@@ -4,7 +4,8 @@
  * global is unconfigured.
  */
 import React from 'react'
-import { A, Icon, arr, mediaUrl, slugify, str, type Any } from './lib'
+import { FooterOsmMap } from '../FooterOsmMap'
+import { A, Icon, arr, cx, mediaUrl, slugify, str, type Any } from './lib'
 import { DEFAULT_FOOTER_COLUMNS, DEFAULT_LEGAL, DEFAULT_SOCIAL } from './defaults'
 
 export function UqFooter({ data }: { data?: Any }) {
@@ -21,6 +22,10 @@ export function UqFooter({ data }: { data?: Any }) {
   const logo = mediaUrl(branding.logo) || (theme === 'dark' ? '/unique-assets/images/logo-reverse.svg' : '/unique-assets/images/logo.svg')
   const name = str(branding.logoAlt).replace(/\s+—\s+home$/, '') || str(bar.copyrightText)
   const wordmark = !mediaUrl(branding.logo) && Boolean(name) && name !== 'University Name'
+  const customW = Number(branding.logoWidth) > 0 && Number(branding.logoWidth) !== 132 ? Number(branding.logoWidth) : undefined
+  const customH = Number(branding.logoHeight) > 0 && Number(branding.logoHeight) !== 132 ? Number(branding.logoHeight) : undefined
+  const surfaceMode = str(branding.logoSurface) || 'auto'
+  const lightPlate = theme === 'dark' && (surfaceMode === 'light' || (surfaceMode === 'auto' && Boolean(branding._bridgedLightLogo)))
   const socialTitle = data?.social?.title ?? 'Connect with us'
   const contact = data?.contact || {}
 
@@ -29,9 +34,9 @@ export function UqFooter({ data }: { data?: Any }) {
       {styling.stripe !== false && <div className="uq-stripe" aria-hidden="true" />}
       <div className="c-footer__main">
         <div className="l-container">
-          <div className="l-grid">
-            <div className="col-12 lg-col-3">
-              <A className="c-footer__logo" href={branding.logoUrl || '/'}>
+          <div className="c-footer__layout">
+            <div className="c-footer__brand">
+              <A className={cx('c-footer__logo', lightPlate && 'c-footer__logo--plate')} href={branding.logoUrl || '/'}>
                 {wordmark ? (
                   <span className="uq-wordmark uq-wordmark--footer">
                     <span className="u-sr-only">Home — </span>
@@ -39,34 +44,39 @@ export function UqFooter({ data }: { data?: Any }) {
                   </span>
                 ) : (
                   /* eslint-disable-next-line @next/next/no-img-element */
-                  <img src={logo} alt={branding.logoAlt || 'University Name — home'} width={Number(branding.logoWidth) || 132} height={Number(branding.logoHeight) || 132} />
+                  <img src={logo} alt={branding.logoAlt || 'University Name — home'} width={customW} height={customH} />
                 )}
               </A>
             </div>
-            {columns.map((c: Any, i) => {
-              const id = `footer-${slugify(str(c.heading)) || i + 1}`
-              // Columns built from Template 1 footer links (content bridge) have no heading.
-              const titled = Boolean(str(c.heading))
-              return (
-                <nav className="col-12 md-col-6 lg-col-3" aria-labelledby={titled ? id : undefined} aria-label={titled ? undefined : 'Footer links'} key={c.id || i}>
-                  {titled && (
-                    <h2 className="h4 c-footer__heading" id={id}>
-                      {c.heading}
-                    </h2>
-                  )}
-                  <ul className="c-footer__links">
-                    {arr(c.links).map((l: Any, j) => (
-                      <li key={l.id || j}>
-                        <A className="u-ul" href={l.url} newTab={l.newTab}>
-                          {l.label}
-                        </A>
-                      </li>
-                    ))}
-                  </ul>
-                </nav>
-              )
-            })}
+            {columns.length > 0 && (
+              <div className="c-footer__nav-grid" style={{ '--footer-cols': Math.min(Math.max(columns.length, 1), 6) } as React.CSSProperties}>
+                {columns.map((c: Any, i) => {
+                  const id = `footer-${slugify(str(c.heading)) || i + 1}`
+                  // Columns built from Template 1 footer links (content bridge) have no heading.
+                  const titled = Boolean(str(c.heading))
+                  return (
+                    <nav className="c-footer__col" aria-labelledby={titled ? id : undefined} aria-label={titled ? undefined : 'Footer links'} key={c.id || i}>
+                      {titled && (
+                        <h2 className="h4 c-footer__heading" id={id}>
+                          {c.heading}
+                        </h2>
+                      )}
+                      <ul className="c-footer__links">
+                        {arr(c.links).map((l: Any, j) => (
+                          <li key={l.id || j}>
+                            <A className="u-ul" href={l.url} newTab={l.newTab}>
+                              {l.label}
+                            </A>
+                          </li>
+                        ))}
+                      </ul>
+                    </nav>
+                  )
+                })}
+              </div>
+            )}
           </div>
+          <FooterOsmMap osm={data?.osm} />
         </div>
       </div>
       {(contact.address || contact.phone || contact.linkUrl) && (

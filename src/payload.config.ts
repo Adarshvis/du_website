@@ -4,6 +4,7 @@ import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import path from 'path'
 import { fileURLToPath } from 'url'
 import sharp from 'sharp'
+import { withRowLabels } from './lib/rowLabels'
 
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
@@ -56,8 +57,8 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Pages, OxPages, UbPages, UqPages, DuPages, News, Events, Locations, Media, OxMedia, UbMedia, UqMedia, DuMedia, Users],
-  globals: [Alerts, Header, Footer, SiteSettings, OxThemeSettings, OxHeader, OxFooter, UbThemeSettings, UbHeader, UbFooter, UqThemeSettings, UqHeader, UqFooter, DuThemeSettings, DuHeader, DuFooter],
+  collections: withRowLabels([Pages, OxPages, UbPages, UqPages, DuPages, News, Events, Locations, Media, OxMedia, UbMedia, UqMedia, DuMedia, Users]),
+  globals: withRowLabels([Alerts, Header, Footer, SiteSettings, OxThemeSettings, OxHeader, OxFooter, UbThemeSettings, UbHeader, UbFooter, UqThemeSettings, UqHeader, UqFooter, DuThemeSettings, DuHeader, DuFooter]),
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || 'du_cms_super_secret_payload_encryption_key_2026_usf_portal!',
   typescript: {

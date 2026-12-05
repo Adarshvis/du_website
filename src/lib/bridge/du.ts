@@ -40,6 +40,12 @@ function duBlock(b: any): Section[] {
       return s(b.text) ? [{ kind: 'heading', text: s(b.text), level: b.level === 'h3' ? 'h3' : 'h2', anchor: s(b.anchor) || undefined }] : []
     case 'duRich':
       return hasContent(b.body) || head.title ? [{ kind: 'prose', title: head.title || undefined, body: rich(b.body) }] : []
+    case 'duTable': {
+      const cols = a(b.columns).map((c: any) => s(c?.label)).filter(Boolean)
+      const cell = (c: any) => (c && typeof c === 'object' ? { text: s(c.text) || (c.img ? '' : s(c.url)), url: s(c.url) || undefined } : { text: c == null ? '' : String(c) })
+      const rows = a(b.rows).filter(Array.isArray).map((r: any[]) => cols.map((_, i) => cell(r[i])))
+      return cols.length ? withHead([{ kind: 'table', columns: cols, rows }]) : []
+    }
     case 'duHero': {
       const slides = a(b.slides).filter((sl: any) => s(sl?.title))
       const first = slides[0]
@@ -54,13 +60,32 @@ function duBlock(b: any): Section[] {
         },
       ]
       const tasks = a(b.tasks).filter((t: any) => s(t.title))
-      if (tasks.length) out.push({ kind: 'links', items: tasks.map((t: any) => ({ label: s(t.title), url: s(t.url) })) })
+      if (tasks.length) {
+        out.push({
+          kind: 'links',
+          title: 'Quick access',
+          style: 'directory',
+          columns: '3',
+          panel: true,
+          items: tasks.map((t: any) => ({ label: s(t.title), url: s(t.url) })),
+        })
+      }
       return out
     }
     case 'duFind': {
       const tasks = a(b.sideLinks).filter((t: any) => s(t.title)).map((t: any) => ({ label: s(t.title), url: s(t.url) }))
       const chips = links(b.chips)
-      return [{ kind: 'links', title: s(b.heading) || undefined, intro: s(b.kicker) || undefined, items: [...tasks, ...chips] as any }]
+      return [
+        {
+          kind: 'links',
+          title: s(b.heading) || undefined,
+          intro: s(b.kicker) || undefined,
+          style: 'directory',
+          columns: '3',
+          panel: true,
+          items: [...tasks, ...chips] as any,
+        },
+      ]
     }
     case 'duNotices': {
       const events = a(b.events)
@@ -171,7 +196,17 @@ function duBlock(b: any): Section[] {
     case 'duStats':
       return [{ kind: 'stats', title: s(b.kicker) || undefined, items: a(b.items).filter((i: any) => s(i.value)).map((i: any) => ({ value: s(i.value), label: s(i.label) })) }]
     case 'duSpot':
-      return withHead([{ kind: 'cards', style: 'teaser', items: a(b.items).filter((i: any) => s(i.heading)).map((i: any) => ({ title: s(i.heading), text: s(i.text) || undefined, image: m(i.image), url: s(i.url) || undefined })) }])
+      return [
+        {
+          kind: 'cards',
+          title: head.title || undefined,
+          link: head.link,
+          style: 'teaser',
+          items: a(b.items)
+            .filter((i: any) => s(i.heading))
+            .map((i: any) => ({ title: s(i.heading), text: s(i.text) || undefined, image: m(i.image), url: s(i.url) || undefined })),
+        },
+      ]
     case 'duCollege': {
       const items = a(b.colleges).filter((c: any) => s(c.name)).map((c: any) => ({ label: s(c.name), url: s(c.url) }))
       const limit = typeof b.initialCount === 'number' ? b.initialCount : 12
@@ -195,20 +230,43 @@ function duBlock(b: any): Section[] {
       ]
     }
     case 'duExplore':
-      return withHead([{ kind: 'cards', style: 'teaser', items: cardsOf(b.items) }])
+      return [{ kind: 'cards', title: head.title || undefined, link: head.link, style: 'teaser', items: cardsOf(b.items) }]
     case 'duCta':
       return [{ kind: 'cta', title: s(b.heading), text: s(b.text) || undefined, button: link(b.button?.label, b.button?.url, b.button?.newTab), dark: true }]
     case 'duAud':
     case 'duSvc':
-      return withHead([{ kind: 'cards', style: 'teaser', items: cardsOf(b.items) }])
+      return [{ kind: 'cards', title: head.title || undefined, link: head.link, style: 'teaser', items: cardsOf(b.items) }]
     case 'duMosaic': {
       const items = [b.feature, ...a(b.tiles)].filter((t: any) => s(t?.title))
-      return withHead([{ kind: 'cards', style: 'tiles', items: cardsOf(items) }])
+      return [{ kind: 'cards', title: head.title || undefined, link: head.link, style: 'tiles', items: cardsOf(items) }]
     }
     case 'duPride':
-      return withHead([{ kind: 'links', title: s(b.heading) || undefined, items: a(b.tiles).filter((t: any) => s(t.text)).map((t: any) => ({ label: s(t.button?.label) || s(t.text), url: s(t.button?.url) || '#' })) }])
+      return [
+        {
+          kind: 'links',
+          title: s(b.heading) || head.title || undefined,
+          style: 'directory',
+          columns: '2',
+          panel: true,
+          items: a(b.tiles)
+            .filter((t: any) => s(t.text))
+            .map((t: any) => ({ label: s(t.button?.label) || s(t.text), url: s(t.button?.url) || '#' })),
+        },
+      ]
     case 'duSocial':
-      return withHead([{ kind: 'links', style: 'grid', items: a(b.cols).flatMap((c: any) => a(c.links)).filter((l: any) => s(l.label)).map((l: any) => ({ label: s(l.label), url: s(l.url) })) }])
+      return [
+        {
+          kind: 'links',
+          title: head.title || undefined,
+          style: 'directory',
+          columns: '2',
+          panel: true,
+          items: a(b.cols)
+            .flatMap((c: any) => a(c.links))
+            .filter((l: any) => s(l.label))
+            .map((l: any) => ({ label: s(l.label), url: s(l.url) })),
+        },
+      ]
     default:
       return []
   }

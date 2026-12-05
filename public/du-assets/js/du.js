@@ -297,6 +297,13 @@
   // the gaps between labels belong to the bar: moving along it never closes the open menu
   navEl?.querySelector('.navrow__menus')?.addEventListener('mouseenter', () => { if (openBtn()) clearTimeout(ddTimer) }, opts)
   document.addEventListener('click', (e) => {
+    // client-side navigation keeps the header DOM, so following a link must close any open menu
+    const link = e.target.closest('a[href]')
+    if (link) {
+      closeDd()
+      if (link.closest('.panel')) closeAll()
+      if (menu && !menu.hidden && link.closest('#menu')) closeMenu()
+    }
     if (!e.target.closest('.dd')) closeDd()
     if (!e.target.closest('.quick')) setQuick(false)
   }, opts)
@@ -768,6 +775,13 @@
       // starts paused under reduced motion, or with "Stop Animations" on in the Accessibility Adjustments panel
       let stopped = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-stop')
       let held = false
+      // video slides: only the active one plays, and only while the slide show isn't paused
+      const syncVideos = () => sl.forEach((x, i) => {
+        const v = x.querySelector('video')
+        if (!v) return
+        if (i === cur && !stopped) v.play().catch(() => {})
+        else v.pause()
+      })
       const show = (n, announce) => {
         cur = (n + sl.length) % sl.length
         sl.forEach((x, i) => {
@@ -776,13 +790,17 @@
           x.setAttribute('aria-hidden', String(!on))
           $$('a,button', x).forEach(y => { y.tabIndex = on ? 0 : -1 })
           if (on) { const im = x.querySelector('img'); if (im && im.loading === 'lazy') im.loading = 'eager' }
+          const v = x.querySelector('video')
+          if (on && v) v.currentTime = 0
         })
+        syncVideos()
         dots.forEach((d, i) => i === cur ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current'))
         if (count) count.textContent = String(cur + 1)
         if (live) live.setAttribute('aria-live', announce ? 'polite' : 'off')
       }
       const setPaused = (p) => {
         stopped = p
+        syncVideos()
         if (!pauseBtn) return
         pauseBtn.setAttribute('aria-pressed', String(p))
         pauseBtn.setAttribute('aria-label', p ? 'Play automatic slide show' : 'Pause automatic slide show')
@@ -794,10 +812,18 @@
       const tick = () => {
         clearTimeout(heroTimer)
         heroTimer = setTimeout(() => {
-          if (!stopped && !held && !document.hidden) show(cur + 1, false)
+          // a video slide stays up until its video ends (or fails to load)
+          const v = sl[cur].querySelector('video')
+          if (!stopped && (v ? v.ended || v.error : !held && !document.hidden)) show(cur + 1, false)
           tick()
         }, 7000)
       }
+      // advance as soon as the active video ends, even under the pointer (the viewer has already waited
+      // the whole video; hover-hold is for reading text). Only the pause button keeps it. The next slide
+      // then gets its full 7 s.
+      sl.forEach((x, i) => x.querySelector('video')?.addEventListener('ended', () => {
+        if (i === cur && !stopped) { show(cur + 1, false); tick() }
+      }, opts))
       pauseBtn?.addEventListener('click', () => setPaused(!stopped), opts)
       $$('.hero__arrow', hero).forEach(b => b.addEventListener('click', () => { setPaused(true); show(cur + Number(b.dataset.dir), true) }, opts))
       dots.forEach((d, i) => d.addEventListener('click', () => { setPaused(true); show(i, true) }, opts))

@@ -2,6 +2,7 @@
  * Template 5 (du) footer: brand + contact block, navigation columns, social row and copyright bar.
  */
 import React from 'react'
+import { FooterOsmMap } from '../FooterOsmMap'
 import { A, arr, Img, str, type Any } from './lib'
 import { Icon } from './DuIcons'
 
@@ -61,6 +62,12 @@ export function DuFooter({ data }: { data: Any }) {
           </div>
         ))}
       </div>
+
+      {data?.osm?.mode === 'openstreetmap' && (
+        <div className="wrap footer__osm-wrap">
+          <FooterOsmMap osm={data.osm} />
+        </div>
+      )}
 
       {socialLinks.length ? (
         <div className="wrap footer__social">

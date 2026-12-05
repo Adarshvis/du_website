@@ -65220,6 +65220,7 @@ export interface UqCardGridBlock {
   category?: string | null;
   columns?: ('4' | '3' | '2') | null;
   variant?: ('default' | 'person') | null;
+  mediaFit?: ('cover' | 'framed') | null;
   tight?: boolean | null;
   rules?: boolean | null;
   items?:
@@ -65545,12 +65546,23 @@ export interface UqLinkGridBlock {
 export interface UqLinkListBlock {
   title?: string | null;
   titleStyle?: ('h2' | 'h3small' | 'panel') | null;
-  style?: ('rules' | 'plain' | 'textLinks') | null;
+  intro?: string | null;
+  style?: ('rules' | 'plain' | 'textLinks' | 'directory') | null;
+  columns?: ('1' | '2' | '3') | null;
+  panel?: boolean | null;
+  initialCount?: number | null;
+  viewMoreMode?: ('link' | 'expand') | null;
+  viewMoreLabel?: string | null;
+  searchable?: boolean | null;
+  searchPlaceholder?: string | null;
   items?:
     | {
         label: string;
         url: string;
         newTab?: boolean | null;
+        date?: string | null;
+        tag?: string | null;
+        isNew?: boolean | null;
         em?: string | null;
         suffix?: string | null;
         /**
@@ -65762,6 +65774,7 @@ export interface UqEventListBlock {
   source?: ('upcoming' | 'past' | 'manual') | null;
   limit?: number | null;
   category?: string | null;
+  layout?: ('list' | 'grid' | 'compact') | null;
   showImages?: boolean | null;
   featureFirst?: boolean | null;
   items?:
@@ -66946,6 +66959,7 @@ export interface UqTabsBlock {
    * Read by screen readers when navigating the tablist.
    */
   ariaLabel?: string | null;
+  panel?: boolean | null;
   filters?: UqFilters;
   items: {
     label: string;
@@ -67205,6 +67219,7 @@ export interface DuPage {
         | DuSocialBlock
         | DuRichBlock
         | DuHeadingBlock
+        | DuTableBlock
         | DuSearchResultsBlock
       )[]
     | null;
@@ -67222,6 +67237,9 @@ export interface DuHeroBlock {
    */
   slides?:
     | {
+        /**
+         * An image, or an MP4/WebM video (plays muted; the slide moves on when the video ends).
+         */
         image?: (number | null) | DuMedia;
         chip?: string | null;
         chipTone?: ('gold' | 'ghost') | null;
@@ -68529,6 +68547,43 @@ export interface DuHeadingBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'duHeading';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuTableBlock".
+ */
+export interface DuTableBlock {
+  columns?:
+    | {
+        label: string;
+        filter?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * JSON array of rows, one value per column. A value is text, or {"text": "...", "url": "..."} for a link, or {"img": "/path.jpg"} for a photo. Example: [["Notice A", "2026"], [{"text": "Syllabus", "url": "/file.pdf"}, "2025"]]
+   */
+  rows?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  searchable?: boolean | null;
+  exportable?: boolean | null;
+  pageSize?: number | null;
+  /**
+   * e.g. "Showing 20 of 64 tenders".
+   */
+  noun?: string | null;
+  head?: DuSectionHead;
+  sec?: DuSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'duTable';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -93781,6 +93836,7 @@ export interface UqCardGridBlockSelect<T extends boolean = true> {
   category?: T;
   columns?: T;
   variant?: T;
+  mediaFit?: T;
   tight?: T;
   rules?: T;
   items?:
@@ -93921,13 +93977,24 @@ export interface UqLinkGridBlockSelect<T extends boolean = true> {
 export interface UqLinkListBlockSelect<T extends boolean = true> {
   title?: T;
   titleStyle?: T;
+  intro?: T;
   style?: T;
+  columns?: T;
+  panel?: T;
+  initialCount?: T;
+  viewMoreMode?: T;
+  viewMoreLabel?: T;
+  searchable?: T;
+  searchPlaceholder?: T;
   items?:
     | T
     | {
         label?: T;
         url?: T;
         newTab?: T;
+        date?: T;
+        tag?: T;
+        isNew?: T;
         em?: T;
         suffix?: T;
         icon?: T;
@@ -93977,6 +94044,7 @@ export interface UqEventListBlockSelect<T extends boolean = true> {
   source?: T;
   limit?: T;
   category?: T;
+  layout?: T;
   showImages?: T;
   featureFirst?: T;
   items?:
@@ -94432,6 +94500,7 @@ export interface UqShareLinksSelect<T extends boolean = true> {
  */
 export interface UqTabsBlockSelect<T extends boolean = true> {
   ariaLabel?: T;
+  panel?: T;
   filters?: T | UqFiltersSelect<T>;
   items?:
     | T
@@ -94517,6 +94586,7 @@ export interface DuPagesSelect<T extends boolean = true> {
         duSocial?: T | DuSocialBlockSelect<T>;
         duRich?: T | DuRichBlockSelect<T>;
         duHeading?: T | DuHeadingBlockSelect<T>;
+        duTable?: T | DuTableBlockSelect<T>;
         duSearchResults?: T | DuSearchResultsBlockSelect<T>;
       };
   updatedAt?: T;
@@ -94934,6 +95004,28 @@ export interface DuHeadingBlockSelect<T extends boolean = true> {
   text?: T;
   level?: T;
   anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuTableBlock_select".
+ */
+export interface DuTableBlockSelect<T extends boolean = true> {
+  columns?:
+    | T
+    | {
+        label?: T;
+        filter?: T;
+        id?: T;
+      };
+  rows?: T;
+  searchable?: T;
+  exportable?: T;
+  pageSize?: T;
+  noun?: T;
+  head?: T | DuSectionHeadSelect<T>;
+  sec?: T | DuSectionSelect<T>;
   id?: T;
   blockName?: T;
 }
@@ -96490,6 +96582,32 @@ export interface OxFooter {
         }[]
       | null;
   };
+  osm?: {
+    /**
+     * Choose whether to inherit OpenStreetMap settings from Template 1 / fallback, configure a custom OpenStreetMap here, or disable the map in this footer.
+     */
+    mode?: ('inherit' | 'openstreetmap' | 'disabled') | null;
+    /**
+     * Heading shown above the interactive map.
+     */
+    title?: string | null;
+    lat?: number | null;
+    lng?: number | null;
+    zoom?: number | null;
+    height?: number | null;
+    /**
+     * Only shown when "More locations" has entries (the map then gets one tab per location).
+     */
+    placeLabel?: string | null;
+    places?:
+      | {
+          label: string;
+          lat: number;
+          lng: number;
+          id?: string | null;
+        }[]
+      | null;
+  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -96685,6 +96803,32 @@ export interface UbFooter {
         id?: string | null;
       }[]
     | null;
+  osm?: {
+    /**
+     * Choose whether to inherit OpenStreetMap settings from Template 1 / fallback, configure a custom OpenStreetMap here, or disable the map in this footer.
+     */
+    mode?: ('inherit' | 'openstreetmap' | 'disabled') | null;
+    /**
+     * Heading shown above the interactive map.
+     */
+    title?: string | null;
+    lat?: number | null;
+    lng?: number | null;
+    zoom?: number | null;
+    height?: number | null;
+    /**
+     * Only shown when "More locations" has entries (the map then gets one tab per location).
+     */
+    placeLabel?: string | null;
+    places?:
+      | {
+          label: string;
+          lat: number;
+          lng: number;
+          id?: string | null;
+        }[]
+      | null;
+  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -96961,8 +97105,18 @@ export interface UqFooter {
     logo?: (number | null) | UqMedia;
     logoAlt?: string | null;
     logoUrl?: string | null;
+    /**
+     * Leave at 132 to keep natural dimensions.
+     */
     logoWidth?: number | null;
+    /**
+     * Leave at 132 to keep natural dimensions.
+     */
     logoHeight?: number | null;
+    /**
+     * Adds a clean light badge behind dark-ink logos when the footer background is dark.
+     */
+    logoSurface?: ('auto' | 'light' | 'none') | null;
   };
   styling?: {
     theme?: ('light' | 'dark') | null;
@@ -97016,6 +97170,32 @@ export interface UqFooter {
           label: string;
           url: string;
           newTab?: boolean | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  osm?: {
+    /**
+     * Choose whether to inherit OpenStreetMap settings from Template 1 / fallback, configure a custom OpenStreetMap here, or disable the map in this footer.
+     */
+    mode?: ('inherit' | 'openstreetmap' | 'disabled') | null;
+    /**
+     * Heading shown above the interactive map.
+     */
+    title?: string | null;
+    lat?: number | null;
+    lng?: number | null;
+    zoom?: number | null;
+    height?: number | null;
+    /**
+     * Only shown when "More locations" has entries (the map then gets one tab per location).
+     */
+    placeLabel?: string | null;
+    places?:
+      | {
+          label: string;
+          lat: number;
+          lng: number;
           id?: string | null;
         }[]
       | null;
@@ -97442,6 +97622,32 @@ export interface DuFooter {
         }[]
       | null;
     lastUpdated?: string | null;
+  };
+  osm?: {
+    /**
+     * Choose whether to inherit OpenStreetMap settings from Template 1 / fallback, configure a custom OpenStreetMap here, or disable the map in this footer.
+     */
+    mode?: ('inherit' | 'openstreetmap' | 'disabled') | null;
+    /**
+     * Heading shown above the interactive map.
+     */
+    title?: string | null;
+    lat?: number | null;
+    lng?: number | null;
+    zoom?: number | null;
+    height?: number | null;
+    /**
+     * Only shown when "More locations" has entries (the map then gets one tab per location).
+     */
+    placeLabel?: string | null;
+    places?:
+      | {
+          label: string;
+          lat: number;
+          lng: number;
+          id?: string | null;
+        }[]
+      | null;
   };
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -97905,6 +98111,25 @@ export interface OxFooterSelect<T extends boolean = true> {
               id?: T;
             };
       };
+  osm?:
+    | T
+    | {
+        mode?: T;
+        title?: T;
+        lat?: T;
+        lng?: T;
+        zoom?: T;
+        height?: T;
+        placeLabel?: T;
+        places?:
+          | T
+          | {
+              label?: T;
+              lat?: T;
+              lng?: T;
+              id?: T;
+            };
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -98072,6 +98297,25 @@ export interface UbFooterSelect<T extends boolean = true> {
         url?: T;
         newTab?: T;
         id?: T;
+      };
+  osm?:
+    | T
+    | {
+        mode?: T;
+        title?: T;
+        lat?: T;
+        lng?: T;
+        zoom?: T;
+        height?: T;
+        placeLabel?: T;
+        places?:
+          | T
+          | {
+              label?: T;
+              lat?: T;
+              lng?: T;
+              id?: T;
+            };
       };
   updatedAt?: T;
   createdAt?: T;
@@ -98264,6 +98508,7 @@ export interface UqFooterSelect<T extends boolean = true> {
         logoUrl?: T;
         logoWidth?: T;
         logoHeight?: T;
+        logoSurface?: T;
       };
   styling?:
     | T
@@ -98319,6 +98564,25 @@ export interface UqFooterSelect<T extends boolean = true> {
               label?: T;
               url?: T;
               newTab?: T;
+              id?: T;
+            };
+      };
+  osm?:
+    | T
+    | {
+        mode?: T;
+        title?: T;
+        lat?: T;
+        lng?: T;
+        zoom?: T;
+        height?: T;
+        placeLabel?: T;
+        places?:
+          | T
+          | {
+              label?: T;
+              lat?: T;
+              lng?: T;
               id?: T;
             };
       };
@@ -98598,6 +98862,25 @@ export interface DuFooterSelect<T extends boolean = true> {
               id?: T;
             };
         lastUpdated?: T;
+      };
+  osm?:
+    | T
+    | {
+        mode?: T;
+        title?: T;
+        lat?: T;
+        lng?: T;
+        zoom?: T;
+        height?: T;
+        placeLabel?: T;
+        places?:
+          | T
+          | {
+              label?: T;
+              lat?: T;
+              lng?: T;
+              id?: T;
+            };
       };
   updatedAt?: T;
   createdAt?: T;
