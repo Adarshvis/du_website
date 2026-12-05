@@ -67219,6 +67219,7 @@ export interface DuPage {
         | DuSocialBlock
         | DuRichBlock
         | DuHeadingBlock
+        | DuTableBlock
         | DuSearchResultsBlock
       )[]
     | null;
@@ -68546,6 +68547,43 @@ export interface DuHeadingBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'duHeading';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuTableBlock".
+ */
+export interface DuTableBlock {
+  columns?:
+    | {
+        label: string;
+        filter?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * JSON array of rows, one value per column. A value is text, or {"text": "...", "url": "..."} for a link, or {"img": "/path.jpg"} for a photo. Example: [["Notice A", "2026"], [{"text": "Syllabus", "url": "/file.pdf"}, "2025"]]
+   */
+  rows?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  searchable?: boolean | null;
+  exportable?: boolean | null;
+  pageSize?: number | null;
+  /**
+   * e.g. "Showing 20 of 64 tenders".
+   */
+  noun?: string | null;
+  head?: DuSectionHead;
+  sec?: DuSection;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'duTable';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -94548,6 +94586,7 @@ export interface DuPagesSelect<T extends boolean = true> {
         duSocial?: T | DuSocialBlockSelect<T>;
         duRich?: T | DuRichBlockSelect<T>;
         duHeading?: T | DuHeadingBlockSelect<T>;
+        duTable?: T | DuTableBlockSelect<T>;
         duSearchResults?: T | DuSearchResultsBlockSelect<T>;
       };
   updatedAt?: T;
@@ -94965,6 +95004,28 @@ export interface DuHeadingBlockSelect<T extends boolean = true> {
   text?: T;
   level?: T;
   anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuTableBlock_select".
+ */
+export interface DuTableBlockSelect<T extends boolean = true> {
+  columns?:
+    | T
+    | {
+        label?: T;
+        filter?: T;
+        id?: T;
+      };
+  rows?: T;
+  searchable?: T;
+  exportable?: T;
+  pageSize?: T;
+  noun?: T;
+  head?: T | DuSectionHeadSelect<T>;
+  sec?: T | DuSectionSelect<T>;
   id?: T;
   blockName?: T;
 }
@@ -96534,6 +96595,18 @@ export interface OxFooter {
     lng?: number | null;
     zoom?: number | null;
     height?: number | null;
+    /**
+     * Only shown when "More locations" has entries (the map then gets one tab per location).
+     */
+    placeLabel?: string | null;
+    places?:
+      | {
+          label: string;
+          lat: number;
+          lng: number;
+          id?: string | null;
+        }[]
+      | null;
   };
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -96743,6 +96816,18 @@ export interface UbFooter {
     lng?: number | null;
     zoom?: number | null;
     height?: number | null;
+    /**
+     * Only shown when "More locations" has entries (the map then gets one tab per location).
+     */
+    placeLabel?: string | null;
+    places?:
+      | {
+          label: string;
+          lat: number;
+          lng: number;
+          id?: string | null;
+        }[]
+      | null;
   };
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -97102,6 +97187,18 @@ export interface UqFooter {
     lng?: number | null;
     zoom?: number | null;
     height?: number | null;
+    /**
+     * Only shown when "More locations" has entries (the map then gets one tab per location).
+     */
+    placeLabel?: string | null;
+    places?:
+      | {
+          label: string;
+          lat: number;
+          lng: number;
+          id?: string | null;
+        }[]
+      | null;
   };
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -97539,6 +97636,18 @@ export interface DuFooter {
     lng?: number | null;
     zoom?: number | null;
     height?: number | null;
+    /**
+     * Only shown when "More locations" has entries (the map then gets one tab per location).
+     */
+    placeLabel?: string | null;
+    places?:
+      | {
+          label: string;
+          lat: number;
+          lng: number;
+          id?: string | null;
+        }[]
+      | null;
   };
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -98011,6 +98120,15 @@ export interface OxFooterSelect<T extends boolean = true> {
         lng?: T;
         zoom?: T;
         height?: T;
+        placeLabel?: T;
+        places?:
+          | T
+          | {
+              label?: T;
+              lat?: T;
+              lng?: T;
+              id?: T;
+            };
       };
   updatedAt?: T;
   createdAt?: T;
@@ -98189,6 +98307,15 @@ export interface UbFooterSelect<T extends boolean = true> {
         lng?: T;
         zoom?: T;
         height?: T;
+        placeLabel?: T;
+        places?:
+          | T
+          | {
+              label?: T;
+              lat?: T;
+              lng?: T;
+              id?: T;
+            };
       };
   updatedAt?: T;
   createdAt?: T;
@@ -98449,6 +98576,15 @@ export interface UqFooterSelect<T extends boolean = true> {
         lng?: T;
         zoom?: T;
         height?: T;
+        placeLabel?: T;
+        places?:
+          | T
+          | {
+              label?: T;
+              lat?: T;
+              lng?: T;
+              id?: T;
+            };
       };
   updatedAt?: T;
   createdAt?: T;
@@ -98736,6 +98872,15 @@ export interface DuFooterSelect<T extends boolean = true> {
         lng?: T;
         zoom?: T;
         height?: T;
+        placeLabel?: T;
+        places?:
+          | T
+          | {
+              label?: T;
+              lat?: T;
+              lng?: T;
+              id?: T;
+            };
       };
   updatedAt?: T;
   createdAt?: T;

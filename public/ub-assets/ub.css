@@ -3070,3 +3070,8 @@ html.ub-js .ub-tabs__panel:not(.is-active) {
   .ub-mega__group .ub-chev li:last-child { border-bottom: 0; }
   .ub-mega__group .ub-chev li::before { top: 0.92em; }
 }
+
+/* footer map location tabs (FooterOsmMap → OsmPlacesMap) */
+.footer-osm__tabs{display:inline-flex;gap:.25rem;padding:.25rem;border-radius:999px;border:1px solid rgba(0,0,0,.15);margin-left:auto}
+.footer-osm__tab{border:0;background:transparent;color:inherit;font:inherit;font-size:.875rem;font-weight:600;padding:.35rem .9rem;border-radius:999px;cursor:pointer}
+.footer-osm__tab[aria-selected=true]{background:#222;color:#fff}

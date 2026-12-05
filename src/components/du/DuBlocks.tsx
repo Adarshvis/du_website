@@ -22,6 +22,7 @@ import {
   DuSocialBlock,
   DuSpotlightBlock,
   DuStatsBlock,
+  DuTableBlock,
 } from './blocks'
 
 const COMPONENTS: Record<string, (p: { block: Any; uid: string }) => React.ReactNode> = {
@@ -41,6 +42,7 @@ const COMPONENTS: Record<string, (p: { block: Any; uid: string }) => React.React
   duSocial: DuSocialBlock,
   duRich: DuRichBlock,
   duHeading: DuHeadingBlock,
+  duTable: DuTableBlock,
   duSearchResults: DuSearchResultsBlock,
 }
 

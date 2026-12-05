@@ -40,6 +40,12 @@ function duBlock(b: any): Section[] {
       return s(b.text) ? [{ kind: 'heading', text: s(b.text), level: b.level === 'h3' ? 'h3' : 'h2', anchor: s(b.anchor) || undefined }] : []
     case 'duRich':
       return hasContent(b.body) || head.title ? [{ kind: 'prose', title: head.title || undefined, body: rich(b.body) }] : []
+    case 'duTable': {
+      const cols = a(b.columns).map((c: any) => s(c?.label)).filter(Boolean)
+      const cell = (c: any) => (c && typeof c === 'object' ? { text: s(c.text) || (c.img ? '' : s(c.url)), url: s(c.url) || undefined } : { text: c == null ? '' : String(c) })
+      const rows = a(b.rows).filter(Array.isArray).map((r: any[]) => cols.map((_, i) => cell(r[i])))
+      return cols.length ? withHead([{ kind: 'table', columns: cols, rows }]) : []
+    }
     case 'duHero': {
       const slides = a(b.slides).filter((sl: any) => s(sl?.title))
       const first = slides[0]

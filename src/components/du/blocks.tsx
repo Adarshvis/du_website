@@ -3,6 +3,7 @@
  * docs/du-redesign/mockup/index.html 1:1, with /public/du-assets/js/du.js handling
  * tabs, show-more, carousel, college filter, and marquee controls.
  */
+import { DuDataTable } from './DuDataTable'
 import React from 'react'
 import { A, arr, cx, Head, Img, isExternalUrl, Section, str, type Any } from './lib'
 import { Icon, PausePlay } from './DuIcons'
@@ -801,6 +802,26 @@ export function DuSearchResultsBlock({ block }: P) {
     <Section sec={block?.sec}>
       <Head head={block?.head} />
       {str(block?.emptyMessage) ? <p>{block.emptyMessage}</p> : null}
+    </Section>
+  )
+}
+
+export function DuTableBlock({ block, uid }: P) {
+  const columns = arr<Any>(block?.columns).filter((c) => str(c?.label)).map((c) => ({ label: str(c.label), filter: Boolean(c.filter) }))
+  const rows = arr<Any[]>(block?.rows).filter(Array.isArray)
+  if (!columns.length) return null
+  return (
+    <Section sec={block?.sec}>
+      <Head head={block?.head} id={`${uid}-table-h`} />
+      <DuDataTable
+        columns={columns}
+        rows={rows}
+        searchable={block?.searchable !== false}
+        exportable={block?.exportable !== false}
+        pageSize={Number(block?.pageSize) || 25}
+        noun={str(block?.noun) || 'entries'}
+        title={str(block?.head?.title) || 'table'}
+      />
     </Section>
   )
 }

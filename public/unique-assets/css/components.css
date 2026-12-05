@@ -1333,3 +1333,8 @@ a.c-az__letter:hover { background: var(--btn-bg); color: var(--btn-text); }
   border-color: rgb(255 255 255 / .18);
   background: var(--c-navy-900, #0b1b33);
 }
+
+/* footer map location tabs (FooterOsmMap → OsmPlacesMap) */
+.footer-osm__tabs{display:inline-flex;gap:.25rem;padding:.25rem;border-radius:999px;border:1px solid rgba(0,0,0,.15);margin-left:auto}
+.footer-osm__tab{border:0;background:transparent;color:inherit;font:inherit;font-size:.875rem;font-weight:600;padding:.35rem .9rem;border-radius:999px;cursor:pointer}
+.footer-osm__tab[aria-selected=true]{background:#222;color:#fff}

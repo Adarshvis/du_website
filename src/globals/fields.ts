@@ -94,6 +94,32 @@ export const osmFooterGroup = (label = 'Footer Map (OpenStreetMap)'): Field => (
         },
       ],
     },
+    {
+      name: 'placeLabel',
+      type: 'text',
+      label: 'Tab label for the location above',
+      defaultValue: 'North Campus',
+      admin: {
+        condition: (_d, s) => s?.mode === 'openstreetmap',
+        description: 'Only shown when "More locations" has entries (the map then gets one tab per location).',
+      },
+    },
+    {
+      name: 'places',
+      type: 'array',
+      label: 'More locations (adds tabs to switch the map)',
+      admin: { condition: (_d, s) => s?.mode === 'openstreetmap', initCollapsed: true },
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            { name: 'label', type: 'text', label: 'Tab label', required: true, admin: { width: '40%' } },
+            { name: 'lat', type: 'number', label: 'Latitude', required: true, min: -90, max: 90, admin: { width: '30%', step: 0.0001 } },
+            { name: 'lng', type: 'number', label: 'Longitude', required: true, min: -180, max: 180, admin: { width: '30%', step: 0.0001 } },
+          ],
+        },
+      ],
+    },
   ],
 })
 

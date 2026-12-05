@@ -628,6 +628,49 @@ export const DuHeading: Block = {
   ],
 }
 
+export const DuTable: Block = {
+  slug: 'duTable',
+  labels: { singular: 'Data table', plural: 'Data tables' },
+  interfaceName: 'DuTableBlock',
+  fields: duBlockFields([
+    {
+      name: 'columns',
+      type: 'array',
+      label: 'Columns',
+      dbName: subTable('cols'),
+      minRows: 1,
+      admin: { initCollapsed: true },
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            { name: 'label', type: 'text', label: 'Column heading', required: true, admin: { width: '60%' } },
+            { name: 'filter', type: 'checkbox', label: 'Show as filter in the sidebar', defaultValue: false, admin: { width: '40%' } },
+          ],
+        },
+      ],
+    },
+    {
+      name: 'rows',
+      type: 'json',
+      label: 'Rows',
+      admin: {
+        description:
+          'JSON array of rows, one value per column. A value is text, or {"text": "...", "url": "..."} for a link, or {"img": "/path.jpg"} for a photo. Example: [["Notice A", "2026"], [{"text": "Syllabus", "url": "/file.pdf"}, "2025"]]',
+      },
+    },
+    {
+      type: 'row',
+      fields: [
+        { name: 'searchable', type: 'checkbox', label: 'Search box', defaultValue: true, admin: { width: '25%' } },
+        { name: 'exportable', type: 'checkbox', label: 'CSV export button', defaultValue: true, admin: { width: '25%' } },
+        { name: 'pageSize', type: 'number', label: 'Rows shown before "Show more"', defaultValue: 25, min: 5, admin: { width: '50%' } },
+      ],
+    },
+    { name: 'noun', type: 'text', label: 'Item name for the counter (plural)', defaultValue: 'entries', admin: { description: 'e.g. "Showing 20 of 64 tenders".' } },
+  ]),
+}
+
 export const DuSearchResults: Block = {
   slug: 'duSearchResults',
   labels: { singular: 'Search results', plural: 'Search results' },
@@ -656,5 +699,6 @@ export const duHomeBlocks: Block[] = [
   DuSocial,
   DuRich,
   DuHeading,
+  DuTable,
   DuSearchResults,
 ]

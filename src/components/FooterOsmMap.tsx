@@ -1,5 +1,5 @@
 import React from 'react'
-import { OsmSlippyMap } from './OsmSlippyMap'
+import { OsmPlacesMap } from './OsmPlacesMap'
 
 export interface OsmFooterConfig {
   mode?: 'inherit' | 'openstreetmap' | 'disabled' | string | null
@@ -8,6 +8,8 @@ export interface OsmFooterConfig {
   lng?: number | null
   zoom?: number | null
   height?: number | null
+  placeLabel?: string | null
+  places?: { label?: string | null; lat?: number | null; lng?: number | null }[] | null
 }
 
 const DEFAULT_LAT = 28.6889
@@ -47,31 +49,19 @@ export function FooterOsmMap({ osm, className }: { osm?: OsmFooterConfig | null;
   const resolved = resolveOsmDisplay(osm)
   if (!resolved) return null
 
+  const places = [
+    { label: osm?.placeLabel?.trim() || 'Main campus', lat: resolved.lat, lng: resolved.lng, largerUrl: resolved.largerUrl },
+    ...(osm?.places || [])
+      .filter((p) => p?.label?.trim() && typeof p.lat === 'number' && typeof p.lng === 'number')
+      .map((p) => {
+        const u = buildOsmUrls(p.lat, p.lng, resolved.zoom)
+        return { label: p.label!.trim(), lat: u.lat, lng: u.lng, largerUrl: u.largerUrl }
+      }),
+  ]
+
   return (
     <section className={className ? `footer-osm ${className}` : 'footer-osm'} aria-label={resolved.title}>
-      <div className="footer-osm__head">
-        <h2 className="footer-osm__title">{resolved.title}</h2>
-        <a
-          className="footer-osm__link"
-          href={resolved.largerUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          View larger map ↗
-        </a>
-      </div>
-      <div
-        className="footer-osm__frame-wrap"
-        style={{ '--osm-height': `${resolved.height}px`, height: `${resolved.height}px`, width: '100%' } as React.CSSProperties}
-      >
-        <OsmSlippyMap
-          lat={resolved.lat}
-          lng={resolved.lng}
-          zoom={resolved.zoom}
-          height={resolved.height}
-          title={resolved.title}
-        />
-      </div>
+      <OsmPlacesMap title={resolved.title} places={places} zoom={resolved.zoom} height={resolved.height} />
     </section>
   )
 }
