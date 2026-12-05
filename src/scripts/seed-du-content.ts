@@ -73,7 +73,13 @@ const MENU_SECTION: Record<string, [string, Kind]> = {
 /** Pages that already have structured directories built by seed-du-pages (kept as they are). */
 const KEEP_SLUGS = new Set(['academics/colleges', 'departments'])
 const D: any = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'docs/du-redesign/mockup/data.json'), 'utf8'))
-const slugOf = (page: string) => duHref(`${BASE}?page=${page}`).replace(/^\//, '')
+/** du.ac.in news articles copied as pages (source "news:<articleid>"); others stay links to du.ac.in. */
+const NEWS_SLUG: Record<string, string> = {
+  '18941': 'news/103rd-annual-convocation',
+  '19155': 'news/refund-of-fee-2026-27',
+}
+const newsUrl = (id: string) => `${BASE}?mact=News,cntnt01,detail,0&cntnt01articleid=${id}&cntnt01returnid=219`
+const slugOf = (page: string) => (page.startsWith('news:') ? NEWS_SLUG[page.slice(5)] : duHref(`${BASE}?page=${page}`).replace(/^\//, ''))
 const pageParam = (href?: string) => decodeURIComponent((href || '').match(/[?&]page=([^&#]+)/)?.[1] || '')
 
 const SOURCES: Src[] = []
@@ -123,7 +129,8 @@ async function fetchText(url: string, file: string): Promise<string> {
   }
   throw new Error(`fetch failed: ${url}`)
 }
-const fetchPage = (page: string) => fetchText(`${BASE}?page=${encodeURIComponent(page)}`, path.join(CACHE, `${page.replace(/[^\w.-]/g, '_')}.html`))
+const fetchPage = (page: string) =>
+  fetchText(page.startsWith('news:') ? newsUrl(page.slice(5)) : `${BASE}?page=${encodeURIComponent(page)}`, path.join(CACHE, `${page.replace(/[^\w.-]/g, '_')}.html`))
 
 // Footer / utility pages on www.du.ac.in that were placeholders until now.
 for (const page of ['students-grievance-redressal', 'samarthdu', 'university-of-delhi-foundation', 'udhmodya-foundation', 'du-kulgeet', 'privacy-policy', 'disclaimer', 'examination-results'])
@@ -152,6 +159,8 @@ const DEEP: [string, string, string?][] = [
   ['financial-estimatesannual-accountsexpenditure-details-notificationsminutesrulese-procurement-integrity-pledge-central-vigilance-commission', 'important'],
 ]
 for (const [page, section, title] of DEEP) SOURCES.push({ page, section, kind: 'rich', title })
+SOURCES.push({ page: 'news:18941', section: 'news', kind: 'rich', title: '103rd Annual Convocation' })
+SOURCES.push({ page: 'news:19155', section: 'news', kind: 'rich', title: 'Notice Regarding Refund of Fee 2026-27' })
 // Second level: www.du.ac.in sub-pages linked from the body of a copied page join that page's section.
 // ponytail: one level deep only; third-level links stay pointing at du.ac.in.
 {
@@ -186,7 +195,9 @@ function mapHref(raw?: string): string {
   } catch {
     return ''
   }
-  abs = abs.replace(/^http:\/\/(www\.)?du\.ac\.in/i, 'https://www.du.ac.in')
+  abs = abs.replace(/^https?:\/\/(www\.|dubackup\.)?du\.ac\.in/i, 'https://www.du.ac.in')
+  const article = /du\.ac\.in\/index\.php\?[^#]*mact=News/i.test(abs) && abs.match(/articleid=(\d+)/)?.[1]
+  if (article && NEWS_SLUG[article]) return `/${NEWS_SLUG[article]}`
   if (/[?&]page=/.test(abs) && /du\.ac\.in\/index\.php/i.test(abs)) {
     const local = duHref(abs)
     const slug = local.replace(/^\//, '').split(/[?#]/)[0]
@@ -238,7 +249,7 @@ function mainBody(html: string): { $: $T; mb: cheerio.Cheerio<any>; title: strin
   const title = clean($('title').text()).replace(/\s*-\s*Delhi University$/i, '')
   // regular pages use .main-body; directory pages (Faculties, Centres/Institutes) use .search-light-cont
   const mb = $('#generic .main-body').length ? $('#generic .main-body').first() : $('.search-light-cont').first()
-  mb.find('.search-light-bg-head').remove()
+  mb.find('.search-light-bg-head, #NewsPostDetailTitle, #NewsPostDetailHorizRule, .share-generic, .footnote').remove()
   // Older, commented-out lists sometimes still hold the grouping the visible cards lost
   // (Hostels: "<strong>NORTH CAMPUS</strong><ul><li>…"). Keep name → group for peopleTable.
   hiddenGroups.clear()

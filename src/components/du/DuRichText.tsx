@@ -135,6 +135,8 @@ export function DuRichText({ data }: { data: Any }) {
   if (!children.length) return null
   // runs of 2+ consecutive images render as a photo grid instead of a stack of figures
   const out: React.ReactNode[] = []
+  // images float beside text only; an image with no text around it (e.g. a scanned notice) stays full size
+  const imageOnly = children.every((c) => c?.type === 'upload')
   for (let i = 0; i < children.length; i++) {
     let j = i
     while (children[j]?.type === 'upload') j++
@@ -145,7 +147,7 @@ export function DuRichText({ data }: { data: Any }) {
         </div>,
       )
       i = j - 1
-    } else out.push(block(children[i], i))
+    } else out.push(block(imageOnly ? { ...children[i], value: { ...children[i].value, width: 0 } } : children[i], i))
   }
   return <div className="du-prose">{out}</div>
 }

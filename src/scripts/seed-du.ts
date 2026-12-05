@@ -25,12 +25,12 @@ const L = (label: string, url: string, newTab = false) => ({ label, url, newTab 
 const MOCKUP_DIR = path.resolve(process.cwd(), 'docs/du-redesign/mockup')
 const IMG_DIR = path.join(MOCKUP_DIR, 'img')
 const D: any = JSON.parse(fs.readFileSync(path.join(MOCKUP_DIR, 'data.json'), 'utf8'))
-const DU_NEWS = 'https://www.du.ac.in/index.php?mact=News,cntnt01,detail,0&cntnt01returnid=219&cntnt01articleid='
-/** Ticker targets (the scraped data.json has the NAAC / Refund article links swapped). */
+/** Ticker targets: local pages (seed-du-content copies the two news articles; data.json has NAAC / Refund swapped). */
 const TICKER_URL: Record<string, string> = {
+  '103rd Annual Convocation': '/news/103rd-annual-convocation',
   'Anti-Ragging': '/anti-ragging',
   'NAAC A++': '/about-du/du-naac',
-  'Refund of Fee 2026-27': `${DU_NEWS}19155`,
+  'Refund of Fee 2026-27': '/news/refund-of-fee-2026-27',
 }
 
 /* -------- restore template option -------- */
