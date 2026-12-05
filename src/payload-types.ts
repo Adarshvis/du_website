@@ -67236,6 +67236,9 @@ export interface DuHeroBlock {
    */
   slides?:
     | {
+        /**
+         * An image, or an MP4/WebM video (plays muted; the slide moves on when the video ends).
+         */
         image?: (number | null) | DuMedia;
         chip?: string | null;
         chipTone?: ('gold' | 'ghost') | null;

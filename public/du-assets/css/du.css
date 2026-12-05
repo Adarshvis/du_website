@@ -101,7 +101,7 @@ html[data-sticky=smart] .navrow.is-hidden{transform:translateY(-100%)}
 .dd__panel a:hover{background:var(--c-purple-50);color:var(--c-purple-800)}
 .navrow__emblem,.navrow__compact,.navrow__bar{display:none}
 .navrow__emblem{flex:none}
-.navrow__emblem img{height:36px;width:auto;min-width:36px;max-width:96px;object-fit:contain;background:#fff;border-radius:999px;padding:2px 4px}
+.navrow__emblem img{height:36px;width:auto;min-width:36px;max-width:96px;object-fit:contain}
 .navrow__compact{align-items:center;gap:.3rem;flex:none;margin-left:auto}
 .navrow__bar .menu-btn{display:inline-flex;align-items:center;gap:.4rem;background:none;border:0;color:#fff;font-weight:500;min-height:52px;padding:0}
 /* compact sticky: emblem + search + Admissions appear once the bar is stuck (Home moves to the emblem) */

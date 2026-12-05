@@ -44,7 +44,7 @@ export const DuHero: Block = {
         minRows: 1,
         admin: { initCollapsed: true, description: 'Each slide is one highlight. The first loads eagerly.' },
         fields: [
-          duImage('image', 'Slide image'),
+          duImage('image', 'Slide image or video', { admin: { description: 'An image, or an MP4/WebM video (plays muted; the slide moves on when the video ends).' } }),
           {
             type: 'row',
             fields: [

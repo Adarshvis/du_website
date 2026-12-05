@@ -52,7 +52,20 @@ export function DuHeroBlock({ block }: P) {
                   ) : null}
                 </div>
                 <div className="slide__media">
-                  <Img media={s.image} className="slide__img" loading={i === 0 ? 'eager' : 'lazy'} />
+                  {str(s.image?.mimeType).startsWith('video/') && str(s.image?.url) ? (
+                    // du.js plays the active slide's video and pauses the rest (and honours the pause button)
+                    <video
+                      className="slide__img"
+                      src={s.image.url}
+                      muted
+                      playsInline
+                      autoPlay={i === 0}
+                      preload={i === 0 ? 'auto' : 'metadata'}
+                      aria-label={str(s.image.alt) || undefined}
+                    />
+                  ) : (
+                    <Img media={s.image} className="slide__img" loading={i === 0 ? 'eager' : 'lazy'} />
+                  )}
                 </div>
               </div>
             </div>
