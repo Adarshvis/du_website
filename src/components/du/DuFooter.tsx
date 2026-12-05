@@ -27,7 +27,7 @@ export function DuFooter({ data }: { data: Any }) {
   const copyright = `© ${bar.showDynamicYear === false ? '' : `${year} `}${str(bar.copyrightText) || 'University of Delhi'}`.trim()
 
   return (
-    <footer className="footer">
+    <footer className="footer" id="footer">
       <div className="wrap footer__main">
         <div className="footer__brand">
           {b.logo ? <Img media={b.logo} alt={str(b.logoAlt) || 'University of Delhi'} /> : null}

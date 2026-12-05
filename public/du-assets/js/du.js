@@ -7,9 +7,11 @@
   let heroTimer = null
   let liveEl = null
   let langObs = null
+  let a11yCleanup = null
   if (typeof window !== 'undefined') {
     window.__duCleanup = () => {
       if (heroTimer) clearTimeout(heroTimer)
+      a11yCleanup?.()
       langObs?.disconnect()
       liveEl?.remove()
       ac?.abort()
@@ -90,8 +92,21 @@
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return
     if (menu && !menu.hidden) closeMenu()
-    else closeAll()
+    else {
+      // focus inside the panel being hidden goes back to the button that opened it (it would be lost otherwise)
+      const inPanel = document.activeElement?.closest?.('.panel:not([hidden])')
+      closeAll()
+      if (inPanel) $$('[aria-controls="' + inPanel.id + '"]').find(x => x.offsetParent)?.focus()
+    }
   }, opts)
+
+  // keyboard: a directory / search panel closes once focus moves out of it (and not to its own button),
+  // so it never stays open on top of the element that now has focus
+  const leaving = (e, box) => e.relatedTarget instanceof Node && !box.contains(e.relatedTarget)
+  $$('.panel').forEach(p => p.addEventListener('focusout', e => {
+    if (p.hidden || !leaving(e, p) || e.relatedTarget.closest?.('[aria-controls="' + p.id + '"]')) return
+    closeAll()
+  }, opts))
 
   const tabify = (list) => {
     const tabs = $$('[role=tab]', list)
@@ -288,10 +303,23 @@
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       const open = dds.find(b => b.getAttribute('aria-expanded') === 'true')
+      const inQuick = !!qm?.contains(document.activeElement)
       closeDd()
       setQuick(false)
-      open?.focus()
+      if (open) open.focus()
+      else if (inQuick) ql?.focus()
     }
+  }, opts)
+  // keyboard: a dropdown / Quick links menu closes once focus leaves it, so it never covers the focused element
+  dds.forEach((b) => {
+    const li = b.parentElement
+    li?.addEventListener('focusout', (e) => {
+      if (b.getAttribute('aria-expanded') === 'true' && leaving(e, li)) closeDd()
+    }, opts)
+  })
+  const quickEl = ql?.closest('.quick')
+  quickEl?.addEventListener('focusout', (e) => {
+    if (qm?.classList.contains('open') && leaving(e, quickEl)) setQuick(false)
   }, opts)
 
   // look: ?hero=white|tint|photo|classic and ?bar=white|lavender|gold|cream
@@ -346,6 +374,8 @@
         (ds === 'up' && size > 1)
       b.setAttribute('aria-pressed', String(active))
     })
+    // the "Adjust Font Sizing" stepper in the Accessibility Adjustments panel shows the same value
+    $$('[data-a11y-out="size"]').forEach((o) => { o.textContent = size === 1 ? 'Default' : Math.round(size * 100) + '%' })
     try { localStorage.setItem('du-size', String(size)) } catch {}
     if (shouldAnnounce) announce(`Text size set to ${Math.round(size * 100)} percent`)
     dispatchEvent(new Event('resize'))
@@ -374,6 +404,7 @@
   const setContrast = (on, shouldAnnounce) => {
     document.documentElement.classList.toggle('hc', on)
     if (hc) hc.setAttribute('aria-pressed', String(on))
+    $$('[data-a11y="hc"]').forEach((b) => b.setAttribute('aria-checked', String(on)))
     try { localStorage.setItem('du-hc', on ? '1' : '0') } catch {}
     if (shouldAnnounce) announce(on ? 'High contrast enabled' : 'High contrast disabled')
   }
@@ -455,6 +486,8 @@
     'DU Ranking': 'डीयू रैंकिंग',
     'Student Grievance Redressal': 'छात्र शिकायत निवारण',
     'Accessibility Statement': 'सुगम्यता विवरण',
+    'Accessibility': 'सुगम्यता',
+    'Accessibility options': 'सुगम्यता विकल्प',
     'Sitemap': 'साइटमैप',
     'Help': 'सहायता',
     'Feedback': 'प्रतिक्रिया',
@@ -732,7 +765,8 @@
     const live = hero.querySelector('.hero__slides')
     if (sl.length) {
       let cur = 0
-      let stopped = matchMedia('(prefers-reduced-motion: reduce)').matches
+      // starts paused under reduced motion, or with "Stop Animations" on in the Accessibility Adjustments panel
+      let stopped = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-stop')
       let held = false
       const show = (n, announce) => {
         cur = (n + sl.length) % sl.length
@@ -781,4 +815,384 @@
     const t = document.querySelector('.strip__track')
     t?.scrollBy({ left: Number(b.dataset.strip) * t.clientWidth * 0.7 })
   }, opts))
+
+  // ===== Accessibility Adjustments panel (built in, no third-party script). Markup: DuA11yPanel.tsx; styles: du.css =====
+  // Choices are saved as flat JSON in localStorage "du-a11y" and applied as classes / CSS variables on <html>:
+  // true → .a11y-<key> · number or #rrggbb → .a11y-<key> + --a11y-<key> · word → .a11y-<key>-<word>.
+  // The head script in layout.tsx applies the same mapping before first paint. Font size (du-size) and high contrast
+  // (du-hc) keep their own keys, shared with the A− / A / A+ and ◐ buttons in the header.
+  {
+    const rootEl = document.documentElement
+    const a11yPanel = document.getElementById('a11y-panel')
+    const a11yBackdrop = document.querySelector('.a11yp-backdrop')
+    const KEY_RE = /^[a-z][a-z0-9-]*$/
+    // steppers: [min, max, step]; 1 = default
+    const STEPS = { zoom: [0.8, 1.5, 0.1], lh: [0.8, 2, 0.1], ls: [0.9, 2, 0.1] }
+    // profiles switch on a set of the adjustments below; switching one off removes what it set (unless another
+    // active profile sets the same thing)
+    const PROFILES = {
+      seizure: { stop: true, sat: 'low' },
+      vision: { zoom: 1.2, font: true, titles: true, focus: true },
+      adhd: { stop: true, mask: true },
+      cognitive: { titles: true, links: true, guide: true, stop: true },
+      keyboard: { focus: true, stop: true },
+      blind: { stop: true, mute: true },
+      older: { size: 1.15, font: true, lh: 1.2, cursor: 'black' },
+    }
+    let a11y = {}
+    try {
+      const raw = JSON.parse(localStorage.getItem('du-a11y') || '{}')
+      if (raw && typeof raw === 'object' && !Array.isArray(raw)) a11y = raw
+    } catch {}
+
+    const applyA11y = () => {
+      ;[...rootEl.classList].forEach((c) => { if (c.startsWith('a11y-') && c !== 'a11y-hidebtn') rootEl.classList.remove(c) })
+      for (let i = rootEl.style.length - 1; i >= 0; i--) {
+        const p = rootEl.style[i]
+        if (p.startsWith('--a11y-')) rootEl.style.removeProperty(p)
+      }
+      for (const k of Object.keys(a11y)) {
+        if (!KEY_RE.test(k)) continue
+        const v = a11y[k]
+        if (v === true) rootEl.classList.add('a11y-' + k)
+        else if (typeof v === 'number' && isFinite(v)) { rootEl.classList.add('a11y-' + k); rootEl.style.setProperty('--a11y-' + k, String(v)) }
+        else if (typeof v === 'string') {
+          if (/^#[0-9a-f]{6}$/i.test(v)) { rootEl.classList.add('a11y-' + k); rootEl.style.setProperty('--a11y-' + k, v) }
+          else if (/^[a-z]+$/.test(v)) rootEl.classList.add('a11y-' + k + '-' + v)
+        }
+      }
+    }
+    const pct = (v) => (Math.abs(v - 1) < 0.001 ? 'Default' : Math.round(v * 100) + '%')
+    const valueOf = (k) => (k === 'size' ? size : typeof a11y[k] === 'number' ? a11y[k] : 1)
+    const isOn = (k, v) => (k === 'hc' ? rootEl.classList.contains('hc') : v ? a11y[k] === v : a11y[k] === true)
+    const visible = (el) => !!el && el.isConnected && el.getClientRects().length > 0
+    const textOf = (id) => ((id && document.getElementById(id)?.textContent) || '').trim()
+    const labelOf = (b) => textOf(b.getAttribute('aria-labelledby')) || (b.querySelector('.a11yp__lbl')?.textContent || '').trim()
+    const groupOf = (b) => textOf(b.closest('[role=group]')?.getAttribute('aria-labelledby'))
+
+    const syncA11y = () => {
+      $$('[data-a11y]').forEach((b) => b.setAttribute('aria-checked', String(isOn(b.dataset.a11y, b.dataset.v))))
+      $$('[data-a11y-out]').forEach((o) => { o.textContent = pct(valueOf(o.dataset.a11yOut)) })
+      $$('[data-a11y-color]').forEach((b) => b.setAttribute('aria-pressed', String(a11y[b.dataset.a11yColor] === b.dataset.v)))
+    }
+    const saveA11y = () => {
+      try {
+        if (Object.keys(a11y).length) localStorage.setItem('du-a11y', JSON.stringify(a11y))
+        else localStorage.removeItem('du-a11y')
+      } catch {}
+    }
+    const put = (k, v) => {
+      if (k === 'size') { setSize(v ?? 1, false); return }
+      if (v === undefined || v === false || v === null) delete a11y[k]
+      else a11y[k] = v
+      if (k === 'contrast' && v) setContrast(false, false) // dark / light contrast replace high contrast
+    }
+    const commit = () => { applyA11y(); saveA11y(); syncA11y(); runFx() }
+
+    const toggleProfile = (name) => {
+      const p = PROFILES[name]
+      if (!p) return false
+      const on = a11y['p-' + name] !== true
+      if (on) {
+        a11y['p-' + name] = true
+        Object.entries(p).forEach(([k, v]) => put(k, v))
+      } else {
+        delete a11y['p-' + name]
+        Object.keys(p).forEach((k) => {
+          const other = Object.keys(PROFILES).find((n) => a11y['p-' + n] === true && k in PROFILES[n])
+          put(k, other ? PROFILES[other][k] : undefined)
+        })
+      }
+      commit()
+      return on
+    }
+    const toggle = (k, v) => {
+      if (k.startsWith('p-')) return toggleProfile(k.slice(2))
+      if (k === 'hc') {
+        const on = !rootEl.classList.contains('hc')
+        if (on) delete a11y.contrast
+        setContrast(on, false)
+        commit()
+        return on
+      }
+      const on = !isOn(k, v)
+      put(k, on ? v || true : undefined)
+      commit()
+      return on
+    }
+    const step = (k, dir) => {
+      if (k === 'size') {
+        const next = dir > 0
+          ? (SIZE_STEPS.find((x) => x > size + 0.001) ?? SIZE_STEPS[SIZE_STEPS.length - 1])
+          : ([...SIZE_STEPS].reverse().find((x) => x < size - 0.001) ?? SIZE_STEPS[0])
+        setSize(next, false)
+        return next
+      }
+      const r = STEPS[k]
+      if (!r) return 1
+      const next = Math.min(r[1], Math.max(r[0], Math.round((valueOf(k) + dir * r[2]) * 100) / 100))
+      put(k, Math.abs(next - 1) < 0.001 ? undefined : next)
+      commit()
+      return next
+    }
+
+    // reading guide, reading mask and text magnifier follow the pointer (one rAF per frame)
+    const fx = {}
+    const fxEl = (name) => {
+      if (!fx[name]) {
+        const d = document.createElement('div')
+        d.className = 'a11yx a11y-fx-' + name
+        d.setAttribute('aria-hidden', 'true')
+        document.body.appendChild(d)
+        fx[name] = d
+      }
+      return fx[name]
+    }
+    let px = innerWidth / 2
+    let py = innerHeight / 2
+    let pTarget = null
+    let fxRaf = 0
+    const drawFx = () => {
+      fxRaf = 0
+      if (a11y.guide) {
+        const g = fxEl('guide')
+        g.style.transform = `translate(${Math.round(px - g.offsetWidth / 2)}px,${Math.round(py + 16)}px)`
+      }
+      if (a11y.mask) {
+        const m = fxEl('mask')
+        m.style.transform = `translateY(${Math.round(py - m.offsetHeight / 2)}px)`
+      }
+      if (a11y.magnify) {
+        const m = fxEl('mag')
+        const t = pTarget?.closest?.('p,li,h1,h2,h3,h4,h5,h6,a,button,label,td,th,dt,dd,figcaption,blockquote,summary,span,strong,em,b,time,small')
+        const text = t && !t.closest('.a11yx') ? (t.innerText || t.textContent || '').replace(/\s+/g, ' ').trim() : ''
+        if (!text) { m.hidden = true; return }
+        const shown = text.length > 280 ? text.slice(0, 280) + '…' : text
+        if (m.textContent !== shown) m.textContent = shown
+        m.hidden = false
+        const w = m.offsetWidth
+        const h = m.offsetHeight
+        const x = Math.max(8, Math.min(px + 16, innerWidth - w - 8))
+        const y = py + 28 + h > innerHeight - 8 ? py - h - 16 : py + 28
+        m.style.transform = `translate(${Math.round(x)}px,${Math.round(Math.max(8, y))}px)`
+      }
+    }
+    addEventListener('pointermove', (e) => {
+      if (!(a11y.guide || a11y.mask || a11y.magnify)) return
+      px = e.clientX
+      py = e.clientY
+      pTarget = e.target
+      if (!fxRaf) fxRaf = requestAnimationFrame(drawFx)
+    }, opts ? { ...opts, passive: true } : { passive: true })
+    document.addEventListener('pointerout', (e) => { if (!e.relatedTarget && fx.mag) fx.mag.hidden = true }, opts)
+
+    // mute sounds: mute every audio / video now and whenever one starts playing; unmute only what was muted here
+    const mutedHere = new Set()
+    document.addEventListener('play', (e) => {
+      const m = e.target
+      if (!(m instanceof HTMLMediaElement)) return
+      if (a11y.mute && !m.muted) { m.muted = true; mutedHere.add(m) }
+      if (a11y.stop && m instanceof HTMLVideoElement && m.autoplay) m.pause()
+    }, opts ? { ...opts, capture: true } : true)
+
+    // read mode: the text of #main (headings, paragraphs, lists, links, tables) in one plain column
+    let reader = null
+    const R_KEEP = new Set(['H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'P', 'UL', 'OL', 'LI', 'A', 'TABLE', 'THEAD', 'TBODY', 'TFOOT', 'TR', 'TH', 'TD', 'CAPTION', 'BLOCKQUOTE', 'STRONG', 'EM', 'B', 'I', 'BR', 'DL', 'DT', 'DD', 'FIGCAPTION', 'TIME', 'ABBR', 'CODE', 'KBD', 'MARK', 'PRE', 'SUP', 'SUB'])
+    const R_BLOCK = new Set(['H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'P', 'UL', 'OL', 'LI', 'TABLE', 'BLOCKQUOTE', 'DL', 'PRE', 'FIGCAPTION'])
+    const R_ATTRS = ['href', 'colspan', 'rowspan', 'scope', 'lang', 'dir', 'datetime']
+    const R_WRAP = /^(DIV|SECTION|ARTICLE|HEADER|FOOTER|ASIDE|NAV|MAIN|FIGURE|ADDRESS|FIELDSET|DETAILS|SUMMARY|LEGEND|HGROUP)$/
+    const readerClean = (node) => {
+      for (const c of [...node.childNodes]) {
+        if (c.nodeType === 8) { c.remove(); continue }
+        if (c.nodeType !== 1) continue
+        readerClean(c)
+        const tag = c.tagName
+        if (R_KEEP.has(tag)) {
+          for (const a of [...c.attributes]) if (!R_ATTRS.includes(a.name)) c.removeAttribute(a.name)
+          if (/^\s*javascript:/i.test(c.getAttribute('href') || '')) c.removeAttribute('href')
+        } else if (R_WRAP.test(tag)) {
+          // a box of inline content becomes a paragraph; a box of blocks is unwrapped
+          if (![...c.children].some((x) => R_BLOCK.has(x.tagName)) && c.textContent.trim()) {
+            const p = document.createElement('p')
+            p.append(...c.childNodes)
+            c.replaceWith(p)
+          } else c.replaceWith(...c.childNodes)
+        } else {
+          // other inline wrappers (span, label…) are unwrapped; a space keeps the text of two neighbouring elements apart
+          const gap = c.nextSibling?.nodeType === 1 ? [' '] : []
+          c.replaceWith(...c.childNodes, ...gap)
+        }
+      }
+    }
+    const buildReader = () => {
+      const main = document.getElementById('main')
+      if (!main) return
+      const doc = main.cloneNode(true)
+      doc.querySelectorAll('script,style,noscript,template,iframe,video,audio,canvas,svg,img,picture,source,form,input,button,select,textarea,dialog,[aria-hidden="true"],.sr').forEach((e) => e.remove())
+      readerClean(doc)
+      ;[...doc.querySelectorAll('*')].reverse().forEach((e) => { if (!/^(BR|TD|TH|TR)$/.test(e.tagName) && !e.textContent.trim()) e.remove() })
+      reader = document.createElement('div')
+      reader.className = 'a11y-reader'
+      reader.innerHTML = '<div class="a11y-reader__bar"><div class="a11y-reader__in"><span class="a11y-reader__ttl">Read mode</span>' +
+        '<button type="button" data-a11y-open aria-haspopup="dialog" aria-expanded="false" aria-controls="a11y-panel">Accessibility adjustments</button>' +
+        '<button type="button" data-a11y-readexit>Exit read mode</button></div></div>'
+      const m = document.createElement('main')
+      m.className = 'a11y-reader__doc'
+      m.tabIndex = -1
+      m.append(...doc.childNodes)
+      reader.appendChild(m)
+      document.body.appendChild(reader)
+      scrollTo(0, 0)
+    }
+
+    const runFx = () => {
+      ;['guide', 'mask', 'mag'].forEach((n) => {
+        const want = n === 'mag' ? a11y.magnify : a11y[n]
+        if (want) { if (n !== 'mag') fxEl(n) } else if (fx[n]) { fx[n].remove(); delete fx[n] }
+      })
+      if ((a11y.guide || a11y.mask) && !fxRaf) fxRaf = requestAnimationFrame(drawFx)
+      $$('audio,video').forEach((m) => {
+        if (a11y.mute && !m.muted) { m.muted = true; mutedHere.add(m) }
+        else if (!a11y.mute && mutedHere.has(m)) { m.muted = false; mutedHere.delete(m) }
+      })
+      if (a11y.stop) {
+        document.querySelector('.hero__pause[aria-pressed="false"]')?.click()
+        document.querySelector('.highlights:not(.is-paused) .marquee__btn')?.click()
+        $$('video').forEach((v) => { if (!v.paused) v.pause() })
+      }
+      if (a11y.read && !reader) buildReader()
+      else if (!a11y.read && reader) { reader.remove(); reader = null }
+    }
+
+    // open / close: a modal dialog; focus starts on Close and returns to the button that opened it
+    let a11yOpener = null
+    const setExpanded = (v) => $$('[aria-controls="a11y-panel"]').forEach((b) => b.setAttribute('aria-expanded', String(v)))
+    const fallbackFocus = () =>
+      [document.querySelector('.a11y-reader [data-a11y-open]'), document.querySelector('.tools__a11y'), ...$$('.tools a[href],.tools button')].find(visible) ||
+      document.getElementById('main')
+    const openA11y = (from) => {
+      if (!a11yPanel || !a11yPanel.hidden) return
+      a11yOpener = from || null
+      closeAll()
+      a11yPanel.hidden = false
+      if (a11yBackdrop) a11yBackdrop.hidden = false
+      setExpanded(true)
+      document.body.style.overflow = 'hidden'
+      syncA11y()
+      a11yPanel.querySelector('.a11yp__close')?.focus()
+    }
+    const closeA11y = (refocus) => {
+      if (!a11yPanel || a11yPanel.hidden) return
+      a11yPanel.hidden = true
+      if (a11yBackdrop) a11yBackdrop.hidden = true
+      setExpanded(false)
+      document.body.style.overflow = ''
+      if (refocus) (visible(a11yOpener) ? a11yOpener : fallbackFocus())?.focus()
+      a11yOpener = null
+    }
+    const resetA11y = () => {
+      a11y = {}
+      setSize(1, false)
+      setContrast(false, false)
+      try { sessionStorage.removeItem('du-a11y-hide') } catch {}
+      rootEl.classList.remove('a11y-hidebtn')
+      commit()
+      announce('All accessibility settings have been reset')
+    }
+    const hideA11y = () => {
+      try { sessionStorage.setItem('du-a11y-hide', '1') } catch {}
+      rootEl.classList.add('a11y-hidebtn')
+      closeA11y(true)
+      announce('The accessibility button is hidden until you close this tab. To open the adjustments again, use the button on the Help page.')
+    }
+    const goLink = (v) => {
+      if (!v) { a11yPanel?.querySelector('#a11yp-links')?.focus(); return }
+      closeA11y(false)
+      if (v.charAt(0) !== '#') { location.assign(v); return }
+      if (v === '#hq' && !visible(document.getElementById('hq'))) {
+        // below 1181px the header search box is hidden: open the search panel instead (it focuses its own field)
+        const b = $$('[aria-controls="p-search"]').find(visible)
+        if (b) { b.click(); return }
+      }
+      let el = v === '#main' && reader ? reader.querySelector('.a11y-reader__doc') : document.querySelector(v)
+      if (v === '#navrow' && el) el = $$('a[href],button', el).find(visible) || el
+      if (!el) return
+      if (!el.matches('a[href],button,input,select,textarea,[tabindex]')) el.setAttribute('tabindex', '-1')
+      el.focus()
+    }
+
+    document.addEventListener('click', (e) => {
+      const t = e.target instanceof Element ? e.target : null
+      const opener = t?.closest('[data-a11y-open]')
+      if (opener) { e.preventDefault(); openA11y(opener); return }
+      if (t?.closest('[data-a11y-readexit]')) {
+        put('read', undefined)
+        commit()
+        announce('Read mode off')
+        ;[document.querySelector('.tools__a11y'), document.getElementById('main')].find(visible)?.focus()
+      }
+    }, opts)
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && a11yPanel && !a11yPanel.hidden) closeA11y(true) }, opts)
+    // keep keyboard focus inside the open dialog
+    document.addEventListener('focusin', (e) => {
+      if (a11yPanel && !a11yPanel.hidden && e.target instanceof Node && !a11yPanel.contains(e.target)) a11yPanel.querySelector('.a11yp__close')?.focus()
+    }, opts)
+    a11yBackdrop?.addEventListener('click', () => closeA11y(true), opts)
+    a11yPanel?.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { e.stopPropagation(); closeA11y(true); return }
+      if (e.key !== 'Tab') return
+      const f = $$('a[href],button:not([disabled]),input:not([type=hidden]),select,textarea', a11yPanel).filter(visible)
+      if (!f.length) return
+      const first = f[0]
+      const last = f[f.length - 1]
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus() }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() }
+    }, opts)
+    a11yPanel?.addEventListener('click', (e) => {
+      const t = e.target instanceof Element ? e.target : null
+      if (!t) return
+      if (t.closest('.a11yp__close')) { closeA11y(true); return }
+      if (t.closest('[data-a11y-close]')) { closeA11y(false); return }
+      const sw = t.closest('[data-a11y]')
+      if (sw) { announce(`${labelOf(sw)} ${toggle(sw.dataset.a11y, sw.dataset.v) ? 'on' : 'off'}`); return }
+      const row = t.closest('.a11yp__row')
+      if (row) { row.querySelector('[data-a11y]')?.click(); return }
+      const st = t.closest('[data-a11y-step]')
+      if (st) { announce(`${groupOf(st)} ${pct(step(st.dataset.a11yStep, Number(st.dataset.dir) || 1))}`); return }
+      const col = t.closest('[data-a11y-color]')
+      if (col) {
+        const k = col.dataset.a11yColor
+        const same = a11y[k] === col.dataset.v
+        put(k, same ? undefined : col.dataset.v)
+        commit()
+        announce(`${groupOf(col)}: ${same ? 'default' : col.getAttribute('aria-label')}`)
+        return
+      }
+      const cancel = t.closest('[data-a11y-color-reset]')
+      if (cancel) { put(cancel.dataset.a11yColorReset, undefined); commit(); announce(`${groupOf(cancel)}: default`); return }
+      if (t.closest('[data-a11y-reset]')) { resetA11y(); return }
+      if (t.closest('[data-a11y-hide]')) { hideA11y(); return }
+      if (t.closest('[data-a11y-go]')) goLink(a11yPanel.querySelector('#a11yp-links')?.value)
+    }, opts)
+    a11yPanel?.querySelector('.a11yp__dict')?.addEventListener('submit', (e) => {
+      const q = e.currentTarget.querySelector('input[type=search]')
+      if (!q || !q.value.trim()) { e.preventDefault(); q?.focus() }
+    }, opts)
+    // the header ◐ button turning high contrast on replaces dark / light contrast
+    hc?.addEventListener('click', () => { if (rootEl.classList.contains('hc') && a11y.contrast) { delete a11y.contrast; commit() } }, opts)
+
+    a11yCleanup = () => {
+      if (fxRaf) cancelAnimationFrame(fxRaf)
+      Object.values(fx).forEach((d) => d.remove())
+      reader?.remove()
+      if (a11yPanel && !a11yPanel.hidden) {
+        a11yPanel.hidden = true
+        if (a11yBackdrop) a11yBackdrop.hidden = true
+        setExpanded(false)
+      }
+    }
+    applyA11y()
+    syncA11y()
+    runFx()
+  }
 })()

@@ -5,7 +5,8 @@
  */
 import React from 'react'
 import { A, arr, cx, Img, isExternalUrl, str, type Any } from './lib'
-import { Icon, PausePlay } from './DuIcons'
+import { Accessibility, Icon, PausePlay } from './DuIcons'
+import { DuA11yPanel } from './DuA11yPanel'
 
 function ExtLabel({ href, label }: { href?: string | null; label: string }) {
   return (
@@ -204,6 +205,19 @@ export function DuHeader({ data, currentPath }: { data: Any; currentPath?: strin
               <A href={str(u.srAccess?.url) || '/screen-reader-access'} className="tools__sr">
                 {str(u.srAccess?.label) || 'Screen reader access'}
               </A>
+              {/* opens the built-in Accessibility Adjustments panel (DuA11yPanel; behaviour in du.js) */}
+              <button
+                type="button"
+                className="tools__a11y"
+                data-a11y-open
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-controls="a11y-panel"
+                aria-label="Accessibility options"
+                title="Accessibility options"
+              >
+                <Accessibility size={20} />
+              </button>
               <span className="lang" role="group" aria-label="Language switch">
                 <button type="button" data-du-lang="hi" lang="hi" aria-pressed="false">
                   {str(u.hindiLabel) || 'हिंदी'}
@@ -356,7 +370,7 @@ export function DuHeader({ data, currentPath }: { data: Any; currentPath?: strin
           <div className="menu__body">
             <ul className="menu__list" role="tablist" aria-orientation="vertical">
               {directories.map((d: Any, di: number) => (
-                <li key={`dir-${di}`}>
+                <li key={`dir-${di}`} role="presentation">
                   <button type="button" role="tab" id={`mt-d${di}`} aria-controls={`mp-d${di}`} aria-selected={di === 0}>
                     {d.buttonLabel}
                     <Icon name="arrow-right" size={22} />
@@ -364,7 +378,7 @@ export function DuHeader({ data, currentPath }: { data: Any; currentPath?: strin
                 </li>
               ))}
               {nav.map((n: Any, ni: number) => (
-                <li key={`nav-${ni}`}>
+                <li key={`nav-${ni}`} role="presentation">
                   <button type="button" role="tab" id={`mt-${ni}`} aria-controls={`mp-${ni}`} aria-selected={directories.length === 0 && ni === 0}>
                     {n.label}
                     <Icon name="arrow-right" size={22} />
@@ -430,6 +444,8 @@ export function DuHeader({ data, currentPath }: { data: Any; currentPath?: strin
           </div>
         </div>
       </div>
+
+      <DuA11yPanel srAccessUrl={str(u.srAccess?.url) || undefined} />
 
       {/* highlights ticker */}
       {hl.enabled !== false && hlItems.length ? (

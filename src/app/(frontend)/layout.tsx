@@ -280,12 +280,17 @@ export default async function FrontendLayout({
         data-hero={look.hero}
         data-bar={look.bar}
         data-sticky={look.sticky}
+        // du.css sets html{scroll-behavior:smooth}; this tells Next.js to switch it off during route changes
+        data-scroll-behavior="smooth"
         suppressHydrationWarning
       >
         <head>
           <script
             dangerouslySetInnerHTML={{
-              __html: `try{var d=document.documentElement;d.className=d.className.replace('no-js','js');var sz=Number(localStorage.getItem('du-size'));if(sz>=0.85&&sz<=1.3){d.style.setProperty('--root',Math.round(sz*100)+'%');d.style.setProperty('--ts',String(sz));}if(localStorage.getItem('du-hc')==='1')d.classList.add('hc');if(localStorage.getItem('du-lang')==='hi')d.lang='hi';}catch(e){}`,
+              __html: `try{var d=document.documentElement;d.className=d.className.replace('no-js','js');var sz=Number(localStorage.getItem('du-size'));if(sz>=0.85&&sz<=1.3){d.style.setProperty('--root',Math.round(sz*100)+'%');d.style.setProperty('--ts',String(sz));}if(localStorage.getItem('du-hc')==='1')d.classList.add('hc');if(localStorage.getItem('du-lang')==='hi')d.lang='hi';}catch(e){}` +
+                // Accessibility Adjustments panel: re-apply the saved choices (localStorage du-a11y) before first paint,
+                // with the same key → class / CSS variable mapping as applyA11y() in du-assets/js/du.js
+                `try{var a=JSON.parse(localStorage.getItem('du-a11y')||'{}')||{};for(var k in a){if(!/^[a-z][a-z0-9-]*$/.test(k))continue;var v=a[k];if(v===true)d.classList.add('a11y-'+k);else if(typeof v==='number'&&isFinite(v)){d.classList.add('a11y-'+k);d.style.setProperty('--a11y-'+k,String(v));}else if(typeof v==='string'){if(/^#[0-9a-f]{6}$/i.test(v)){d.classList.add('a11y-'+k);d.style.setProperty('--a11y-'+k,v);}else if(/^[a-z]+$/.test(v))d.classList.add('a11y-'+k+'-'+v);}}if(sessionStorage.getItem('du-a11y-hide')==='1')d.classList.add('a11y-hidebtn');}catch(e){}`,
             }}
           />
           <link rel="preconnect" href="https://fonts.googleapis.com" />
