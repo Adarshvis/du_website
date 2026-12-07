@@ -25,6 +25,13 @@ const L = (label: string, url: string, newTab = false) => ({ label, url, newTab 
 const MOCKUP_DIR = path.resolve(process.cwd(), 'docs/du-redesign/mockup')
 const IMG_DIR = path.join(MOCKUP_DIR, 'img')
 const D: any = JSON.parse(fs.readFileSync(path.join(MOCKUP_DIR, 'data.json'), 'utf8'))
+/** Ticker targets: local pages (seed-du-content copies the two news articles; data.json has NAAC / Refund swapped). */
+const TICKER_URL: Record<string, string> = {
+  '103rd Annual Convocation': '/news/103rd-annual-convocation',
+  'Anti-Ragging': '/anti-ragging',
+  'NAAC A++': '/about-du/du-naac',
+  'Refund of Fee 2026-27': '/news/refund-of-fee-2026-27',
+}
 
 /* -------- restore template option -------- */
 const tIdx = process.argv.indexOf('--template')
@@ -233,7 +240,8 @@ await payload.updateGlobal({
       label: 'Highlights',
       items: D.ticker.map((t: any) => ({
         label: t.label,
-        url: duHref(t.href),
+        // local page where one exists; otherwise the specific news article (not the generic /news list)
+        url: TICKER_URL[t.label] || (/mact=News/i.test(t.href) ? t.href : duHref(t.href)),
         urgent: /Refund/i.test(t.label),
       })),
     },
