@@ -107,14 +107,16 @@ const panelHtml = (id, title, groups, cols = 3) => `
     </div>
   </div>
 </div>`
-const recog = [U(/Eminence/), U(/^NAAC/)]
-const quick = [U(/Samarth/), U(/Grievance/), U(/कुलगीत/), U(/UoD Foundation/), U(/Udhmodya/)]
+const recog = [U(/Eminence/), U(/^NAAC/), U(/Grievance/)] // Student Grievance shown in the bar (5 Dec), not hidden in Quick links
+const quick = [U(/Samarth/), U(/कुलगीत/), U(/UoD Foundation/), U(/Udhmodya/)]
 const DIRECTORY = [['p-colleges', 'Colleges', 'Colleges A–Z', D.colleges, 4], ['p-depts', 'Departments', 'Departments by faculty', D.departments, 3], ['p-imp', 'Important Links', 'Important links', D.important, 3]]
 const header = `
 <a class="skip" href="#main">Skip to main content</a>
 <header class="site-header">
+ <div class="wrap hdr2">
+  <a class="logo hdr2__logo" href="#"><img src="${img(D.logo)}" alt="University of Delhi — दिल्ली विश्वविद्यालय" width="260" height="79"></a>
   <div class="ubar">
-    <div class="wrap ubar__in">
+    <div class="ubar__in">
       <span class="ubar__rec">${recog.map((x) => A(x.href, esc(x.label))).join('<i class="ubar__dot" aria-hidden="true"></i>')}</span>
       <span class="quick">
         <button class="utility__toggle" aria-expanded="false" aria-controls="quicklinks">Quick links ${svg('down', 16)}</button>
@@ -130,8 +132,7 @@ const header = `
     </div>
   </div>
   <div class="logorow">
-    <div class="wrap logorow__in">
-      <a class="logo" href="#"><img src="${img(D.logo)}" alt="University of Delhi — दिल्ली विश्वविद्यालय" width="260" height="79"></a>
+    <div class="logorow__in">
       <div class="logorow__right">
         <div class="dirbtns">${DIRECTORY.map(([id, label]) => `<button aria-expanded="false" aria-controls="${id}">${label} ${svg('down', 16)}</button>`).join('')}</div>
         <form class="hsearch" role="search" onsubmit="return false"><label class="sr" for="hq">Search du.ac.in</label><input id="hq" type="search" placeholder="Search du.ac.in"><button aria-label="Search">${svg('search', 18)}</button></form>
@@ -139,6 +140,7 @@ const header = `
       </div>
     </div>
   </div>
+ </div>
 </header>
 <nav class="navrow" id="navrow" aria-label="Main">
   <div class="wrap navrow__in">
@@ -608,6 +610,31 @@ main{position:relative}
 .logorow__in{display:flex;align-items:center;gap:1.5rem;min-height:82px}
 .logo img{height:clamp(48px,4.4vw,62px);width:auto}
 .logorow__right{margin-left:auto;display:flex;align-items:center;gap:.9rem}
+/* two-column header (5 Dec): logo on the left spanning both rows; utility row + directory/search row on the right.
+   Below 1281px it falls back to the stacked layout (utility bar full width on top, logo + buttons under it). */
+.hdr2{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"logo ubar" "logo row";column-gap:2.2rem}
+.hdr2__logo{grid-area:logo;align-self:center;display:block;padding:.7rem 0}
+.hdr2__logo img{height:clamp(78px,6.4vw,94px);width:auto;display:block}
+.hdr2 > .ubar{grid-area:ubar;background:none;border-bottom:1px solid var(--c-line);font-size:.82rem}
+.hdr2 > .ubar .ubar__in{min-height:40px;gap:1rem}
+.hdr2 > .logorow{grid-area:row}
+.hdr2 > .logorow .logorow__in{min-height:0;padding:.75rem 0}
+.hdr2 > .logorow .logorow__right{margin-left:0;width:100%}
+.hdr2 .hsearch{flex:1;min-width:0}.hdr2 .hsearch input{width:100%}
+.hdr2 .tools{margin-left:auto}
+@media (max-width:1280px){
+  .hdr2{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"ubar ubar" "logo row";column-gap:1.5rem}
+  .hdr2 > .ubar{background:var(--c-purple-50);box-shadow:0 0 0 100vmax var(--c-purple-50);clip-path:inset(0 -100vmax)}
+  .hdr2__logo{padding:.6rem 0}.hdr2__logo img{height:clamp(48px,4.4vw,62px)}
+  .hdr2 > .logorow .logorow__right{justify-content:flex-end}.hdr2 .hsearch{flex:0 1 300px}
+}
+@media (max-width:767px){.hdr2__logo img{height:46px}}
+/* two-column: the "Colleges" label lines up with "Institution of Eminence" above it (pill padding pulled into the gap) */
+@media (min-width:1281px){.hdr2 .dirbtns{margin-left:-.95rem}}
+@media (min-width:768px){.hdr2 .tools{gap:.55rem}.hdr2 .quick{padding-left:1rem}}
+@media (max-width:1560px) and (min-width:1281px){.hdr2 .tools__home span{display:none}.hdr2 > .ubar .ubar__in{gap:.75rem}.hdr2 .ubar__rec{gap:.55rem}.hdr2 .tsize button,.hdr2 .contrast{padding:.2rem .4rem}}
+@media (max-width:1400px) and (min-width:1281px){.hdr2 > .ubar{font-size:.78rem}.hdr2 .tools__sr{display:none}}
+@media (max-width:1280px){.hdr2 > .logorow .logorow__in{padding:.45rem 0}.hdr2__logo{padding:.4rem 0}}
 .dirbtns{display:flex;gap:.2rem}
 .dirbtns button{display:inline-flex;align-items:center;gap:.35rem;background:none;border:0;padding:.6rem .95rem;border-radius:999px;font-weight:500;font-size:var(--fs-sm);color:var(--c-purple-800);min-height:44px}
 .dirbtns button:hover,.dirbtns button[aria-expanded=true]{background:var(--c-purple-50)}

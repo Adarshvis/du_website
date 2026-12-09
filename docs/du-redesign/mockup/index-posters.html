@@ -68,6 +68,31 @@ main{position:relative}
 .logorow__in{display:flex;align-items:center;gap:1.5rem;min-height:82px}
 .logo img{height:clamp(48px,4.4vw,62px);width:auto}
 .logorow__right{margin-left:auto;display:flex;align-items:center;gap:.9rem}
+/* two-column header (5 Dec): logo on the left spanning both rows; utility row + directory/search row on the right.
+   Below 1281px it falls back to the stacked layout (utility bar full width on top, logo + buttons under it). */
+.hdr2{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"logo ubar" "logo row";column-gap:2.2rem}
+.hdr2__logo{grid-area:logo;align-self:center;display:block;padding:.7rem 0}
+.hdr2__logo img{height:clamp(78px,6.4vw,94px);width:auto;display:block}
+.hdr2 > .ubar{grid-area:ubar;background:none;border-bottom:1px solid var(--c-line);font-size:.82rem}
+.hdr2 > .ubar .ubar__in{min-height:40px;gap:1rem}
+.hdr2 > .logorow{grid-area:row}
+.hdr2 > .logorow .logorow__in{min-height:0;padding:.75rem 0}
+.hdr2 > .logorow .logorow__right{margin-left:0;width:100%}
+.hdr2 .hsearch{flex:1;min-width:0}.hdr2 .hsearch input{width:100%}
+.hdr2 .tools{margin-left:auto}
+@media (max-width:1280px){
+  .hdr2{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"ubar ubar" "logo row";column-gap:1.5rem}
+  .hdr2 > .ubar{background:var(--c-purple-50);box-shadow:0 0 0 100vmax var(--c-purple-50);clip-path:inset(0 -100vmax)}
+  .hdr2__logo{padding:.6rem 0}.hdr2__logo img{height:clamp(48px,4.4vw,62px)}
+  .hdr2 > .logorow .logorow__right{justify-content:flex-end}.hdr2 .hsearch{flex:0 1 300px}
+}
+@media (max-width:767px){.hdr2__logo img{height:46px}}
+/* two-column: the "Colleges" label lines up with "Institution of Eminence" above it (pill padding pulled into the gap) */
+@media (min-width:1281px){.hdr2 .dirbtns{margin-left:-.95rem}}
+@media (min-width:768px){.hdr2 .tools{gap:.55rem}.hdr2 .quick{padding-left:1rem}}
+@media (max-width:1560px) and (min-width:1281px){.hdr2 .tools__home span{display:none}.hdr2 > .ubar .ubar__in{gap:.75rem}.hdr2 .ubar__rec{gap:.55rem}.hdr2 .tsize button,.hdr2 .contrast{padding:.2rem .4rem}}
+@media (max-width:1400px) and (min-width:1281px){.hdr2 > .ubar{font-size:.78rem}.hdr2 .tools__sr{display:none}}
+@media (max-width:1280px){.hdr2 > .logorow .logorow__in{padding:.45rem 0}.hdr2__logo{padding:.4rem 0}}
 .dirbtns{display:flex;gap:.2rem}
 .dirbtns button{display:inline-flex;align-items:center;gap:.35rem;background:none;border:0;padding:.6rem .95rem;border-radius:999px;font-weight:500;font-size:var(--fs-sm);color:var(--c-purple-800);min-height:44px}
 .dirbtns button:hover,.dirbtns button[aria-expanded=true]{background:var(--c-purple-50)}
@@ -641,12 +666,14 @@ html[data-hero=photo] .slide__grid{padding-bottom:calc(5.5rem + var(--qa-lift))}
 
 <a class="skip" href="#main">Skip to main content</a>
 <header class="site-header">
+ <div class="wrap hdr2">
+  <a class="logo hdr2__logo" href="#"><img src="img/logo.png" alt="University of Delhi — दिल्ली विश्वविद्यालय" width="260" height="79"></a>
   <div class="ubar">
-    <div class="wrap ubar__in">
-      <span class="ubar__rec"><a href="http://ioe.du.ac.in/">Institution of Eminence<span class="sr"> (opens external site)</span></a><i class="ubar__dot" aria-hidden="true"></i><a href="https://www.du.ac.in/index.php?page=du-naac">NAAC</a></span>
+    <div class="ubar__in">
+      <span class="ubar__rec"><a href="http://ioe.du.ac.in/">Institution of Eminence<span class="sr"> (opens external site)</span></a><i class="ubar__dot" aria-hidden="true"></i><a href="https://www.du.ac.in/index.php?page=du-naac">NAAC</a><i class="ubar__dot" aria-hidden="true"></i><a href="https://www.du.ac.in/index.php?page=students-grievance-redressal">Student Grievance Redressal</a></span>
       <span class="quick">
         <button class="utility__toggle" aria-expanded="false" aria-controls="quicklinks">Quick links <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-        <ul id="quicklinks" class="quick__menu"><li class="quick__rec"><a href="http://ioe.du.ac.in/">Institution of Eminence<span class="sr"> (opens external site)</span></a></li><li class="quick__rec"><a href="https://www.du.ac.in/index.php?page=du-naac">NAAC</a></li><li><a href="https://www.du.ac.in/index.php?page=samarthdu">Samarth@DU</a></li><li><a href="https://www.du.ac.in/index.php?page=students-grievance-redressal">Student Grievance Redressal</a></li><li><a href="https://www.du.ac.in/index.php?page=du-kulgeet"><span lang="hi">डीयू कुलगीत</span></a></li><li><a href="https://www.du.ac.in/index.php?page=university-of-delhi-foundation">UoD Foundation</a></li><li><a href="https://www.du.ac.in/index.php?page=udhmodya-foundation">Udhmodya Foundation</a></li></ul>
+        <ul id="quicklinks" class="quick__menu"><li class="quick__rec"><a href="http://ioe.du.ac.in/">Institution of Eminence<span class="sr"> (opens external site)</span></a></li><li class="quick__rec"><a href="https://www.du.ac.in/index.php?page=du-naac">NAAC</a></li><li class="quick__rec"><a href="https://www.du.ac.in/index.php?page=students-grievance-redressal">Student Grievance Redressal</a></li><li><a href="https://www.du.ac.in/index.php?page=samarthdu">Samarth@DU</a></li><li><a href="https://www.du.ac.in/index.php?page=du-kulgeet"><span lang="hi">डीयू कुलगीत</span></a></li><li><a href="https://www.du.ac.in/index.php?page=university-of-delhi-foundation">UoD Foundation</a></li><li><a href="https://www.du.ac.in/index.php?page=udhmodya-foundation">Udhmodya Foundation</a></li></ul>
       </span>
       <span class="tools" role="group" aria-label="Accessibility and language">
         <a href="https://www.du.ac.in/index.php" class="tools__home"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">undefined</svg><span>Home</span></a>
@@ -658,8 +685,7 @@ html[data-hero=photo] .slide__grid{padding-bottom:calc(5.5rem + var(--qa-lift))}
     </div>
   </div>
   <div class="logorow">
-    <div class="wrap logorow__in">
-      <a class="logo" href="#"><img src="img/logo.png" alt="University of Delhi — दिल्ली विश्वविद्यालय" width="260" height="79"></a>
+    <div class="logorow__in">
       <div class="logorow__right">
         <div class="dirbtns"><button aria-expanded="false" aria-controls="p-colleges">Colleges <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button aria-expanded="false" aria-controls="p-depts">Departments <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button aria-expanded="false" aria-controls="p-imp">Important Links <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
         <form class="hsearch" role="search" onsubmit="return false"><label class="sr" for="hq">Search du.ac.in</label><input id="hq" type="search" placeholder="Search du.ac.in"><button aria-label="Search"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button></form>
@@ -667,6 +693,7 @@ html[data-hero=photo] .slide__grid{padding-bottom:calc(5.5rem + var(--qa-lift))}
       </div>
     </div>
   </div>
+ </div>
 </header>
 <nav class="navrow" id="navrow" aria-label="Main">
   <div class="wrap navrow__in">

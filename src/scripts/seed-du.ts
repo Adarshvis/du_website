@@ -141,8 +141,8 @@ const byLabel = (arr: any[], re: RegExp) => arr.find((x) => re.test(x.label || '
 const U = (re: RegExp) => byLabel(D.utility, re)
 
 /* ============================================================ du-header */
-const recog = [U(/Eminence/), U(/^NAAC/)].map((x) => L(x.label, duHref(x.href)))
-const quick = [U(/Samarth/), U(/Grievance/), U(/कुलगीत/), U(/UoD Foundation/), U(/Udhmodya/)].map((x) => L(x.label, duHref(x.href)))
+const recog = [U(/Eminence/), U(/^NAAC/), U(/Grievance/)].map((x) => L(x.label, duHref(x.href)))
+const quick = [U(/Samarth/), U(/कुलगीत/), U(/UoD Foundation/), U(/Udhmodya/)].map((x) => L(x.label, duHref(x.href)))
 
 const directories = [
   {
