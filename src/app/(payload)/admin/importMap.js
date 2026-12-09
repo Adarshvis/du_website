@@ -31,6 +31,7 @@ import { BlocksFeatureClient as BlocksFeatureClient_e70f5e05f09f93e00b997edb1ef0
 import { SharedIntoOx as SharedIntoOx_c56eaaee76e74e8e62511d2930b234fd } from '../../../components/admin/SharedPages'
 import { SharedIntoUb as SharedIntoUb_c56eaaee76e74e8e62511d2930b234fd } from '../../../components/admin/SharedPages'
 import { SharedIntoUq as SharedIntoUq_c56eaaee76e74e8e62511d2930b234fd } from '../../../components/admin/SharedPages'
+import { TableRowsEditor as TableRowsEditor_8d112a9a62ce1c7670507e4a479dc180 } from '../../../components/admin/TableRowsEditor'
 import { SharedIntoDu as SharedIntoDu_c56eaaee76e74e8e62511d2930b234fd } from '../../../components/admin/SharedPages'
 import { MediaCollectionDescription as MediaCollectionDescription_91dbc3f632299104bcd028a0b917a41d } from '../../../components/admin/UploadLimitDescription'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
@@ -70,6 +71,7 @@ export const importMap = {
   "/components/admin/SharedPages#SharedIntoOx": SharedIntoOx_c56eaaee76e74e8e62511d2930b234fd,
   "/components/admin/SharedPages#SharedIntoUb": SharedIntoUb_c56eaaee76e74e8e62511d2930b234fd,
   "/components/admin/SharedPages#SharedIntoUq": SharedIntoUq_c56eaaee76e74e8e62511d2930b234fd,
+  "/components/admin/TableRowsEditor#TableRowsEditor": TableRowsEditor_8d112a9a62ce1c7670507e4a479dc180,
   "/components/admin/SharedPages#SharedIntoDu": SharedIntoDu_c56eaaee76e74e8e62511d2930b234fd,
   "/components/admin/UploadLimitDescription#MediaCollectionDescription": MediaCollectionDescription_91dbc3f632299104bcd028a0b917a41d,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
