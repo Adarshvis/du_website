@@ -1,11 +1,14 @@
 /**
  * Built-in interior views for Template 5 (du): Search results, News listing, News article detail,
- * Event detail, and 404 Not Found. Styled via .du-pagehead / .du-prose / .du-search / .du-404 in du.css.
+ * Event detail, Help (with the Accessibility card), and 404 Not Found. Styled via .du-pagehead /
+ * .du-prose / .du-search / .du-help / .a11y-card / .du-404 in du.css.
  */
 import React from 'react'
 import Link from 'next/link'
 import { A, arr, str, type Any } from './lib'
-import { Icon } from './DuIcons'
+import { Accessibility, Icon } from './DuIcons'
+import { DuBlocks } from './DuBlocks'
+import { Breadcrumb } from './DuPage'
 import { DuRichText } from './DuRichText'
 import { DuRuntime } from './DuRuntime'
 import { mediaOf } from '@/lib/payload'
@@ -311,6 +314,84 @@ export function DuEventDetail({ event }: { event: Any }) {
             ) : null}
           </div>
         </section>
+      </main>
+      <DuRuntime />
+    </>
+  )
+}
+
+/**
+ * Accessibility card (/help#accessibility; the header "Accessibility options" link points here).
+ * Keep the claims true: skip link + focus outline + reduced motion live in du.css, Escape / focus handling in du.js.
+ */
+export function DuAccessibilityCard() {
+  return (
+    <section id="accessibility" className="a11y-card" aria-labelledby="accessibility-h">
+      <span className="a11y-card__badge" aria-hidden="true">
+        <Accessibility size={20} />
+      </span>
+      <h2 id="accessibility-h">Accessibility</h2>
+      <p>
+        This website can be used with a keyboard alone and with assistive technology. Every interactive element can be reached with
+        the Tab key, keyboard focus is always visible, and a “Skip to main content” link appears on the first Tab press.
+      </p>
+      <ul>
+        <li>
+          <span className="a11y-card__dot" aria-hidden="true" />
+          <span>
+            Text size can be increased with browser zoom (<kbd>Ctrl</kbd> and <kbd>+</kbd>) without the layout breaking.
+          </span>
+        </li>
+        <li>
+          <span className="a11y-card__dot" aria-hidden="true" />
+          <span>Images have text alternatives, and decorative images are hidden from screen readers.</span>
+        </li>
+        <li>
+          <span className="a11y-card__dot" aria-hidden="true" />
+          <span>Animation is reduced automatically when the system asks for reduced motion.</span>
+        </li>
+        <li>
+          <span className="a11y-card__dot" aria-hidden="true" />
+          <span>
+            The accessibility button at the top of every page opens Accessibility Adjustments: ready-made profiles, text size and
+            spacing, a readable font, contrast and colours, a reading guide, read mode and more. Your choices are saved in this
+            browser.
+          </span>
+        </li>
+      </ul>
+      {/* also the way back after "Hide Interface" hides the header button for the visit */}
+      <button type="button" className="btn btn--primary a11y-card__open" data-a11y-open aria-haspopup="dialog" aria-expanded="false" aria-controls="a11y-panel">
+        <Accessibility size={18} />
+        Open accessibility adjustments
+      </button>
+    </section>
+  )
+}
+
+/**
+ * /help: page header "Help", then the CMS help page (du-pages "help", when there is one) and the Accessibility
+ * card in a centred column. A leading heading block that only repeats the title is skipped (the header shows it).
+ */
+export function DuHelpView({ page }: { page?: Any }) {
+  const title = str(page?.title) || 'Help'
+  const crumbs = arr<{ label: string; url?: string }>(page?.breadcrumbs).filter((c) => str(c?.label))
+  const blocks = arr(page?.layout)
+  const first = blocks[0]
+  const body =
+    first?.blockType === 'duHeading' && str(first.text).trim().toLowerCase() === title.trim().toLowerCase() ? blocks.slice(1) : blocks
+  return (
+    <>
+      <Breadcrumb items={crumbs.length ? crumbs : [{ label: 'Home', url: '/' }, { label: title }]} />
+      <main id="main" tabIndex={-1}>
+        <section className="du-pagehead">
+          <div className="wrap du-help__col">
+            <h1>{title}</h1>
+          </div>
+        </section>
+        <div className="du-help">
+          <DuBlocks blocks={body} />
+          <DuAccessibilityCard />
+        </div>
       </main>
       <DuRuntime />
     </>
