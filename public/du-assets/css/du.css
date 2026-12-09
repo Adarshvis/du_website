@@ -770,3 +770,10 @@ html.hc .dt-table tbody tr td{background:#000!important}
 .dt-table td.dt-img+td{font-weight:600;color:var(--c-ink)}
 .dt-table th.dt-img{width:1%}
 .dt-facet ul{grid-template-columns:minmax(0,1fr)}.dt-facet li{min-width:0}.dt-table td.dt-img+td{min-width:0}
+.dt-table td a{overflow-wrap:anywhere;word-break:break-word}
+.dt-links{display:flex;flex-direction:column;gap:.3rem}
+.dt-badges{display:inline-flex;flex-wrap:wrap;gap:.3rem;margin-left:.45rem;vertical-align:middle}
+.dt-badge{display:inline-block;padding:.12rem .5rem;border-radius:999px;font-size:.7rem;font-weight:700;line-height:1.35;letter-spacing:.02em;white-space:nowrap}
+.dt-badge--new{background:#fef3c7;color:#92400e;border:1px solid #f59e0b}
+.dt-badge--consortium{background:#e7f5ea;color:#14532d;border:1px solid #86efac}
+html.hc .dt-badge{background:#000!important;color:#ffea00!important;border-color:#ffea00!important}
