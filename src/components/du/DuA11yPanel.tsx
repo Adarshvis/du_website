@@ -54,6 +54,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import { A, cx } from './lib'
+import { Accessibility } from './DuIcons' // the header button's icon, so the floating button matches it
 
 const ico = (I: LucideIcon, size = 22) => <I className="ico" size={size} strokeWidth={1.75} aria-hidden="true" />
 
@@ -169,6 +170,29 @@ function Colors({ k, label, noun }: { k: string; label: string; noun: string }) 
         Cancel
       </button>
     </div>
+  )
+}
+
+/**
+ * Floating accessibility button, fixed to the bottom-left corner of every page. It opens the same panel as the
+ * header's accessibility button and uses the same icon. Rendered after the footer, so keyboard users reach it last,
+ * where it sits visually, instead of meeting a second accessibility button straight after the header one.
+ * .a11yx keeps the page effects (filters, colours, read mode hiding) off it, so it can always be found.
+ */
+export function DuA11yFab() {
+  return (
+    <button
+      type="button"
+      className="a11y-fab a11yx"
+      data-a11y-open
+      aria-haspopup="dialog"
+      aria-expanded="false"
+      aria-controls="a11y-panel"
+      aria-label="Accessibility options"
+      title="Accessibility options"
+    >
+      <Accessibility size={28} />
+    </button>
   )
 }
 

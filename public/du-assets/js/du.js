@@ -1094,7 +1094,7 @@
     let a11yOpener = null
     const setExpanded = (v) => $$('[aria-controls="a11y-panel"]').forEach((b) => b.setAttribute('aria-expanded', String(v)))
     const fallbackFocus = () =>
-      [document.querySelector('.a11y-reader [data-a11y-open]'), document.querySelector('.tools__a11y'), ...$$('.tools a[href],.tools button')].find(visible) ||
+      [document.querySelector('.a11y-reader [data-a11y-open]'), document.querySelector('.tools__a11y'), document.querySelector('.a11y-fab'), ...$$('.tools a[href],.tools button')].find(visible) ||
       document.getElementById('main')
     const openA11y = (from) => {
       if (!a11yPanel || !a11yPanel.hidden) return

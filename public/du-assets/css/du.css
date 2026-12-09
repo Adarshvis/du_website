@@ -794,7 +794,20 @@ html.hc :is(.dd__panel,.panel,.hero){--focus-c:#ffea00}
 /* narrow phones: the utility bar cannot fit A−/A/A+ and ◐ next to the language switch (they were cut off), so the
    accessibility button stands in for them; "Adjust Font Sizing" and "High Contrast" are in its panel */
 @media (max-width:480px){.ubar .tsize,.ubar .contrast{display:none}}
-html.no-js :is(.tools__a11y,[data-a11y-open]),html.a11y-hidebtn .tools__a11y{display:none!important}
+html.no-js :is(.tools__a11y,[data-a11y-open]),html.a11y-hidebtn :is(.tools__a11y,.a11y-fab){display:none!important}
+/* floating accessibility button (DuA11yFab): bottom-left on every page, same icon and same panel as the header button.
+   z-index sits above the reading guide/mask (590/589) so it stays reachable, below the magnifier (595) and the panel (599/600).
+   The white inner ring + dark outer ring keeps the focus indicator visible on the light page and on the purple footer. */
+.a11y-fab{position:fixed;left:1.5rem;bottom:max(1.5rem,env(safe-area-inset-bottom));z-index:592;display:inline-flex;align-items:center;justify-content:center;width:3.5rem;height:3.5rem;padding:0;border:0;border-radius:50%;background:var(--c-purple-700);color:#fff;cursor:pointer;box-shadow:0 6px 18px rgb(41 16 54/.3);transition:background-color .15s}
+.a11y-fab:hover,.a11y-fab[aria-expanded=true]{background:var(--c-purple-800)}
+.a11y-fab:focus-visible{outline:3px solid var(--c-purple-950);outline-offset:3px;border-radius:50%;box-shadow:0 0 0 3px #fff,0 6px 18px rgb(41 16 54/.3)}
+.a11y-fab svg{width:1.75rem;height:1.75rem;stroke-width:2}
+@media (max-width:480px){.a11y-fab{left:1rem;bottom:max(1rem,env(safe-area-inset-bottom));width:3rem;height:3rem}.a11y-fab svg{width:1.5rem;height:1.5rem}}
+html.hc .a11y-fab{background:#000;color:#ffea00;border:2px solid #ffea00}
+html.hc .a11y-fab:focus-visible{outline-color:#ffea00;box-shadow:0 0 0 3px #000}
+@media print{.a11y-fab{display:none}}
+/* keyboard focus scrolled into view near the bottom edge lands above the floating button, not under it */
+html{scroll-padding-bottom:5rem}
 html.hc .ubar .tools__a11y{color:#ffea00}
 
 /* /help (DuHelpView): page header title + page content in a centred 56rem column (max-w-4xl) */
