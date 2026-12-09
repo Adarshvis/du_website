@@ -61,6 +61,31 @@ export function Icon({ name, className, size = 20 }: { name?: string | null; cla
   )
 }
 
+/**
+ * Accessibility figure (head, outstretched arms, torso and legs) for the header "Accessibility options"
+ * link and the /help#accessibility card. Its own component: a finer 1.6 stroke than the 1.8 set above.
+ */
+export function Accessibility({ className, size = 20 }: { className?: string; size?: number }) {
+  return (
+    <svg
+      className={['ico', className].filter(Boolean).join(' ')}
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="4.5" r="1.8" />
+      <path d="M4.5 8.5Q12 11.3 19.5 8.5" />
+      <path d="M12 9.9V15l-3 5.5M12 15l3 5.5" />
+    </svg>
+  )
+}
+
 /** Pause/play glyph pair for the carousel + marquee buttons (du.js toggles their `hidden`). */
 export function PausePlay() {
   return (

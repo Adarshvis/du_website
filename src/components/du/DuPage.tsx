@@ -6,7 +6,7 @@ import { DuBlocks } from './DuBlocks'
 import { DuRuntime } from './DuRuntime'
 import { A, arr, str, type Any } from './lib'
 
-function Breadcrumb({ items }: { items: { label: string; url?: string }[] }) {
+export function Breadcrumb({ items }: { items: { label: string; url?: string }[] }) {
   if (!items.length) return null
   return (
     <nav className="du-breadcrumb" aria-label="Breadcrumb">

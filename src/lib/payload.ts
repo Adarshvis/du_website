@@ -221,7 +221,10 @@ export const getDuPageBySlug = cache(async (slug: string) => {
   }
 })
 
-const PAGE_OF: Record<TemplateKey, (slug: string) => Promise<any>> = { usf: getUsfPageCached, ox: getOxPageBySlug, ub: getUbPageBySlug, unique: getUqPageBySlug, du: getDuPageBySlug }
+// `unique` is wrapped: ./unique imports this module, so when ./unique loads first (the frontend layout imports
+// @/lib/unique before @/lib/payload) getUqPageBySlug is not initialised yet while this line runs, and reading it
+// here throws "Cannot access … before initialization" on every page of the production build.
+const PAGE_OF: Record<TemplateKey, (slug: string) => Promise<any>> = { usf: getUsfPageCached, ox: getOxPageBySlug, ub: getUbPageBySlug, unique: (slug) => getUqPageBySlug(slug), du: getDuPageBySlug }
 
 /** Page collection of each template. */
 export const PAGE_COLLECTION: Record<TemplateKey, 'pages' | 'ox-pages' | 'ub-pages' | 'uq-pages' | 'du-pages'> = {

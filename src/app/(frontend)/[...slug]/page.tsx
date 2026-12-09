@@ -6,7 +6,7 @@ import { OxPage } from '@/components/ox/OxPage'
 import { UbPage } from '@/components/ub/UbPage'
 import { UqPage } from '@/components/unique/UqPage'
 import { DuPage } from '@/components/du/DuPage'
-import { DuSearchView, type DuSearchHit } from '@/components/du/DuBuiltIn'
+import { DuHelpView, DuSearchView, type DuSearchHit } from '@/components/du/DuBuiltIn'
 import { UsfSearchResults } from '@/components/UsfSearchResults'
 import {
   getLatestNews,
@@ -56,13 +56,22 @@ const SEARCH_PAGE: Partial<Record<TemplateKey, { title: string; layout: any[] }>
 }
 
 /**
+ * Built-in /help page (Template 5), used when no "help" page exists: DuHelpView shows the page header and
+ * the Accessibility card (/help#accessibility, linked from the header) with or without CMS content.
+ */
+const HELP_PAGE: Partial<Record<TemplateKey, { title: string; breadcrumbs: { label: string; url?: string }[]; layout: any[] }>> = {
+  du: { title: 'Help', breadcrumbs: [{ label: 'Home', url: '/' }, { label: 'Help' }], layout: [] },
+}
+
+/**
  * The page for a slug: the active template's own page, else the same slug in another template
- * translated (content bridge, Template 4 first — see resolvePage), else a built-in search page.
+ * translated (content bridge, Template 4 first — see resolvePage), else a built-in search / help page.
  */
 async function pageFor(clean: string, template: TemplateKey): Promise<any | null> {
   const resolved = await resolvePage(clean, template)
   const search = clean === 'search' ? SEARCH_PAGE[template] : undefined
-  return search && (!resolved || resolved.bridgedFrom) ? search : resolved
+  if (search && (!resolved || resolved.bridgedFrom)) return search
+  return resolved || (clean === 'help' ? HELP_PAGE[template] || null : null)
 }
 
 /** decodeURIComponent that keeps the raw segment instead of throwing on malformed escapes (e.g. %E0%A4%A). */
@@ -190,6 +199,7 @@ export default async function DynamicPage({ params, searchParams }: PageProps) {
       }))
       return <DuSearchView query={q} scope={scope} pages={pages} news={news} events={events} />
     }
+    if (clean === 'help') return <DuHelpView page={pageDoc} />
     return <DuPage page={pageDoc} path={`/${clean}`} />
   }
 
