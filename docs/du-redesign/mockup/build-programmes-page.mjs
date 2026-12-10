@@ -143,6 +143,13 @@ const SYL_Q = {
   'Computer Science and Engineering': '', 'Electrical Engineering': '', 'Elementary Education': '', 'Hindu Studies': '', 'Physiotherapy': '', 'Respiratory Therapy': '',
 }
 for (const e of ENTRIES) { const k = e.subject.split(' — ')[0]; e.syl = k in SYL_Q ? SYL_Q[k] : k }
+// UG (CUET) programmes: colleges and seats from DU's UG Seat Matrix 2026-27 (../colleges/colleges.json)
+const COLLEGES = JSON.parse(fs.readFileSync(path.join(DIR, '..', 'colleges', 'colleges.json'), 'utf8')).colleges
+for (const e of ENTRIES) {
+  if (e.route !== 'CUET-UG') continue
+  const at = COLLEGES.map((c) => [c.name, c.programmes.filter((p) => p.programme === e.name).reduce((a, p) => a + p.intake, 0), c.women ? 1 : 0]).filter((x) => x[1])
+  if (at.length) e.colleges = at.sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+}
 const SUBJECTS = [...new Set(ENTRIES.map((e) => e.subject))]
 console.log(`${PROGS.length} programmes -> ${ENTRIES.length} entries, ${SUBJECTS.length} subjects`)
 
@@ -231,6 +238,8 @@ const CSS = `
   .pg-group{grid-template-columns:1.6rem minmax(0,1fr)}
 }
 /* programme page */
+.pp-cols{columns:2;column-gap:2rem;list-style:none;margin:.4rem 0 1rem;padding:0;font-size:.8rem}.pp-cols li{display:flex;justify-content:space-between;gap:.8rem;break-inside:avoid;padding:.2rem 0;border-bottom:1px dashed #ece4f2}.pp-cols i{font-style:normal;color:var(--c-muted);font-size:.7rem}.pp-cols b{font-weight:400}.pp-cols span{color:var(--c-muted);font-variant-numeric:tabular-nums}
+@media (max-width:760px){.pp-cols{columns:1}}
 .pp{padding-top:1rem;padding-bottom:3rem;font-size:.84rem;max-width:860px}
 .pp-kicker{font-size:.72rem;color:var(--c-muted);margin:0 0 .25rem;display:flex;align-items:center;gap:.35rem}.pp-kicker svg{width:16px;height:16px;color:var(--c-purple-700)}
 .pp h1{font-size:1.45rem;margin:0 0 .6rem;color:var(--c-ink);line-height:1.25}
@@ -333,7 +342,7 @@ function detailPage(DATA) {
     (e.note ? '<p class="pp-note">' + esc(e.note) + '</p>' : '') +
     '<h2>How you get in</h2><p>' + esc(DATA.routeNote[e.route]) + '.</p>' +
     (e.route === 'One-year PG' ? '<p>Open only to students who completed the four-year UG programme under UGCF 2022 at the University of Delhi (including SOL / NCWEB). Minimum 50% (45% for SC / ST / PwBD).</p>' : '') +
-    (e.offeredBy ? '<h2>Where it is offered</h2><p>' + esc(e.offeredBy).split('; ').join('<br>') + '</p>' : e.level === 'UG' && e.route === 'CUET-UG' ? '<h2>Where it is offered</h2><p>Colleges and seats are listed in the CSAS (UG) seat matrix on <a href="https://admission.uod.ac.in/" target="_blank" rel="noopener">admission.uod.ac.in</a>.</p>' : '') +
+    (e.offeredBy ? '<h2>Where it is offered</h2><p>' + esc(e.offeredBy).split('; ').join('<br>') + '</p>' : e.colleges ? '<h2>Where it is offered</h2><p>' + e.colleges.length + ' college' + (e.colleges.length === 1 ? '' : 's') + ' · ' + e.colleges.reduce((a, c) => a + c[1], 0).toLocaleString('en-IN') + ' seats in 2026-27. <a href="colleges.html?course=' + encodeURIComponent(e.name) + '">Compare colleges →</a></p><ul class="pp-cols">' + e.colleges.map((c) => '<li><b>' + esc(c[0]) + (c[2] && !/women/i.test(c[0]) ? ' <i>(women)</i>' : '') + '</b><span>' + c[1] + '</span></li>').join('') + '</ul>' : e.level === 'UG' && e.route === 'CUET-UG' ? '<h2>Where it is offered</h2><p>Colleges and seats are listed in the CSAS (UG) seat matrix on <a href="https://admission.uod.ac.in/" target="_blank" rel="noopener">admission.uod.ac.in</a>.</p>' : '') +
     (e.alsoNcweb ? '<p>Also offered through <b>NCWEB</b> for women residing in Delhi.</p>' : '') +
     (same.length ? '<h2>Other ' + esc(e.subject) + ' programmes</h2><div class="pg-degs">' + same.map((x) => '<a class="pg-deg ' + (x.level === 'Ph.D.' ? 'phd' : x.route === 'One-year PG' ? 'yr' : x.level === 'PG' ? 'pg' : 'ug') + '" href="programme.html?p=' + x.id + '">' + esc(x.deg) + '</a>').join('') + '</div>' : '') +
     '<h2>Source</h2><p class="pp-src">' + esc(bName) + ' — <a href="' + bUrl + '" target="_blank" rel="noopener">download PDF</a>. Eligibility, seats and the full programme description are in the bulletin.</p>'
