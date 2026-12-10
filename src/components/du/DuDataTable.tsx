@@ -5,10 +5,34 @@
  */
 import React, { useMemo, useState } from 'react'
 
-export type Cell = string | number | null | { text?: string; url?: string; img?: string }
+export type CellBadge = { label: string; tone?: 'new' | 'consortium' }
+export type CellLink = { text: string; url: string }
+export type Cell =
+  | string
+  | number
+  | null
+  | { text?: string; url?: string; img?: string; badges?: CellBadge[]; links?: CellLink[] }
 type Col = { label: string; filter?: boolean }
 
-const text = (c: Cell) => (c == null ? '' : typeof c === 'object' ? c.text || '' : String(c))
+const cellLinks = (c: Cell): CellLink[] =>
+  c && typeof c === 'object' && Array.isArray(c.links) ? c.links.filter((l) => l && (l.url || l.text)) : []
+const cellBadges = (c: Cell): CellBadge[] =>
+  c && typeof c === 'object' && Array.isArray(c.badges) ? c.badges.filter((b) => b && b.label) : []
+
+const text = (c: Cell) => {
+  if (c == null) return ''
+  if (typeof c !== 'object') return String(c)
+  if (c.text) return c.text
+  const links = cellLinks(c)
+  return links.map((l) => l.text || l.url).join(' ')
+}
+
+const searchableText = (c: Cell) => {
+  const base = text(c)
+  const badges = cellBadges(c).map((b) => b.label).join(' ')
+  return badges ? `${base} ${badges}` : base
+}
+
 const FACET_PREVIEW = 6
 
 function Facet({ col, counts, picked, onToggle }: { col: string; counts: [string, number][]; picked: Set<string>; onToggle: (v: string) => void }) {
@@ -68,7 +92,7 @@ export function DuDataTable({ columns, rows, searchable = true, exportable = tru
     const needle = q.trim().toLowerCase()
     return rows.filter((r) => {
       for (const [ci, set] of Object.entries(picked)) if (set.size && !set.has(text(r[Number(ci)]).trim())) return false
-      return !needle || r.some((c) => text(c).toLowerCase().includes(needle))
+      return !needle || r.some((c) => searchableText(c).toLowerCase().includes(needle))
     })
   }, [rows, q, picked])
 
@@ -81,14 +105,52 @@ export function DuDataTable({ columns, rows, searchable = true, exportable = tru
     })
 
   const exportCsv = () => {
+    const toAbs = (url: string) => {
+      try {
+        return typeof location !== 'undefined' ? new URL(url, location.href).href : url
+      } catch {
+        return url
+      }
+    }
+    const formatCell = (c: Cell) => {
+      const links = cellLinks(c)
+      if (links.length) return links.map((l) => (l.text && l.text !== l.url ? `${l.text} (${toAbs(l.url)})` : toAbs(l.url))).join(' | ')
+      const base = c && typeof c === 'object' && c.url ? `${text(c)} (${toAbs(c.url)})` : text(c)
+      const badges = cellBadges(c).map((b) => b.label)
+      return badges.length ? `${base} [${badges.join(', ')}]` : base
+    }
     const esc = (s: string) => `"${s.replace(/"/g, '""')}"`
-    const lines = [columns.map((c) => esc(c.label)), ...filtered.map((r) => columns.map((_, i) => esc(typeof r[i] === 'object' && r[i] && (r[i] as any).url ? `${text(r[i])} (${new URL((r[i] as any).url, location.href).href})` : text(r[i]))))]
-    const blob = new Blob(['﻿' + lines.map((l) => l.join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' })
+    const lines = [columns.map((c) => esc(c.label)), ...filtered.map((r) => columns.map((_, i) => esc(formatCell(r[i]))))]
+    const blob = new Blob(['\ufeff' + lines.map((l) => l.join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' })
     const a = document.createElement('a')
     a.href = URL.createObjectURL(blob)
     a.download = `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'table'}.csv`
     a.click()
     URL.revokeObjectURL(a.href)
+  }
+
+  const renderCellLink = (label: string, rawUrl: string) => {
+    const ext = /^https?:|\.pdf$/i.test(rawUrl)
+    return (
+      <a href={rawUrl} {...(ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+        {label || rawUrl}
+        {ext ? <span className="dt-ext" aria-label=" (opens in new tab)">↗</span> : null}
+      </a>
+    )
+  }
+
+  const renderBadges = (c: Cell) => {
+    const badges = cellBadges(c)
+    if (!badges.length) return null
+    return (
+      <span className="dt-badges">
+        {badges.map((b, i) => (
+          <span key={i} className={`dt-badge ${b.tone === 'new' ? 'dt-badge--new' : 'dt-badge--consortium'}`}>
+            {b.label}
+          </span>
+        ))}
+      </span>
+    )
   }
 
   const isImg = columns.map((_, i) => rows.some((r) => r[i] && typeof r[i] === 'object' && Boolean((r[i] as any).img)))
@@ -143,18 +205,33 @@ export function DuDataTable({ columns, rows, searchable = true, exportable = tru
                   {columns.map((_, ci) => {
                     const c = r[ci]
                     if (isImg[ci]) return <td key={ci} className="dt-img">{c && typeof c === 'object' && c.img ? <img src={c.img} alt={c.text || ''} loading="lazy" /> : null}</td>
-                    if (c && typeof c === 'object' && c.url) {
-                      const ext = /^https?:|\.pdf$/i.test(c.url)
+                    const links = cellLinks(c)
+                    if (links.length) {
                       return (
                         <td key={ci} className={ci === titleCol ? 'dt-title' : undefined}>
-                          <a href={c.url} {...(ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
-                            {c.text || c.url}
-                            {ext ? <span className="dt-ext" aria-label=" (opens in new tab)">↗</span> : null}
-                          </a>
+                          <div className="dt-links">
+                            {links.map((l, li) => (
+                              <span key={li}>{renderCellLink(l.text || l.url, l.url)}</span>
+                            ))}
+                          </div>
+                          {renderBadges(c)}
                         </td>
                       )
                     }
-                    return <td key={ci} className={ci === 0 ? 'dt-title dt-title--plain' : undefined}>{text(c) || '—'}</td>
+                    if (c && typeof c === 'object' && c.url) {
+                      return (
+                        <td key={ci} className={ci === titleCol ? 'dt-title' : undefined}>
+                          {renderCellLink(c.text || c.url, c.url)}
+                          {renderBadges(c)}
+                        </td>
+                      )
+                    }
+                    return (
+                      <td key={ci} className={ci === 0 ? 'dt-title dt-title--plain' : undefined}>
+                        {text(c) || '—'}
+                        {renderBadges(c)}
+                      </td>
+                    )
                   })}
                 </tr>
               ))}

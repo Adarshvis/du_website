@@ -68561,7 +68561,7 @@ export interface DuTableBlock {
       }[]
     | null;
   /**
-   * JSON array of rows, one value per column. A value is text, or {"text": "...", "url": "..."} for a link, or {"img": "/path.jpg"} for a photo. Example: [["Notice A", "2026"], [{"text": "Syllabus", "url": "/file.pdf"}, "2025"]]
+   * Manage table rows, links, badges, and images visually for each column configured above.
    */
   rows?:
     | {

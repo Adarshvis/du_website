@@ -655,8 +655,8 @@ export const DuTable: Block = {
       type: 'json',
       label: 'Rows',
       admin: {
-        description:
-          'JSON array of rows, one value per column. A value is text, or {"text": "...", "url": "..."} for a link, or {"img": "/path.jpg"} for a photo. Example: [["Notice A", "2026"], [{"text": "Syllabus", "url": "/file.pdf"}, "2025"]]',
+        description: 'Manage table rows, links, badges, and images visually for each column configured above.',
+        components: { Field: '/components/admin/TableRowsEditor#TableRowsEditor' },
       },
     },
     {

@@ -1,0 +1,1168 @@
+{
+  "sourceUrl": "https://crl.du.ac.in/sub.database/SUBS.E-RESOURCE.htm",
+  "intro": "A large number of Electronic Resources are available for access through Delhi University Library System . It includes the Reference Sources, Bibliographic Sources, Statistical Sources, and Full Text Sources. A brief description of these under given resources including the Subject Coverage, Search Features, Database Services, Document Category, etc. are available through more information for the help of users. The given URL Address directly takes to the concerned database.",
+  "count": 89,
+  "items": [
+    {
+      "title": "DU e-Library",
+      "category": "Federated/Common Search Engines",
+      "links": [
+        {
+          "text": "https://duelibrary.in/",
+          "url": "https://duelibrary.in/"
+        }
+      ],
+      "moreInfoUrl": "https://duelibrary.in/#/home",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "DU e-Books",
+      "category": "Single Window Search Platform",
+      "links": [
+        {
+          "text": "https://eb.du.ac.in/web/",
+          "url": "https://eb.du.ac.in/web/"
+        }
+      ],
+      "moreInfoUrl": "https://eb.du.ac.in/web/book-details/index",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "Adam Matthew Digital Archives",
+      "category": "Digital Archives",
+      "links": [
+        {
+          "text": "https://www.login.amdigital.co.uk/Welcome/Z8PUXBH5sIZgAJRdEZmS8Q",
+          "url": "https://www.login.amdigital.co.uk/Welcome/Z8PUXBH5sIZgAJRdEZmS8Q"
+        }
+      ],
+      "moreInfoUrl": "https://crl.du.ac.in/sub.database/SUBS.E-RESOURCE_files/Sage%20Publications_13%20Archives_2024.pdf",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "Drama Online (Bloomsbury)",
+      "category": "Digital Archives",
+      "links": [
+        {
+          "text": "https://www.dramaonlinelibrary.com/home",
+          "url": "https://www.dramaonlinelibrary.com/home"
+        }
+      ],
+      "moreInfoUrl": "https://crl.du.ac.in/sub.database/SUBS.E-RESOURCE_files/Drama%20Online_3218_DU_2024.pdf",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "Gale Archives",
+      "category": "Digital Archives",
+      "links": [
+        {
+          "text": "https://link.gale.com/apps/menu?u=unidelhi",
+          "url": "https://link.gale.com/apps/menu?u=unidelhi"
+        }
+      ],
+      "moreInfoUrl": "https://crl.du.ac.in/sub.database/SUBS.E-RESOURCE_files/Gale%20Archives_2024.pdf",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "Sage Research Methods",
+      "category": "Digital Archives",
+      "links": [
+        {
+          "text": "https://methods.sagepub.com/",
+          "url": "https://methods.sagepub.com/"
+        }
+      ],
+      "moreInfoUrl": "https://crl.du.ac.in/sub.database/SUBS.E-RESOURCE_files/Sage%20Research%20Methods.pdf",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "South Asia Archive (SAA)",
+      "category": "Digital Archives",
+      "links": [
+        {
+          "text": "https://southasiacommons.net/",
+          "url": "https://southasiacommons.net/"
+        }
+      ],
+      "moreInfoUrl": "https://crl.du.ac.in/sub.database/SUBS.E-RESOURCE_files/South%20Asia%20Commons.pdf",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "Art & Science Academic Publications (Indian eBooks) (Today and Tomorrow's Printers & Publishers)",
+      "category": "e-Books",
+      "links": [
+        {
+          "text": "https://asapglobe.com/Search.aspx?q=PurchasedBooks&type=keyword",
+          "url": "https://asapglobe.com/Search.aspx?q=PurchasedBooks&type=keyword"
+        }
+      ],
+      "moreInfoUrl": "",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "Bhasha Prakashan",
+      "category": "e-Books",
+      "links": [
+        {
+          "text": "https://bhashaprakashan.com/home",
+          "url": "https://bhashaprakashan.com/home"
+        }
+      ],
+      "moreInfoUrl": "",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "Bloomsbury Collections",
+      "category": "e-Books",
+      "links": [
+        {
+          "text": "https://www.bloomsburycollections.com/home",
+          "url": "https://www.bloomsburycollections.com/home"
+        }
+      ],
+      "moreInfoUrl": "",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "Cambridge University Press",
+      "category": "e-Books",
+      "links": [
+        {
+          "text": "https://www.cambridge.org/",
+          "url": "https://www.cambridge.org/"
+        }
+      ],
+      "moreInfoUrl": "",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "De Gruyter Academic Publishing",
+      "category": "e-Books",
+      "links": [
+        {
+          "text": "https://www.degruyter.com/",
+          "url": "https://www.degruyter.com/"
+        }
+      ],
+      "moreInfoUrl": "",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "Emerald Publishing",
+      "category": "e-Books",
+      "links": [
+        {
+          "text": "https://www.emerald.com/insight/",
+          "url": "https://www.emerald.com/insight/"
+        }
+      ],
+      "moreInfoUrl": "",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "IOP Science",
+      "category": "e-Books",
+      "links": [
+        {
+          "text": "https://iopscience.iop.org/booklistinfo/home",
+          "url": "https://iopscience.iop.org/booklistinfo/home"
+        }
+      ],
+      "moreInfoUrl": "",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "Pearson",
+      "category": "e-Books",
+      "links": [
+        {
+          "text": "https://www.pearsoned.co.in/web/ebooks.aspx",
+          "url": "https://www.pearsoned.co.in/web/ebooks.aspx"
+        }
+      ],
+      "moreInfoUrl": "",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "PHI Learning",
+      "category": "e-Books",
+      "links": [
+        {
+          "text": "https://du.phindia.com/ebooks/yIoU7qiwx2lvfm5vfzJqGg",
+          "url": "https://du.phindia.com/ebooks/yIoU7qiwx2lvfm5vfzJqGg"
+        }
+      ],
+      "moreInfoUrl": "",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "Sage Publication",
+      "category": "e-Books",
+      "links": [
+        {
+          "text": "https://evidya.sagepub.in/evidya",
+          "url": "https://evidya.sagepub.in/evidya"
+        }
+      ],
+      "moreInfoUrl": "",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "ScienceDirect (Elsevier)",
+      "category": "e-Books",
+      "links": [
+        {
+          "text": "https://www.sciencedirect.com/browse/journals-and-books",
+          "url": "https://www.sciencedirect.com/browse/journals-and-books"
+        }
+      ],
+      "moreInfoUrl": "",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "Springer Link",
+      "category": "e-Books",
+      "links": [
+        {
+          "text": "https://link.springer.com/",
+          "url": "https://link.springer.com/"
+        }
+      ],
+      "moreInfoUrl": "",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "Taylor & Francis",
+      "category": "e-Books",
+      "links": [
+        {
+          "text": "https://www.taylorfrancis.com/",
+          "url": "https://www.taylorfrancis.com/"
+        }
+      ],
+      "moreInfoUrl": "",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "Orient Blackwan",
+      "category": "e-Books",
+      "links": [
+        {
+          "text": "https://ebooks.orientblackswandigital.com/",
+          "url": "https://ebooks.orientblackswandigital.com/"
+        }
+      ],
+      "moreInfoUrl": "",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "Oxford University Press",
+      "category": "e-Books",
+      "links": [
+        {
+          "text": "https://academic.oup.com/",
+          "url": "https://academic.oup.com/"
+        }
+      ],
+      "moreInfoUrl": "",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "Wiley India (Single Title)",
+      "category": "e-Books",
+      "links": [
+        {
+          "text": "https://ebooks.wileyindia.com/my-library",
+          "url": "https://ebooks.wileyindia.com/my-library"
+        }
+      ],
+      "moreInfoUrl": "",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "Wiley Online Library",
+      "category": "e-Books",
+      "links": [
+        {
+          "text": "https://onlinelibrary.wiley.com/",
+          "url": "https://onlinelibrary.wiley.com/"
+        }
+      ],
+      "moreInfoUrl": "",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "Credo reference",
+      "category": "Reference & Citation Sources",
+      "links": [
+        {
+          "text": "https://search.credoreference.com/?aid=279816",
+          "url": "https://search.credoreference.com/?aid=279816"
+        }
+      ],
+      "moreInfoUrl": "https://crl.du.ac.in/sub.database/Credo%20Reference.htm",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "Encyclopedia of Cybercrime",
+      "category": "Reference & Citation Sources",
+      "links": [
+        {
+          "text": "https://go.gale.com/ps/i.do?p=GVRL&sw=w&u=unidelhi&v=2.1&it=etoc&id=GALE%7C2MCA&sid=bookmark-GVRL",
+          "url": "https://go.gale.com/ps/i.do?p=GVRL&sw=w&u=unidelhi&v=2.1&it=etoc&id=GALE%7C2MCA&sid=bookmark-GVRL"
+        }
+      ],
+      "moreInfoUrl": "",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "Encyclopedia of Law Enforcement",
+      "category": "Reference & Citation Sources",
+      "links": [
+        {
+          "text": "https://go.gale.com/ps/i.do?p=GVRL&sw=w&u=unidelhi&v=2.1&it=etoc&id=GALE%7C0SDL&sid=bookmark-GVRL",
+          "url": "https://go.gale.com/ps/i.do?p=GVRL&sw=w&u=unidelhi&v=2.1&it=etoc&id=GALE%7C0SDL&sid=bookmark-GVRL"
+        }
+      ],
+      "moreInfoUrl": "",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "Oxford Dictionary of National Biography",
+      "category": "Reference & Citation Sources",
+      "links": [
+        {
+          "text": "https://www.oxforddnb.com/",
+          "url": "https://www.oxforddnb.com/"
+        }
+      ],
+      "moreInfoUrl": "https://crl.du.ac.in/sub.database/Oxford%20dictionary%20of%20national%20biography.htm",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "Econlit",
+      "category": "Bibliographic Sources",
+      "links": [
+        {
+          "text": "http://search.ebscohost.com/login.aspx",
+          "url": "http://search.ebscohost.com/login.aspx"
+        }
+      ],
+      "moreInfoUrl": "https://crl.du.ac.in/sub.database/Econlit.htm",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "ISID Database",
+      "category": "Bibliographic Sources",
+      "links": [
+        {
+          "text": "https://isid.org.in/",
+          "url": "https://isid.org.in/"
+        }
+      ],
+      "moreInfoUrl": "https://crl.du.ac.in/sub.database/ISID.htm",
+      "isNew": false,
+      "isEss": true
+    },
+    {
+      "title": "LISA",
+      "category": "Bibliographic Sources",
+      "links": [
+        {
+          "text": "https://search.proquest.com/ip",
+          "url": "https://search.proquest.com/ip"
+        }
+      ],
+      "moreInfoUrl": "",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "MathSciNet",
+      "category": "Bibliographic Sources",
+      "links": [
+        {
+          "text": "https://www.ams.org//mathscinet",
+          "url": "https://www.ams.org/mathscinet"
+        }
+      ],
+      "moreInfoUrl": "https://crl.du.ac.in/sub.database/MathSciNet%20Database.htm",
+      "isNew": false,
+      "isEss": true
+    },
+    {
+      "title": "PsycINFO",
+      "category": "Bibliographic Sources",
+      "links": [
+        {
+          "text": "https://psycnet.apa.org/",
+          "url": "https://psycnet.apa.org/"
+        }
+      ],
+      "moreInfoUrl": "",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "Sci-Finder Scholar",
+      "category": "Bibliographic Sources",
+      "links": [
+        {
+          "text": "https://scifinder-n.cas.org",
+          "url": "https://scifinder-n.cas.org/"
+        },
+        {
+          "text": "New User Registration Link",
+          "url": "https://origin-scifinder.cas.org/registration/index.html?corpKey=393D716DX86F35040X62E663E92CF190484F"
+        }
+      ],
+      "moreInfoUrl": "https://crl.du.ac.in/sub.database/SciFinder%20Scholar%20(Chemical%20Abstract%20Service).htm",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "Scopus",
+      "category": "Citation Analysis Resources",
+      "links": [
+        {
+          "text": "https://www.scopus.com/home.url",
+          "url": "https://www.scopus.com/home.url"
+        }
+      ],
+      "moreInfoUrl": "https://crl.du.ac.in/sub.database/Scopus.htm",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "Web of Science",
+      "category": "Citation Analysis Resources",
+      "links": [
+        {
+          "text": "http://www.webofknowledge.com",
+          "url": "http://www.webofknowledge.com/"
+        }
+      ],
+      "moreInfoUrl": "https://crl.du.ac.in/sub.database/Web%20of%20science.htm",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "Indiastat",
+      "category": "Financial and Statistical Sources",
+      "links": [
+        {
+          "text": "https://www.indiastat.com/",
+          "url": "https://www.indiastat.com/"
+        }
+      ],
+      "moreInfoUrl": "https://crl.du.ac.in/sub.database/Indiastat.com.htm",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "UMI Database",
+      "category": "Doctoral Theses",
+      "links": [
+        {
+          "text": "http://proquest.umi.com/login/user/",
+          "url": "http://proquest.umi.com/login/user"
+        }
+      ],
+      "moreInfoUrl": "https://crl.du.ac.in/sub.database/UMI%20Database.htm",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "Print + Online",
+      "category": "E-Journal – Individual Titles",
+      "links": [
+        {
+          "text": "Print + Free Online e-Journals",
+          "url": "https://crl.du.ac.in/sub.database/SUBS.E-RESOURCE_files/Print%20+%20Free%20Online%20e-Journals.pdf"
+        }
+      ],
+      "moreInfoUrl": "",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "ABI/INFORM Complete",
+      "category": "Full Text Sources",
+      "links": [
+        {
+          "text": "https://search.proquest.com/ip",
+          "url": "https://search.proquest.com/ip"
+        }
+      ],
+      "moreInfoUrl": "https://crl.du.ac.in/sub.database/ABI%20Information%20Complete.htm",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "Africa Commons",
+      "category": "Full Text Sources",
+      "links": [
+        {
+          "text": "https://africacommons.net/modules/history-and-culture/",
+          "url": "https://africacommons.net/modules/history-and-culture/"
+        }
+      ],
+      "moreInfoUrl": "https://crl.du.ac.in/sub.database/SUBS.E-RESOURCE_files/Welcome%20to%20Africa%20Commons%20Database%20Platform%20For%20University%20of%20Delhi.pdf",
+      "isNew": true,
+      "isEss": false
+    },
+    {
+      "title": "American Chemical Society",
+      "category": "Full Text Sources",
+      "links": [
+        {
+          "text": "http://pubs.acs.org/",
+          "url": "http://pubs.acs.org/"
+        }
+      ],
+      "moreInfoUrl": "https://crl.du.ac.in/sub.database/American%20Chemical%20society.htm",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "American Institute of Physics",
+      "category": "Full Text Sources",
+      "links": [
+        {
+          "text": "https://aip.scitation.org/",
+          "url": "https://aip.scitation.org/"
+        }
+      ],
+      "moreInfoUrl": "https://crl.du.ac.in/sub.database/American%20Institute%20of%20Physics.htm",
+      "isNew": false,
+      "isEss": true
+    },
+    {
+      "title": "American Physical Society",
+      "category": "Full Text Sources",
+      "links": [
+        {
+          "text": "http://publish.aps.org/browse.html",
+          "url": "http://publish.aps.org/browse.html"
+        }
+      ],
+      "moreInfoUrl": "https://crl.du.ac.in/sub.database/American%20Physical%20Society.htm",
+      "isNew": false,
+      "isEss": true
+    },
+    {
+      "title": "Annual Reviews",
+      "category": "Full Text Sources",
+      "links": [
+        {
+          "text": "http://arjournals.annualreviews.org",
+          "url": "http://arjournals.annualreviews.org/"
+        }
+      ],
+      "moreInfoUrl": "https://crl.du.ac.in/sub.database/Annual%20Reviews.htm",
+      "isNew": false,
+      "isEss": true
+    },
+    {
+      "title": "Britannica Academic",
+      "category": "Full Text Sources",
+      "links": [
+        {
+          "text": "https://academic.eb.com/levels/collegiate",
+          "url": "https://academic.eb.com/levels/collegiate"
+        }
+      ],
+      "moreInfoUrl": "",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "Cambridge University Press",
+      "category": "Full Text Sources",
+      "links": [
+        {
+          "text": "https://www.cambridge.org/core#",
+          "url": "https://www.cambridge.org/core"
+        }
+      ],
+      "moreInfoUrl": "https://crl.du.ac.in/sub.database/Cambridge%20University%20Press.htm",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "Corporate Law Advisor Online",
+      "category": "Full Text Sources",
+      "links": [
+        {
+          "text": "https://www.claonline.in/",
+          "url": "https://www.claonline.in/"
+        }
+      ],
+      "moreInfoUrl": "",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "EBC Reader Platinum Edition eLibrary",
+      "category": "Full Text Sources",
+      "links": [
+        {
+          "text": "https://www.ebcwebstore.com/login.php?service=webreader",
+          "url": "https://www.ebcwebstore.com/login.php?service=webreader"
+        }
+      ],
+      "moreInfoUrl": "https://crl.du.ac.in/sub.database/SUBS.E-RESOURCE_files/EBC%20Reader.pdf",
+      "isNew": true,
+      "isEss": false
+    },
+    {
+      "title": "EBSCO Business Source Premier",
+      "category": "Full Text Sources",
+      "links": [
+        {
+          "text": "https://search.ebscohost.com/login.aspx?authtype=ip,uid&custid=s3276334&groupid=main&profile=ehost&defaultdb=buh",
+          "url": "https://search.ebscohost.com/login.aspx?authtype=ip,uid&custid=s3276334&groupid=main&profile=ehost&defaultdb=buh"
+        }
+      ],
+      "moreInfoUrl": "",
+      "isNew": true,
+      "isEss": false
+    },
+    {
+      "title": "Economic & Political Weekly",
+      "category": "Full Text Sources",
+      "links": [
+        {
+          "text": "http://epw.in",
+          "url": "http://epw.in/"
+        }
+      ],
+      "moreInfoUrl": "",
+      "isNew": false,
+      "isEss": true
+    },
+    {
+      "title": "e-Jurix",
+      "category": "Full Text Sources",
+      "links": [
+        {
+          "text": "http://www.ejurix.com/portalpage.aspx",
+          "url": "http://www.ejurix.com/portalpage.aspx"
+        }
+      ],
+      "moreInfoUrl": "",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "Elsevier Science",
+      "category": "Full Text Sources",
+      "links": [
+        {
+          "text": "https://www.sciencedirect.com/",
+          "url": "https://www.sciencedirect.com/"
+        }
+      ],
+      "moreInfoUrl": "https://crl.du.ac.in/sub.database/Elsevier%20Science.htm",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "Emerald",
+      "category": "Full Text Sources",
+      "links": [
+        {
+          "text": "https://www.emerald.com/insight/",
+          "url": "https://www.emerald.com/insight/"
+        }
+      ],
+      "moreInfoUrl": "https://crl.du.ac.in/sub.database/Emerald%20management%20xtra.htm",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "Emerald Management Xtra",
+      "category": "Full Text Sources",
+      "links": [
+        {
+          "text": "https://www.emerald.com/insight/",
+          "url": "https://www.emerald.com/insight/"
+        }
+      ],
+      "moreInfoUrl": "https://crl.du.ac.in/sub.database/Emerald%20management%20xtra.htm",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "EPWRF (India Time Series)",
+      "category": "Full Text Sources",
+      "links": [
+        {
+          "text": "https://epwrfits.in/",
+          "url": "https://epwrfits.in/"
+        }
+      ],
+      "moreInfoUrl": "",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "GeoRef with GeoScienceWorld",
+      "category": "Full Text Sources",
+      "links": [
+        {
+          "text": "https://pubs.geoscienceworld.org/georef",
+          "url": "https://pubs.geoscienceworld.org/georef"
+        }
+      ],
+      "moreInfoUrl": "",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "Global Think Tanks",
+      "category": "Full Text Sources",
+      "links": [
+        {
+          "text": "https://policycommons.net/modules/global-think-tanks/",
+          "url": "https://policycommons.net/modules/global-think-tanks/"
+        }
+      ],
+      "moreInfoUrl": "https://crl.du.ac.in/sub.database/SUBS.E-RESOURCE_files/Welcome%20to%20Global%20Think%20Tanks%20on%20Policy%20Commons1.pdf",
+      "isNew": true,
+      "isEss": false
+    },
+    {
+      "title": "IEEE Xplore Digital Library",
+      "category": "Full Text Sources",
+      "links": [
+        {
+          "text": "https://www.ieee.org/ieeexplore",
+          "url": "https://www.ieee.org/ieeexplore"
+        }
+      ],
+      "moreInfoUrl": "",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "IG Publishing",
+      "category": "Full Text Sources",
+      "links": [
+        {
+          "text": "https://portal.igpublish.com/iglibrary/",
+          "url": "https://portal.igpublish.com/iglibrary/"
+        }
+      ],
+      "moreInfoUrl": "",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "Indian Journal",
+      "category": "Full Text Sources",
+      "links": [
+        {
+          "text": "http://indianjournals.com/",
+          "url": "http://indianjournals.com/"
+        }
+      ],
+      "moreInfoUrl": "https://crl.du.ac.in/sub.database/SUBS.E-RESOURCE_files/Indian%20Journaldotcom.pdf",
+      "isNew": true,
+      "isEss": false
+    },
+    {
+      "title": "Institute of Physics",
+      "category": "Full Text Sources",
+      "links": [
+        {
+          "text": "https://iopscience.iop.org/",
+          "url": "https://iopscience.iop.org/"
+        }
+      ],
+      "moreInfoUrl": "https://crl.du.ac.in/sub.database/Institute%20of%20Physics.htm",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "JGate Plus (JCCC)",
+      "category": "Full Text Sources",
+      "links": [
+        {
+          "text": "http://jgateplus.com/search",
+          "url": "http://jgateplus.com/search"
+        }
+      ],
+      "moreInfoUrl": "",
+      "isNew": false,
+      "isEss": true
+    },
+    {
+      "title": "J-STOR",
+      "category": "Full Text Sources",
+      "links": [
+        {
+          "text": "http://www.jstor.org/",
+          "url": "http://www.jstor.org/"
+        }
+      ],
+      "moreInfoUrl": "https://crl.du.ac.in/sub.database/Jstor.htm",
+      "isNew": false,
+      "isEss": true
+    },
+    {
+      "title": "LexisNexis Advance India",
+      "category": "Full Text Sources",
+      "links": [
+        {
+          "text": "https://advance.lexis.com/",
+          "url": "https://advance.lexis.com/"
+        }
+      ],
+      "moreInfoUrl": "https://crl.du.ac.in/sub.database/Lexis%20nexis.htm",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "Making of Modern Law",
+      "category": "Full Text Sources",
+      "links": [
+        {
+          "text": "http://galenet.galegroup.com/servlet/MOML?locID=unidelhi",
+          "url": "http://galenet.galegroup.com/servlet/MOML?locID=unidelhi"
+        }
+      ],
+      "moreInfoUrl": "",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "Manupatra",
+      "category": "Full Text Sources",
+      "links": [
+        {
+          "text": "https://www.manupatrafast.in/",
+          "url": "https://www.manupatrafast.in/"
+        }
+      ],
+      "moreInfoUrl": "https://crl.du.ac.in/sub.database/Manupatra.htm",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "Oxford University Press",
+      "category": "Full Text Sources",
+      "links": [
+        {
+          "text": "https://academic.oup.com.journals",
+          "url": "https://academic.oup.com.journals/"
+        }
+      ],
+      "moreInfoUrl": "https://crl.du.ac.in/sub.database/Oxford%20University%20Press.htm",
+      "isNew": false,
+      "isEss": true
+    },
+    {
+      "title": "Press Reader",
+      "category": "Full Text Sources",
+      "links": [
+        {
+          "text": "https://www.pressreader.com/catalog",
+          "url": "https://www.pressreader.com/catalog"
+        }
+      ],
+      "moreInfoUrl": "",
+      "isNew": true,
+      "isEss": false
+    },
+    {
+      "title": "Prime Database",
+      "category": "Full Text Sources",
+      "links": [
+        {
+          "text": "https://www.primedatabase.com/",
+          "url": "https://www.primedatabase.com/"
+        }
+      ],
+      "moreInfoUrl": "",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "Project Euclid",
+      "category": "Full Text Sources",
+      "links": [
+        {
+          "text": "https://projecteuclid.org/",
+          "url": "https://projecteuclid.org/"
+        }
+      ],
+      "moreInfoUrl": "https://crl.du.ac.in/sub.database/Project%20Euclid.htm",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "Project Muse",
+      "category": "Full Text Sources",
+      "links": [
+        {
+          "text": "http://muse.jhu.edu/",
+          "url": "http://muse.jhu.edu/"
+        }
+      ],
+      "moreInfoUrl": "https://crl.du.ac.in/sub.database/Project%20Muse.htm",
+      "isNew": false,
+      "isEss": true
+    },
+    {
+      "title": "ProQuest",
+      "category": "Full Text Sources",
+      "links": [
+        {
+          "text": "https://search.proquest.com/ip",
+          "url": "https://search.proquest.com/ip"
+        }
+      ],
+      "moreInfoUrl": "",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "ProQuest House of Commons Parliamentary Papers",
+      "category": "Full Text Sources",
+      "links": [
+        {
+          "text": "http://parlipapers.proquest.com",
+          "url": "http://parlipapers.proquest.com/"
+        }
+      ],
+      "moreInfoUrl": "",
+      "isNew": true,
+      "isEss": false
+    },
+    {
+      "title": "Prowess IQ",
+      "category": "Full Text Sources",
+      "links": [
+        {
+          "text": "https://prowessiq.cmie.com/",
+          "url": "https://prowessiq.cmie.com/"
+        }
+      ],
+      "moreInfoUrl": "",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "PsycARTICLE",
+      "category": "Full Text Sources",
+      "links": [
+        {
+          "text": "https://psycnet.apa.org/",
+          "url": "https://psycnet.apa.org/"
+        }
+      ],
+      "moreInfoUrl": "",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "Royal Society of Chemistry",
+      "category": "Full Text Sources",
+      "links": [
+        {
+          "text": "https://pubs.rsc.org/",
+          "url": "https://pubs.rsc.org/"
+        }
+      ],
+      "moreInfoUrl": "https://crl.du.ac.in/sub.database/Royal%20Society%20of%20Chemistry.htm",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "Sage Journals",
+      "category": "Full Text Sources",
+      "links": [
+        {
+          "text": "https://journals.sagepub.com/",
+          "url": "https://journals.sagepub.com/"
+        }
+      ],
+      "moreInfoUrl": "https://crl.du.ac.in/sub.database/Sage%20journal%20online.htm",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "SCC Online",
+      "category": "Full Text Sources",
+      "links": [
+        {
+          "text": "https://www.scconline.com/",
+          "url": "https://www.scconline.com/"
+        }
+      ],
+      "moreInfoUrl": "",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "Science Direct (18 Collections)",
+      "category": "Full Text Sources",
+      "links": [
+        {
+          "text": "https://www.sciencedirect.com/",
+          "url": "https://www.sciencedirect.com/"
+        }
+      ],
+      "moreInfoUrl": "https://crl.du.ac.in/sub.database/Science%20Direct.htm",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "Science Online",
+      "category": "Full Text Sources",
+      "links": [
+        {
+          "text": "https://www.science.org/journal/science/",
+          "url": "https://www.science.org/journal/science/"
+        }
+      ],
+      "moreInfoUrl": "https://crl.du.ac.in/sub.database/Science%20magazine.htm",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "SeekiNF",
+      "category": "Full Text Sources",
+      "links": [
+        {
+          "text": "https://www.seekedgar.com",
+          "url": "https://www.seekedgar.com/"
+        }
+      ],
+      "moreInfoUrl": "https://crl.du.ac.in/sub.database/SUBS.E-RESOURCE_files/SeekiNF%20UserGuide.pdf",
+      "isNew": true,
+      "isEss": false
+    },
+    {
+      "title": "Springer Link",
+      "category": "Full Text Sources",
+      "links": [
+        {
+          "text": "https://link.springer.com/",
+          "url": "https://link.springer.com/"
+        }
+      ],
+      "moreInfoUrl": "https://crl.du.ac.in/sub.database/Springer%20Link.htm",
+      "isNew": false,
+      "isEss": true
+    },
+    {
+      "title": "Springer Nature (18 Collections)",
+      "category": "Full Text Sources",
+      "links": [
+        {
+          "text": "https://link.springer.com/",
+          "url": "https://link.springer.com/"
+        }
+      ],
+      "moreInfoUrl": "https://crl.du.ac.in/sub.database/Springer%20Link.htm",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "Taxmann",
+      "category": "Full Text Sources",
+      "links": [
+        {
+          "text": "https://www.taxmann.com/",
+          "url": "https://www.taxmann.com/"
+        }
+      ],
+      "moreInfoUrl": "https://crl.du.ac.in/sub.database/SUBS.E-RESOURCE_files/Taxmann%20Information.pdf",
+      "isNew": true,
+      "isEss": false
+    },
+    {
+      "title": "Taylor and Francis",
+      "category": "Full Text Sources",
+      "links": [
+        {
+          "text": "https://www.tandfonline.com/",
+          "url": "https://www.tandfonline.com/"
+        }
+      ],
+      "moreInfoUrl": "https://crl.du.ac.in/sub.database/Taylor%20and%20Francis.htm",
+      "isNew": false,
+      "isEss": true
+    },
+    {
+      "title": "Taylor and Francis",
+      "category": "Full Text Sources",
+      "links": [
+        {
+          "text": "https://think.taylorandfrancis.com/journals-access-under-eshodhsindhu-consortium/",
+          "url": "https://think.taylorandfrancis.com/journals-access-under-eshodhsindhu-consortium/"
+        }
+      ],
+      "moreInfoUrl": "",
+      "isNew": false,
+      "isEss": true
+    },
+    {
+      "title": "Westlaw India",
+      "category": "Full Text Sources",
+      "links": [
+        {
+          "text": "https://launch.westlawasia.com/signon?sp=inunidelhi-1",
+          "url": "https://launch.westlawasia.com/signon?sp=inunidelhi-1"
+        }
+      ],
+      "moreInfoUrl": "",
+      "isNew": false,
+      "isEss": false
+    },
+    {
+      "title": "Wiley Online Library",
+      "category": "Full Text Sources",
+      "links": [
+        {
+          "text": "https://onlinelibrary.wiley.com/",
+          "url": "https://onlinelibrary.wiley.com/"
+        }
+      ],
+      "moreInfoUrl": "https://crl.du.ac.in/sub.database/Wily%20inter%20science.htm",
+      "isNew": false,
+      "isEss": false
+    }
+  ]
+}

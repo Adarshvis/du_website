@@ -30,6 +30,7 @@ import { getUqThemeSettings } from '@/lib/unique'
 import { withoutMissingMedia } from '@/lib/unique-media'
 import { DuHeader } from '@/components/du/DuHeader'
 import { DuFooter } from '@/components/du/DuFooter'
+import { DuA11yFab } from '@/components/du/DuA11yPanel'
 import { duFontLinks, duLookAttrs, duThemeCss } from '@/components/du/theme'
 import { getDuThemeSettings } from '@/lib/payload'
 
@@ -300,7 +301,7 @@ export default async function FrontendLayout({
           {duFontLinks(duTheme).map((href) => (
             <link key={href} rel="stylesheet" href={href} precedence="du-fonts" />
           ))}
-          <link rel="stylesheet" href="/du-assets/css/du.css?v=3" precedence="du" />
+          <link rel="stylesheet" href="/du-assets/css/du.css?v=4" precedence="du" />
           <link rel="stylesheet" href="/assets/css/footer-osm.css?v=1" precedence="du" />
           {duCss && <style href={`du-theme-${duCss.length}`} precedence="du-theme" dangerouslySetInnerHTML={{ __html: duCss }} />}
           {site.href && <link rel="stylesheet" href={site.href} precedence="site-font" />}
@@ -310,6 +311,7 @@ export default async function FrontendLayout({
           <DuHeader data={duHeaderData} />
           {children}
           <DuFooter data={duFooterData} />
+          <DuA11yFab />
         </body>
       </html>
     )
