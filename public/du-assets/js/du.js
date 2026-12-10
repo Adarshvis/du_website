@@ -1129,7 +1129,7 @@
       try { sessionStorage.setItem('du-a11y-hide', '1') } catch {}
       rootEl.classList.add('a11y-hidebtn')
       closeA11y(true)
-      announce('The accessibility button is hidden until you close this tab. To open the adjustments again, use the button on the Help page.')
+      announce('The floating accessibility button is hidden until you close this tab. The accessibility button in the header still opens these adjustments.')
     }
     const goLink = (v) => {
       if (!v) { a11yPanel?.querySelector('#a11yp-links')?.focus(); return }
