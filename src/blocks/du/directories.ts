@@ -84,4 +84,19 @@ export const DuSyllabi: Block = {
   ],
 }
 
-export const duDirectoryBlocks: Block[] = [DuDepartments, DuColleges, DuProgrammes, DuProgramme, DuSyllabi]
+export const DuCentres: Block = {
+  slug: 'duCentres',
+  labels: { singular: 'Centres directory', plural: 'Centres directories' },
+  interfaceName: 'DuCentresBlock',
+  fields: [
+    { name: 'title', type: 'text', label: 'Page heading', defaultValue: 'Centres & Institutes' },
+    {
+      name: 'note',
+      type: 'text',
+      label: 'Data note',
+      admin: { description: 'Rows come from src/data/du/centres.json (node docs/du-redesign/departments/build-centres.mjs).' },
+    },
+  ],
+}
+
+export const duDirectoryBlocks: Block[] = [DuDepartments, DuColleges, DuProgrammes, DuProgramme, DuSyllabi, DuCentres]

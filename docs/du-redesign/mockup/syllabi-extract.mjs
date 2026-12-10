@@ -192,12 +192,22 @@ for (const [page, framework, level] of PAGES) {
   for (const r of syllabusRows(fs.readFileSync(file, 'utf8'))) {
     if (r.url && (/index\.php\?page=/i.test(r.url) || haveFile.has(fileKey(r.url)))) continue // menu links, or already listed
     if (r.url) haveFile.add(fileKey(r.url))
-    const title = r.subject && !r.title.toLowerCase().includes(r.subject.toLowerCase()) && r.title.length < 40 ? `${r.subject} – ${r.title}` : r.title
+    const title = r.title // DU's own row text, as the Template 5 tables showed it
     const depts = []
     for (const [re, d, f] of DEPTS) if (re.test(title) && !depts.some((x) => x[0] === d)) depts.push([d, f])
+    // A row that is itself a course / department name ("Department of Nursing", "Anatomy (LHMC)",
+    // "Certificate Course in Travel and Tourism") is its own subject; a generic row ("Syllabus") takes DU's heading.
+    const GENERIC = /notification|regarding|syllab|revised|click|continue|annexure|^\W*$/i
+    const asSubject = (t) => t.replace(/^Department of /i, '').replace(/^(Advanced |Intensive |PG )?(Certificate|Diploma)( Course)? in /i, '').replace(/\s*\([^)]*\)/g, '').replace(/\s+–.*$/, '').trim()
+    if (!depts.length) {
+      const own = title.length < 70 && !GENERIC.test(title) ? asSubject(title) : ''
+      const head = r.subject && r.subject.length < 60 && !GENERIC.test(r.subject) ? asSubject(r.subject) : ''
+      const subj = own || head
+      if (subj && subj.length > 2) depts.push([subj.replace(/\b\w/g, (c) => c.toUpperCase()).replace(/\b(And|Of|In|The|For|&)\b/g, (w) => w.toLowerCase()), ''])
+    }
     docs.push({
       id: 0, title, framework, level,
-      faculty: (FAC.find(([re]) => re.test(title)) || [])[1] || depts[0]?.[1] || 'Other / University-wide',
+      faculty: (FAC.find(([re]) => re.test(title)) || [])[1] || depts[0]?.[1] || (depts.length ? 'Other' : 'Other / University-wide'),
       departments: depts.map((d) => d[0]),
       semesters: semesters(title), type: r.url ? kind(title) : 'Syllabus', date: r.url ? dateOf(r.url) : '', url: r.url,
       source: `https://www.du.ac.in/index.php?page=${page}`, group: r.category,

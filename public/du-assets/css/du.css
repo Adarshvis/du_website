@@ -1441,3 +1441,7 @@ html.hc .dt-badge{background:#000!important;color:#ffea00!important;border-color
 
 
 .st-nofile{display:inline-block;margin-left:.45rem;font-size:.66rem;padding:.05rem .4rem;border-radius:3px;background:#f1eef4;color:var(--c-muted);white-space:nowrap}
+
+/* Centres directory (duCentres): one flat list in the Departments style; its single filter stays visible on phones */
+.dp-list--flat{border-top:2px solid var(--c-ink)}
+@media (max-width:860px){.dp-sidecol--always{display:block}.dp-sidecol--always .dp-src{display:none}}

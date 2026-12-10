@@ -18080,7 +18080,9 @@
   "framework": "UGCF 2022",
   "level": "UG",
   "faculty": "Interdisciplinary & Applied Sciences",
-  "departments": [],
+  "departments": [
+   "Faculty of Interdisciplinary & Applied Sciences"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -18136,7 +18138,9 @@
   "framework": "CBCS",
   "level": "UG",
   "faculty": "Applied Social Sciences & Humanities",
-  "departments": [],
+  "departments": [
+   "Faculty of Applied Social Sciences and Humanities"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -18167,7 +18171,9 @@
   "framework": "CBCS",
   "level": "UG",
   "faculty": "Arts",
-  "departments": [],
+  "departments": [
+   "Faculty of Arts"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -18500,8 +18506,10 @@
   "title": "Department of Financial Studies",
   "framework": "CBCS",
   "level": "UG",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Financial Studies"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -18547,7 +18555,9 @@
   "framework": "CBCS",
   "level": "UG",
   "faculty": "Interdisciplinary & Applied Sciences",
-  "departments": [],
+  "departments": [
+   "Faculty of Interdisciplinary & Applied Sciences"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -18692,8 +18702,10 @@
   "title": "Department of Plant Molecular Biology",
   "framework": "CBCS",
   "level": "UG",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Plant Molecular Biology"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -18754,8 +18766,10 @@
   "title": "Department of Business Management & Industrial Administration",
   "framework": "CBCS",
   "level": "UG",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Business Management & Industrial Administration"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -18913,7 +18927,9 @@
   "framework": "CBCS",
   "level": "UG",
   "faculty": "Science",
-  "departments": [],
+  "departments": [
+   "Faculty of Science"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -19022,8 +19038,10 @@
   "title": "Department of Nursing",
   "framework": "CBCS",
   "level": "UG",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Nursing"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -19036,8 +19054,10 @@
   "title": "Department of Pharmacy",
   "framework": "CBCS",
   "level": "UG",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Pharmacy"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -19083,7 +19103,9 @@
   "framework": "CBCS",
   "level": "UG",
   "faculty": "Social Sciences",
-  "departments": [],
+  "departments": [
+   "Faculty of Social Sciences"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -19144,8 +19166,10 @@
   "title": "Department of East Asian Studies",
   "framework": "CBCS",
   "level": "UG",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "East Asian Studies"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -19270,8 +19294,10 @@
   "title": "Affiliated Faculties",
   "framework": "CBCS",
   "level": "UG",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Affiliated Faculties"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -19284,8 +19310,10 @@
   "title": "Department of Ayurvedic & Unani Medicine",
   "framework": "CBCS",
   "level": "UG",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Ayurvedic & Unani Medicine"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -19298,8 +19326,10 @@
   "title": "Department of Homeopathic Medicine",
   "framework": "CBCS",
   "level": "UG",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Homeopathic Medicine"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -19309,7 +19339,7 @@
  },
  {
   "id": 1180,
-  "title": "Germanic and Romance Studies – Certificate Course in French Language",
+  "title": "Certificate Course in French Language",
   "framework": "Certificate & Diploma",
   "level": "Cert",
   "faculty": "Arts",
@@ -19325,7 +19355,7 @@
  },
  {
   "id": 1181,
-  "title": "Germanic and Romance Studies – Certificate Course in German Language",
+  "title": "Certificate Course in German Language",
   "framework": "Certificate & Diploma",
   "level": "Cert",
   "faculty": "Arts",
@@ -19341,7 +19371,7 @@
  },
  {
   "id": 1182,
-  "title": "Germanic and Romance Studies – Certificate Course in Spanish Language",
+  "title": "Certificate Course in Spanish Language",
   "framework": "Certificate & Diploma",
   "level": "Cert",
   "faculty": "Arts",
@@ -19357,12 +19387,12 @@
  },
  {
   "id": 1183,
-  "title": "Germanic and Romance Studies – Certificate in Italian",
+  "title": "Certificate in Italian",
   "framework": "Certificate & Diploma",
   "level": "Cert",
-  "faculty": "Arts",
+  "faculty": "Other",
   "departments": [
-   "Germanic, Romance & other languages"
+   "Italian"
   ],
   "semesters": [],
   "type": "Syllabus",
@@ -19373,13 +19403,12 @@
  },
  {
   "id": 1184,
-  "title": "Germanic and Romance Studies – Certificate in Persian",
+  "title": "Certificate in Persian",
   "framework": "Certificate & Diploma",
   "level": "Cert",
   "faculty": "Arts",
   "departments": [
-   "Persian",
-   "Germanic, Romance & other languages"
+   "Persian"
   ],
   "semesters": [],
   "type": "Syllabus",
@@ -19390,12 +19419,11 @@
  },
  {
   "id": 1185,
-  "title": "Hindi – Library & Information Science",
+  "title": "Library & Information Science",
   "framework": "Certificate & Diploma",
   "level": "Cert",
   "faculty": "Arts",
   "departments": [
-   "Hindi",
    "Library & Information Science"
   ],
   "semesters": [],
@@ -19423,12 +19451,11 @@
  },
  {
   "id": 1187,
-  "title": "Persian – Philosophy",
+  "title": "Philosophy",
   "framework": "Certificate & Diploma",
   "level": "Cert",
   "faculty": "Arts",
   "departments": [
-   "Persian",
    "Philosophy"
   ],
   "semesters": [],
@@ -19440,13 +19467,12 @@
  },
  {
   "id": 1188,
-  "title": "Anthropology – Botany",
+  "title": "Botany",
   "framework": "Certificate & Diploma",
   "level": "Cert",
   "faculty": "Science",
   "departments": [
-   "Botany",
-   "Anthropology"
+   "Botany"
   ],
   "semesters": [],
   "type": "Syllabus",
@@ -19473,7 +19499,7 @@
  },
  {
   "id": 1190,
-  "title": "Enviromental Studies – Geology",
+  "title": "Geology",
   "framework": "Certificate & Diploma",
   "level": "Cert",
   "faculty": "Science",
@@ -19489,12 +19515,11 @@
  },
  {
   "id": 1191,
-  "title": "Physics & Astrophysics – Zoology",
+  "title": "Zoology",
   "framework": "Certificate & Diploma",
   "level": "Cert",
   "faculty": "Science",
   "departments": [
-   "Physics & Astrophysics",
    "Zoology"
   ],
   "semesters": [],
@@ -19509,8 +19534,10 @@
   "title": "LawCentre-I",
   "framework": "Certificate & Diploma",
   "level": "Cert",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "LawCentre-I"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -19523,8 +19550,10 @@
   "title": "Certificate Course in Travel and Tourism",
   "framework": "Certificate & Diploma",
   "level": "Cert",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Travel and Tourism"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -19534,7 +19563,7 @@
  },
  {
   "id": 1194,
-  "title": "East Asian Studies – Economics",
+  "title": "Economics",
   "framework": "Certificate & Diploma",
   "level": "Cert",
   "faculty": "Social Sciences",
@@ -19550,13 +19579,12 @@
  },
  {
   "id": 1195,
-  "title": "Geography – History",
+  "title": "History",
   "framework": "Certificate & Diploma",
   "level": "Cert",
   "faculty": "Social Sciences",
   "departments": [
-   "History",
-   "Geography"
+   "History"
   ],
   "semesters": [],
   "type": "Syllabus",
@@ -19567,12 +19595,11 @@
  },
  {
   "id": 1196,
-  "title": "Political Science – Social Work",
+  "title": "Social Work",
   "framework": "Certificate & Diploma",
   "level": "Cert",
   "faculty": "Social Sciences",
   "departments": [
-   "Political Science",
    "Social Work"
   ],
   "semesters": [],
@@ -19584,11 +19611,13 @@
  },
  {
   "id": 1197,
-  "title": "Anatomy (LHMC) – Anatomy (UCMS)",
+  "title": "Anatomy (UCMS)",
   "framework": "Certificate & Diploma",
   "level": "Cert",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Anatomy"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -19598,7 +19627,7 @@
  },
  {
   "id": 1198,
-  "title": "Anesthesiology and Intensive Care (GBPH) – Biochemistry (LHMC)",
+  "title": "Biochemistry (LHMC)",
   "framework": "Certificate & Diploma",
   "level": "Cert",
   "faculty": "Science",
@@ -19615,7 +19644,7 @@
  },
  {
   "id": 1199,
-  "title": "Biochemistry (UCMS) – Biochemistry (VPCI)",
+  "title": "Biochemistry (VPCI)",
   "framework": "Certificate & Diploma",
   "level": "Cert",
   "faculty": "Science",
@@ -19632,11 +19661,13 @@
  },
  {
   "id": 1200,
-  "title": "Cardiology (GBPH) – Community Medicine (MAMC)",
+  "title": "Community Medicine (MAMC)",
   "framework": "Certificate & Diploma",
   "level": "Cert",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Community Medicine"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -19646,11 +19677,13 @@
  },
  {
   "id": 1201,
-  "title": "Community Medicine (LHMC) – Dermatology & STD (MAMC)",
+  "title": "Dermatology & STD (MAMC)",
   "framework": "Certificate & Diploma",
   "level": "Cert",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Dermatology & STD"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -19660,7 +19693,7 @@
  },
  {
   "id": 1202,
-  "title": "Microbiology (UCMS) – Microbiology (VPCI)",
+  "title": "Microbiology (VPCI)",
   "framework": "Certificate & Diploma",
   "level": "Cert",
   "faculty": "Science",
@@ -19679,8 +19712,10 @@
   "title": "Obstetrics & Gynaecology (UCMS)",
   "framework": "Certificate & Diploma",
   "level": "Cert",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Obstetrics & Gynaecology"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -19693,8 +19728,10 @@
   "title": "Paedodontics & Preventive Dentistry (UCMS)",
   "framework": "Certificate & Diploma",
   "level": "Cert",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Paedodontics & Preventive Dentistry"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -19704,11 +19741,13 @@
  },
  {
   "id": 1205,
-  "title": "Pathology (MAMC) – Pathology (UCMS)",
+  "title": "Pathology (UCMS)",
   "framework": "Certificate & Diploma",
   "level": "Cert",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Pathology"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -19718,11 +19757,13 @@
  },
  {
   "id": 1206,
-  "title": "Padiatrics (MAMC) – Pediatrics Surgery (MAMC)",
+  "title": "Pediatrics Surgery (MAMC)",
   "framework": "Certificate & Diploma",
   "level": "Cert",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Pediatrics Surgery"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -19732,11 +19773,13 @@
  },
  {
   "id": 1207,
-  "title": "Pharmacology (MAMC) – Pharmacology (LHMC)",
+  "title": "Pharmacology (LHMC)",
   "framework": "Certificate & Diploma",
   "level": "Cert",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Pharmacology"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -19746,11 +19789,13 @@
  },
  {
   "id": 1208,
-  "title": "Physiology (UCMS) – Physiology (MAMC)",
+  "title": "Physiology (MAMC)",
   "framework": "Certificate & Diploma",
   "level": "Cert",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Physiology"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -19760,11 +19805,13 @@
  },
  {
   "id": 1209,
-  "title": "Pulmonary Medicine (VPCI) – University College of Medical Science",
+  "title": "University College of Medical Science",
   "framework": "Certificate & Diploma",
   "level": "Cert",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "University College of Medical Science"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -19774,11 +19821,13 @@
  },
  {
   "id": 1210,
-  "title": "Vallabhbhai Patel Chest Institute – Radiodiagnosis (MAMC)",
+  "title": "Radiodiagnosis (MAMC)",
   "framework": "Certificate & Diploma",
   "level": "Cert",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Radiodiagnosis"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -19788,13 +19837,12 @@
  },
  {
   "id": 1211,
-  "title": "Biochemistry – Biophysics",
+  "title": "Biophysics",
   "framework": "Certificate & Diploma",
   "level": "Cert",
   "faculty": "Science",
   "departments": [
    "Physics & Astrophysics",
-   "Chemistry",
    "Life Sciences"
   ],
   "semesters": [],
@@ -19806,13 +19854,12 @@
  },
  {
   "id": 1212,
-  "title": "Electronic Science – Genetics",
+  "title": "Genetics",
   "framework": "Certificate & Diploma",
   "level": "Cert",
   "faculty": "Science",
   "departments": [
-   "Life Sciences",
-   "Electronic Science"
+   "Life Sciences"
   ],
   "semesters": [],
   "type": "Syllabus",
@@ -19823,13 +19870,12 @@
  },
  {
   "id": 1213,
-  "title": "Microbiology – Physical Education & Sports Science",
+  "title": "Physical Education & Sports Science",
   "framework": "Certificate & Diploma",
   "level": "Cert",
   "faculty": "Interdisciplinary & Applied Sciences",
   "departments": [
    "Physical Education & Sports",
-   "Life Sciences",
    "Education"
   ],
   "semesters": [],
@@ -19857,12 +19903,11 @@
  },
  {
   "id": 1215,
-  "title": "Computer Science – Mathematics",
+  "title": "Mathematics",
   "framework": "Certificate & Diploma",
   "level": "Cert",
   "faculty": "Mathematical Sciences",
   "departments": [
-   "Computer Science",
    "Mathematics"
   ],
   "semesters": [],
@@ -19874,13 +19919,12 @@
  },
  {
   "id": 1216,
-  "title": "Operational Research – Statistics",
+  "title": "Statistics",
   "framework": "Certificate & Diploma",
   "level": "Cert",
   "faculty": "Mathematical Sciences",
   "departments": [
-   "Statistics",
-   "Operational Research"
+   "Statistics"
   ],
   "semesters": [],
   "type": "Syllabus",
@@ -19894,8 +19938,10 @@
   "title": "Certificate Course in Bulgarian Language",
   "framework": "Certificate & Diploma",
   "level": "Cert",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Bulgarian Language"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -19905,11 +19951,13 @@
  },
  {
   "id": 1218,
-  "title": "Salvonic & Finno- Ugrian Studies – Certificate Course in Croatian Language",
+  "title": "Certificate Course in Croatian Language",
   "framework": "Certificate & Diploma",
   "level": "Cert",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Croatian Language"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -19919,11 +19967,13 @@
  },
  {
   "id": 1219,
-  "title": "Salvonic & Finno- Ugrian Studies – Certificate Course in Czech Language",
+  "title": "Certificate Course in Czech Language",
   "framework": "Certificate & Diploma",
   "level": "Cert",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Czech Language"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -19936,8 +19986,10 @@
   "title": "Certificate Course in Hungarian Language",
   "framework": "Certificate & Diploma",
   "level": "Cert",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Hungarian Language"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -19947,11 +19999,13 @@
  },
  {
   "id": 1221,
-  "title": "Salvonic & Finno- Ugrian Studies – Certificate Course in Polish Language",
+  "title": "Certificate Course in Polish Language",
   "framework": "Certificate & Diploma",
   "level": "Cert",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Polish Language"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -19961,7 +20015,7 @@
  },
  {
   "id": 1222,
-  "title": "Salvonic & Finno- Ugrian Studies – Certificate Course in Russian Language0",
+  "title": "Certificate Course in Russian Language0",
   "framework": "Certificate & Diploma",
   "level": "Cert",
   "faculty": "Arts",
@@ -19977,12 +20031,12 @@
  },
  {
   "id": 1223,
-  "title": "Commerce – Financial Studies",
+  "title": "Financial Studies",
   "framework": "Certificate & Diploma",
   "level": "Cert",
-  "faculty": "Commerce & Business Studies",
+  "faculty": "Other",
   "departments": [
-   "Commerce & Business"
+   "Financial Studies"
   ],
   "semesters": [],
   "type": "Syllabus",
@@ -19993,11 +20047,13 @@
  },
  {
   "id": 1224,
-  "title": "Certificate/Diploma in Foreign Language – Diploma in Bulgarian Language",
+  "title": "Diploma in Bulgarian Language",
   "framework": "Certificate & Diploma",
   "level": "Cert",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Bulgarian Language"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -20007,11 +20063,13 @@
  },
  {
   "id": 1225,
-  "title": "Certificate/Diploma in Foreign Language – Diploma in D.A.",
+  "title": "Diploma in D.A.",
   "framework": "Certificate & Diploma",
   "level": "Cert",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "D.A."
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -20021,11 +20079,13 @@
  },
  {
   "id": 1226,
-  "title": "Diploma in D.C.H. – Diploma in D.G.O.",
+  "title": "Diploma in D.G.O.",
   "framework": "Certificate & Diploma",
   "level": "Cert",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "D.G.O."
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -20035,11 +20095,13 @@
  },
  {
   "id": 1227,
-  "title": "Diploma in D.L.O. – Diploma in D.M.R.D.",
+  "title": "Diploma in D.M.R.D.",
   "framework": "Certificate & Diploma",
   "level": "Cert",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "D.M.R.D."
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -20049,7 +20111,7 @@
  },
  {
   "id": 1228,
-  "title": "Diploma in D.O. – Diploma in Foreign Language Education",
+  "title": "Diploma in Foreign Language Education",
   "framework": "Certificate & Diploma",
   "level": "Cert",
   "faculty": "Education",
@@ -20065,7 +20127,7 @@
  },
  {
   "id": 1229,
-  "title": "Diploma in French Language – Diploma in German Language",
+  "title": "Diploma in German Language",
   "framework": "Certificate & Diploma",
   "level": "Cert",
   "faculty": "Arts",
@@ -20081,12 +20143,12 @@
  },
  {
   "id": 1230,
-  "title": "Diploma in French Language – Diploma in Italian",
+  "title": "Diploma in Italian",
   "framework": "Certificate & Diploma",
   "level": "Cert",
-  "faculty": "Arts",
+  "faculty": "Other",
   "departments": [
-   "Germanic, Romance & other languages"
+   "Italian"
   ],
   "semesters": [],
   "type": "Syllabus",
@@ -20097,12 +20159,12 @@
  },
  {
   "id": 1231,
-  "title": "Diploma in Persian – Diploma in Pharmacy",
+  "title": "Diploma in Pharmacy",
   "framework": "Certificate & Diploma",
   "level": "Cert",
-  "faculty": "Arts",
+  "faculty": "Other",
   "departments": [
-   "Persian"
+   "Pharmacy"
   ],
   "semesters": [],
   "type": "Syllabus",
@@ -20113,12 +20175,12 @@
  },
  {
   "id": 1232,
-  "title": "Diploma in Spanish Language – Diploma Course in Swahili Language",
+  "title": "Diploma Course in Swahili Language",
   "framework": "Certificate & Diploma",
   "level": "Cert",
-  "faculty": "Arts",
+  "faculty": "Other",
   "departments": [
-   "Germanic, Romance & other languages"
+   "Swahili Language"
   ],
   "semesters": [],
   "type": "Syllabus",
@@ -20129,7 +20191,7 @@
  },
  {
   "id": 1233,
-  "title": "Advanced Diploma in French – Advanced Diploma in German",
+  "title": "Advanced Diploma in German",
   "framework": "Certificate & Diploma",
   "level": "Cert",
   "faculty": "Arts",
@@ -20145,12 +20207,12 @@
  },
  {
   "id": 1234,
-  "title": "Advanced Diploma in French – Advanced Diploma in Italian",
+  "title": "Advanced Diploma in Italian",
   "framework": "Certificate & Diploma",
   "level": "Cert",
-  "faculty": "Arts",
+  "faculty": "Other",
   "departments": [
-   "Germanic, Romance & other languages"
+   "Italian"
   ],
   "semesters": [],
   "type": "Syllabus",
@@ -20161,13 +20223,12 @@
  },
  {
   "id": 1235,
-  "title": "Advanced Diploma in French – Advanced Diploma in Persian",
+  "title": "Advanced Diploma in Persian",
   "framework": "Certificate & Diploma",
   "level": "Cert",
   "faculty": "Arts",
   "departments": [
-   "Persian",
-   "Germanic, Romance & other languages"
+   "Persian"
   ],
   "semesters": [],
   "type": "Syllabus",
@@ -20194,13 +20255,12 @@
  },
  {
   "id": 1237,
-  "title": "PG Diploma Translation (English-Hindi) – PG Diploma Hindi Journalism",
+  "title": "PG Diploma Hindi Journalism",
   "framework": "Certificate & Diploma",
   "level": "Cert",
   "faculty": "Arts",
   "departments": [
    "Journalism & Mass Communication",
-   "English",
    "Hindi"
   ],
   "semesters": [],
@@ -20212,12 +20272,12 @@
  },
  {
   "id": 1238,
-  "title": "Post MA Diploma Linguistics – Post MA Diploma in Palaeography",
+  "title": "Post MA Diploma in Palaeography",
   "framework": "Certificate & Diploma",
   "level": "Cert",
-  "faculty": "Arts",
+  "faculty": "Other",
   "departments": [
-   "Linguistics"
+   "Post MA Diploma in Palaeography"
   ],
   "semesters": [],
   "type": "Syllabus",
@@ -20231,8 +20291,10 @@
   "title": "Post MA Diploma in Translation & Mass Media",
   "framework": "Certificate & Diploma",
   "level": "Cert",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Post MA Diploma in Translation & Mass Media"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -20242,12 +20304,11 @@
  },
  {
   "id": 1240,
-  "title": "Post MA Diploma Urdu Palaeography – PG Intensive Diploma in Korean Language",
+  "title": "PG Intensive Diploma in Korean Language",
   "framework": "Certificate & Diploma",
   "level": "Cert",
   "faculty": "Arts",
   "departments": [
-   "Urdu",
    "Germanic, Romance & other languages"
   ],
   "semesters": [],
@@ -20294,8 +20355,10 @@
   "title": "PG Diploma in International Marketing (PGDIM)",
   "framework": "Certificate & Diploma",
   "level": "Cert",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "International Marketing"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -20305,12 +20368,12 @@
  },
  {
   "id": 1244,
-  "title": "PG Instensive Advanced Diploma in Chinese Language – and",
+  "title": "and",
   "framework": "Certificate & Diploma",
   "level": "Cert",
-  "faculty": "Arts",
+  "faculty": "Other",
   "departments": [
-   "Germanic, Romance & other languages"
+   "and"
   ],
   "semesters": [],
   "type": "Syllabus",
@@ -20413,7 +20476,7 @@
  },
  {
   "id": 1251,
-  "title": "B.Tech. - Third & Fourth Year syllabus – B.Tech. (Computer Science)",
+  "title": "B.Tech. (Computer Science)",
   "framework": "Older UG",
   "level": "UG",
   "faculty": "Mathematical Sciences",
@@ -20430,7 +20493,7 @@
  },
  {
   "id": 1252,
-  "title": "B.Tech. - Third & Fourth Year syllabus – B.Tech. (Electronics)",
+  "title": "B.Tech. (Electronics)",
   "framework": "Older UG",
   "level": "UG",
   "faculty": "Interdisciplinary & Applied Sciences",
@@ -20447,7 +20510,7 @@
  },
  {
   "id": 1253,
-  "title": "B.Tech. - Third & Fourth Year syllabus – B.Tech. (Food Technology)",
+  "title": "B.Tech. (Food Technology)",
   "framework": "Older UG",
   "level": "UG",
   "faculty": "Technology",
@@ -20463,7 +20526,7 @@
  },
  {
   "id": 1254,
-  "title": "B.Tech. - Third & Fourth Year syllabus – B.Tech. (Instrumentation)",
+  "title": "B.Tech. (Instrumentation)",
   "framework": "Older UG",
   "level": "UG",
   "faculty": "Technology",
@@ -20479,7 +20542,7 @@
  },
  {
   "id": 1255,
-  "title": "B.Tech. - Third & Fourth Year syllabus – B.Tech. (Polymer Science)",
+  "title": "B.Tech. (Polymer Science)",
   "framework": "Older UG",
   "level": "UG",
   "faculty": "Technology",
@@ -20561,12 +20624,12 @@
  },
  {
   "id": 1260,
-  "title": "B.Ed. Special Education MR – B.El.Ed.",
+  "title": "B.El.Ed.",
   "framework": "Older UG",
   "level": "UG",
-  "faculty": "Education",
+  "faculty": "Other",
   "departments": [
-   "Education"
+   "B.El.Ed."
   ],
   "semesters": [],
   "type": "Syllabus",
@@ -20577,12 +20640,12 @@
  },
  {
   "id": 1261,
-  "title": "B.Ed. Special Education MR – B.Sc. (MT) Radiography",
+  "title": "B.Sc. (MT) Radiography",
   "framework": "Older UG",
   "level": "UG",
-  "faculty": "Education",
+  "faculty": "Other",
   "departments": [
-   "Education"
+   "B.Sc. Radiography"
   ],
   "semesters": [],
   "type": "Syllabus",
@@ -20593,13 +20656,12 @@
  },
  {
   "id": 1262,
-  "title": "B.Ed. Special Education MR – B.Sc. Applied Life Sciences",
+  "title": "B.Sc. Applied Life Sciences",
   "framework": "Older UG",
   "level": "UG",
   "faculty": "Science",
   "departments": [
-   "Life Sciences",
-   "Education"
+   "Life Sciences"
   ],
   "semesters": [],
   "type": "Syllabus",
@@ -20610,12 +20672,12 @@
  },
  {
   "id": 1263,
-  "title": "B.Ed. Special Education MR – B.Sc. Applied Science",
+  "title": "B.Sc. Applied Science",
   "framework": "Older UG",
   "level": "UG",
-  "faculty": "Education",
+  "faculty": "Other",
   "departments": [
-   "Education"
+   "B.Sc. Applied Science"
   ],
   "semesters": [],
   "type": "Syllabus",
@@ -20642,13 +20704,12 @@
  },
  {
   "id": 1265,
-  "title": "B.Sc. Applied Physical Sciences (Industrial Chemistry) – B.Sc. Home Science (Pass)",
+  "title": "B.Sc. Home Science (Pass)",
   "framework": "Older UG",
   "level": "UG",
   "faculty": "Science",
   "departments": [
-   "Home Science",
-   "Chemistry"
+   "Home Science"
   ],
   "semesters": [],
   "type": "Syllabus",
@@ -20676,13 +20737,12 @@
  },
  {
   "id": 1267,
-  "title": "B.Sc. Physical Science Computer Science – B.Sc. Physical Science with Chemistry",
+  "title": "B.Sc. Physical Science with Chemistry",
   "framework": "Older UG",
   "level": "UG",
   "faculty": "Science",
   "departments": [
-   "Chemistry",
-   "Computer Science"
+   "Chemistry"
   ],
   "semesters": [],
   "type": "Syllabus",
@@ -20693,11 +20753,13 @@
  },
  {
   "id": 1268,
-  "title": "B.Sc. Physical Science with Computer – Bachelor of Business Studies",
+  "title": "Bachelor of Business Studies",
   "framework": "Older UG",
   "level": "UG",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Bachelor of Business Studies"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -20710,8 +20772,10 @@
   "title": "Bachelor of Financial & Investment Analysis",
   "framework": "Older UG",
   "level": "UG",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Bachelor of Financial & Investment Analysis"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -20721,12 +20785,12 @@
  },
  {
   "id": 1270,
-  "title": "Bachelor of Elementary Education – B.A. Programme",
+  "title": "B.A. Programme",
   "framework": "Older UG",
   "level": "UG",
-  "faculty": "Education",
+  "faculty": "Other",
   "departments": [
-   "Education"
+   "B.A. Programme"
   ],
   "semesters": [],
   "type": "Syllabus",
@@ -20737,13 +20801,12 @@
  },
  {
   "id": 1271,
-  "title": "Bachelor of Elementary Education – B.Com.",
+  "title": "B.Com.",
   "framework": "Older UG",
   "level": "UG",
   "faculty": "Commerce & Business Studies",
   "departments": [
-   "Commerce & Business",
-   "Education"
+   "Commerce & Business"
   ],
   "semesters": [],
   "type": "Syllabus",
@@ -20754,13 +20817,12 @@
  },
  {
   "id": 1272,
-  "title": "Bachelor of Elementary Education – B.Com. (Hons.)",
+  "title": "B.Com. (Hons.)",
   "framework": "Older UG",
   "level": "UG",
   "faculty": "Commerce & Business Studies",
   "departments": [
-   "Commerce & Business",
-   "Education"
+   "Commerce & Business"
   ],
   "semesters": [],
   "type": "Syllabus",
@@ -20774,8 +20836,10 @@
   "title": "Comparative Indian Literature",
   "framework": "Older PG",
   "level": "PG",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Comparative Indian Literature"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -20788,8 +20852,10 @@
   "title": "Development Communication & Extension",
   "framework": "Older PG",
   "level": "PG",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Development Communication & Extension"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -20834,8 +20900,10 @@
   "title": "Fabric & Apparel Science",
   "framework": "Older PG",
   "level": "PG",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Fabric & Apparel Science"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -20880,8 +20948,10 @@
   "title": "Hispanic",
   "framework": "Older PG",
   "level": "PG",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Hispanic"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -20894,8 +20964,10 @@
   "title": "Informatics",
   "framework": "Older PG",
   "level": "PG",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Informatics"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -20908,8 +20980,10 @@
   "title": "Italian",
   "framework": "Older PG",
   "level": "PG",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Italian"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -20970,8 +21044,10 @@
   "title": "LL.M.",
   "framework": "Older PG",
   "level": "PG",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "LL.M."
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -21049,8 +21125,10 @@
   "title": "Resource Management & Design Application",
   "framework": "Older PG",
   "level": "PG",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Resource Management & Design Application"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -21143,8 +21221,10 @@
   "title": "Anaesthesia",
   "framework": "Ph.D.",
   "level": "PhD",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Anaesthesia"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -21173,8 +21253,10 @@
   "title": "Applied Science & Humanities",
   "framework": "Ph.D.",
   "level": "PhD",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Applied Science & Humanities"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -21302,8 +21384,10 @@
   "title": "Business Management & Industrial Administration",
   "framework": "Ph.D.",
   "level": "PhD",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Business Management & Industrial Administration"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -21348,8 +21432,10 @@
   "title": "Community Medicine",
   "framework": "Ph.D.",
   "level": "PhD",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Community Medicine"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -21362,8 +21448,10 @@
   "title": "Computer Engineering",
   "framework": "Ph.D.",
   "level": "PhD",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Computer Engineering"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -21392,8 +21480,10 @@
   "title": "Dermatology",
   "framework": "Ph.D.",
   "level": "PhD",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Dermatology"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -21406,8 +21496,10 @@
   "title": "East Asian Studies",
   "framework": "Ph.D.",
   "level": "PhD",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "East Asian Studies"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -21516,8 +21608,10 @@
   "title": "Financial studies",
   "framework": "Ph.D.",
   "level": "PhD",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Financial Studies"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -21594,8 +21688,10 @@
   "title": "Hispanic",
   "framework": "Ph.D.",
   "level": "PhD",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Hispanic"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -21640,8 +21736,10 @@
   "title": "Instrumentation and Control Engineering",
   "framework": "Ph.D.",
   "level": "PhD",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Instrumentation and Control Engineering"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -21654,8 +21752,10 @@
   "title": "Institute of Informatics and Communication",
   "framework": "Ph.D.",
   "level": "PhD",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Institute of Informatics and Communication"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -21668,8 +21768,10 @@
   "title": "Italian",
   "framework": "Ph.D.",
   "level": "PhD",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Italian"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -21746,8 +21848,10 @@
   "title": "Manufacturing Process and Automation Engineering",
   "framework": "Ph.D.",
   "level": "PhD",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Manufacturing Process and Automation Engineering"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -21809,8 +21913,10 @@
   "title": "Medicine",
   "framework": "Ph.D.",
   "level": "PhD",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Medicine"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -21855,8 +21961,10 @@
   "title": "Obstetrics & Gynecology",
   "framework": "Ph.D.",
   "level": "PhD",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Obstetrics & Gynecology"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -21869,8 +21977,10 @@
   "title": "Pediatrics",
   "framework": "Ph.D.",
   "level": "PhD",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Pediatrics"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -21883,8 +21993,10 @@
   "title": "Pathology",
   "framework": "Ph.D.",
   "level": "PhD",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Pathology"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -21897,8 +22009,10 @@
   "title": "Pharmacology",
   "framework": "Ph.D.",
   "level": "PhD",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Pharmacology"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -21976,8 +22090,10 @@
   "title": "Physiology",
   "framework": "Ph.D.",
   "level": "PhD",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Physiology"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -22022,8 +22138,10 @@
   "title": "Pulmonary Medicine",
   "framework": "Ph.D.",
   "level": "PhD",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Pulmonary Medicine"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -22052,8 +22170,10 @@
   "title": "Radiology",
   "framework": "Ph.D.",
   "level": "PhD",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Radiology"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -22130,8 +22250,10 @@
   "title": "Surgery",
   "framework": "Ph.D.",
   "level": "PhD",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Surgery"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -22288,8 +22410,10 @@
   "title": "East Asian Studies",
   "framework": "M.Phil.",
   "level": "MPhil",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "East Asian Studies"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -22350,8 +22474,10 @@
   "title": "Hispanic",
   "framework": "M.Phil.",
   "level": "MPhil",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Hispanic"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -22380,8 +22506,10 @@
   "title": "Italian",
   "framework": "M.Phil.",
   "level": "MPhil",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Italian"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
@@ -22474,8 +22602,10 @@
   "title": "Plant Molecular Biology",
   "framework": "M.Phil.",
   "level": "MPhil",
-  "faculty": "Other / University-wide",
-  "departments": [],
+  "faculty": "Other",
+  "departments": [
+   "Plant Molecular Biology"
+  ],
   "semesters": [],
   "type": "Syllabus",
   "date": "",
