@@ -199,7 +199,7 @@ const body = `
 <div class="wrap">
   <div class="cl-how">
     <div><b>College</b>Where undergraduates study. For most UG courses you apply through CUET-UG and choose a course <i>and</i> a college.</div>
-    <div><b>Department</b>Teaches postgraduate and Ph.D. programmes, and sets the syllabus colleges follow. <a href="https://www.du.ac.in/index.php?page=departments-2">Departments</a></div>
+    <div><b>Department</b>Teaches postgraduate and Ph.D. programmes, and sets the syllabus colleges follow. <a href="departments.html">Departments</a></div>
     <div><b>Faculty</b>A group of related departments, such as the Faculty of Science. <a href="programmes.html">All programmes</a></div>
   </div>
   <div class="cl-grid">
