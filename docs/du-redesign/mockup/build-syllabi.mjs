@@ -368,7 +368,16 @@ function catOf(d) {
   if (/addition|additional|DSE to be offered|\bnew\b|four DSE offered|two Skill/i.test(t)) return 'New course / elective'
   return 'Syllabus'
 }
-const data6 = docs.map((d) => [d.title, LV6[d.framework], d.faculty, groupOf(d).replace(/ \(general\)$/, ' (general)'), d.semesters, catOf(d), d.date, d.url])
+// DU's own "+ section" headings inside each page (e.g. Under-Graduate > 3yr UG (2011-12)); wording kept, only long ones shortened
+const titleCase = (t) => (t === t.toUpperCase() && t.length > 30 ? t.toLowerCase().replace(/\b[a-z]/g, (c) => c.toUpperCase()).replace(/\(cbcs\)/i, '(CBCS)') : t)
+function secOf(d) {
+  const g = d.group || ''
+  if (d.framework === 'Revised 2019') return /^Revised Syllabi/i.test(g) ? 'Under-Graduate' : 'Post-Graduate' // DU keeps these on two pages
+  const m = g.match(/^Syllabi of Courses of Semester\s*-\s*(.+?) of UGCF/i)
+  if (m) return 'Semester ' + m[1].replace(/\s*\/\s*/g, ' / ')
+  return titleCase(g)
+}
+const data6 = docs.map((d) => [d.title, LV6[d.framework], d.faculty, groupOf(d).replace(/ \(general\)$/, ' (general)'), d.semesters, catOf(d), d.date, d.url, secOf(d)])
 console.log('categories:', Object.fromEntries(CATS.map(([c]) => [c, data6.filter((x) => x[5] === c).length])))
 const CSS6 = `
 .st{padding-top:1rem;padding-bottom:3rem;font-size:.82rem}
@@ -552,6 +561,31 @@ const CSS6 = `
 .st-sel{width:100%;font:inherit;font-size:.78rem;padding:.3rem .45rem;border:1px solid #c9b8da;border-radius:0;background:#fff;color:var(--c-ink)}
 .st-sel:focus{outline:2px solid var(--c-purple-700);outline-offset:0}
 .st-f h2 label{cursor:default}
+/* v12: filter panel in the site's own style (white card, 10px radius, soft purple shadow, themed controls); no inner scrollbars */
+.st-sidecol{position:static}
+.st-refine{font-size:.68rem;letter-spacing:.08em;color:var(--c-muted);margin:0 0 .55rem}
+.st-side,.st-side{position:static;max-height:none;overflow:visible;background:#fff;border:1px solid var(--c-line);border-radius:var(--r,10px);box-shadow:0 1px 2px rgb(41 16 54/.04),0 6px 18px rgb(41 16 54/.06);padding:.35rem 0}
+.st-f{padding:.75rem 1rem .8rem;border-top:1px solid var(--c-line)}.st-f:first-child{border-top:0}
+.st-f h2{font-size:.68rem;letter-spacing:.08em;color:var(--c-purple-800);margin:0 0 .5rem}
+.st-opts{display:flex;flex-direction:column;gap:1px}
+.st-opt{gap:.55rem;align-items:flex-start;padding:.28rem .4rem;margin:0 -.4rem;border-radius:6px;font-size:.8rem;line-height:1.3;color:var(--c-ink);transition:background .12s}
+.st-opt:hover{background:var(--c-purple-50)}
+.st-opt span{white-space:normal;overflow:visible}
+.st-opt input{appearance:none;-webkit-appearance:none;flex:none;width:15px;height:15px;margin:.1rem 0 0;border:1.5px solid #b9a6cc;border-radius:4px;background:#fff center/11px no-repeat;cursor:pointer;transition:background-color .12s,border-color .12s}
+.st-opt:hover input{border-color:var(--c-purple-700)}
+.st-opt input:checked{background-color:var(--c-purple-800);border-color:var(--c-purple-800);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.st-opt input:focus-visible{outline:2px solid var(--c-gold-300);outline-offset:2px}
+.st-opt:has(input:checked){color:var(--c-purple-800);font-weight:600}
+.st-opt small{flex:none;font-size:.66rem;line-height:1;padding:.2rem .4rem;margin-top:.05rem;border-radius:99px;background:var(--c-surface,#f4f1f6);color:var(--c-muted)}
+.st-opt:has(input:checked) small{background:var(--c-purple-100);color:var(--c-purple-800)}
+.st-f input[type=search]{width:100%;font-size:.78rem;padding:.42rem .6rem .42rem 1.9rem;margin:0 0 .45rem;border:1px solid var(--c-line);border-radius:8px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23655e6d' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5L21 21'/%3E%3C/svg%3E") .6rem 50%/14px no-repeat}
+.st-sel{appearance:none;-webkit-appearance:none;font-size:.8rem;padding:.42rem 2rem .42rem .65rem;border:1px solid var(--c-line);border-radius:8px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2351216a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right .6rem center/14px no-repeat;cursor:pointer}
+.st-sel:hover,.st-f input[type=search]:hover{border-color:#c9b8da}
+.st-sel:focus,.st-f input[type=search]:focus{outline:2px solid var(--c-purple-700);outline-offset:0;border-color:transparent}
+.st-more{font-size:.74rem;padding:.35rem 0 0;color:var(--c-purple-700)}.st-more:hover{text-decoration:underline}
+.st-naac{background:#fff;border:1px solid var(--c-line);border-radius:var(--r,10px);padding:.8rem 1rem;margin-top:.9rem}
+.st-naac h2{color:var(--c-purple-800);letter-spacing:.08em}
+.st-naac a{text-decoration:none;font-size:.78rem;padding:.2rem 0}.st-naac a:hover{text-decoration:underline}
 
 `
 const body6 = `
@@ -587,7 +621,7 @@ const body6 = `
 (() => {
   const SHORT = ${JSON.stringify(Object.fromEntries(CATS))}
   const PROGS_WITH = ${JSON.stringify([...new Set(data6.map((x) => x[3]))].filter(hasProg))}
-  const D = JSON.parse(document.getElementById('st-data').textContent).map(([t, lv, fac, g, sem, ty, date, url]) => ({ t, lv, fac, g, sem, ty, date, url, yr: date ? date.slice(0, 4) : 'Not dated' }))
+  const D = JSON.parse(document.getElementById('st-data').textContent).map(([t, lv, fac, g, sem, ty, date, url, sec]) => ({ t, lv, fac, g, sem, ty, date, url, sec, yr: date ? date.slice(0, 4) : 'Not dated' }))
   const TODAY = '${TODAY}', NEW_FROM = '${NEW_FROM}', PAGE = 30
   const ROM = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII']
   const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
@@ -598,11 +632,12 @@ const body6 = `
   // facets: key, heading, value-getter (array), fixed order?
   const F = [
     ['lv', 'Level', (d) => [d.lv], ${JSON.stringify(TABS6.map((t) => t[1]))}],
+    ['sec', 'Section', (d) => (d.sec ? [d.sec] : [])],
     ['g', 'Subject', (d) => [d.g]],
     ['sem', 'Semester', (d) => d.sem.map((s) => 'Sem ' + ROM[s]), ROM.slice(1).map((r) => 'Sem ' + r)],
     ['ty', 'Category', (d) => [d.ty], ${JSON.stringify(CATS.map((c) => c[0]))}],
   ]
-  const S = { q: '', sort: 'new', lv: new Set(), g: new Set(), sem: new Set(), ty: new Set(), yr: new Set() }
+  const S = { q: '', sort: 'new', lv: new Set(), sec: new Set(), g: new Set(), sem: new Set(), ty: new Set(), yr: new Set() }
   const P = new URLSearchParams(location.search)
   S.q = P.get('q') || ''; S.sort = P.get('sort') || 'new'
   F.forEach(([k]) => P.getAll(k).forEach((v) => S[k].add(v)))
@@ -618,6 +653,7 @@ const body6 = `
       const c = new Map(); D.filter((d) => pass(d, k)).forEach((d) => get(d).forEach((v) => c.set(v, (c.get(v) || 0) + 1)))
       let vals = order ? order.filter((v) => c.has(v) || S[k].has(v)) : [...new Set([...c.keys(), ...S[k]])].sort((a, b) => k === 'yr' ? b.localeCompare(a) : (c.get(b) || 0) - (c.get(a) || 0) || a.localeCompare(b))
       if (!vals.length) return ''
+      if (k === 'sec' && vals.length < 2 && !S.sec.size) return '' // only when this DU page has more than one section
       const search = k === 'g' ? '<input type="search" data-fs="g" placeholder="Find subject" value="' + esc(fq.g || '') + '">' : ''
       if (k === 'sem') return '<div class="st-f k-sem"><h2><label for="st-sem">' + h + '</label></h2><select id="st-sem" class="st-sel" data-ksel="sem"><option value="">All semesters</option>' + vals.map((v) => '<option value="' + esc(v) + '"' + (S.sem.has(v) ? ' selected' : '') + '>' + esc(v.replace('Sem ', 'Semester ')) + ' (' + (c.get(v) || 0) + ')</option>').join('') + '</select></div>'
       if (fq[k]) vals = vals.filter((v) => norm(v).includes(norm(fq[k])))
@@ -651,7 +687,7 @@ const body6 = `
   $('#st-load').addEventListener('click', () => { shown += PAGE; rows() })
   const q = $('#st-q'); q.value = S.q
   let t; q.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { S.q = q.value.trim(); shown = PAGE; render() }, 150) })
-  $('#st-ltabs').addEventListener('click', (e) => { const b = e.target.closest('[data-lv]'); if (!b) return; S.lv.clear(); if (b.dataset.lv) S.lv.add(b.dataset.lv); shown = PAGE; render() })
+  $('#st-ltabs').addEventListener('click', (e) => { const b = e.target.closest('[data-lv]'); if (!b) return; S.lv.clear(); S.sec.clear(); if (b.dataset.lv) S.lv.add(b.dataset.lv); shown = PAGE; render() })
   document.querySelector('.st-table thead').addEventListener('click', (e) => { const b = e.target.closest('[data-sort]'); if (b) { S.sort = b.dataset.sort; render() } })
   $('#st-ft').addEventListener('click', () => { const o = !$('#st').classList.contains('is-f'); $('#st').classList.toggle('is-f', o); $('#st-ft').setAttribute('aria-expanded', String(o)) })
   document.addEventListener('keydown', (e) => { if (e.key === '/' && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); q.focus() } })
