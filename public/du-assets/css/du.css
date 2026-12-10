@@ -1445,3 +1445,23 @@ html.hc .dt-badge{background:#000!important;color:#ffea00!important;border-color
 /* Centres directory (duCentres): one flat list in the Departments style; its single filter stays visible on phones */
 .dp-list--flat{border-top:2px solid var(--c-ink)}
 @media (max-width:860px){.dp-sidecol--always{display:block}.dp-sidecol--always .dp-src{display:none}}
+
+/* Colleges "How DU works": one tappable line on phones (desktop unchanged) */
+.cl-how-t{display:none}
+@media (max-width:860px){
+  .cl-how-t{display:flex;align-items:center;gap:.35rem;width:100%;font:inherit;font-size:.78rem;text-align:left;background:none;border:0;border-bottom:1px solid var(--c-line);padding:.7rem 0;color:var(--c-text);cursor:pointer}
+  .cl-how-t b{font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--c-purple-800)}
+  .cl-how-t span{margin-left:auto;font-size:1rem;color:var(--c-purple-800)}
+  .cl-how-t:focus-visible{outline:3px solid var(--c-gold-300);outline-offset:2px}
+  .cl-how:not(.is-open){display:none}
+}
+
+/* Syllabi "+ N updates": later changes to the same subject in the same section */
+.st-ups{margin-left:.45rem;font:inherit;font-size:.66rem;font-weight:600;padding:.05rem .45rem;border:1px solid #d6c8e4;border-radius:99px;background:#fff;color:var(--c-purple-800);cursor:pointer;white-space:nowrap}
+.st-ups[aria-expanded=true]{background:var(--c-purple-800);border-color:var(--c-purple-800);color:#fff}
+.st-ups:focus-visible{outline:3px solid var(--c-gold-300);outline-offset:1px}
+.st-uprow td{background:#faf8fb;padding:.5rem .9rem .7rem}
+.st-uprow p{margin:0 0 .3rem;font-size:.7rem;color:var(--c-muted)}
+.st-uprow ul{list-style:none;margin:0;padding:0}
+.st-uprow li{display:flex;justify-content:space-between;gap:1rem;padding:.2rem 0;font-size:.76rem;border-bottom:1px dashed #ece4f2}
+.st-uprow li:last-child{border-bottom:0}.st-uprow li span{flex:none;color:var(--c-muted);font-size:.7rem}

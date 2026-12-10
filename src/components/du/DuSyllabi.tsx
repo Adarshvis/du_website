@@ -24,6 +24,16 @@ const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct
 const norm = (s: string) => s.toLowerCase().replace(/[.]/g, '')
 const fmt = (d: string) => (d ? MON[+d.slice(5, 7) - 1] + ' ' + +d.slice(8) + ', ' + d.slice(0, 4) : '—')
 
+// "+ N updates": later changes DU published for the same subject in the same section (amendments, new
+// electives), shown under that subject's syllabus. DU does not link them, so they are matched by section + subject;
+// common pools and general notices are never grouped.
+const UPDATE_TYPES = new Set(['Change to syllabus', 'New course / elective'])
+const groupable = (g: string) => !/general|^common courses/i.test(g)
+const UPDATES = new Map<string, Doc[]>()
+for (const d of D) if (UPDATE_TYPES.has(d.ty) && d.url && d.date && groupable(d.g)) { const k = d.lv + '|' + d.g; UPDATES.set(k, [...(UPDATES.get(k) || []), d]) }
+UPDATES.forEach((l) => l.sort((a, b) => b.date.localeCompare(a.date)))
+const updatesOf = (d: Doc) => (d.ty === 'Syllabus' && d.url && d.date && groupable(d.g) ? (UPDATES.get(d.lv + '|' + d.g) || []).filter((u) => u.date > d.date) : [])
+
 type K = 'lv' | 'sec' | 'g' | 'sem' | 'ty'
 const F: [K, string, (d: Doc) => string[], string[]?][] = [
   ['lv', 'Level', (d) => [d.lv], LEVELS],
@@ -45,6 +55,7 @@ export function DuSyllabi({ title, level }: { title?: string; level?: string }) 
   const [openF, setOpenF] = useState<Record<string, boolean>>({})
   const [fq, setFq] = useState('')
   const [filtersOpen, setFiltersOpen] = useState(false)
+  const [openUps, setOpenUps] = useState<Set<string>>(new Set())
   const [ready, setReady] = useState(false)
 
   useEffect(() => {
@@ -188,18 +199,33 @@ export function DuSyllabi({ title, level }: { title?: string; level?: string }) 
             </thead>
             <tbody>
               {list.length ? (
-                list.slice(0, shown).map((d, i) => (
-                  <tr key={(d.url || d.t) + i}>
+                list.slice(0, shown).map((d, i) => { const ups = updatesOf(d); const upOpen = openUps.has(d.url); return (
+                  <React.Fragment key={(d.url || d.t) + i}>
+                  <tr>
                     <td>
                       {d.url ? <a href={d.url} target="_blank" rel="noopener noreferrer">{d.t}</a> : <>{d.t}<span className="st-nofile">No file on DU</span></>}
                       {d.date >= NEW_FROM && d.date <= TODAY ? <span className="st-tag new">NEW</span> : null}
+                      {ups.length ? (
+                        <button type="button" className="st-ups" aria-expanded={upOpen} onClick={() => setOpenUps((s) => { const n = new Set(s); n.has(d.url) ? n.delete(d.url) : n.add(d.url); return n })}>
+                          {upOpen ? '−' : '+'} {ups.length} update{ups.length === 1 ? '' : 's'}
+                        </button>
+                      ) : null}
                     </td>
                     <td className="st-sub">{PROGS_WITH.has(d.g) ? <a className="st-prog" href={'/programmes?q=' + encodeURIComponent(d.g)} title={'Programmes in ' + d.g}>{d.g}</a> : d.g}</td>
                     <td className={'st-dim st-sem' + (d.sem.length ? '' : ' st-empty')}>{d.sem.length ? d.sem.map((s) => ROM[s]).join(', ') : '—'}</td>
                     <td className="st-dim st-ty">{SHORT[d.ty] || d.ty}</td>
                     <td className="st-dim">{fmt(d.date)}</td>
                   </tr>
-                ))
+                  {upOpen ? (
+                    <tr className="st-uprow">
+                      <td colSpan={5}>
+                        <p>Changed or added later for {d.g} ({d.lv}):</p>
+                        <ul>{ups.map((u) => <li key={u.url}><a href={u.url} target="_blank" rel="noopener noreferrer">{u.t}</a><span>{SHORT[u.ty] || u.ty} · {fmt(u.date)}</span></li>)}</ul>
+                      </td>
+                    </tr>
+                  ) : null}
+                  </React.Fragment>
+                ) })
               ) : (
                 <tr><td colSpan={5} className="st-none">No documents match. Remove a filter or try fewer words.</td></tr>
               )}

@@ -34,6 +34,7 @@ export function DuColleges({ title }: { title?: string }) {
   const [shown, setShown] = useState(PAGE)
   const [open, setOpen] = useState<Set<string>>(new Set())
   const [filtersOpen, setFiltersOpen] = useState(false)
+  const [howOpen, setHowOpen] = useState(false)
   const [ready, setReady] = useState(false)
 
   useEffect(() => {
@@ -92,7 +93,10 @@ export function DuColleges({ title }: { title?: string }) {
         </div>
       </section>
       <div className="wrap">
-        <div className="cl-how">
+        <button type="button" className="cl-how-t" aria-expanded={howOpen} aria-controls="cl-how" onClick={() => setHowOpen((o) => !o)}>
+          <b>How DU works:</b> College · Department · Faculty <span aria-hidden="true">{howOpen ? '−' : '+'}</span>
+        </button>
+        <div className={'cl-how' + (howOpen ? ' is-open' : '')} id="cl-how">
           <div><b>College</b>Where undergraduates study. For most UG courses you apply through CUET-UG and choose a course <i>and</i> a college.</div>
           <div><b>Department</b>Teaches postgraduate and Ph.D. programmes, and sets the syllabus colleges follow. <a href="/departments">Departments</a></div>
           <div><b>Faculty</b>A group of related departments, such as the Faculty of Science. <a href="/faculties">Faculties</a></div>
