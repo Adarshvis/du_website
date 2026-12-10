@@ -93,4 +93,22 @@ for (const p of PAGES) {
   else await payload.create({ collection: 'du-pages', data: p as any })
   console.log(`${doc ? 'updated' : 'created'} /${p.slug}`)
 }
+// Header menu: "Programmes" first under Courses & Syllabi (DU's syllabus pages follow), and next to
+// "Courses & Syllabi" in the Academics menu. Added once; existing links are left as they are.
+const header: any = await payload.findGlobal({ slug: 'du-header', depth: 0 })
+const PROG = { label: 'Programmes', url: '/programmes' }
+let added = 0
+for (const item of header.nav || []) {
+  for (const g of item.groups || []) {
+    const links: any[] = g.links || []
+    if (links.some((l) => l.url === PROG.url)) continue
+    if (item.label === 'Courses & Syllabi' && links.some((l) => l.url === '/nep-ugcf-2022-syllabi')) { links.unshift({ ...PROG }); added++ }
+    else {
+      const i = links.findIndex((l) => l.url === '/courses-syllabi')
+      if (i >= 0) { links.splice(i + 1, 0, { ...PROG }); added++ }
+    }
+  }
+}
+if (added) await payload.updateGlobal({ slug: 'du-header', data: { nav: header.nav } })
+console.log(`header: ${added ? `added Programmes to ${added} menu group(s)` : 'Programmes already in the menu'}`)
 process.exit(0)

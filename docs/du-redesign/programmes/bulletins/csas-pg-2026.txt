@@ -1,0 +1,2378 @@
+                                            DISCLAIMER
+
+The University of Delhi reserves the right to revise, amend or delete any part of the Common Seat Allocation
+System-Postgraduate- 2026 (CSAS(PG) - 2026) without prior notice. Any change so made shall be updated on
+the admission website of the University of Delhi (UoD). Any change in allocation rules after the release of the
+CSAS(PG) - 2026 document shall become effective from the date it is posted on the admission website
+(www.admission.uod.ac.in).
+Due care has been taken to reproduce the authentic, official version of the rules and regulations and additional
+relevant information in this document as far as possible. However, it should, in no case, be construed as a
+warranty, express or implied, regarding the completeness and accuracy of the information provided as a
+reference.
+The UoD disclaims any liability towards any individual for any loss or damage caused to him/her arising out of
+any action taken based on the provided information. Any error on the admission website (BoI(PG) - 2026) and
+CSAS(PG) - 2026 document may be due to inadvertent omissions and/or any other reason. This disclaimer
+shall apply to every part of the CSAS(PG) - 2026, including all notifications, corrigenda, amendments, addenda,
+and regulations notified on the admission website and attached or contained herein.
+The candidate is responsible for regularly checking the admission website of UoD for updates, guidelines,
+schedules, and admission-related policies.
+Any issue/dispute regarding admissions under CSAS(PG) - 2026 shall be amenable to Delhi Courts' territorial
+and subject matter jurisdiction only.
+For notifications and updates regarding Postgraduate (PG) Admissions-2026, please visit:
+www.admission.uod.ac.in
+
+                                                               1
+                                CONTENTS
+
+Chapter 1  General Information                                              5
+
+Chapter 2  Common Seat Allocation System (Postgraduate) (CSAS(PG) - 2026)   8
+
+Chapter 3  CSAS(PG) - 2026 Application Form                                 10
+
+Chapter 4  Programme Selection and Preference Filing                        13
+
+Chapter 5  Allocation Rules                                                 15
+
+Chapter 6  Seat Allocation and Admission                                    16
+
+Chapter 7  Subsequent Rounds of Allocation                                  19
+
+Chapter 8  Upgrade or Freeze                                                20
+
+Chapter 9  Cancellation of Provisionally Allocated Seat/Admission           22
+
+Chapter 10 Withdrawal of Admission by the Candidate                         23
+
+Chapter 11 Mid-Entry                                                        24
+
+Chapter 12 Spot Admission                                                   25
+
+Chapter 13 Tie-Breaking Rules                                               26
+
+Chapter 14 Remittance of Fee                                                27
+
+Chapter 15 Refund Policy                                                    28
+
+Chapter 16 Mandatory requirement for Physical Verification of Original 29
+
+           Documents
+
+Chapter 17 Change of Passing Status                                         30
+
+Chapter 18 Grievance Redressal                                              31
+
+Chapter 19 Admission to Performance/ Audition/ Practical-Based Programmes:  32
+
+           M.A. Music, B.P.Ed, M.P.Ed, M.F.A.
+
+Chapter 20 Admission under Sports Supernumerary Quota                       40
+
+Chapter 21 Admission under Other Supernumerary Quota                        44
+
+           Annexure-I: Equivalence of Boards                                47
+
+           Annexure-II: List of Documents required at the time of applying  48
+
+           Annexure-III: Format of Certificates                             50
+
+                                     2
+AICTE               LIST OF ABBREVIATIONS
+AIU
+BoI(PG)   All India Council for Technical Education
+CBSE      Association of Indian Universities
+CML       Bulletin of Information (Post-Graduate)
+C2ML      Central Board of Secondary Education
+CSAS(PG)  Common Merit List
+CUET(PG)  Category 2 Merit List
+CW        Common Seat Allocation System (Postgraduate)
+DUSC      Common University Entrance Test (Postgraduate)
+EWS       Children/Widows of Personnel of the Armed Forces
+GOI       Delhi University Sports Council
+KM        Economically Weaker Section
+MoE       Government of India
+NCWEB     Kashmiri Migrant
+NTA       Ministry of Education
+OBC-NCL   Non-Collegiate Women Education Board
+PwBD      National Testing Agency
+PG        Other Backward Classes – Non-Creamy Layer
+SC        Person with Benchmark Disability
+SGC       Post-Graduate
+ST        Scheduled Caste
+UoD       Single Girl Child
+UR        Scheduled Tribe
+          University of Delhi
+          Un-Reserved
+
+          3
+                   Pradhan Mantri Vidyalaxmi (PM-Vidyalaxmi) Scheme
+
+             (A Central Sector Scheme for Financial Aid and Student Loans)
+The PM-Vidyalaxmi Scheme, a Government of India initiative, offers collateral-free and guarantor-free
+education loans to students who are getting admission in 860 Quality Higher Education Institutions (HEIs).
+Students enrolled in the Colleges/Departments/ Centres of the University of Delhi and desirous of availing
+education loans to pursue their higher education may visit the portal http://pmvidyalaxmi.co.in. The portal
+does not charge any amount from the applicant. Through the portal, the students can:
+• Apply to multiple banks for education loans
+• Access collateral-free and guarantor-free education loans
+The benefits of interest subsidies available to eligible students as per the scheme guidelines are accessible at
+the link below:
+
+https://www.education.gov.in/sites/upload_files/mhrd/files/document-reports/PM_Vidyalaxmi_Scheme_Guidelines.pdf
+
+To address queries raised by the students, there is a dedicated Toll-free number 1800-1031
+
+                                                              4
+       CHAPTER - 1
+GENERAL INFORMATION
+
+Post-Graduate (PG) Programmes are offered by the University of Delhi (UoD) through its Departments/
+Centres/ Colleges under different Faculties, namely Arts, Applied Social Sciences & Humanities, Education,
+Interdisciplinary & Applied Sciences, Music and Fine Arts, Commerce & Business Studies, Law, Medical
+Science, Mathematical Sciences, Science and Social Sciences.
+
+Admissions to all two-year PG Programmes are done based on the eligibility criteria and procedures
+specified by the University on its admission website, Post-Graduate Bulletin of Information - 2026 (BoI(PG)
+- 2026) and Common Seat Allocation System (Postgraduate) - 2026 (CSAS(PG) - 2026).
+
+The eligibility criteria for every Programme offered at the PG level have been published in the two-year PG
+Bulletin of Information 2026-27 (BoI(PG) - 2026) (available at the admission website of the University
+www.admission.uod.ac.in). Candidates must check the eligibility criteria carefully from BoI(PG) - 2026 and
+the admission website. There are no additional eligibility criteria besides the ones stipulated by the University
+through its website, BoI(PG) - 2026 and CSAS(PG) - 2026, published on the admission website of the UoD.
+
+For the academic year 2026-27, admission to all two-year PG Programmes of UoD will be done based on
+the Common University Entrance Test- Postgraduate 2026 (CUET(PG) – 2026) only. Admitting students
+through the online platform Common Seat Allocation System (PG) - 2026 is binding on all
+Colleges/Centres/Departments, as applicable, of the University of Delhi.
+
+1. CUET(PG) - 2026 is conducted by the National Testing Agency (NTA). The candidate may note that the
+      role of NTA is limited to the conduct of CUET(PG) - 2026, declaration of results, and handling of queries
+      related to the entrance examination. Simply appearing in CUET(PG) - 2026 will not be a sufficient
+      condition to secure a seat in UoD. For admission to the UoD PG Programmes, a candidate must apply
+      through CSAS (PG) - 2026.
+
+2. The CSAS(PG) - 2026 will serve as a single window for admission to all PG Two-year Programmes of all
+      Departments/Centres/Colleges of the UoD, as applicable. All candidates desirous of taking admission to
+      a Programme of UoD should apply only through CSAS(PG) - 2026. Only the admissions taken, granted
+      and through the official online platform of the UoD (CSAS(PG) - 2026) will be considered valid.
+
+3. Before initiating the application process, the candidates are advised to read the BoI(PG) - 2026 and
+
+CSAS(PG) - 2026 carefully, and consult the Delhi University Act, 1922, its amendments and the Statutes.
+
+The Ordinances, Rules, Regulations and Notifications of the UoD available on the University website
+
+(www.du.ac.in) shall be final and binding.
+
+4. Candidates applying to UoD must refer to the BoI(PG) -  ADVICE
+
+2026 for minimum eligibility criteria and programme- Candidates must check the Frequently
+
+specific eligibility criteria, and the CUET(PG) - 2026 Test Asked Question (FAQs) available on the
+
+paper for admission to a particular Programme.             admission website (admission.uod.ac.in)
+
+5. Candidates must refer to the list of programmes, programme-specific eligibility criteria, seat matrix, fee
+      structure and other relevant information published on the admission website of UoD/colleges/
+      departments.
+
+6. Determination of eligibility and verification of documents for admission to UoD will be the sole purview
+      of UoD.
+
+                                            5
+7. Only the candidate who has appeared in CUET(PG) - 2026 and meets the minimum eligibility criteria will
+      be eligible to apply for the CSAS(PG) - 2026.
+
+8. It is mandatory for the candidate to apply and fill preferences, wherever applicable, online in CSAS(PG)
+      – 2026 portal of UoD (https://pgadmission.uod.ac.in). Application submitted through any other mode
+      will not be accepted under any circumstances.
+
+9. Seat allocation to all PG Programmes will be based solely on the scores obtained in CUET(PG) - 2026.
+
+10. For allocation of seats in Performance/Practical/Audition/Sports proficiency-based programme and in
+      Sports Supernumerary Quota, a combined score of CUET(PG) - 2026 and Performance/Practical/
+      Audition/Sports proficiency test/trials and/or certificates will be considered.
+
+11. The allocations made through the CSAS(PG) – 2026 portal shall be adhered to by all the Departments/
+      Centres/Colleges of UoD.
+
+12. In case the seats of Supernumerary Quota/s remain vacant, the same will not be converted to any other
+      category. The UoD is not bound to fill the Supernumerary seats.
+
+13. Candidates are advised to check their dashboard, registered email, and admission website
+      (www.admission.uod.ac.in) regularly for all communications and updates related to admissions.
+
+14. In order to fill the seats optimally, the University may devise alternate admission procedures from time
+      to time. The same will be announced on the admission website of the University.
+
+15. UoD will not be responsible for a candidate's lack of awareness of the admission guidelines, schedule,
+      eligibility criteria, and CSAS(PG) - 2026 rules. It is the sole responsibility of the candidate to keep checking
+      the dashboard, registered email and admission website of UoD regularly.
+
+16. In case of non-compliance with the requirements for                               ADVICE
+      admission, including non-submission of relevant
+      documents and/or non-payment of fee/s within the           For any admission-related queries,
+      stipulated date and time, the candidate will lose his/her  candidates can access Chatbots, call on
+      right to admission.                                        Helplines, and/or write emails at PG
+                                                                 helpdesk pg@admission.du.ac.in. Details
+17. The candidate will be required to appear in person for       are available on the admission website.
+      verification of the original documents as and when
+      notified by the University/Department/Centre/College.
+
+18. It is the sole responsibility of the candidate to prove his/her eligibility for claiming reservation under any
+      of the reserved categories (including PwBD, CW, Orphan, SGC and KM). Candidates applying under
+      SC/ST/OBC-NCL/EWS/CW/PwBD/Orphan/SGC/KM categories will be required to upload the
+      certificates/documents of the respective reserved category/sub-category issued by the competent
+      issuing authority.
+
+19. If at any stage, documents submitted by the candidate relating to the admission are found to be
+      fake/non-genuine and/or fabricated, or in any other manner defaced, the said candidate will not be
+      given admission, and if already granted, admission will be cancelled without any prior notice in this
+      regard. If the same is found after completing the programme, his/her degree will be revoked, and
+      appropriate legal action will be taken against him/her.
+
+20. A candidate's participation in the admission process will be provisional. If, at any stage, it is found that
+      eligibility requirements are not fulfilled, the admission, if granted, shall be cancelled ipso facto, and
+      appropriate legal action will be taken against such a candidate. The university will not refund the fee in
+      case any candidate is found ineligible at a later stage.
+
+6
+21. The UoD is facilitating all candidates with an additional feature of auto-integrating the credentials of
+      the candidates, such as Name, Date of Birth, Category, Gender, Mother’s Name, Father’s Name, and
+      CUET score/s through the Digilocker/API Setu. The UoD will not entertain any request for a change in
+      the information received through the GoI platform.
+
+22. The entire admission process for PG programmes is online, only through the CSAS(PG) - 2026 portal.
+      This includes uploading of documents, payment of fees, option for upgrade, withdrawal of admission,
+      etc. University of Delhi will not entertain any request related to admissions/withdrawals/corrections
+      sent by the candidate through post/fax/WhatsApp/e-mail/by hand/phone calls.
+
+23. Candidates seeking admission in the academic session 2026-27 will be studying under the Postgraduate
+      Curriculum Framework (PGCF) based on NEP 2020. Candidates are advised to keep checking the website
+      of UoD for academic and other updates.
+
+24. Fees paid through the CSAS(PG) - 2026 portal will be valid only for the programmes mentioned in BoI(PG)
+      - 2026. The fees paid for programmes at CSAS(PG) – 2026 portal shall not be adjusted for admission to
+      any other programme of UoD.
+
+25. If in a programme (such as M.A. Punjabi, M.A. Urdu, M.A. Persian, M.A. Arabic), the number of students
+      admitted is less than 50% of the sanctioned strength of the programme, the students allocated in the
+      college(s) will be transferred to the respective departments as per the merit in their respective category.
+      The fees of such students will be adjusted after the closure of admissions.
+
+26. The University reserves the right to cancel the admission of any candidate who violates the rules and
+      regulations laid down by the UoD.
+
+                                                          7
+                                      CHAPTER - 2
+COMMON SEAT ALLOCATION SYSTEM (POSTGRADUATE): CSAS(PG) - 2026
+
+1. Allocation-cum-Admission to all PG programmes of UoD for the academic session 2026-27 will be
+    through CSAS(PG) - 2026 portal and based on the eligibility requirements stated in BoI(PG) - 2026 and
+    other rules as published by the University of Delhi on its website.
+
+2. The rules stated in CSAS(PG) - 2026 will be applicable for provisional admission to all the PG programmes
+    of UoD for the academic session 2026-27.
+
+3. Candidates seeking admission to UoD must fill the CSAS(PG) - 2026 application form online through the
+    platform https://pgadmission.uod.ac.in only. No application form for CSAS(PG) - 2026 can be accepted
+    through offline mode.
+
+4. There will be a one-time CSAS(PG) - 2026 Application fee (non-refundable):
+
+Category of the Candidate         CSAS(PG) - 2026 Application Fee (non-refundable)
+   UR/OBC-NCL/EWS          ₹ 250.00 (INR two hundred fifty only) per programme
+       SC/ST/PwBD          ₹ 100.00 (INR one hundred only) per programme
+
+A candidate applying for the sports supernumerary quota                             ADVICE
+will have to pay an additional fee of ₹ 100.00 (INR one
+hundred only) per sport/game.                                  Candidates should not wait for the last day
+                                                               to fill the CSAS(PG) - 2026 Application
+Candidates applying for Performance/Audition/Practical /       Form.
+Sports Proficiency Based Programmes, i.e. those applying
+
+for B.P.Ed, M.P.Ed, M.A. Music, M.F.A will have to pay an additional fee of ₹ 400.00 (INR four hundred
+
+only) per programme.
+
+5. The application process for a particular programme will     ADVICE
+    be considered completed only after the realization of the
+
+CSAS(PG) - 2026 application fee for that programme. The It is advisable to fill the form through a
+
+candidate must ensure that the application fee is desktop/laptop. Avoid filling the form
+
+submitted for each programme(s) s(he) is interested in using a mobile phone.
+
+applying to. CSAS(PG) - 2026 portal
+
+(http://pgadmission.uod.ac.in) is the only portal for accepting the application fee. CSAS(PG) - 2026
+
+application fee deposited via any other link or mode other than the payment link provided by the
+
+CSAS(PG) - 2026 portal will not be considered under any circumstances. The CSAS(PG) - 2026 application
+
+fee will not be refunded under any circumstances.
+
+6. The candidate must satisfy all eligibility criteria for the Programme(s) for which s(he) is applying. S(he)
+    must have also appeared in CUET(PG) - 2026 in the relevant test paper/s, fulfilling the programme-
+    specific eligibility published in the BoI(PG) - 2026.
+
+                           8
+7. If a candidate has applied in CSAS(PG) - 2026 but doesn't                         ADVICE
+    fulfil the eligibility criteria and/or has not appeared in
+    the CUET(PG) - 2026 as per the requirement of the           Candidates must visit the website of various
+    particular programme, his/her candidature will not be       Department/ Centre/ College for
+    considered.                                                 information about the fee and fee waiver
+                                                                rules (if any).
+8. If all the documents are found to be in order and the
+    eligibility criteria are met by the candidate, the                               ADVICE
+    allocated seat will be provisionally approved by the
+    Department/Centre/College. In that case, the candidate      The candidates are advised to keep the log-
+    will have to pay the admission fee within the stipulated    in credentials, i.e., login Id and password,
+    time to secure admission.                                   strictly confidential to avoid misuse. The
+                                                                login credentials, once created, cannot be
+9. The candidate must adhere to the stipulated timelines        changed/edited under any circumstances.
+    of all allocation and admission rounds of CSAS(PG) -
+    2026.
+
+10. A candidate whose documents are found to be invalid owing to willful forgery/act of cheating will be
+    debarred from CSAS(PG) - 2026.
+
+The Common Seat Allocation System (PG) - 2026 includes:
+
+         ✓ Applying to University of Delhi
+         ✓ Preference-Filling
+         ✓ Allocation-Cum-Admission
+         ✓ Payment of Programme Fee
+
+9
+                                     CHAPTER - 3
+                       CSAS(PG)-2026 APPLICATION FORM
+
+Candidates are advised to read the BoI(PG) - 2026 and CSAS(PG) - 2026 before filling the CSAS Form
+(https://pgadmission.uod.ac.in) of UoD.
+
+CUET(PG) – 2026 Application Number will be mandatory for registering on CSAS(PG) - 2026.
+
+The UoD is facilitating all candidates with additional feature of                    ADVICE
+auto-integrating the credentials of the candidates through the
+Digilocker/API Setu platform. Following fields will be auto-       Candidate must fill the CSAS(PG) - 2026
+integrated through the GOI platform, hence will be non-            Application form with utmost care, as
+editable:                                                          editing will not be allowed once the form
+                                                                   is successfully submitted.
+           1. Candidate’s Name
+           2. Category (UR/SC/ST/OBC-NCL/EWS)
+           3. Person with Benchmark Disability (PwBD) status
+           4. Date of Birth
+           5. Gender
+           6. Mother’s Name
+           7. Father’s Name
+           8. Photograph
+           9. Signature
+
+Before applying, the candidate must scan and keep a copy of all the required documents/certificates on
+his/her Computer/Laptop. (Refer to Annexure II for the List of Required Documents).
+
+CSAS Application Form is a 3-step process:
+Step 01: Complete Profile
+Step 02: Apply in Programme/s
+Step 03: Pay Registration Fees for each Programme
+
+3.1: NEW REGISTRATION
+
+A new user will have to register to CSAS(PG) - 2026 by clicking                      ADVICE
+on the “NEW REGISTRATION” link.
+                                                                   Candidates must remember their login
+The candidates will have to enter the following details as per     details, such as CUET(PG) - 2026
+the CUET(PG) – 2026 Score Card:                                    Registration Number, email id and
+                                                                   password.
+      1. CUET(PG) - 2026 Application Number
+      2. CUET(PG) - 2026 Roll Number
+      3. Name (as per CUET(PG) - 2026)
+      4. Date of Birth (as per CUET(PG) - 2026)
+      5. Email id
+      6. Mobile Number
+
+                       10
+Candidate’s Application number, Roll number, Name and Date of Birth must be same as mentioned in
+CUET(PG) - 2026. These fields will be used to ascertain the genuineness of the candidates.
+
+For successful registration, the candidates will have to enter the OTP received on the email/mobile number
+provided by them during registration.
+
+Upon successful registration, the candidate must log in to his/her dashboard to complete the CSAS(PG)-2026
+application form.
+
+3.2: PROFILE SECTION
+
+In the Profile Section, the candidates will have to provide their personal details. The details entered must
+match the particulars mentioned in the certificates/ documents of the candidate. Mismatches/ discrepancies
+may lead to the rejection of the CSAS(PG) - 2026 Application Form at any stage.
+
+Candidates must fill their Profile carefully.
+
+Candidate who had opted for PwBD category in CUET(PG) - 2026 will not be allowed to change his/her
+category in CSAS(PG) - 2026 as s(he) would have availed PwBD benefits (such as compensatory time, and
+provision of scribe) during CUET(PG) - 2026.
+
+Candidate must ensure that the Bank Account details filled in by him/her are valid and belong to the
+candidate or his/her immediate family members. It may be noted that refunds (if any) by UoD, will be made
+in this account only. Change of Bank Account details is not allowed under any circumstances during the entire
+admission process.
+
+Once the Personal Profile is submitted and locked, the submitted information cannot be changed.
+
+Only female candidates residing in NCT Delhi will be eligible for admission to PG Programmes offered by
+NCWEB, University of Delhi. A residence proof in the name of the candidate will be required at the time of
+applying. It can be a valid Aadhaar Card, Voter Identity Card, Passport, Driving License or Ration Card (with
+the name of the candidate). For details related to NCWEB admissions, refer to NCWEB website
+(https://ncweb.du.ac.in)
+
+3.3: SPORTS SECTION
+
+Candidates desirous of seeking admission on the basis of Sports Supernumerary Quota can apply for a
+maximum of three Games/Sports. Candidates can upload self-attested copies of a maximum of three
+Merit/Participation Sports Certificates of the preceding three years issued between 01st May 2023 to 30th
+April 2026 only. (Refer to Chapter 20 for details).
+
+3.4: UPLOADS
+
+The candidate must upload the required relevant documents.                             ADVICE
+
+The name of the candidate claiming reservation under SC/ ST/ OBC-     Candidates must ensure that the
+NCL/ EWS/ CW/ PwBD/ Orphan/SGC/KM must match with the name            uploaded certificates are visible
+that appears on the corresponding qualifying certiﬁcates and in       and readable.
+CUET(PG) - 2026. Similarly, the parents' names must match in all the
+certiﬁcates.
+
+The candidate shall be responsible for the quality and authenticity of the certificate s(he) uploads. S(he) must
+take utmost care to ensure that uploaded documents/ certificates are authentic and accurate.
+
+                                               11
+If any false attestation/ falsified records are detected, the candidate will be debarred from the University
+and/or its Colleges and penal action will be taken against the candidate. Fee submitted will not be refunded in
+such cases.
+
+No undertaking in lieu of incomplete/ non-availability of certificates/ documents will be accepted.
+
+3.5: PREVIEW                                                                           ADVICE
+
+The candidate will be able to preview the information provided by    Candidates must upload the latest
+him/her. The candidate will have the option of editing/making        documents/ certificates. The same
+changes if required.                                                 will be required during physical
+                                                                     verification.
+The candidate must carefully read every detail submitted by him/her
+before proceeding to the next section of Programme Selection.
+
+3.6: SUBMIT AND LOCK
+
+Once the Profile Section has been created and the documents are uploaded, the candidate must confirm
+his/her personal details by clicking on “Submit and Lock”. Once the profile is submitted and locked, no
+changes will be allowed.
+
+UoD will not entertain any request for corrections sent by the candidate through post/fax/WhatsApp/e-
+mail/by hand.
+
+12
+                       CHAPTER - 4
+PROGRAMME SELECTION AND PREFERENCE FILLING
+
+For allocation and admission, the candidate must select the Programme/s and Department/ Centre/ College
+combination(s) choice in which s(he) is willing to take the admission, if offered.
+
+4.1: PROGRAMME-SECTION
+
+A candidate can apply for only those Programme/s for which s(he) is eligible as per the Programme-specific
+eligibility mentioned in BoI(PG) - 2026.
+
+The candidate must select the PG Programme/s in which s(he) has appeared in CUET(PG) - 2026 and is willing
+to take admission if allocated through CSAS(PG) - 2026.
+
+The candidate must take utmost care while selecting the Programme/s. Only the Programmes selected by
+the candidate will be considered for allocations.
+
+4.2: CONFIRMATION OF ELIGIBILITY
+
+The candidate must confirm the Programme-Specific Eligibility                         ADVICE
+(Refer to the BoI(PG) - 2026 for details). The merit of the
+candidate will be determined as per the Programme-Specific          Candidates are advised to exercise
+Eligibility selected by him/her.                                    utmost care while ﬁlling their
+                                                                    academic details as these will become
+4.3: PROVIDING PREFERENCES                                          the basis for breaking the tie, if any.
+
+Against the Programmes for which the candidate has selected, he/s must select the Department/College
+preferences (including NCWEB, if applicable).
+
+The candidate must take utmost care while giving the                                   ADVICE
+preferences order as it will determine the allocation of seat
+(Refer to Chapter 5 for Allocation Rules).                          Do not be in haste while ordering the
+                                                                    preferences. Be patient and read the
+The candidate can reorder the preferences of the selected           eligibility criteria of the Programmes
+combinations, if s(he) wishes to, before the submitting the fees    carefully as given in the BoI(PG) – 2026.
+for that particular Programme.
+
+It is in the best interest of the candidate to fill in the maximum
+number of preferences.
+
+4.4: ACADEMIC SECTION
+
+In the Academic Section, the candidate will provide the details of the Graduation/Post-
+graduation/Qualifying Degree or Equivalent which determine his/her eligibility to the respective
+Programme.
+
+                                  13
+Percentage obtained in Qualifying Degree must be stated. In case of "Appeared / Appearing", average
+percentage till last semester examination should be provided. If marks in the qualifying degree are in CGPA,
+the candidate must convert the CGPA to an equivalent percentage as per the CGPA conversion rules of the
+University from which the qualifying degree has been obtained.
+
+The candidate must select each term (semester mode/annual                              ADVICE
+mode) in which s(he) has appeared/passed the qualifying
+examination. Enter the percentage marks of every term                The final percentage of marks (%) for the
+separately.                                                          students graduating from UoD from 2022-
+                                                                     2023 onwards shall be calculated as Grand
+The percentage of marks must be entered to two-decimal places.       CGPA (Cumulative Grade Point Average)
+Rounding of percentage is not allowed. The marks entered will be     multiplied by a factor of 10.
+used the purpose of tie-breaking.
+
+4.5: CONFIRMING PREFRENCES FOR THE SELECTED PROGRAMME/S
+
+The candidate must preview his/her application carefully. S(he)                        ADVICE
+must check all details and upon satisfaction, s(he) must proceed to
+make payment for the respective Programme/s. Once the fee is         Candidates must pay the application
+paid for a particular Programme, the candidate will not be able to   fee well before the deadline in order
+edit/add/delete the preferences submitted by him/her for that        to avoid any last-minute haste.
+particular Programme.
+
+Before submitting, the candidate must ensure that the order of preferences is as per his/her choice. Editing
+of the preference list after the submission of the fee for that particular Programme will not be allowed.
+
+A candidate will become eligible to participate for allocation for only those Programmes for which the
+payment has been realized successfully within the stipulated time. The fee must be paid only through the
+Payment Gateway link provided on the candidate's dashboard. Candidate can only pay the CSAS(PG) - 2026
+application fee through the designated online link; no other payment method is available. If the application
+fee is not successfully remitted, the application will not be considered for allocation under any circumstances.
+
+4.6: PROGRAMME-SPECIFIC UPLOADS AND PAYMENT
+
+Candidates having qualifying degree from UoD will have to submit their ID card issued by the last institution
+of UoD for each selected Programme. Candidates having qualifying degree from other than UoD will have to
+submit a Migration Certificate (or Undertaking of Migration Certificate, if Migration Certificate is not available
+at the time of application) for each selected Programme.
+
+Candidates whose results have not been declared while                              ADVICE
+filling the CSAS(PG) - 2026, will have to submit an
+undertaking of fulfilling the minimum eligibility criteria  Upon successful payment of the CSAS(PG) -
+(stated in BoI(PG) - 2026 of UoD), i.e passing the          2026 application fee, candidates are advised to
+qualifying the examination, on or before October 31,        keep records of the transaction details as proof
+2026.                                                       for future reference.
+
+Candidates must pay the fees for the selected
+Programme/s.
+
+For all payments, candidates should use any of these payment modes: Net Banking / Debit Card / Credit Card
+/ UPI.
+
+14
+                                             CHAPTER - 5
+                                        ALLOCATION RULES
+
+1. In the context of provisional seat allocation, 'Allocated Seat' refers to a unique combination of
+     Programme + Department/ Centre/ College. For example, “M.A. History at Department of History” is
+     referred to as an 'Allocated Seat'.
+
+2. For each Programme, wherever applicable, there will be two categories of list: Common Merit List,
+     Category 2 Merit List.
+
+3. For allocation, all candidates will be considered in the Common Merit List (CML). However, for Category
+     2 Merit List (C2ML) only students of UoD will be considered as per Programme-specific eligibility.
+
+4. The Highest Possible Preference will be provisionally allocated to a candidate, considering the following
+     criteria:
+                      a. Programme-based merit list.
+                      b. Social Category (UR/OBC-NCL/SC/ST/EWS).
+                      c. Availability of seats.
+                      d. Any other allocation rules, policies, or criteria as mentioned in this document (CSAS(PG)
+                      - 2026), BoI(PG) – 2026, or published on the admission website of UoD.
+
+5. The merit list for the UR category seats will comprise all candidates in order of merit. No one will be
+     excluded from the same. In other words, the merit list for the unreserved (UR) category will also include
+     SC/ST/OBC-NCL /EWS candidates, irrespective of category, if they meet the criterion of merit for the UR
+     category. No candidate can be excluded from the UR category merit list just because the Candidate
+     belongs to or has applied under SC/ST/OBC-NCL/EWS category. Discrimination on the basis of category/
+     caste is completely unlawful. The University of Delhi does not tolerate discrimination against any
+     candidate/student on this basis. Strict action will be taken against any violations.
+
+6. If candidates belonging to SC/ST/OBC-NCL/EWS/PwBD/CW/SGC/KM category do not have a valid
+     certificate/ document issued by the respective issuing authority at the time of allocation, they will not
+     be considered for admission in the relevant category as claimed. Refer to Annexure-III for details related
+     to category certificate.
+
+7. If the total number of eligible ST category candidates who have applied for a particular Programme
+     exhaust, then the remaining seats under this category for that particular Programme will be allocated
+     to eligible SC category candidates and vice-versa.
+
+8. In case, a candidate who was allocated a seat under any reserved category/ sub-category and was
+     rejected on the basis of deficiency/ies in the category/sub-category/ caste documents, s(he) may be
+     considered for seat allocation in subsequent round/s (if any) in UR category as per his/her eligibility,
+     merit and availability of seats in UR.
+
+                                                          15
+                             CHAPTER - 6
+
+                             SEAT ALLOCATION AND ADMISSION
+
+On declaration of allocations, as per the schedule, the candidates                       ADVICE
+must log on to his/her CSAS(PG) - 2026 dashboard for acceptance of
+the allocated seat, if offered.                                          Candidates must check the
+                                                                         schedule of activities for
+It is the responsibility of the candidate to login to the dashboard and  admission, available on the
+check if a seat has been allocated in a given round of seat allocation,  admission website of UoD
+and if allocated s(he) must complete all admission formalities.          (admission.uod.ac.in).
+
+6.1: ACCEPTANCE OF THE PROVISIONALLY ALLOCATED SEAT
+
+Once a seat has been allocated in a particular round, the candidate must 'Accept' the Allocated Seat before
+
+the last date/time specified for the given allocation round. The provision for acceptance of a particular
+
+allocated seat will be valid only for the round in which the seat was
+
+allocated to the candidate.                                              ADVICE
+
+In case a candidate is offered multiple seats in a particular round, To participate in subsequent
+s(he) must "Accept" and take admission in ONLY ONE allocated seat. rounds, candidate must accept the
+Inactivity/no-action will be taken as non-acceptance to the allocated seat allocated to him/her.
+seat. It will be treated as a decline to the provisionaly allocated seat and the candidate will no longer be
+able to participate in subsequent regular rounds of CSAS(PG) - 2026.
+
+6.2: ONLINE APPROVAL BY THE DEPARTMENT/ CENTRE/ COLLEGE
+
+Once the candidate "Accept" the provisionally allocated seat, the concerned Department/ Centre/ College
+will check the eligibility and documents uploaded by the candidate. The Department/ Centre/ College will
+verify the following within the stipulated timeline:
+
+1. Minimum Eligibility of the Candidate (as stated in BoI(PG) - 2026).
+2. Programme-Specific Eligibility of the Candidate (as stated in BoI(PG) - 2026).
+3. CUET(PG) - 2026 details
+4. Validity and authenticity of Documents/Certificates submitted by the Candidate.
+
+During the online approval process, if a Department/ Centre/ College seeks more clarity/information from
+the candidate, it may raise a query to the candidate (refer to Section 6.3).
+
+After verification, the Department/ Centre/ College will either 'Approve' or 'Reject' the provisionally
+Allocated Seat of the candidate. No application will be left unattended by the Department/ Centre/ College.
+
+In case of Approval:
+
+Once the Department/ Centre/ College accords with the approval, the candidate will have to pay the
+'Admission Fee' (refer to Section 6.4).
+
+                             16
+In case of Rejection:
+
+At the time of online verification, if an application gets rejected, the Department/ Centre/ College will state
+the reason for rejection. For rejecting an application, the Department/ Centre/ College will indicate any of
+the following reason/s:
+1. Non-fulfillment of the Minimum Eligibility by the Candidate.
+
+2. Not-fulfillment of Programme-Specific Eligibility by the Candidate.
+
+3. Invalid documents/certificates submitted by the candidate.
+
+4. Failure to respond to the query(ies) raised by the Department/ Centre/ College within the stipulated time.
+
+6.3: RESPOND TO QUERIES (IF ANY) DURING APPROVALS                                        ADVICE
+
+During the online approval process, if a Department/ Centre/          Candidates must regularly check their
+College raises a query(ies) then the candidate must respond           dashboard and respond to queries (if
+online (through the candidate's dashboard) within the stipulated      any) raised by the Department/ Centre/
+time. Failure to respond to the query(ies) will lead to rejection of  College within the stipulated time.
+the allocated seat and the candidate will be out of CSAS(PG) -
+2026.
+
+6.4: ADMISSION TO THE PROVISIONALLY ALLOCATED SEAT
+
+After the Department/ Centre/ College approves, the candidate will have to pay the Admission Fee for the
+
+approved seat within the stipulated time through the link
+
+generated on his/her dashboard only. The admission process                                ADVICE
+will be treated as complete only after successful payment of the
+admission fee.                                                        Candidates must make the payment well
+                                                                      in time and not wait for the last date.
+If a candidate fails to pay the admission fee within the stipulated
+
+time, it will be considered as a cancellation of the provisionally Allocated Seat. The Allocated Seat shall be
+
+forfeited, and the candidate will not be considered for any subsequent CSAS(PG) - 2026 allocation rounds.
+
+The candidate will forfeit all the rights of the allocated seat.
+
+6.5: IMPORTANT NOTE
+
+It is hereby advised that all colleges/centres/departments should exercise utmost caution and due diligence
+while verifying the online documents submitted by candidates during the admission process.
+
+All concerned must:
+
+   - thoroughly scrutinise original documents at the time of verification.
+   - cross-verify marksheets, certificates, and other credentials from the website of issuing authorities or
+
+        the QR code, as the case may be.
+   - if the documents are in digital format, the same may be cross-checked by scanning the QR Code
+
+        embedded in the document, or by checking the same through websites such as DigiLocker, eMitra,
+        NCBC, Department of Empowerment of Persons with Disabilities, etc. The Issuing authorities may
+        also be contacted for the purpose of verification.
+
+                                                          17
+- report any suspicious or doubtful documents immediately to the competent authority for further
+    investigation.
+
+- keep a record of the verification process for audit and accountability.
+This precautionary measure is essential to maintain the integrity and fairness of the admission process.
+Non-compliance or negligence in this regard will be taken seriously.
+
+                                                      18
+                                            CHAPTER - 7
+                           SUBSEQUENT ROUNDS OF ALLOCATION
+
+Based on the availability of the seats that arise due to rejections, cancellations, and withdrawals, the
+University may announce multiple allocation rounds.
+All candidates who have applied for CSAS(PG) - 2026 will be eligible for all allocation rounds, except those
+whose allocated seat/admission has been canceled for whatever reason.
+All admitted candidates who opt for the "Upgrade" option (Refer Chapter 8) in a particular round will be
+considered for CSAS(PG) - 2026 allocation round/s, subject to the availability of seats.
+Candidates who were allocated their first preference to any Programme in any round will not be considered
+in that Programme in the subsequent rounds of allocation.
+
+                                                          19
+                   CHAPTER - 8
+              UPGRADE OR FREEZE
+
+All admitted candidates get opportunity to opt for “Upgrade” or “Freeze”.
+
+8.1: UPGRADE
+
+An admitted candidate can select the 'Upgrade' option, which will allow upgradation to a higher preference
+in the Programme where s(he) had taken admission. Admitted candidates who opt for Upgrade will be
+upgraded, subject to the availability of seats in the Programme in which s(he) is already admitted, as per the
+allocation policy.
+
+Choosing the 'Upgrade' option means that the candidate consents to be considered for allocation of a seat,
+as per his/her higher preferences in the Programme in which s(he) is already admitted, in the subsequent
+round/s (if any). If a candidate chooses the 'Upgrade' option and a new preference is allocated to him/her
+as per the allocation policy, his/her current seat on which s(he) is currently admitted will be auto-canceled.
+In such a case, his/her “Acceptance” to the upgraded seat will be auto-accepted and the fees will be auto-
+adjusted. In case a candidate gets upgraded, and the Admission Fee of the upgraded seat is more than the
+already deposited fees, the candidate will have to mandatorily pay the differential amount within the
+stipulated time, failing which the provisionally upgraded seat will be cancelled.
+
+The upgrade option will not be available to the candidate who was allocated his/her first preference in a
+particular Programme. The upgrade option will not be available to the candidate who had opted for “Freeze”.
+
+The Department/ Centre/ College in which a candidate had been                      ADVICE
+admitted earlier will never be offered to him/her in any
+subsequent round(s).                                            In case a candidate is offered multiple
+                                                                seats, s/he must select a seat carefully
+Similarly, Department/ College which were below in the          as the upgrade option will be available
+preference order at which the candidate had taken an admission  on the admitted seat only.
+earlier, will never be offered again to the candidate in any
+subsequent round(s).
+
+In case a candidate chooses the 'Upgrade' option but does not get upgraded in the subsequent round/s of
+seat allocation, his/her admission to the earlier seat will be retained.
+
+It is the responsibility of the candidate to keep checking for 'Upgrade' options in all rounds of seat allocations.
+If a candidate fails or misses the opportunity to choose the 'upgrade' option, for whatever reasons, s(he) will
+not be allowed to participate in the upgradation process and the University of Delhi will not consider any
+grievance in this regard under any circumstances.
+
+A candidate who chooses to ‘upgrade’ will be considered accordingly in all subsequent regular rounds till
+s(he) opts to freeze the seat. Candidates are advised to keep checking their dashboard regularly.
+
+8.2: FREEZE
+The University will offer all admitted candidates a "Freeze" Option after the first admission round. The
+'Freeze' option will remain available to all admitted candidates during the complete admission process.
+A candidate who has taken admission on an Allocated Seat and decides to continue with the current
+admission should submit a 'Freeze' request through his/her dashboard.
+
+                                                          20
+On selecting 'Freeze':
+
+The current admission (Programme + Department/ Centre/ College) becomes 'freezed' and cannot be
+changed in any subsequent allocation rounds under any circumstances.
+
+Candidates will not be considered for any new allocation in any                        ADVICE
+Programme. Suppose a candidate has applied to two
+Programmes, A and B and s(he) takes admission in Programme          Candidates must "Freeze" their
+A in a particular round. If s(he) chooses 'freeze' option, it will  admission only if they are satisfied with
+be considered that the candidate has decided to continue with       it and do not want to be considered for
+the admission in Programme A in the Department/ Centre/             subsequent allocations.
+College, and will never be considered for any new allocation in
+either Programme A or B in any subsequent rounds.
+
+The candidates will not be allowed to opt for "Upgrade" option in the Programme where s(he) is currently
+admitted.
+
+Candidates opting for neither 'Upgrade' nor 'Freeze":
+
+If an admitted candidate neither opts for 'Upgrade' nor 'Freeze' and remains inactive, the admission taken
+by him/her will be retained and s(he) will not be considered for upgradation.
+
+                        21
+                                            CHAPTER - 9
+          CANCELLATION OF PROVISIONALLY ALLOCATED SEAT/ADMISSION
+
+1. Failure to 'Accept' the provisionally Allocated Seat within the stipulated timeline will lead to the
+   cancellation of the Allocated Seat.
+
+2. The provisionally Allocated Seat will be canceled if a candidate fails to pay the admission fees within the
+   stipulated time.
+
+3. Failure to respond to the query(ies) (if raised on the candidate’s dashboard) may lead to the cancellation
+   of allocated seat.
+
+4. The provisionally Allocated Seat/Admission will be canceled if, at any time, any of the
+   document(s)/certificate(s) is/are found to be invalid/fraudulent.
+
+5. The provisionally Allocated Seat/Admission will be canceled if, at any time, it is found that a candidate
+   does not meet the Minimum Eligibility Criteria as declared by UoD.
+
+A candidate whose provisionally allocated seat/admission is cancelled due to the above-mentioned
+reasons will forfeit the right to seek admission to UoD through CSAS(PG) - 2026.
+
+                                                          22
+                                           CHAPTER - 10
+                    WITHDRAWAL OF ADMISSION BY THE CANDIDATE
+
+A candidate who has taken an admission in a Programme but wishes to withdraw from it, can do so through
+his/her dashboard by selecting the 'Withdraw' option and paying a withdrawal fee of ₹ 1000.00 (non-
+refundable).
+A candidate who withdraws his/her admission will forfeit his/her eligibility for admission to PG Programmes
+of UoD. No further participation in any of the subsequent regular allocation rounds, if any, will be allowed.
+The Withdrawal option will be suspended on the announcement of Spot Admission round/s.
+The entire admission process for PG Programme is online, therefore, any request sent through Post/Fax/E-
+mail/WhatsApp/by hand for withdrawal of admission will not be entertained.
+
+                                                          23
+                                           CHAPTER - 11
+                                            MID-ENTRY
+
+Candidates who failed to apply for CSAS(PG) - 2026 within the stipulated time and are desirous of
+participating in CSAS(PG) - 2026 can participate through the Mid-Entry window (whenever University
+announces it), by paying a Mid-Entry fee of ₹ 1000.00 (non-refundable).
+Mid-Entry will only be considered after successful remittance of the Mid-Entry fee.
+A candidate who applies to CSAS(PG) - 2026 mid-way will not hold any right to claim the seats allocated to
+candidates who had applied to CSAS(PG) - 2026 during the initial Application Phase. Allocation of seats to
+such candidates may be considered for subsequent rounds (if any), subject to fulfillment of eligibility criteria,
+availability of seats and other CSAS(PG) - 2026 rules.
+Once the seat has been allocated to the candidate who has applied to CSAS(PG) - 2026 mid-way, it will be
+mandatory for him/her to take admission on the allocated seat. Failure to accept the allocated seat will forfeit
+the candidate's right to seek admission to UoD.
+Merely applying through Mid-Entry does not guarantee a seat through CSAS(PG) - 2026.
+Mid-Entry will not be allowed for Performance/ Audition/ Practical/ Sports-Proficiency based Programmes
+(M.A. Music, B.P.Ed, M.P.Ed, M.F.A.), Sports and CW Supernumerary Quota.
+
+                                                          24
+                                           CHAPTER - 12
+                                        SPOT ADMISSION
+
+After the completion of regular CSAS(PG) - 2026 rounds, if seats remain vacant, UoD may announce Spot
+round/s of admission.
+Candidates who applied for CSAS(PG) - 2026 but were not admitted to any Department/ Centre/ College on
+the date of declaration of the Spot Admission round can participate in Spot rounds.
+Before the announcement of the first Spot Round, all admitted candidates will have the opportunity to opt
+for an upgrade. The vacancies for the first Spot Round will be declared after the completion of the
+upgradation process for candidates who opted for it, subject to the upgradation rules. Upon commencement
+of Spot Round no upgradation will be done.
+On the announcement of Spot Admission, the dashboard of all admitted candidates will be kept in freeze
+mode, and they will neither be considered for upgrades nor be allowed to withdraw their admissions.
+The allocation in the Spot Round will be based on the scores of the candidates who apply in the respective
+Spot Round. Hence, the minimum allocation score of each Spot Round will be independent of all previous
+round.
+To be considered in a Spot Admission round, the candidate will have to opt for 'Spot Admission' through
+his/her dashboard.
+For every Spot Admission round the University will display the vacant seats of each Programme. A desirous
+candidate will have to opt for the Programme/s s(he) wishes to be considered.
+In Spot Admissions, allocations will be made on the basis of the following criteria:
+1. Availability of seats.
+2. Programme-Specific merit.
+3. Order of Preference of Department/ Centre/ Colleges.
+4. Category
+5. Any other allocation rules, policies, or criteria as mentioned in this document (CSAS(PG) - 2026),
+
+       BoI(PG) - 2026, or published on the admission website of UoD.
+It will be mandatory for the candidate to take admission to the seat allocated in a Spot Admission round.
+Failure to accept the allocated seat in the Spot Admission round will forfeit the candidate's eligibility for
+admission to UoD and s(he) will be out of CSAS(PG).
+There will be no option of 'Upgrade' and 'Withdraw' during the Spot Admission rounds.
+
+                                                          25
+                                           CHAPTER - 13
+                                      TIE-BREAKING RULES
+
+In the event of a tie, where two or more candidates have the same CUET(PG) - 2026 merit score for a
+Programme, the following rules will be applied in the stated order to break the tie:
+
+     1. The candidate with the highest average percentage of the first five semesters (three-year average for
+     annual mode) in the Qualifying Examination, as mentioned in the eligibility criteria, will be given
+     preference.
+     2. The candidate with the higher percentage in the fifth (or last year, as applicable) of the Qualifying
+     Examination will be given preference. If the tie persists, then the higher percentage of the preceding
+     semester/s (or year/s, as applicable) and so on will be considered for breaking the tie.
+     3. Age of the candidate: preference will be given to the candidate having an earlier date of birth (as
+     mentioned in the Class X certificate).
+
+                                                          26
+                                     CHAPTER - 14
+
+                        REMITTANCE OF FEE
+
+Admission of a candidate will be deemed confirmed only after the successful rrealization of the Admission
+Fee. The admission fee must be paid only through the candidate's dashboard. If the admission fee is not
+successfully remitted within the stipulated time, the admission will not be considered complete under any
+circumstances.
+
+For all payments, candidates should use any of these payment modes: Net Banking / Debit Card / Credit Card
+/ UPI.
+
+14.1: VIRTUAL WALLET
+
+Upon the successful remittance of the Admission Fee, a virtual                           ADVICE
+wallet will be created for a candidate.
+                                                                        Upon successful payment of the
+In case a candidate gets upgraded and the Admission Fee of the          Admission Fee, the candidate must
+upgraded seat is more than the amount in the virtual wallet of the      keep a record of the payment's
+candidate, s(he) will have to pay the differential amount within the    transaction ID/ Credit Card/ Debit
+stipulated time.                                                        Card/ Net Banking details and the
+                                                                        transaction date as proof for future
+In case the Admission fee of the upgraded seat is less than the         reference.
+amount in the virtual wallet of the candidate, it will be auto-debited
+upon receiving approval from the Department/ Centre/ College.
+
+14.2: PAYMENT FAILURES
+
+1. If the amount is not deducted from the account, the candidate must try paying again before the payment
+deadline.
+
+2. Candidate must ensure a stable internet connection is used for                         ADVICE
+making the online payment.
+                                                                        Candidates must complete the fee
+3. Candidate must use the correct credentials to make a successful      payment process well before the
+payment.                                                                deadline to avoid any last-minute
+                                                                        haste.
+4. If the amount is deducted, but a notification is not received, the
+candidate may seek confirmation from his/her source bank.
+
+5. If a successful transaction is confirmed from the source Bank and the payment failure continues to be
+reflected on the dashboard. In that case, the candidate may contact the ICICI Eazypay Payment Gateway at
+the following email ID and Mobile number.
+
+   Phone: +91 7304922057
+   Email Address: dupaymentquery@icici.bank.in
+
+For queries related to payment, please use the standard format given below:
+
+Candidate  Date of      Transaction  Course      Email ID               Mobile no. Entered    Nature of
+Name       Transaction  No./ID       applied to                         in UoD application    Query
+                                     e.g., M.A.  Registered Email
+    ####   DD.MM.YYYY   #########    Hindi       ID of the              Registered Mobile         #####
+                                                 Candidate              no. of the Candidate
+                                       27
+ CHAPTER - 15
+REFUND POLICY
+
+Admission Fee on account of withdrawal of the admission by the candidate will be refunded completely only
+if the withdrawal has been made before the last date of admission, as announced by UoD. Admission fees
+for withdrawals done after the last date of admission will not be refunded under any circumstances.
+
+Refunds will not be done for the following:                        ADVICE
+a) CSAS(PG) - 2026 Application Fee.
+b) Mid-Entry Fee.                                Candidates are encouraged to make
+c) Withdrawal Fee.                               payments through their own/parent’s
+                                                 account/UPI/Card.
+
+Refund, if any, will be directed to the account/UPI/Card from where it has been received.
+
+On the closure of admissions, the refund process will be initiated. The UoD will try to settle the refunds within
+three months of the closure of admissions.
+
+                                             28
+                                             CHAPTER - 16
+MANDATORY REQUIREMENT FOR PHYSICAL VERIFICATION OF ORIGINAL DOCUMENTS
+
+All admitted candidates will have to report to the admitted Department/ Centre/ College and complete all
+the admission formalities of the concerned Department/ Centre/ College, including physical verification of
+the documents/ certificates as per the notification issued by the concerned Department/Centre/College.
+Admission of a candidate is purely provisional and is subject to verification of original documents by the
+respective Department/ Centre/ College. The Department/ Centre/ College will recheck all the
+documents/certificates. During physical verification, if any document/certificate is found
+inadequate/insufficient/ inappropriate, it will lead to cancellation of the admission, ipso facto. Further, such
+a candidate will forfeit the opportunity for admission to any PG Programme of UoD for the Academic Session
+2026-27.
+
+                                                          29
+                                           CHAPTER - 17
+                                 CHANGE OF PASSING STATUS
+
+The passing status of a candidate may change after the closure of the CSAS(PG) - 2026 Application form. That
+is, his/her marks may change due to improvement/ retotaling or due to declaration of results after the closure
+of the CSAS(PG) - 2026 Application form.
+The following shall apply consequently to such a revision of passing status, only during the regular seat
+allocation period:
+Case 1: In case, due to a revision in the passing status of the qualifying examination, a candidate may become
+ineligible because of not fulfilling the Minimum Eligibility criteria, as published in the BoI(PG) - 2026. In such
+a case, the candidate will be ineligible at any stage of seat allocation/ acceptance/ document verification or
+even at a later stage. The admission of such candidates will stand cancelled without any prior notice in this
+regard.
+Case 2: In case, due to revision in the passing status in the qualifying examination, if a candidate fulfils the
+Minimum Eligibility criteria, as published in the BoI(PG) - 2026, and becomes eligible for admission, then such
+a candidate may apply to CSAS(PG) - 2026 through Mid-Entry.
+The decision of the University shall be final and binding in all such cases.
+
+                                                          30
+      CHAPTER - 18
+GRIEVANCE REDRESSAL
+
+18.1: DEPARTMENT/ CENTRE/COLLEGE GRIEVANCE REDRESSAL COMMITTEE
+
+Every Department/ Centre/ College will establish a Grievance Redressal Committee to redress grievances
+that may arise during admission. In addition, a Sub-Committee of Grievance Redressal for redressing the
+grievances of candidates belonging to SC/ST/OBC/EWS/PwBD categories will also be established. The details
+of the Department/ Centre/ College Grievance Redressal Committee and the Sub-Committee will be
+displayed on the website of the Department/ Centre/ College and on the admission website of UoD to
+facilitate and address the needs/queries of candidates within the stipulated time. Candidates having
+grievances about admission should first approach the Grievance Redressal Committee of the concerned
+Department/ Centre/ College.
+
+The Colleges will direct the grievances to the concerned Department. The concerned department will try to
+resolve the grievance.
+
+18.2: CENTRAL GRIEVANCE REDRESSAL COMMITTEE
+
+If grievance/s is/are not resolved within a reasonable time by the                    ADVICE
+Department, then candidates may approach the Central Grievance
+Redressal Committee of UoD. The Central Grievance Committee         Candidates must first use online
+will consider only those grievances that will be received from the  facility to approach the Admission
+Head of the Department, along with the                              Grievance Redressal Committees.
+recommendations/remarks
+
+This Committee will resolve allocation and admission-related issues of candidates. The details of the Central
+Grievance Redressal Committee will be displayed on the admission website of UoD.
+
+If a grievance is found relevant and genuine, and if seats in a specific Programme + College combination have
+been filled, then such a candidate will be offered a supernumerary seat. The decision(s) by the concerned
+authorities with regard to grievances shall be final and binding.
+
+Admission grievances related to NCWEB, Sports supernumerary quota and CW will be redressed by the
+respective committees of UoD.
+
+31
+                                           CHAPTER - 19
+
+  ADMISSION TO PERFORMANCE/PRACTICAL/AUDITION/SPORTS-PROFICIENCY -
+                                        BASED PROGRAMS
+
+                                           M.A. MUSIC, M.P.Ed. ,B.P.Ed, M.F.A.
+
+19.1: GENERAL INFORMATION
+
+1. All candidates applying for M.A. (Hindustani Music) Vocal/ Instrumental (Sitar/ Sarod/ Guitar/ Violin/
+     Santoor), M.A. (Karnataka Music) Vocal/ Instrumental, M.A. Percussion (Tabla/ Pakhawaj), will have to
+     appear for an Audition Test to be conducted by the Department of Music, UoD.
+
+2. All candidates applying for B.P.Ed and M.P.Ed will have to appear for the Sports Proficiency test to be
+     conducted by the Department of Physical Education.
+
+3. All candidates applying for M.F.A(Applied Arts)/ M.F.A (Printmaking, Sculpture, Painting, Visual
+     Communication) will have to appear for a Practical-Based test to be conducted by the College of Art.
+
+4. For the merit list, 50% weightage will be given to the CUET(PG) - 2026 scores obtained from the
+     Programme-Specific eligibility, and 50% weightage will be given to the score obtained from the Audition/
+     Sports Proficiency/ Practical test.
+
+5. The candidates will initially be called Five (5) times the number of sanctioned seats in each category
+     based on the CUET(PG) - 2026 score for the offline Audition by the Department of Music and Seven (7)
+     times for the offline Sports Proficiency/Practical Test by the Department of Physical Education and the
+     College of Art. Audition/ Sports Proficiency/ Practical Test for these candidates will be completed within
+     a week, and the marks of all the candidates who appeared in the offline Audition/ Sports Proficiency/
+     Practical Test will be uploaded on the website/portal within 7 working days from the last date of the
+     concerned test. If need be, more candidates may be called for the Audition/ Sports Proficiency/ Practical
+     Test to fill the seats.
+
+19.2: M.A. MUSIC
+
+1. All candidates applying for M.A. (Hindustani Music) Vocal/ Instrumental (Sitar/ Sarod/ Guitar/ Violin/
+     Santoor), M.A. (Karnataka Music) Vocal/ Instrumental, M.A. Percussion (Tabla/ Pakhawaj), will have to
+     appear for an Audition Test to be conducted in the Department of Music, UoD.
+
+2. Admissions will be based on the combined merit scores from CUET (50% weightage) and Audition Test
+     (50% weightage).
+
+3. The Audition test will be of a maximum of 100 marks.
+4. Venue for the Audition Test for all the candidates is:
+
+     Department of Music
+     Faculty of Music & Fine Arts
+     University of Delhi
+     Delhi – 110007
+5. The Test will be conducted in offline mode only. No request for conducting the test in online mode will
+     be entertained.
+6. At the time of the Test, candidates are required to bring a hard copy of the result of the CUET(PG) - 2026.
+7. Parents/ guardians/ relatives of the candidates shall not be allowed inside the venue.
+8. Candidates have to check their respective dates of Audition Test/s at the Department of Music website
+     (www.music.du.ac.in )or at the notice board of the Department.
+
+                                                          32
+9. The Department of Music will provide the instruments & accompanists for the Audition Test/s. Those
+    who wish to bring their own instruments may do so after due intimation, well in advance, at the office
+    of the Department.
+
+10. Harmonium/ Sarangi accompaniment shall be allowed only for the candidates appearing for M.A. Music
+    (Percussion) and not for candidates of M.A. Music (Hindustani Vocal).
+
+11. Candidates will not be allowed to use their electronic instruments during the Audition Tests.
+12. No TA/DA will be paid to any candidate for appearing in the offline Audition test.
+
+19.3: BACHELOR IN PHYSICAL EDUCATION (B.P.ED.), MASTER IN PHYSICAL EDUCATION (M.P.ED.)
+
+1. As per Eligibility Criteria for admission to B.P. Ed. and M.P.Ed 50% weightage will be given to CUET(PG)
+        score and 50% weightage is for the Sports Proficiency Test (Physical Fitness and Sports Certificate
+        Awards).
+
+2. Department of Physical Education will initially call 7 (Seven) times the number of sanctioned seats in
+        each category based on the CUET(PG) - 2026 score for the offline Sports Proficiency test. Sports
+        Proficiency test for these candidates will be completed within a week, and the marks will be uploaded
+        on the website/portal within 7 working days. If need be, more candidates may be called for the Sports
+        proficiency test to fill the seats.
+
+3. The Sports Proficiency Test marks of 50% will be as per the following criteria:
+
+        (i) Sports Certificate: 30% weightage
+
+        (ii) Physical Fitness Test: 20% weightage
+
+4. There can be a maximum of three highest Sports certificates to be submitted in the CSAS(PG) - 2026
+        Application form (all certificates as one Pdf file), keeping in view the complexities of Sports
+        Performance. Only the highest Sports Achievement will be awarded as Sports Proficiency Marks.
+
+5. One Medical Fitness Certificate of the candidate should be submitted along with the application form.
+        (refer to Annexure - III for the format of the certificate).
+
+6. For Sports certificates Awards, only the certificates obtained after class XII shall be considered.
+
+List of Games/Sports to be considered for Awarding the Sports Proficiency Weightage i.e. SPW-
+1to SPW- 7 is as follows:
+
+1.   Aquatics (including swimming, diving and syn  17.  Karate (six kumite and
+
+     chronized swimming, water polo)                    two kata categories)
+
+2.   Archery                                       18.  Modern Pentathlon
+
+3.   Badminton                                     19.  Rowing
+
+4.   Baseball and Softball                         20.  Rugby 7s
+
+5.   Basketball                                    21.  Sailing
+
+6.   Boxing                                        22.  Shooting
+
+7.   Canoe/Kayak                                   23.  Table Tennis
+
+8.   Cycling — including Track, Road, Mountain     24.  Taekwondo
+
+     Bike and Track cycling and mountain bike
+
+9.   Equestrian                                    25.  Tennis
+
+10.  Fencing                                       26.  Track & Field
+
+11.  Football (Soccer)                             27   Triathlon
+
+12.  Golf                                          28.  Volleyball
+
+                            33
+13.  Gymnastics                                           29.  Weightlifting
+
+14.  Handball                                             30.  Wrestling
+
+15.  Hockey                                               31.  All AIU sports (organized
+
+                                                               by AIU)
+
+16.  Judo
+
+Special Note:
+  (i) Yoga is allowed only for Khelo India University Games, Khelo India Youth Games, All India
+            Inter University Championship and Inter College Championship.
+  (ii) For Open State/National level competitions, only IOA affiliated sports will be
+           considered.
+
+1. Sports Proficiency Weightage (SPW-1) International:
+
+Level of Games/Sports          Medals/         Marks to   Certificate issuing Authority
+Competitions                   Participation   be
+                                               awarded    IOC/ISF/CGF/OCA/SAOC/ IPC/IOA/NSF
+ Represented India in Olympic  Gold            out of 30  Recognized and Funded by Ministry of Youth
+ Games/World Championship/     Silver          30         Affairs & Sports (MYAS), Govt. of India.
+ World Cup/Common Wealth       Bronze
+ Games/Asian Games/ Asian      Participation   29
+ Championship/South Asian
+ Games/Youth                                   28
+ Championship of mentioned
+ games                                         26
+
+2. Sports Proficiency Weightage (SPW-2):
+
+Level of Games/Sports       Medals/            Marks to   Certificate issuing Authority
+Competitions                Participation      be
+                                               awarded    Respective National Sports/ Games Federation/
+Sr. National/ All India     Gold                          Association that must be Affiliated with I.O.A.
+                            Silver             25         and Organizing body of Khelo India Games under
+Interstate/All       India  Bronze             24         the Ministry of Youth Affairs and Sports, GOI &
+                            Participation      23         BCCI.
+Interzonal/National                            21
+
+Games/ Federation Cup
+
+Khelo India Games.
+
+*Note: Only         Listed
+Games will              be
+considered)
+
+                                           34
+3. Sports Proficiency Weightage SPW-3:
+
+Level of Games/             Medals/        Marks to      Certificate issuing Authority
+Sports Competitions         Participation  be
+                                           awarded       Respective National Sports/ Games Federation/
+Youth                       Gold           20            Association that must be Affiliated with I.O.A. and
+Championship/Youth          Silver                       Organizing body of Khelo India Games under the
+Khelo India Games/          Bronze         19            Ministry of Youth Affairs and Sports, GOI & BCCI.
+Jr. national/ Jr.           Participation
+Federation games                           18
+
+                                           16
+
+*Note: Only Listed
+Games will be
+considered
+
+4. Sports Proficiency Weightage SPW-4:
+
+Level of            Medals/        All India         Zonal     Certificate issuing authority
+Games/Sports        Participation  Inter             Intervar
+Competitions                       Varsity           sity      A.I.U.
+                                   Marks             Marks
+                                                               Respective University Which has been
+A.I.U./Zonal        Gold           15                14        represented by the participant
+Inter-Varsity,      Silver
+Khelo India                        14                13
+University
+
+                    Bronze         13                12
+
+                    Participati    11                10
+                    on
+
+                                           35
+5. Sports Proficiency Weightage SPW-5:
+
+Level of Games/Sports            Medals/             Marks     Certificate issuing Authority
+Competitions                     Participation       to be
+                                                     awarde    Respective Organizing Body of Ministry of
+National Rural Women             Gold                d         Youth Affairs and Sports, GOI.
+                                 Silver              4
+Championship/          National  Bronze
+                                                     3
+Youth   Championship/
+                                                     2
+National Sports Festival
+
+*Note: Only Listed Games
+
+will be considered)
+
+6. Sports Proficiency Weightage SPW-6:
+
+Level of Games/ Sports           Medals/             Marks to  Certificate issuing Authority
+Competitions                     Participation       be
+                                                     awarded   Respective State’s Sports/ Association that
+ State Championship/ Inter       Gold                5         should be affiliated with respective National
+ College Championship            Silver                        Federation/ Association and further it should
+                                 Bronze              3         be affiliated to IOA/BCCI (in case of Cricket)/
+ *Note: Only Listed Games                                      respective organizing body of the University/
+ will be considered)                                 1         Sports Council of University
+
+The Modified Canadian Physical Fitness Test will be used. A brief description of the test is given
+
+below:
+
+                                 Male                          Female
+
+(a)                         8’6" Long Jump                     5’6" Long Jump
+
+(b)                  Vaulting Horse Jump of 5'height           Vaulting Horse Jump of
+
+                                                               4'height
+
+(c)                  7 times Crossing Over the width of        5 times Crossing Over the
+
+                                 6’River                       Width of 4'River.
+
+(d)                         Crossing over hurdle               Crossing over Hurdle
+
+                            (91.4cms.height)                   (76.2cms.height)
+
+(e)                       Forward Roll-on Mat (one)            Forward Roll-on Mat(one)
+
+(f)            Sprinting from the end line after one           Sprinting from the end line
+                                                               after one Forward Roll on
+                       Forward Roll on Mat to finish           Mat to finish line/ starting
+
+                            line/starting point.                           point.
+
+                                                  36
+Note:
+
+1. Candidate seeking admission to various courses shall be required to complete the physical fitness test
+     as above without any foul irrespective of time limit.
+
+2. However, marks will only be awarded to a candidate in accordance with the Table-I. In case a Candidate
+     clocks a time, which is not mentioned in table I (More than 35.15 seconds) such candidate will not be
+     awarded any marks for his/her performance. If a candidate clocks 20.15 seconds or less then, 20 marks
+     will be awarded.
+
+3. Maximum of three chances/Trials will be given to each candidate.
+
+4. If a candidate leaves the test incomplete, s(he) shall be disqualified for the further admission process.
+
+Table-I: Physical Fitness Test Marking Scheme for Admission to B.P.Ed. and M.P.Ed.
+
+Time Taken   Score  Time Taken        Score  Time Taken   Score
+(in Second)         (in Second)              (in Second)
+             0.00                     7.20                14.40
+   35.15     0.20      29.75          7.40      24.35     14.60
+   35.00     0.40      29.60          7.60      24.20     14.80
+   34.85     0.60      29.45          7.80      24.05     15.00
+   34.70     0.80      29.30          8.00      23.90     15.20
+   34.55     1.00      29.15          8.20      23.75     15.40
+   34.40     1.20      29.00          8.40      23.60     15.60
+   34.25     1.40      28.85          8.60      23.45     15.80
+   34.10     1.60      28.70          8.80      23.30     16.00
+   33.95     1.80      28.55          9.00      23.15     16.20
+   33.80     2.00      28.40          9.20      23.00     16.40
+   33.65     2.20      28.25          9.40      22.85     16.60
+   33.50     2.40      28.10          9.60      22.70     16.80
+   33.35     2.60      27.95          9.80      22.55     17.00
+   33.20     2.80      27.80          10.00     22.40     17.20
+   33.05     3.00      27.65          10.20     22.25     17.40
+   32.90     3.20      27.50          10.40     22.10     17.60
+   32.75     3.40      27.35          10.60     21.95     17.80
+   32.60     3.60      27.20          10.80     21.80     18.00
+   32.45     3.80      27.05          11.00     21.65     18.20
+   32.30     4.00      26.90          11.20     21.50     18.40
+   32.15               26.75                    21.35
+
+                                  37
+32.00       4.20        26.60               11.40                21.20             18.60
+                        26.45               11.60                21.05             18.80
+31.85       4.40        26.30               11.80                20.90             19.00
+                        26.15               12.00                20.75             19.20
+31.70       4.60        26.00               12.20                20.60             19.40
+                        25.85               12.40                20.45             19.60
+31.55       4.80        25.70               12.60                20.30             19.80
+                        25.55               12.80                20.15             20.00
+31.40       5.00        25.40               13.00
+                        25.25               13.20
+31.25       5.20        25.10               13.40
+                        24.95               13.60
+31.10       5.40        24.80               13.80
+                        24.65               14.00
+30.95       5.60        24.50               14.20
+
+30.80       5.80
+
+30.65       6.00
+
+30.50       6.20
+
+30.35       6.40
+
+30.20       6.60
+
+30.05       6.80
+
+29.90       7.00
+
+       Illustration of Physical Fitness Test for Admission to B.P.Ed & M.P.Ed
+
+                   Specifications for the Physical Fitness Test
+
+       MEN        Long  Vaulting  River     Hurdles  Forward            Sprint
+                  jump  Horse     crossing  91.4cms  Roll               Sprint to
+                  8’6”  5’        6’        76.2cms  One                Finish
+                                                     (On Mat)           Line
+       WOMEN 5’6”       4’        4’                 One
+                                                     (On Mat)
+
+                                  38
+19.4: MASTER OF FINE ART
+Candidates seeking admission to Master of Fine Art in College of Arts will have to appear for Practical
+Test/Viva-voce to be conducted by the College of Art.
+Candidates are advised to visit the website of the College of Arts (http://colart.delhigovt.nic.in/) for further
+details.
+
+                                                          39
+                                            CHAPTER - 20
+
+                    ADMISSION UNDER SPORTS SUPERNUMERARY QUOTA
+
+The University earmarks up to 5% (of the total intake capacity of the Department/ Centre/ College) as
+supernumerary seats in the Post Graduate Programme in Sports Quota.
+It is mandatory for all candidates seeking admission on the basis of the Sports supernumerary quota in PG
+Programme to appear in CUET(PG) - 2026.
+Admission based on Sports is not applicable in the Programmes of the Master of Library and Information
+Science, Bachelor of Education /B.Ed. Special Education (MR/VI), Master of Education, Bachelor of Physical
+Education, Master of Physical Education, LL.B., LL.M, Master of Computer Application, Masters in Respiratory
+Therapy, M.A. Music, M.A. Social Work and M.Sc. Mathematical Education.
+Admission based on Sports is not available to the candidate who has previously taken admission in the
+Department/ Centre/ College and availed the Sports Supernumerary Quota. Such candidates cannot claim
+Sports Supernumerary Quota admission multiple times on the same Merit Sports Certificate.
+ 1. A candidate can register for a maximum of three Games/Sports.
+ 2. An additional registration fee of ₹ 100.00 (non-refundable) will be applicable for each Game/Sport.
+ 3. The Merit/Participation Sports Certificate of the preceding three years will be considered from 01st May
+
+      2023 to 30th April 2026.
+ 4. Incomplete/Cutting/Overwriting in the uploaded Merit/Participation Sports Certificate will not be
+
+      considered for marking under any circumstances.
+ 5. Sports Certificate of Invitational / Memorial /Open / Prize Money League /Ranking competitions will not
+
+      be considered. Letter /Letterhead of Merit/ Participation in Sports competitions will also not be
+      considered.
+ 6. The candidate is required to upload Self-Attested copies of three Merit/ Participation Sports Certificate.
+ 7. Additional information regarding the schedule of admission under PG Sports supernumerary quota will be
+      notified on the admission website of UOD admission.uod.ac.in.
+
+Admission herein will be based on:
+a. Admission on the basis of Merit Sports Certificate
+
+        I. Category A: The criteria for admission in this category will be based solely on the scrutiny of the
+           highest marks obtained in the evaluation of the uploaded Merit /Participation Sports Certificate of
+           the candidate in CSAS(PG) - 2026 Application Form. The allocation will be done on the basis of fulfilling
+           the Common Minimum Eligibility, Programme-Specific Eligibility and subject to the availability of the
+           seat in the Department/ Centre/ College opted by the candidates.
+
+       II. Category B1, B2 & B3: The criteria for admission in this category will be based on the combined
+           weightage of 25% of the CUET(PG) - 2026 and 75% of the highest marks obtained in the evaluation
+           of the uploaded Merit/ Participation Sports Certificate of the candidate in CSAS(PG) - 2026
+           Application Form. The allocation will be done on the basis of fulfilling the Common Minimum
+           Eligibility, Programme-Specific Eligibility and subject to the availability of the seat in the Department/
+           Centre/ College opted by the candidates.
+
+                                                            40
+20.1: Category A (Maximum 100 Marks)
+For candidates in this category, weightage will be given on the uploaded Merit/ Participation Sports Certificates
+in CSAS(PG) - 2026 Application Form for the Game / Sport mentioned in sub section 21.2 B. Candidates who
+have represented India in the under-mentioned competition(s) recognized and funded by the Ministry of Youth
+Affairs and Sports (MYAS) will be given Admission on the basis of Merit Sports Certificate.
+1) Summer Olympic Games by International Olympic Committee (IOC)
+2) World Championship/World Cup by International Sports Federations (ISF)
+3) Commonwealth Games by Commonwealth Games Federation (CGF)
+4) Asian Games by Olympic Council of Asia (OCA)
+5) Asian Championships by International Sports Federations (ISF)
+6) South Asian Games (SAG) by South Asia Olympic Council (SAOC)
+7) Paralympic Games by International Paralympic Committee (IPC)
+8) World University Games/ World University Championships by International University Sports Federation
+(FISU)
+
+20.2: Category B1, B2 & B3 (Maximum 90 Marks)
+For candidates in these categories, weightage will be given on the uploaded Merit/ Participation Sports
+Certificates in CSAS(PG) - 2026 Application Form for the Game/Sport mentioned in sub section 21.2 B.
+Candidates who have secured Position/s in the All India Inter University Competitions/ Khelo India University
+Games (KIUG) recognized by the Association of Indian Universities (AIU)/SAI/MYAS for all years of study in the
+UG Programme for the Game/Sport mentioned in sub section 21.2 B.
+
+A Marking of Uploaded Merit/Participation Sports Certificate (Maximum 90 Marks)
+Section 21.3: contains the Criteria for marking of Merit/Participation Sports Certificate for different levels of
+Game / Sport competitions.
+
+1. The uploaded Merit/ Participation Sports Certificate will be evaluated as per the Criteria for marking of
+the uploaded Merit/Participation Sports Certificate. However, the highest marks obtained by the candidates in
+the evaluation of uploaded Merit/ Participation Sports Certificate will be considered the admission on the basis
+of Sports Supernumerary Quota.
+
+2. The level of competency of the candidate will be determined only for those who have achieved distinction
+during the preceding three years in the Game/Sport mentioned in sub section 21.2 B
+
+3. The candidate must secure a minimum of 10 Marks in the evaluation of the uploaded Merit/ Participation
+Sports Certificate to be eligible for the admission on the basis of Sports Supernumerary Quota.
+
+B. Games/Sports considered for admission on the basis of Sports
+
+Individual Sports:
+Archery (M&W), Athletics (M&W), Chess (M&W), Diving (M &W), Gymnastics (M&W), Shooting (M&W),
+Swimming (M&W) and Weight-lifting (M&W).
+Dual & Combat Sports:
+Badminton (M &W), Boxing (M &W), Judo (M &W), Fencing (M & W), Squash (M & W), Table Tennis (M&W),
+Taekwondo (Kyorugi) (M&W), Tennis (M&W) and Wrestling (Freestyle) (M&W).
+Team Games:
+Baseball (M), Basketball (M & W), Cricket (M &W), Football (M &W), Handball (M &W), Hockey (M&W), Kabaddi
+(M &W), Kho-Kho (M&W), Netball(W), Softball (W), and Volleyball (M&W).
+
+                                                            41
+20.3: CRITERIA FOR MARKING OF UPLOADED MERIT/PARTICIPATION SPORTS CERTIFICATE
+
+Ca Category  Level of Game / Sport           Certificate Issuing Authority       Maximum Marks (100)
+                Competition (s)
+
+                                                                            1st  2nd       3rd          Participa
+
+                                                                            Position Position Position  tion
+
+             Represented India in Summer IOC/ ISF/ CGF/ OCA/ SAOC/
+
+             Olympic Games / World IPC/ FISU recognized
+
+             Championship / World Cup and funded by Ministry of
+
+A            /Commonwealth Games / Asian Youth Affairs & Sports                       100
+             Games / Asian Championship / (MYAS)
+
+             South Asian Games /Paralympic
+
+             Games/ World University Games/
+
+             World University Championships
+
+             Position in All India Inter
+             University Competitions/ Khelo Association of Indian
+             India University Games (KIUG) for Universities (AIU)/ Khelo                                  NOT
+B1           all years of study in the UG India University Games            90   60        30           ELIGIBLE
+
+             Programme                       (KIUG)
+
+             Position in All India Inter Association of Indian
+
+             University Competitions/ Khelo Universities (AIU)/ Khelo                                     NOT
+                                                                                                        ELIGIBLE
+B2           India University Games (KIUG) for India University Games 80         50        20
+
+             two years of study in the UG (KIUG)
+
+             Programme
+
+             Position in All India Inter Association of Indian
+
+             University Competition /Khelo Universities (AIU)/ Khelo                                      NOT
+                                                                                                        ELIGIBLE
+B3 India University Games (KIUG) for India University Games 70                   40        10
+
+             one year of study in the UG (KIUG)
+
+             Programme
+
+20.4. Policy for the allocation of seats for admission to Sports Supernumerary Quota:
+
+    1. For allocation of seats for Sports Supernumerary Quota preference will be given to Category A candidates.
+    2. For allocation of seats for Sports Supernumerary Quota to Category B1, B2 & B3 candidates, the following
+
+         Policy shall be adopted:
+              a. For the purpose of allocations of seats for Sports Supernumerary Quota, the summation of: 25%
+                   of the highest Programme-Specific CUET(PG) - 2026 score and 75% of the highest marks obtained
+                   by the candidate in the evaluation of uploaded Merit/ Participation Sports Certificate.
+              b. Allocations will be done on the following criteria:
+                         i. Preferences of Programme+ Department / Centre/ College combinations opted by the
+                             candidates
+                         ii. Subject to the availability of seats in the Department/ Centre/ College opted by the
+                             candidates.
+
+                                                     42
+20.5 Important Information
+
+    1. A candidate's name appearing in the Sports Merit List does not guarantee admission in a Programme and
+         Department/ Centre/ College. The admission of the candidate is subject to the availability of seats in a
+         Programme in the Department / Centre/ College and shall be subject to fulfillment of Programme-specific
+         minimum eligibility criterion of the Department and as per university regulations.
+
+    2. The PG Sports Supernumerary Quota shall be conducted by the PG Sports Admission Committee
+         constituted by the Chairman, Delhi University Sports Council (DUSC).
+
+    3. The grievance related to the award of marks of uploaded Merit/Participation Sports Certificate shall be
+         redressed by the PG Sports Grievance Redressal Committee of the DUSC. All registered grievances shall
+         be resolved within three days by the PG Sports Grievance Redressal Committee of the DUSC.
+
+    4. The awarded marks displayed on the UoD PG Admission website are provisional subject to final scrutiny
+         of the verification of uploaded Merit Sports Certificate/ documents by the PG Sports Grievance Redressal
+         Committee of the DUSC. The decision of the PG Sports Grievance Redressal Committee of the DUSC shall
+         be final.
+
+    5. The Department/ Centre/ College shall maintain a proper record of the documents of the candidates
+         admitted on the basis of Sports.
+
+    6. A candidate, as per his/her age must be eligible to participate in Inter-University competitions for the
+         period of study in Postgraduate Programme and should not be employed on a Part-time / Full-time basis
+         anywhere.
+
+    7. The candidate must submit an Undertaking at the time of admission stating that the candidate will practice
+         and participate for the College (if applicable) and if selected will represent the University in the sports
+         competitions as determined by College/ Centre/ University failing which the College/ Centre/ University
+         has the right to cancel the admission if the candidate violates the Undertaking during their entire period
+         of Postgraduate Programmes of study.
+
+    8. All admissions on the basis of Sports Supernumerary Quota are provisional and subject to forensic
+         examination/verification of the originals of uploaded Merit/Participation Sports Certificates of the
+         candidate. Candidate submitting false/fake Merit/Participation Sports Certificates for seeking admission
+         on the basis Sports Supernumerary Quota shall be debarred from admission to any Department/College
+         for three years. Such admissions will be cancelled and strict legal action will also be taken.
+
+                                                                43
+                                            CHAPTER - 21
+
+                  ADMISSION UNDER OTHER SUPERNUMERARY QUOTAS
+
+Separate allocations will be done for Supernumerary Quotas. Candidates must keep visiting the admission
+website for guidelines and schedules related to admissions under Supernumerary quotas. They must also
+regularly check their dashboard.
+
+Programmes in which the seats are distributed in Departments and multiple Colleges, the allocation of
+Supernumerary seats will be done in the Departments only (except in Programmes where the teaching is done
+in colleges/centres only)
+
+21.1: PERSONS WITH BENCHMARK DISABILITY (PwBD)
+
+Five percent (5%) of the total sanctioned strength in each Programme is reserved for PwBD candidates. The
+eligibility and details related to disabilities earmarked for the PwBD category are stated in BoI(PG) - 2026.
+
+For the prescribed format of the PwBD certificate, refer to Annexure III. Disability Certificates issued after
+01.06.2021 must be as per the Gazette Notification no. 1736 (E) dated 05.05.2021 issued by the Department
+of Empowerment of Persons with Disabilities and applied through the UDID portal. However, Disability
+Certificates issued before 01.06.2021 will be considered as per other existing applicable rules and notifications
+of the Department of Empowerment of Persons with Disabilities and the University of Delhi.
+
+As per the Rights of Persons with Disabilities Act, 2016, a ‘person with benchmark disability means a person
+with not less than forty percent (40%) of a specified disability where specified disability has not been defined
+in measurable terms and includes a person with disability where specified disability has been defined in
+measurable terms, as certified by the certifying authority.’ It may be noted that the erstwhile Persons with
+Disabilities (Equal Opportunities, Protection of Rights and Full Participation) Act, 1995 (No. 1 of 1996), under
+which reservation for Persons with Disabilities in admissions was provided earlier, has now been repealed.
+
+A person with benchmark disabilities falling within any of the following specified categories of disabilities as
+mentioned in the Schedule to the Rights of Persons with Disabilities Act, 2016 [See Clause (zc) of Section 2 of
+the said Act] is eligible to get the benefit of the said reservation.
+
+The reservation under PwBD does not apply to B.P.Ed and M.P.Ed Programmes.
+
+21.2: CHILDREN / WIDOWS OF PERSONNEL OF THE ARMED FORCES (CW)
+
+Five percent (5%) of seats are reserved for candidates for Children / Widows of Personnel of the Armed Forces
+(CW), in each Programme. CW candidates must also confirm their Priority and certificate. For details related to
+CW Priority, refer to BoI(PG) - 2026.
+
+For the format of the ECC certificate (refer to Annexure III).
+Candidates applying under Priority 1 to Priority V must upload the following documents along with ECC (in a
+single file):
+
+Priority - I
+
+       (i.) PPO and subsequent PPO (if any).
+       (ii.) Service Book issued by respective records.
+      (iii.) Battle Casualty Certificate.
+
+                                                            44
+Priority - II
+
+       (i.) PPO and subsequent PPO (if any).
+       (ii.) Service /discharge Book issued by respective records (All pages).
+      (iii.) Battle Casualty Certificate.
+      (iv.) Invalidment Medical Board proceedings.
+
+Priority - III
+
+       (i.) PPO and subsequent PPO (if any).
+       (ii.) Service / discharge Book issued by respective records.
+
+Priority - IV
+
+       (i.) PPO and subsequent PPO (if any).
+       (ii.) Service / discharge Book issued by respective records (All pages).
+      (iii.) Invalidment Medical Board proceedings.
+
+Priority - V
+
+       (i.) PPO and subsequent PPO (if any).
+       (ii.) Gazette Notification of Award.
+      (iii.) Service Book issued by respective records (for wards of Ex-servicemen)
+      (iv.) Dependent Certificate by Service HQ (for wards of Serving personnel only)
+
+21.3: UoD WARD QUOTA
+Admission to the wards of the University and its College employees, both teaching and non-teaching, will
+be done as per Academic Council resolution 9(b) dated 27.11.2020 and subsequent Notification dated
+21.12.2020.
+
+Candidate must upload a valid Employment Certificate issued by the due officials. The certificate must clearly
+mention the status of employment of the parent/s. Only the certificate uploaded at the time of the CSAS(PG) -
+2026 Application form will be considered. I-Card, Aadhar Card, or any other document will not be accepted.
+
+21.4: ORPHAN QUOTA
+The University of Delhi will be admitting two candidates (one male and one female) in each programme of
+study, both at the undergraduate and postgraduate levels. These two seats will be supernumerary.
+The Council of the University further resolved that the expenditure incurred for admission and continuance of
+study of such students in the University or its Colleges shall be met from the University Welfare Fund or College
+Students’ Welfare Fund, as the case may be, for admissions in the University or in the College.
+A candidate who wishes to seek admission under the Orphans Quota will have to upload a certificate from a
+Govt. recognized Orphanage/Charitable Home or the death certificate of both parents.
+As per University Notification No. Acad.I/Orphan Quota/2024-25/10 dated 16th January, 2024 – 1, candidates
+seeking admission with effect from the Academic Session 2024-25 onwards under the Orphan Quota shall pay
+the following fees:-
+
+                      i. Admission Fee - Rs. 10.00
+                     ii. Examination Fee - Rs. 10.00
+
+                                                            45
+                    iii. Hostel Fee - Rs. 10.00
+                    iv. Students availing hostel accommodation shall pay Mess Fees as per actuals.
+21.5: SINGLE GIRL CHILD (SGC)
+01 (One) seat in each Programme is reserved under the Supernumerary Quota for a single girl child. The
+Parent/Guardian (in case parents are deceased) will have to declare that the girl child is the only Child of the
+parents have no other Male/Female child other than the girl child for which the application is being submitted
+for admissions in the academic session 2026-27. For claiming admission in this category, the Father / Mother /
+Guardian (in case parents are deceased) shall have to upload copy of an affidavit to this effect, duly attested
+by the area District Magistrate / Additional Magistrate / Deputy Commissioner / Collector / Additional Deputy
+Commissioner / Deputy Collector / 1st Class Stipendiary Magistrate / City Magistrate (not below the rank of 1st
+Class Stipendiary Magistrate), Sub- Divisional Magistrate / Taluka Magistrate / Executive Magistrate / Extra
+Assistant Commissioner, at the time of online registration and should produce original affidavit at the time of
+physical verification of documents (refer to Annexure III for format of affidavit).
+21.6: KASHMIRI MIGRANTS (KM)
+Upto 5% seats are reserved Programme-wise in all Departments/Colleges/Centres for the wards of Kashmiri
+Migrants. All the wards of Kashmiri Migrants will have to upload a certificate of registration as Kashmiri
+Migrants issued by the Divisional Commissioner/Relief Commissioner.
+
+                                                            46
+                       ANNEXURE - I
+
+EQUIVALENCE OF BOARDS
+
+The applications for admission to all the PG Programmes in the Departments/ Centres/ Colleges in respect of
+candidates belonging to the Examining bodies of Boards / Universities recognised/accredited by the
+Association of Indian Universities (AIU) / University Grants Commission (UGC) / Ministry of Education (MoE)
+shall be considered in terms of the following recommendations as mentioned in the University circular letter
+of 13.01.2005.
+
+The Departments / Centres/ Colleges of the University may advise the candidates concerned, wherever
+necessary, to get recognition / equivalence of their degrees / diplomas / certificates authenticated from the
+Association of Indian Universities / University Grants Commission / AICTE / Council of Boards of School
+Education in (COBSE) for the purpose of admission to the Department / College. Further, the cases of
+equivalence of degrees / certificates / diplomas may then be put up before the University Authorities for
+further consideration and confirmation. The Certificates / Diplomas / Degrees already recognized / equated
+by the University will not be referred for further verification.
+
+The Senior School Certificate of various Boards recognized by AIU /Central Board of Secondary Education
+(CBSE)/ Central Universities/ State Universities will be considered equivalent to the Senior School Certificate
+of the Central Board for the purposes of eligibility to various Postgraduate Programmes.
+
+Candidates who pass various Degree / School Examination of Foreign Universities / Boards as having already
+been approved by the Equivalence Committee, from time to time, will be considered eligible as a matter of
+routine. The cases of only those Candidates who do not fall in the list of AIU /UGC /Council of Boards of
+School Education in India (COBSE) / MoE recognized accredited Boards/ Universities shall be referred to the
+University on an individual basis.
+
+47
+                                                                                                                  ANNEXURE - II
+
+              LIST OF DOCUMENTS REQUIRED AT THE TIME OF APPLYING
+
+The Candidates shall be required to upload copies of relevant certiﬁcates/documents at the time of applying
+(as applicable) and produce the same certificates/documents in original at the time of physical veriﬁcation at
+the Department/ Centre/ College.
+
+1. Photograph of the Candidate will be auto-integrated.
+
+2. Signature of the candidate will be auto-integrated.
+
+3. Class X Certificate/proof of Date of Birth. The Date of Birth must match the CUET(PG) - 2026 form.
+
+4. Marksheet of the qualifying degree examination. The name of the candidate in the marksheet must
+      match the CUET(PG) - 2026 form.
+
+5. SC/ST/OBC-NCL/EWS/CW/PwBD/SGC/KM Certiﬁcate (in the name of the Candidate) issued by the
+      competent issuing authority. The name of the candidate claiming reservation under SC/ST/OBC-
+      NCL/EWS/CW/PwBD/SGC/KM must match the name that appears on his/her corresponding School
+      Board qualifying certiﬁcate and in CUET(PG) - 2026. Similarly, his/her parents’ names must match in
+      both sets of certiﬁcates.
+
+6. OBC Non-Creamy Layer Certiﬁcate (in the name of the Candidate) issued by the competent issuing
+      authority. The name of the candidate claiming reservation under OBC -Non-Creamy Layer must match
+      the name as it appears on his/her corresponding School Board qualifying certiﬁcate and in CUET(PG) -
+      2026; similarly, the parents’ names must match in the certiﬁcate. The OBC-NCL certiﬁcate must be
+      issued after March 31, 2026. In case of OBC-NCL Certificate, the caste of the candidate must appear in
+      the OBC Central list issued by the National Commission for Backwards Classes (NCBC) available at
+      https://ncbc.nic.in/. Refer to Annexure III for the prescribed format of the certificate.
+
+7. EWS Certiﬁcate (in the name of the candidate) from the competent issuing authority certifying that the
+      candidate can claim a reservation under this category. The name of the candidate claiming reservation
+      under this category must match the name that appears on his/her corresponding School Board
+      qualifying certiﬁcate; similarly, his/her parents’ names must match in both sets of certiﬁcates. Income
+      certiﬁcate must be issued after March 31, 2026. Refer to Annexure III for the prescribed format of the
+      certificate.
+
+8. Candidates claiming admission through the Sports supernumerary quota must upload self-attested
+      copies of the requisite certiﬁcates and produce the relevant required certiﬁcates when sought.
+
+9. For applying to B.P.Ed and M.P.Ed candidates must upload the following (Details in Chapter 19):
+
+      a) Medical Fitness certificate as per the format given in Annexure III.
+
+      b) Up to three Sports Proficiency Certificates.
+
+10. PwBD disability certificate should be in the name of the candidate, issued by a recognised Government
+      Hospital, bearing a photograph of the candidate (Refer to Annexure III for the prescribed format of the
+      certificate). Disability Certificates issued after 01.06.2021 must be as per the Gazette Notification no.
+      1736 (E) dated 05.05.2021 issued by the Department of Empowerment of Persons with Disabilities and
+      applied through the UDID portal. However, Disability Certificates issued before 01.06.2021, will be
+      considered as per other existing applicable rules and notifications of the Department of Empowerment
+      of Persons with Disabilities and the University of Delhi.
+
+                                                          48
+  11. Candidates applying for the CW category must upload the Educational Concession Certificate (ECC) in
+        the format wherein the Priority is clearly mentioned, along with the requisite documents as mentioned
+        in Chapter 21, in the name of the candidate. Refer to Annexure III for the prescribed format of the ECC
+        certificate.
+
+  12. A candidate who wishes to seek admission under the UoD Ward supernumerary quota must upload a
+        valid employment certificate of his/her parent/s issued by the due officials. Only the employment
+        certificate uploaded in CSAS(PG) - 2026 Application form will be considered. I-cards, Aadhar Card and/or
+        any other document will not be accepted.
+
+  13. A candidate who wishes to seek admission under the Orphan quota will have to upload a certificate from
+        a Govt. recognized Orphanage/ Charitable Home or the death certificate of both parents.
+
+  14. Candidate claiming admission under Single Girl Child Quota, the Father/ Mother / Guardian (in case
+        parents are deceased) of the candidate shall have to upload a copy of an affidavit to this effect (refer to
+        Annexure III for format of affidavit).
+
+  15. Copy of Identity card for the candidates graduated from UoD; for other candidates, Migration
+        Certificate/Undertaking (if certificate has not been issued).
+
+  16. Candidates whose results have not been declared till the last date of closure of CSAS(PG) - 2026
+        application form will submit an undertaking to fulfil the Minimum Eligibility Criteria (stated in BoI(PG) -
+        2026), i.e. passing the qualifying examination on or before October 31, 2026.
+
+  17. Women candidates who wish to apply for admission to PG Programmes of NCWEB will be required to
+        submit a valid Aadhaar Card, PAN, EPIC, Passport, Driving License or Ration Card as proof of their
+        residence. The document should bear the name of the candidate.
+
+Candidates shall be responsible for the quality and authenticity of the certificate they upload. Candidates must
+take utmost care to ensure the uploaded documents/certificates are authentic and accurate. Candidates will
+be responsible for producing documents/certificates as sought. All certificates/documents will be returned to
+the candidate by the Department/ Centre/ College upon completion of any physical verification that may be
+required at a later stage.
+If the original certificates are not in English/Hindi, the English/Hindi version/translation of such certificates,
+duly certified by the Principal/Director or other competent authority of the last Institute attended, will be
+required during the verification of documents.
+
+                                                            49
+                                                                                                  ANNEXURE - III
+
+                                         FORMAT OF CERTIFICATES
+
+                               SCHEDULED CASTES (SC) AND SCHEDULED TRIBES (ST)
+
+1. This is to certify that Shri/ Shrimati/ Kumari* __________________________________________________________ son/daughter'
+of _________________________________________ o f V i l l a g e / T o w n * _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ District/Division*
+
+of State/Union Territory* ________ belongs to the
+
+Scheduled Caste / Scheduled Tribe* under :-
+
+ The Constitution (Scheduled Castes) Order, 1950
+
+*  The Constitution (Scheduled Tribes) Order, 1950
+
+ The Constitution (Scheduled Castes) (Union Territories) Order, 1951
+
+ The Constitution (Scheduled Tribes) (Union Territories) Order, 1951
+
+[As amended by the Scheduled Castes and Scheduled Tribes Lists (Modification Order) 1956, the Bombay Reorganisation Act, 1960,
+
+the Punjab Reorganisation Act, 1966, the State of Himachal Pradesh Act, 1970, the North Eastern Areas (Reorganisation) Act,
+
+1971, the Scheduled Castes and Scheduled Tribes Orders (Amendment) Act, 1976 and the Scheduled Castes and Scheduled Tribes
+
+Orders (Amendment) Act, 2002]
+
+* The Constitution (Jammu and Kashmir) Scheduled Castes Order, 1956;
+
+* The Constitution (Andaman and Nicobar Islands) Scheduled Tribes Order, 1959, as amended by the Scheduled Castes and Scheduled
+
+Tribes Order (Amendment) Act, 1976;
+
+* The Constitution (Dadara and Nagar Haveli) Scheduled Castes Order, 1962; * The Constitution (Dadara and Nagar Haveli) Scheduled
+
+Tribes Order, 1962;
+
+* The Constitution (Pondicherry) Scheduled Castes Order, 1964; * The Constitution (Uttar Pradesh) Scheduled Tribes Order, 1967;
+
+* The Constitution (Goa, Daman and Diu) Scheduled Castes Order, 1968; * The Constitution (Goa, Daman and Diu) Scheduled Tribes Order,
+
+1968; * The Constitution (Nagaland) Scheduled Tribes Order, 1970;
+
+* The Constitution (Sikkim) Scheduled Castes Order, 1978;
+
+* The Constitution (Sikkim) Scheduled Tribes Order, 1978;
+
+* The Constitution (Jammu and Kashmir) Scheduled Tribes Order, 1989;
+
+* The Constitution (Scheduled Castes) Order (Amendment) Act, 1990;
+
+* The Constitution (Scheduled Tribes) Order (Amendment) Act, 1991;
+
+* The Constitution (Scheduled Tribes) Order (Second Amendment) Act, 1991.
+
+   2. # This certificate is issued on the basis of the Scheduled Castes / Scheduled Tribes* Certificate issued to Shri / Shrimati*
+
+____________________ father/mother* of Shri /Shrimati /Kumari* ______________________ of                                    Village/Town*
+
+________________________ in District/Division* _________________________ of the State/ Union
+
+Territory*_____________________who belongs to the _______________________ Caste / Tribe* which is recognised as a
+
+Scheduled Caste/Scheduled Tribe* in the State / Union Territory* iss ued by the __________________
+
+dated______________
+
+3. Shri/ Shrimati/ Kumari * _________________________________ and / or* his / her* family ordinarily reside(s)** in Village/Town*
+
+   _____________________ of ___________________ District/Division* of the State Union Territory* of _________________________
+
+Place: ________________________________                                                           Signature: ____________
+
+Date: ____________________                                                                        Designation: ___________
+
+                                                                                                  (With seal of the Office)
+
+                                             State/Union Territory* ___________
+
+* Please delete the word(s) which are not applicable.
+
+# Applicable in the case of SC/ST Persons who have migrated from another State/UT.
+
+IMPORTANT NOTES
+
+The term "ordinarily reside(s)**" used here will have the same meaning as in Section 20 of the Representation of the
+
+People Act, 1950. Officers competent to issue Caste/Tribe certificates:
+
+1. District Magistrate / Additional District Magistrate / Collector / Deputy Commissioner / Additional Deputy Commissioner / Deputy
+
+Collector / Ist Class Stipendiary Magistrate / City Magistrate / Sub-Divisional Magistrate / Taluka Magistrate / Executive
+
+Magistrate / Extra Assistant Commissioner.
+
+2. Chief Presidency Magistrate / Additional Chief Presidency Magistrate / Presidency Magistrate.
+3. Revenue Officers not below the rank of Tehsildar.
+
+4. Sub-divisional Officer of the area where the candidate and/ or his family normally reside(s).
+
+5. Administrator / Secretary to Administrator / Development Officer (Lakshadweep Island).
+
+6. A certificate issued by any other authority will be rejected.
+
+                                                                  50
+                                           FORMAT FOR OBC-NCL CERTIFICATE
+
+        This is to certify that Shri / Smt. / Kum** _________________________ Son / Daughter** of Shri / Smt.*
+        *_______________________ of Village/Town** ______________ District/Division** _________________ In the ______________
+        State belongs to the _________________ community* which is recognized as a backward class under resolution****:
+(i) Resolution No. 12011/68/93-BCC(C) dated 10/09/93 published in the Gazette of India Extraordinary Part I Section I No. 186 dated
+        13/09/93.
+(ii) Resolution No. 12011/9/94-BCC dated 19/10/94 published in the Gazette of India Extraordinary Part l Section I No. 163 dated 20/10/94.
+(iii) Resolution No. 12011/7/95-BCC dated 24/05/95 published in the Gazette of India Extraordinary Part I Section I No. 88 dated 25/05/95.
+(iv) Resolution No. 12011196/94-BCC dated 9/03/96.
+(v) Resolution No. 12011/44/96-BCC dated 6/12/96 published in the Gazette of India Extraordinary Part I Section 1 No. 210 dated 11/12/96.
+(vi) Resolution No. 12011/13/97-BCC dated 03/12/97.
+(vii) Resolution No. 12011/99/94-BCC dated 11/12/97.
+(viii) Resolution No. 12011/68/98-BCC dated 27/10/99.
+(ix) Resolution No. 12011/88/98-BCC dated 6/12/99 published in the Gazette of India Extraordinary Part I Section 1 No. 270 dated 06/12/99.
+(x) Resolution No. 12011/36/99-BCC dated 04/04/2000 published in the Gazette of India Extraordinary Part I Section I No. 71 dated 04/04/2000.
+(xi) Resolution No. 12011/44/99-BCC dated 21/09/2000 published in the Gazette of India Extraordinary Part I Section I No. 210 dated
+        21/09/2000.
+(xii) Resolution No. 12015/9/2000-BCC dated 06/09/2001.
+(xiii) Resolution No. 12011/1/2001-BCC dated 19/06/2003.
+(xiv) Resolution No. 12011/4/2002-BCC dated 13/01/2004.
+(xv) Resolution No. 12011/9/2004-BCC dated 16/01/2006 published in the Gazette of India Extraordinary Part I Section I No. 210 dated
+        16/01/2006.
+(xvi) Resolution No. 12011/14/2004-BCC dated 12/03/2007 published in the Gazette of India Extraordinary Part I Section I No. 67' dated
+        12/03/2007.
+(xvii) Resolution No. 12015/2/2007-BCC dated 18/08/2010.
+(xviii) Resolution No. 12015/13/2010-BCC dated 08/12/2011.
+Shri / Smt, / Kum. and / or his family ordinarily reside(s) in the District/Division of State. This is also to certify that s(he) does not belong to the
+        persons/sections (Creamy Layer) mentioned in Column 3 of the Schedule to the Government of India, Department of Personnel & Training G.M. No.
+        36012122/93-Estt.(SCT) dated 08/09/93 which is modified vide OM No. 36033/3/2004 Estt.(Res.) dated 09/03/2004, further modified vide OM No.
+        36033/3/2004-Estt. (Res.) dated 14/10/2008 or the latest notification of the Government of India.
+
+      Dated:
+
+                                                                  District Magistrate/Deputy Commissioner /Any other Competent Authority
+
+                                               Seal
+
+        *Visit http://www.ncbc.nic.in for the latest guidelines and updates on the Central List of State-wise OBCs.
+        **Please delete the word(s) which are not applicable.
+        *** As listed in the Annexure (for FORM-OBC-NCL)
+        **** The authority issuing the certificate needs to mention the details of the Resolution of the Government of India, in which the caste of the candidate
+        is mentioned as OBC.
+        NOTE:
+        a. The term 'Ordinarily resides' used here will have the same meaning as in Section 20 of the Representation of the People Act, 1950.
+        b. The authorities competent to issue Caste Certificates are indicated below:
+
+  (i) District Magistrate/ Additional Magistrate/ Collector/ Deputy Commissioner/ Additional Deputy Commissioner/ Deputy Collector/ 1st Class Stipendiary
+
+        Magistrate/ Sub-Divisional magistrate/ Taluka Magistrate/ Executive Magistrate/ Extra Assistant Commissioner (not below the rank of1st Class
+        Stipendiary Magistrate).
+
+  (ii) Chief Presidency Magistrate / Additional Chief Presidency Magistrate / Presidency Magistrate.
+  (iii)Revenue Officer not below the rank of Tehsildar' and
+  (iv) Sub-Divisional Officer of the area where the candidate and/or his family resides
+
+                                                                  51
+    FORMAT FOR ECONOMICALLY WEAKER SECTIONS CERTIFICATE
+
+                              Government of _____________________________
+                          (Name & Address of the authority issuing the certificate)
+
+    INCOME & ASSET CERTIFICATE TO BE PRODUCED BY ECONOMICALLY
+                                            WEAKER SECTIONS
+
+Certificate No. ----------------------                   Dated ------------
+Valid for the year --------------
+
+1. This is to certify that Shri/Smt./Kumari, _____________________________ son/daughter/wife of   a
+
+permanent resident of __________________________________________________________
+
+Village/Street _________________________Post Office District in the State/Union Territory Pin Code whose
+
+photograph is attested below belongs to Economically Weaker Sections, since the gross annual income* of
+
+his/her "family"** is below ₹ 8 lakh (INR Eight Lakh only) for the financial year 2025-2026. His/her family
+
+does not own or possess any of the following assets***:
+
+I.  5 acres of agricultural land and above;
+
+II. Residential flat of 1000 sq. ft. and above;
+
+III. Residential plot of 100 sq. yards and above in notified municipalities;
+
+IV. Residential plot of 200 sq. yards and above in areas other than the notified municipalities.
+
+2. Shri/Smt./Kumari ___________________________ belongs to the __________caste which is
+not recognized as a Schedule Caste, Schedule Tribe and Other Backward Classes (Central List).
+
+    Recent Passport size                Signature with seal of Officer _______
+    attested photograph                 Name __________________________
+
+       of the applicant                                                   Designation
+
+                                          The income and assets of the families as mentioned
+                                           would be required to be certified by an officer not
+
+                                             below the rank of Tehsildar in the States/UTs.
+
+* Note l: Income covered all sources i.e. salary, agricultural, business, profession, etc.
+** Note2: The term "Family" for this purpose includes the person, who seeks benefit of reservation, his/her parents and
+siblings below the age of 18 years as also his/her spouse and children below the age of 18 years.
+*** Note3: The property(ies) held by a "Family" in different locations or different places/cities have been
+
+              clubbed while applying the land or property holding test to determine EWS status.
+
+                                        52
+                            EDUCATIONAL CONCESSION CERTIFICATE (ECC)
+
+                (On the proper Letter Head with complete address, telephone number(s) and e-mail ID)
+                                      OFFICE OF THE________________________
+
+This is to certify that Mr./Miss._                                      _is son/daughter of_______________            _ (No.
+        _) resident of_                                                                                               .
+
+The above named officer/JCO/OR_                                                                             _:
+
+Priority–I
+
+Widows/ Wards of Defence personnel killed in action on ______________ during                                          ;
+
+Priority–II
+
+Wards of disabled in action on_                                                                             _during _________and boarded
+out from service with disability attributable to military service.
+
+Priority–III
+
+Widows/Wards of Defence Personnel who died while in service with death attributable to military service.
+
+Priority–IV
+Wards of Defence Personnel disabled in service and boarded out with disability attributable to the military service.
+
+Priority–V
+Wards of Serving/Ex-servicemen personnel including personnel of police forces who are in receipt to Gallantry Awards;
+
+            I. Param Vir Chakra
+           II. Ashok Chakra
+          III. Maha Vir Chakra
+          IV. Kirti Chakra
+          V. Vir Chakra
+          VI. Shaurya Chakra
+         VII. President’s Police Medal for Gallantry/President Gallantry Medal for the fire services personnel (upto 25.01.2024)/
+
+                    President’s Medal for Gallantry (PMG) for Police and Fire Services (with effect from 26.01.2024)
+        VIII. Sena Medal (Gallantry), Nau Sena Medal (Gallantry), Vayu Sena Medal (Gallantry), Tatrakshak Medal (Gallantry)
+
+          IX. Mention-in-Despatches
+          X. Police Medal for Gallantry/Gallantry Medal for fire services (upto 25.01.2024)/ Medal of Gallantry (GM) for Police and Fire
+
+                    Services (with effect from 26.01.2024).
+
+Priority–VI
+Wards of Ex-Servicemen
+
+  Priority–VII
+  Wives of:
+ i.Defence Personnel disabled in action and boarded out from service.
+ii.Defence Personnel disabled in service and boarded out with disability attributable to military service.
+iii.Ex-Servicemen and Serving Personnel who are in receipt of Gallantry Awards.
+
+Priority–VIII
+Wards of Serving Personnel
+
+Priority–IX
+
+Wives of Serving Personnel
+
+Mr./Miss./Mrs.                                                          son/ daughter/ wife of _______Officer /JCO/OR is eligible for
+
+educational concession for admission in University of Delhi against the Armed Forces Category under Priority No.                       _.
+
+No.: _Date:
+
+Seal<RubberStamp>withName&Designation
+(Signature)
+
+                                                                    53
+                        PERSONS WITH BENCHMARK DISABILITIES CERTIFICATE
+
+                                                Format for Disability Certificate
+             (NAME AND ADDRESS OF THE MEDICAL AUTHORITY ISSUING THE CERTIFICATE)
+
+                                                                                 Recent PP size
+                                                                                 attested
+                                                                                 photograph
+                                                                                 (showing face only)
+                                                                                 of the person with
+                                                                                 disability
+
+Certificate                                                         Date:
+
+No.
+
+This is to certify that I have carefully examined Shri/Smt./Kum. _________________ son/wife/daughter of Shri ___________ Date
+
+of Birth (DD/MM/YY) ________________Age________________________ years, male/female. Registration No. ______________
+
+permanent resident of House No. _________________ Ward/Village/ Street ______________Post Office__________
+
+District _________ State ______________ whose photograph is affixed above, and I am satisfied that:
+
+1. s(he) is a case of:
+
+a.   locomotor disability
+
+b.   blindness
+
+(Please tick as applicable)
+
+2. the diagnosis in his/her case is ___________________________________________
+
+3. s(he) has_____________________% (in figure) ____________________________________________ per cent
+
+(in words) permanent physical impairment/blindness in relation to his/her ___________________________
+
+(part of body) as per guidelines (to be specified).
+
+4. The applicant has submitted the following document as proof of residence:
+
+             Nature of Document                      Date of Issue  Details of issuing authority
+
+(Signature and Seat of Authorized Signatory of the notified Medical Authority)
+
+(Signature/Thumb impression of the person in whose favor the disability certificate is issued.)
+
+                                                     54
+                                           AFFIDAVIT FOR SINGLE GIRL CHILD
+
+For claiming admission in this category, the Father/Mother/Guardian (in case parents are deceased) shall
+have to submit affidavit to this effect duly attested by area District Magistrate /Additional Magistrate/
+Deputy Commissioner / Collector / Additional Deputy Commissioner / Deputy Collector / 1st Class
+Stipendiary Magistrate / City Magistrate (not below the rank of 1st Class Stipendiary Magistrate), Sub-
+Divisional Magistrate/ Taluka Magistrate / Executive Magistrate / Extra Assistant Commissioner.
+
+                            FORMAT OF AFFIDAVIT FOR ONLY (SINGLE) GIRL CHILD
+                   (On non-judicial paper of ₹100.00, duly attested by a 1st class Magistrate)
+
+I _______________________ (name) father/mother/guardian of Miss ___________________, resident
+of _______________________________ (full address to be given) do hereby, solemnly declare and
+affirm as under:
+
+    1. That I am a citizen of India.
+    2. That Miss. ____________________ born on __________________ is the only Single Girl Child/
+
+         Twin Daughter/ Fraternal Daughter in my family.
+    3. That the deponent has no living male /female Child other than the above one.
+
+Place:            DEPONENT
+Dated:
+
+VERIFICATION
+
+Verified that the contents of the above affidavit / self-attested are true and correct to the best of my
+knowledge and belief, and nothing has been concealed therein.
+
+                                                                                                                         DEPONENT
+
+Place:
+Dated:
+
+              55
+             Department of Physical Education & Sports Sciences
+     (Faculty of Inter-disciplinary & Applied Sciences) University of Delhi,
+
+               C/O IGIPESS, B-Block, Vikaspuri, New Delhi-110018.
+
+         Website: www.dudpess.du.ac.in e-mail:dudpess1@gmail.com
+       Website: www.igipess.du.ac.in e-mail: principal@igipess.du.ac.in
+
+                    MEDICAL FITNESS CERTIFICATE FORMAT
+FOR APPLYING TO B.Sc. (PE, HE & S). B.P.Ed./M.P.Ed./ PROGRAMMES
+
+                         FOR ACADEMIC SESSION (2026-27)
+
+        (Medical Certificate Required from Registered Medical Practitioner)
+
+1. NAME OF THE PROGRAMME: ................................................................
+
+2. NAME OF THE CANDIDATE: ................................................................................................
+
+3. AGE & GENDER: ................................................................................................................
+
+4. FATHER’S NAME: ............................................................................................................
+
+5. MOTHER’S NAME: ...........................................................................................................
+
+6. PULSE: ................................................................................................................................
+
+7. B.P.: .....................................................................................................................................
+
+8. WEIGHT: ............................................................................................................................
+
+9. HEIGHT: .............................................................................................................................
+
+10. CHEST CIRCUMFERENCE: NORMAL AND EXPANDED:………………………….
+
+11. CVS: ....................................................................................................................................
+
+12. CHEST: ...............................................................................................................................
+
+13. ABDOMEN: ................................................................................................................……
+
+14. EYE:(i) Colour Vision……………………….... (ii) Visual acuity....................................
+
+(a) Without Glasses………………………………(b) With Glasses…………….………….
+
+15. After careful personal examination of Mr./Ms……………………………………………
+
+I hereby certify that s(he) is medically fit and does not suffer from any deformity/disability
+
+SIGNATURE OF CANDIDATE  SIGNATURE OF MEDICAL OFFICER
+
+                                                (with stamp, Registration Number, Mobile No.)
+                        (Medical Officer should have a minimum of M.B.B.S. Degree)
+
+                                          56
+                                     UNDERTAKING FOR MIGRATION CERTIFICATE
+   I, Mr./Ms. …………………………………………… S/o/D/o …………………………… bearing
+   Registration/Enrollment number …………………. of …………………. (University last attended),
+   have applied for Postgraduate admission in University of Delhi for the academic Session 2026-27
+   in the Department/Centre/College ……………………………………………. for the Programme
+   …………………………........................................
+
+   I submit the following undertaking:
+         - I undertake that my admission is valid, subject to the submission of a Migration Certificate
+              before October 31, 2026. If I am unable to submit the Migration Certificate by October 31,
+              2026, I shall not claim any equity for admission at University of Delhi. I also state that I
+              know my admission is valid, subject to the validation of my original certificates, failing
+              which my admission is liable to be cancelled.
+         - Further, I agree that I shall abide by the Rules and Regulations of UoD.
+         - I also hereby undertake that I shall accept the decision of the University of Delhi as final if
+              the seat allotted to me is cancelled due to submission of incorrect certificates / non-
+              submission of certificates within the duration of time allotted to provide the same.
+
+Signature of the Candidate
+ID number as issued by GoI (Aadhar/PAN/EPIC/Passport/Driving License):
+Place:
+Date:
+
+                                                                57
+                    UNDERTAKING FOR FULFILLING THE MINIMUM ELIGIBILITY CRITERIA
+
+   I, Mr./Ms. ……………………………………… S/o/D/o ……………………………… bearing
+   Registration/Enrollment number ……………………. of ………………………. (University last
+   attended), have applied for Postgraduate admission at University of Delhi for the academic session
+   2026-27 in the Department/Centre/College ……………………………………………. for the
+   Programme …………………………........................................
+
+   I submit the following undertaking:
+
+         - I undertake that the results of my Qualifying Degree have not been declared yet.
+         - I undertake that I have passed all …………. (mention the number of semesters/year(s)
+
+              passed) semesters/year(s) of my qualifying degree from a recognised university.
+         - I undertake that my admission is subject to my fulfilling the Minimum Eligibility as stated
+
+              in BoI(PG) – 2026.
+
+   “For candidates belonging to the UR/OBC-NCL/EWS category, the minimum eligibility is 50%
+   marks aggregate or equivalent grade in the qualifying examination as per the Programme-Specific
+   Eligibility. For candidates belonging to the SC/ST/PwBD category, the minimum eligibility is 45%
+   marks in aggregate or equivalent grade in the qualifying examination as per the Programme-
+   Specific Eligibility.”
+
+         - I undertake that I shall submit the Marksheet(s) / Degree stating the fulfilment of minimum
+              eligibility to the Department in which I will take admission by October 31, 2026. If I am
+              unable to submit my Marksheet(s) / Degree by October 31, 2026, the University of Delhi
+              may cancel my admission. I shall not claim any equity for admission to the University of
+              Delhi in such circumstances.
+
+         - I also state that I know my admission is subject to the validation of my original certificates,
+              and my admission is liable to be cancelled.
+
+         - Further, I agree that I shall abide by the Rules and Regulations of UoD, and I am liable for
+              criminal prosecution as may be deemed fit.
+
+         - I also hereby undertake that I shall accept the decision of the University of Delhi as final if
+              the seat allotted to me is cancelled due to submission of incorrect certificates / non-
+              submission of certificates within the duration of time allotted to provide the same.
+
+Signature of the Candidate
+ID number as issued by GoI (Aadhar/PAN/EPIC/Passport/Driving License):
+Place:
+Date:
+
+                                                                58
+

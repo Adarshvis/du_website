@@ -1,0 +1,2 @@
+# Bulletin PDFs are kept locally only (about 30 MB). Re-download from the URLs in ../../SOURCES.md
+*.pdf

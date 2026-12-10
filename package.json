@@ -24,6 +24,7 @@
     "seed:ub-footer": "tsx --env-file=.env src/scripts/seed-ub-footer-du.ts",
     "seed:du-pages": "tsx --env-file=.env src/scripts/seed-du-pages.ts",
     "seed:du-content": "tsx --env-file=.env src/scripts/seed-du-content.ts",
+    "seed:du-directories": "tsx --env-file=.env src/scripts/seed-du-directories.ts",
     "db:push:unique": "tsx --env-file=.env src/scripts/push-schema-unique.ts",
     "capture:du": "node src/scripts/capture-du.mjs proto-du",
     "verify:proto": "node --env-file-if-exists=.env src/scripts/verify-proto.mjs",
