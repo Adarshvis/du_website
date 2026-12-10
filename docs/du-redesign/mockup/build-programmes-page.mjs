@@ -197,6 +197,31 @@ const CSS = `
 .pg-deg:hover{text-decoration:underline}
 .pg-key{display:flex;flex-wrap:wrap;gap:.3rem .8rem;font-size:.68rem;color:var(--c-muted);margin:.6rem 0 0}.pg-key span{display:inline-flex;align-items:center;gap:.3rem}.pg-key .pg-deg{padding:0 .35rem;font-size:.64rem}
 .pg-none{padding:1.4rem 0;color:var(--c-muted)}
+/* v2: header matches the syllabi page (lilac band, title left / pill search right, underline level tabs on the band's edge) */
+.pg{padding-top:0}
+.pg-hero{background:#f6f2f8;border-bottom:1px solid #e3d8ec;padding:.8rem 0 0;margin:0 0 1.4rem}
+.pg-hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,460px);grid-template-areas:"crumb crumb" "h1 search" "tabs tabs";align-items:center;column-gap:2rem}
+.pg-hero .pg-crumb{grid-area:crumb;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c-ink);margin:0}
+.pg-hero .pg-crumb a{color:var(--c-ink);text-decoration:none}.pg-hero .pg-crumb span{color:var(--c-purple-700)}
+.pg-hero h1{grid-area:h1;font-size:1.9rem;font-weight:700;letter-spacing:-.01em;line-height:1.15;margin:.55rem 0 1.1rem;color:var(--c-ink)}
+.pg-search{grid-area:search;display:flex;border:1px solid #cbbbdc;border-radius:999px;background:#fff;padding:3px}
+.pg-search:hover{border-color:#a993c2}.pg-search:focus-within{outline:2px solid var(--c-purple-700);outline-offset:1px}
+.pg-search .pg-q{flex:1;min-width:0;max-width:none;margin:0;border:0;border-radius:999px;padding:.5rem 1rem;font-size:.92rem;background:transparent}
+.pg-search .pg-q:focus{outline:none}
+.pg-search button{flex:none;width:38px;height:38px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--c-purple-800);color:#fff;cursor:pointer}
+.pg-hero .pg-tabs{grid-area:tabs;margin:0 0 -1px;gap:1.6rem}
+.pg-hero .pg-tab{padding:.55rem 0 .6rem;font-size:.84rem;color:var(--c-text);box-shadow:inset 0 -3px 0 transparent}
+.pg-hero .pg-tab:hover{color:var(--c-purple-800);box-shadow:inset 0 -3px 0 #cdbbe0}
+.pg-hero .pg-tab[aria-pressed=true]{color:var(--c-purple-800);box-shadow:inset 0 -3px 0 var(--c-purple-800)}
+.pg-bar{justify-content:flex-end;border-bottom:0;margin:0 0 .4rem}
+.pg-src{font-size:.68rem;color:var(--c-muted);margin:.4rem 0 0}
+.pg-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem;margin:0 0 .6rem}.pg-tools .pg-routes,.pg-tools .pg-bar{margin:0}
+@media (max-width:860px){
+  .pg-hero{margin-bottom:1rem}
+  .pg-hero .wrap{grid-template-columns:1fr;grid-template-areas:"crumb" "h1" "search" "tabs"}
+  .pg-hero h1{font-size:1.4rem;margin:.4rem 0 .7rem}
+  .pg-hero .pg-tabs{gap:1.2rem;margin:.6rem calc(-1 * var(--gutter,1rem)) -1px;padding:0 var(--gutter,1rem)}
+}
 @media (min-width:1200px){.pg-areas{grid-template-columns:repeat(11,minmax(0,1fr))}}
 @media (max-width:760px){
   .pg-areas{display:flex;overflow-x:auto;scrollbar-width:none;gap:.4rem;margin-right:calc(-1 * var(--gutter,1rem));padding-right:var(--gutter,1rem)}
@@ -319,20 +344,30 @@ const page = (title, body, fn) => before.replace(/<title>[^<]*<\/title>/, `<titl
   MAIN_OPEN + '\n' + body + `\n<script>(${fn.toString()})(${JSON.stringify(DATA).replace(/</g, '\\u003c')})</script>\n</main>` + after
 
 const body = `
+<section class="pg-hero">
+  <div class="wrap">
+    <p class="pg-crumb"><a href="index.html">Home</a> / <a href="index.html" data-menu="dd-2" data-tab="mt-2">Academics</a> / <span>Programmes</span></p>${CRUMB_JS}
+    <h1>Programmes</h1>
+    <form class="pg-search" role="search" onsubmit="return false">
+      <label class="sr" for="pg-q">Search programmes</label>
+      <input class="pg-q" id="pg-q" type="search" placeholder="E.g. History, B.Com, M.Sc. Physics, LL.B." autocomplete="off">
+      <button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
+    </form>
+    <div class="pg-tabs" id="pg-tabs" role="group" aria-label="Level"></div>
+  </div>
+</section>
 <div class="wrap pg">
-  <p class="pg-crumb"><a href="index.html">Home</a> › <a href="index.html" data-menu="dd-2" data-tab="mt-2">Academics</a> › Programmes</p>${CRUMB_JS}
-  <h1>Programmes</h1>
-  <p class="pg-lead">All programmes offered for admission in 2026-27, as listed in the University's Bulletins of Information. Choose a study area, or search.</p>
-  <label class="sr" for="pg-q">Search programmes</label>
-  <input class="pg-q" id="pg-q" type="search" placeholder="Search — e.g. History, B.Com, M.Sc. Physics, LL.B." autocomplete="off">
   <div class="pg-areas" id="pg-areas" role="group" aria-label="Study area"></div>
-  <div class="pg-bar"><div class="pg-tabs" id="pg-tabs" role="group" aria-label="Level"></div>
-    <div class="pg-view" role="group" aria-label="View"><button type="button" data-view="az" aria-pressed="true">A–Z</button><button type="button" data-view="area" aria-pressed="false">By study area</button></div></div>
+  <div class="pg-tools">
   <div class="pg-routes" id="pg-routes" role="group" aria-label="Admission route"></div>
+  <div class="pg-bar">
+    <div class="pg-view" role="group" aria-label="View"><button type="button" data-view="az" aria-pressed="true">A–Z</button><button type="button" data-view="area" aria-pressed="false">By study area</button></div></div>
+  </div>
   <nav class="pg-az" id="pg-az" aria-label="Jump to letter"></nav>
   <div class="pg-meta" id="pg-meta" aria-live="polite"></div>
   <div id="pg-list"></div>
   <p class="pg-key"><span><i class="pg-deg ug">UG</i>Undergraduate</span><span><i class="pg-deg pg">PG</i>Two-year postgraduate</span><span><i class="pg-deg yr">1-yr</i>One-year PG (DU four-year graduates)</span><span><i class="pg-deg phd">Ph.D.</i>Doctoral</span></p>
+  <p class="pg-src">All programmes offered for admission in 2026-27, as listed in the University's Bulletins of Information.</p>
 </div>`
 fs.writeFileSync(path.join(DIR, 'programmes.html'), page('Programmes', body, listPage))
 fs.writeFileSync(path.join(DIR, 'programme.html'), page('Programme', '<div class="wrap pp" id="pp"></div>' + CRUMB_JS, detailPage))

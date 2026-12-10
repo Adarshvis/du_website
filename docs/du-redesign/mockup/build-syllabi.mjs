@@ -377,7 +377,9 @@ function secOf(d) {
   if (m) return 'Semester ' + m[1].replace(/\s*\/\s*/g, ' / ')
   return titleCase(g)
 }
-const data6 = docs.map((d) => [d.title, LV6[d.framework], d.faculty, groupOf(d).replace(/ \(general\)$/, ' (general)'), d.semesters, catOf(d), d.date, d.url, secOf(d)])
+// v13: drop sections that only repeat a top tab or the Semester filter
+const secShown = (d) => { const x = secOf(d); return !x || /^Semester /.test(x) || /NEP|UGCF 2022|PGCF|^Revised Choice Based/.test(x) || TABS6.some(([, t]) => x === t || x.toLowerCase().startsWith(t.toLowerCase())) ? '' : x }
+const data6 = docs.map((d) => [d.title, LV6[d.framework], d.faculty, groupOf(d).replace(/ \(general\)$/, ' (general)'), d.semesters, catOf(d), d.date, d.url, secShown(d)])
 console.log('categories:', Object.fromEntries(CATS.map(([c]) => [c, data6.filter((x) => x[5] === c).length])))
 const CSS6 = `
 .st{padding-top:1rem;padding-bottom:3rem;font-size:.82rem}
@@ -586,6 +588,18 @@ const CSS6 = `
 .st-naac{background:#fff;border:1px solid var(--c-line);border-radius:var(--r,10px);padding:.8rem 1rem;margin-top:.9rem}
 .st-naac h2{color:var(--c-purple-800);letter-spacing:.08em}
 .st-naac a{text-decoration:none;font-size:.78rem;padding:.2rem 0}.st-naac a:hover{text-decoration:underline}
+/* v13: minimal panel: no card/shadow, soft tint, colour accents on headings and counts */
+.st-side,.st-side{background:var(--c-purple-50);border:0;box-shadow:none;border-radius:var(--r,10px);padding:.2rem 0}
+.st-f{padding:.7rem .9rem .7rem;border-top:1px solid #e9dff0}
+.st-f h2{display:flex;align-items:center;gap:.4rem;font-size:.64rem;color:var(--c-purple-800);margin:0 0 .4rem}
+.st-f h2::before{content:"";width:3px;height:.8rem;border-radius:2px;background:var(--c-gold-300)}
+.st-opt{font-size:.78rem;padding:.22rem .4rem}
+.st-opt:hover{background:#fff}
+.st-opt small{background:#fff;color:var(--c-purple-700)}
+.st-opt:has(input:checked){background:#fff}
+.st-opt:has(input:checked) small{background:var(--c-purple-800);color:#fff}
+.st-f input[type=search],.st-sel{border-color:#e3d6ec}
+.st-naac{background:none;border:0;padding:.2rem .9rem}
 
 `
 const body6 = `
