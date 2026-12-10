@@ -1315,7 +1315,7 @@ html.hc .dt-badge{background:#000!important;color:#ffea00!important;border-color
 .st-table td{padding:.75rem .6rem;border-bottom:1px solid #d8d1df}
 .st-table tr:nth-child(even) td{background:none}
 .st-table tr:hover td{background:#faf8fc}
-.st-table td a{font-weight:400;color:#1d4f91;line-height:1.4}
+.st-table td a{font-weight:400;color:var(--c-purple-800);line-height:1.4}.st-table td a:hover{color:var(--c-purple-700)}
 .st-table td a::after{content:none}
 .st-table td.st-sub{color:var(--c-ink)}
 .st-tag.new{border-radius:0;font-size:.58rem}
@@ -1465,3 +1465,54 @@ html.hc .dt-badge{background:#000!important;color:#ffea00!important;border-color
 .st-uprow ul{list-style:none;margin:0;padding:0}
 .st-uprow li{display:flex;justify-content:space-between;gap:1rem;padding:.2rem 0;font-size:.76rem;border-bottom:1px dashed #ece4f2}
 .st-uprow li:last-child{border-bottom:0}.st-uprow li span{flex:none;color:var(--c-muted);font-size:.7rem}
+
+/* ---- Two-column header (port of the mock-up's .hdr2): logo on the left across both rows; utility row and
+   directory / search / Admissions row on the right. Below 1281px it falls back to the stacked layout. ---- */
+.hdr2{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"logo ubar" "logo row";column-gap:2.2rem}
+.hdr2__logo{grid-area:logo;align-self:center;display:block;padding:.65rem 0}
+.hdr2__logo img{height:clamp(70px,5.6vw,82px);width:auto;display:block}
+.hdr2 > .ubar{grid-area:ubar;background:none;border-bottom:1px solid var(--c-line);font-size:.82rem}
+.hdr2 > .ubar .ubar__in{min-height:40px;gap:1rem}
+.hdr2 > .logorow{grid-area:row}
+.hdr2 > .logorow .logorow__in{min-height:0;padding:.7rem 0}
+.hdr2 > .logorow .logorow__right{margin-left:0;width:100%}
+.hdr2 .tools{margin-left:auto}
+/* smaller search: room for the directory buttons; widens a little while typing */
+.hdr2 .hsearch{flex:0 1 240px;width:auto;margin-left:auto;transition:flex-basis .2s}
+.hdr2 .hsearch:focus-within{flex-basis:300px}
+.hdr2 .hsearch input{width:100%;padding-top:.45rem;padding-bottom:.45rem}
+@media (prefers-reduced-motion:reduce){.hdr2 .hsearch{transition:none}}
+@media (min-width:1281px){.hdr2 .dirbtns{margin-left:-.95rem}}
+@media (min-width:768px){.hdr2 .tools{gap:.55rem}.hdr2 .quick{padding-left:1rem}}
+@media (max-width:1400px) and (min-width:1281px){.hdr2 > .ubar{font-size:.78rem}.hdr2 > .ubar .ubar__in{gap:.75rem}.hdr2 .ubar__rec{gap:.55rem}}
+@media (max-width:1280px){
+  .hdr2{grid-template-areas:"ubar ubar" "logo row";column-gap:1.5rem}
+  .hdr2 > .ubar{background:var(--c-purple-50);box-shadow:0 0 0 100vmax var(--c-purple-50);clip-path:inset(0 -100vmax)}
+  .hdr2__logo{padding:.4rem 0}
+  .hdr2__logo img{height:clamp(48px,4.4vw,62px)}
+  .hdr2 > .logorow .logorow__in{padding:.45rem 0}
+  .hdr2 > .logorow .logorow__right{justify-content:flex-end}
+}
+@media (max-width:767px){.hdr2__logo img{height:46px}}
+
+/* ticker pause/play: centre the icon (an inline svg sat on the text baseline, so it looked high) */
+.marquee__btn > span{display:grid;place-items:center;line-height:0}.marquee__btn > span[hidden]{display:none}.marquee__btn svg{display:block}
+
+/* ---- Site Map (duSitemap): menu sections in balanced columns; same header band as the directory pages ---- */
+.sm{padding-bottom:3rem;font-size:.84rem}
+.sm-hero{margin-bottom:1rem}
+.sm-meta{font-size:.74rem;color:var(--c-muted);margin:0 0 1rem}
+.sm-grid{columns:4 230px;column-gap:2.2rem}
+.sm-sec{break-inside:avoid;margin:0 0 1.6rem;padding-top:.5rem;border-top:2px solid var(--c-ink)}
+.sm-sec h2{font-size:1rem;font-weight:700;color:var(--c-ink);margin:0 0 .5rem;line-height:1.25}
+.sm-grp{margin:0 0 .7rem}
+.sm-grp h3{display:flex;align-items:center;gap:.4rem;font-family:inherit;font-size:.64rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c-purple-800);margin:.2rem 0 .3rem}
+.sm-grp h3::before{content:"";width:3px;height:.75rem;border-radius:2px;background:var(--c-gold-300)}
+.sm-grp ul{list-style:none;margin:0;padding:0}
+.sm-grp li{padding:.18rem 0;line-height:1.35}
+.sm-grp a{color:var(--c-purple-800);text-decoration:none}
+.sm-grp a:hover{color:var(--c-purple-700);text-decoration:underline}
+.sm-ext{font-size:.75em;color:var(--c-muted)}
+.sm-empty{padding:1.4rem 0;color:var(--c-muted)}
+@media (max-width:860px){.sm-grid{columns:2 200px}}
+@media (max-width:520px){.sm-grid{columns:1}}

@@ -15,6 +15,8 @@ import {
   mediaOf,
   oxSearch,
   resolvePage,
+  getDuHeaderData,
+  getDuFooterData,
 } from '@/lib/payload'
 import { needsFeeds, templateOf, type TemplateKey } from '@/lib/bridge'
 import PROGRAMMES from '@/data/du/programmes.json'
@@ -221,6 +223,11 @@ export default async function DynamicPage({ params, searchParams }: PageProps) {
       return <DuSearchView query={q} scope={scope} pages={pages} news={news} events={events} />
     }
     if (clean === 'help') return <DuHelpView page={pageDoc} />
+    // Site Map blocks list the header / footer menus: hand them the two globals
+    if (Array.isArray(pageDoc?.layout) && pageDoc.layout.some((b: any) => b?.blockType === 'duSitemap')) {
+      const [header, footer] = await Promise.all([getDuHeaderData(), getDuFooterData()])
+      pageDoc.layout = pageDoc.layout.map((b: any) => (b?.blockType === 'duSitemap' ? { ...b, menus: { header, footer } } : b))
+    }
     return <DuPage page={pageDoc} path={`/${clean}`} />
   }
 

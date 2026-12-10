@@ -99,4 +99,12 @@ export const DuCentres: Block = {
   ],
 }
 
-export const duDirectoryBlocks: Block[] = [DuDepartments, DuColleges, DuProgrammes, DuProgramme, DuSyllabi, DuCentres]
+/** Site Map: built from the header and footer menus at render time, so it always lists every menu page. */
+export const DuSitemap: Block = {
+  slug: 'duSitemap',
+  labels: { singular: 'Site map', plural: 'Site maps' },
+  interfaceName: 'DuSitemapBlock',
+  fields: [{ name: 'title', type: 'text', label: 'Page heading', defaultValue: 'Site Map', admin: { description: 'The links come from the Template 5 header and footer menus; edit those to change the site map.' } }],
+}
+
+export const duDirectoryBlocks: Block[] = [DuDepartments, DuColleges, DuProgrammes, DuProgramme, DuSyllabi, DuCentres, DuSitemap]

@@ -35,6 +35,12 @@ const PAGES = [
     breadcrumbs: [{ label: 'Home', url: '/' }, { label: 'Academics', url: '/courses-syllabi' }, { label: 'Centres & Institutes' }],
     layout: [{ blockType: 'duCentres', title: 'Centres & Institutes' }],
   },
+  {
+    slug: 'a-z',
+    title: 'Site Map',
+    breadcrumbs: [{ label: 'Home', url: '/' }, { label: 'Site Map' }],
+    layout: [{ blockType: 'duSitemap', title: 'Site Map' }],
+  },
   // DU's 9 syllabus pages: one explorer, each page opening its own section
   {
     slug: 'nep-ugcf-2022-syllabi',

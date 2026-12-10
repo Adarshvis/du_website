@@ -154,17 +154,20 @@ export function DuHeader({ data, currentPath }: { data: Any; currentPath?: strin
       </a>
 
       <header className="site-header">
+        {/* two columns (mock-up .hdr2): logo on the left across both rows; utility row and directory/search row on the right */}
+        <div className="wrap hdr2">
+        <A href="/" className="logo hdr2__logo" aria-label={`${siteName} — home`}>
+          <BrandLogo />
+        </A>
         {/* utility bar */}
         <div className="ubar">
-          <div className="wrap ubar__in">
+          <div className="ubar__in">
             {recognitions.length ? (
               <span className="ubar__rec">
                 {recognitions.map((r: Any, i: number) => (
                   <React.Fragment key={i}>
                     {i > 0 ? (
-                      <span className="ubar__dot" aria-hidden="true">
-                        ·
-                      </span>
+                      <span className="ubar__dot" aria-hidden="true" />
                     ) : null}
                     <A href={r.url}>
                       <ExtLabel href={r.url} label={r.label} />
@@ -198,10 +201,6 @@ export function DuHeader({ data, currentPath }: { data: Any; currentPath?: strin
             </span>
 
             <span className="tools" role="group" aria-label="Accessibility and language">
-              <A href={str(u.homeLink?.url) || '/'} className="tools__home">
-                <Icon name="home" size={16} />
-                <span>{str(u.homeLink?.label) || 'Home'}</span>
-              </A>
               <A href={str(u.srAccess?.url) || '/screen-reader-access'} className="tools__sr">
                 {str(u.srAccess?.label) || 'Screen reader access'}
               </A>
@@ -226,30 +225,13 @@ export function DuHeader({ data, currentPath }: { data: Any; currentPath?: strin
                   {str(u.englishLabel) || 'English'}
                 </button>
               </span>
-              <span className="tsize" role="group" aria-label="Text size">
-                <button type="button" data-size="down" aria-pressed="false" aria-label="Decrease text size">
-                  A−
-                </button>
-                <button type="button" data-size="1" aria-pressed="true" aria-label="Normal text size">
-                  A
-                </button>
-                <button type="button" data-size="up" aria-pressed="false" aria-label="Increase text size">
-                  A+
-                </button>
-              </span>
-              <button type="button" className="contrast" aria-pressed="false" aria-label="Toggle high contrast">
-                ◐
-              </button>
             </span>
           </div>
         </div>
 
         {/* logo row */}
         <div className="logorow">
-          <div className="wrap logorow__in">
-            <A href="/" className="logo" aria-label={`${siteName} — home`}>
-              <BrandLogo />
-            </A>
+          <div className="logorow__in">
             <div className="logorow__right">
               {directories.length ? (
                 <div className="dirbtns">
@@ -277,6 +259,7 @@ export function DuHeader({ data, currentPath }: { data: Any; currentPath?: strin
               ) : null}
             </div>
           </div>
+        </div>
         </div>
       </header>
 
