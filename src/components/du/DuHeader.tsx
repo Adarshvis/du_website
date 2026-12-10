@@ -350,6 +350,13 @@ export function DuHeader({ data, currentPath }: { data: Any; currentPath?: strin
               <span>Close</span>
             </button>
           </div>
+          <form className="menu__search" action={str(search.action) || '/search'} method="get" role="search">
+            <label className="sr" htmlFor="menu-q">
+              Search {siteName}
+            </label>
+            <Icon name="search" size={20} />
+            <input id="menu-q" name="q" type="search" placeholder="Search programmes, colleges, notices…" />
+          </form>
           <div className="menu__body">
             <ul className="menu__list" role="tablist" aria-orientation="vertical">
               {directories.map((d: Any, di: number) => (
@@ -370,6 +377,10 @@ export function DuHeader({ data, currentPath }: { data: Any; currentPath?: strin
               ))}
             </ul>
             <div className="menu__panels">
+              <button type="button" className="menu__back" data-menu-back="">
+                <Icon name="chevron-right" size={20} />
+                Main menu
+              </button>
               {directories.map((d: Any, di: number) => (
                 <div key={`dirp-${di}`} role="tabpanel" id={`mp-d${di}`} aria-labelledby={`mt-d${di}`} hidden={di !== 0}>
                   <h2>{d.panelTitle}</h2>
@@ -424,6 +435,25 @@ export function DuHeader({ data, currentPath }: { data: Any; currentPath?: strin
                 )
               })}
             </div>
+          </div>
+          {/* phones: the shortcuts from the header rows above, so the menu works on its own */}
+          <div className="menu__extra">
+            {str(cta.label) && str(cta.url) ? (
+              <A href={cta.url} className="hcta">
+                <ExtLabel href={cta.url} label={cta.label} />
+              </A>
+            ) : null}
+            {recognitions.length ? (
+              <ul>
+                {recognitions.map((r: Any, i: number) => (
+                  <li key={i}>
+                    <A href={r.url}>
+                      <ExtLabel href={r.url} label={r.label} />
+                    </A>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
           </div>
         </div>
       </div>

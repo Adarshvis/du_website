@@ -125,7 +125,7 @@ export function DuHeroBlock({ block }: P) {
   )
 }
 
-/* ---- 2. Find bar (Courses / Whole website search + popular links) ------------------------- */
+/* ---- 2. Find bar (one search box for the whole site + popular links) ----------------------- */
 export function DuFindBlock({ block, uid }: P) {
   const chips = arr(block?.chips).filter((c: Any) => str(c?.label))
   const headingId = `${uid}-course-h`
@@ -138,17 +138,6 @@ export function DuFindBlock({ block, uid }: P) {
             {str(block?.heading) || 'What can we help you find?'}
           </h2>
           <div className="findbar__box">
-            <fieldset className="seg seg--sm">
-              <legend className="sr">Search in</legend>
-              <label>
-                <input type="radio" name="scope" value="courses" defaultChecked />
-                <span>{str(block?.coursesLabel) || 'Courses'}</span>
-              </label>
-              <label>
-                <input type="radio" name="scope" value="site" />
-                <span>{str(block?.websiteLabel) || 'Whole website'}</span>
-              </label>
-            </fieldset>
             <div className="find__field">
               <Icon name="search" size={20} />
               <label className="sr" htmlFor={inputId}>

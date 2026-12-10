@@ -210,7 +210,7 @@ export function DuProgramme({ id }: { id: string }) {
           <h2>Where it is offered</h2>
           <p>
             {e.colleges.length} college{e.colleges.length === 1 ? '' : 's'} · {e.colleges.reduce((a, c) => a + c[1], 0).toLocaleString('en-IN')} seats in 2026-27.{' '}
-            <a href={'/academics/colleges?course=' + encodeURIComponent(e.name)}>Compare colleges →</a>
+            <a href={'/academics/colleges?course=' + encodeURIComponent(e.name)}>Compare colleges&nbsp;→</a>
           </p>
           <ul className="pp-cols">
             {e.colleges.map((c) => <li key={c[0]}><b>{c[0]}{c[2] && !/women/i.test(c[0]) ? <> <i>(women)</i></> : null}</b><span>{c[1]}</span></li>)}

@@ -69,8 +69,21 @@
       menu.hidden = false
       b.setAttribute('aria-expanded', 'true')
       document.body.style.overflow = 'hidden'
-      menu.querySelector('[aria-selected=true]')?.focus()
+      menu.classList.remove('is-drilled')
+      ;(phoneMenu() ? menu.querySelector('.menu__list [role=tab]') : menu.querySelector('[aria-selected=true]'))?.focus()
     }, opts))
+    // phones: the menu is two steps. Tapping a section shows only its links, with "Main menu" to go back
+    const phoneMenu = () => matchMedia('(max-width:767px)').matches
+    menu.querySelectorAll('.menu__list [role=tab]').forEach(t => t.addEventListener('click', () => {
+      if (!phoneMenu()) return
+      menu.classList.add('is-drilled')
+      menu.scrollTop = 0
+      menu.querySelector('.menu__back')?.focus()
+    }, opts))
+    menu.querySelector('[data-menu-back]')?.addEventListener('click', () => {
+      menu.classList.remove('is-drilled')
+      menu.querySelector('.menu__list [aria-selected=true]')?.focus()
+    }, opts)
     menu.addEventListener('keydown', e => {
       if (e.key !== 'Tab') return
       const f = $$('a,button', menu).filter(x => x.offsetParent)
@@ -91,7 +104,8 @@
 
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return
-    if (menu && !menu.hidden) closeMenu()
+    if (menu && !menu.hidden && menu.classList.contains('is-drilled')) menu.querySelector('[data-menu-back]')?.click()
+    else if (menu && !menu.hidden) closeMenu()
     else {
       // focus inside the panel being hidden goes back to the button that opened it (it would be lost otherwise)
       const inPanel = document.activeElement?.closest?.('.panel:not([hidden])')

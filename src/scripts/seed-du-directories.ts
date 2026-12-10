@@ -123,4 +123,15 @@ for (const item of header.nav || []) {
 }
 if (added) await payload.updateGlobal({ slug: 'du-header', data: { nav: header.nav } })
 console.log(`header: ${added ? `added Programmes to ${added} menu group(s)` : 'Programmes already in the menu'}`)
+// Home page quick-access cards: "Programmes" first, and (for now) no Academic Bank of Credits card, so
+// there are still 6. Done once; the other cards are left as they are.
+const home: any = (await payload.find({ collection: 'du-pages', where: { slug: { equals: 'home' } }, limit: 1, depth: 0 })).docs[0]
+const heroBlock = home?.layout?.find((b: any) => b.blockType === 'duHero')
+const isAbc = (t: any) => /Academic Bank of Credits/i.test(t.title || '')
+if (heroBlock && (!(heroBlock.tasks || []).some((t: any) => t.url === '/programmes') || (heroBlock.tasks || []).some(isAbc))) {
+  const rest = (heroBlock.tasks || []).filter((t: any) => t.url !== '/programmes' && !isAbc(t)).map(({ id, ...t }: any) => t)
+  heroBlock.tasks = [{ icon: 'layers', title: 'Programmes', sub: 'Every UG, PG and Ph.D. programme', url: '/programmes' }, ...rest].slice(0, 6)
+  await payload.update({ collection: 'du-pages', id: home.id, data: { layout: home.layout } as any })
+  console.log(`home: quick-access cards now ${heroBlock.tasks.map((t: any) => t.title).join(' · ')}`)
+} else console.log('home: Programmes card already there')
 process.exit(0)
