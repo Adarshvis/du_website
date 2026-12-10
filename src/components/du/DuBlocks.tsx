@@ -24,6 +24,9 @@ import {
   DuStatsBlock,
   DuTableBlock,
 } from './blocks'
+import { DuDepartmentsBlock } from './DuDepartments'
+import { DuCollegesBlock } from './DuColleges'
+import { DuProgrammeBlock, DuProgrammesBlock } from './DuProgrammes'
 
 const COMPONENTS: Record<string, (p: { block: Any; uid: string }) => React.ReactNode> = {
   duHero: DuHeroBlock,
@@ -44,6 +47,10 @@ const COMPONENTS: Record<string, (p: { block: Any; uid: string }) => React.React
   duHeading: DuHeadingBlock,
   duTable: DuTableBlock,
   duSearchResults: DuSearchResultsBlock,
+  duDepartments: DuDepartmentsBlock,
+  duColleges: DuCollegesBlock,
+  duProgrammes: DuProgrammesBlock,
+  duProgramme: DuProgrammeBlock,
 }
 
 export function DuBlocks({ blocks }: { blocks: Any[] }) {

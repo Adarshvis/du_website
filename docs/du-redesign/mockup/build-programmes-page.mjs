@@ -381,3 +381,5 @@ const body = `
 fs.writeFileSync(path.join(DIR, 'programmes.html'), page('Programmes', body, listPage))
 fs.writeFileSync(path.join(DIR, 'programme.html'), page('Programme', '<div class="wrap pp" id="pp"></div>' + CRUMB_JS, detailPage))
 console.log('programmes.html + programme.html written')
+// Template 5 (Next.js app) reads the same data
+fs.writeFileSync(path.join(DIR, '..', '..', '..', 'src', 'data', 'du', 'programmes.json'), JSON.stringify(DATA))
