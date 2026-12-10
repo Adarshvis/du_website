@@ -25,8 +25,8 @@ const cls = (e: Entry) => (e.level === 'Ph.D.' ? 'phd' : e.route === 'One-year P
 const Icon = ({ k }: { k: string }) => <span style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: ICONS[k] || '' }} /> // our own SVG strings
 export const programmeHref = (id: string) => '/programmes/' + id
 export const programmeById = (id: string) => E.find((e) => e.id === id)
-/** The syllabus pages in Template 5 (until the syllabi explorer is ported): UGCF for UG, PGCF for PG. */
-const syllabusHref = (e: Entry) => (e.level === 'UG' ? '/nep-ugcf-2022-syllabi' : '/nep-pgcf-2024-syllabi')
+/** The syllabi explorer, on DU's UGCF (UG) or PGCF (PG) page, searching this programme's syllabus title words. */
+const syllabusHref = (e: Entry) => (e.level === 'UG' ? '/nep-ugcf-2022-syllabi' : '/nep-pgcf-2024-syllabi') + '?q=' + encodeURIComponent(e.syl || e.subject)
 
 type S = { lv: string; area: string; route: string; q: string; view: string }
 const EMPTY: S = { lv: 'all', area: '', route: '', q: '', view: 'az' }

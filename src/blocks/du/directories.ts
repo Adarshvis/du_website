@@ -57,4 +57,31 @@ export const DuProgramme: Block = {
   fields: [{ name: 'programme', type: 'text', label: 'Programme id', required: true, admin: { description: 'e.g. b-a-hons-history (the last part of /programmes/<id>).' } }],
 }
 
-export const duDirectoryBlocks: Block[] = [DuDepartments, DuColleges, DuProgrammes, DuProgramme]
+export const DuSyllabi: Block = {
+  slug: 'duSyllabi',
+  labels: { singular: 'Syllabi explorer', plural: 'Syllabi explorers' },
+  interfaceName: 'DuSyllabiBlock',
+  fields: [
+    { name: 'title', type: 'text', label: 'Page heading', defaultValue: 'Courses & Syllabi' },
+    {
+      name: 'level',
+      type: 'select',
+      label: 'Section shown first',
+      defaultValue: 'NEP: UGCF 2022',
+      options: [
+        { label: 'NEP: UGCF 2022', value: 'NEP: UGCF 2022' },
+        { label: 'NEP: PGCF 2024', value: 'NEP: PGCF 2024' },
+        { label: 'Revised 2019-20', value: 'Revised 2019-20' },
+        { label: 'Revised CBCS', value: 'Revised CBCS' },
+        { label: 'Under-Graduate', value: 'Under-Graduate' },
+        { label: 'Post-Graduate', value: 'Post-Graduate' },
+        { label: 'Ph.D.', value: 'Ph.D.' },
+        { label: 'M.Phil.', value: 'M.Phil.' },
+        { label: 'Other Courses', value: 'Other Courses' },
+      ],
+      admin: { description: 'Rows come from src/data/du/syllabi.json (node docs/du-redesign/mockup/syllabi-extract.mjs, then build-syllabi.mjs).' },
+    },
+  ],
+}
+
+export const duDirectoryBlocks: Block[] = [DuDepartments, DuColleges, DuProgrammes, DuProgramme, DuSyllabi]

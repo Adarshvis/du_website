@@ -600,6 +600,7 @@ const CSS6 = `
 .st-opt:has(input:checked) small{background:var(--c-purple-800);color:#fff}
 .st-f input[type=search],.st-sel{border-color:#e3d6ec}
 .st-naac{background:none;border:0;padding:.2rem .9rem}
+.st-nofile{display:inline-block;margin-left:.45rem;font-size:.66rem;padding:.05rem .4rem;border-radius:3px;background:#f1eef4;color:var(--c-muted);white-space:nowrap}
 
 `
 const body6 = `
@@ -683,7 +684,7 @@ const body6 = `
     document.querySelectorAll('.st-th').forEach((b) => { const v = b.dataset.sort === S.sort ? (S.sort === 'new' ? 'descending' : 'ascending') : 'none'; b.closest('th').setAttribute('aria-sort', v); b.setAttribute('aria-sort', v) })
     const list = D.filter((d) => pass(d)).sort(S.sort === 'az' ? (a, b) => a.t.localeCompare(b.t) : S.sort === 'sub' ? (a, b) => a.g.localeCompare(b.g) || (b.date || '0').localeCompare(a.date || '0') : (a, b) => (b.date || '0').localeCompare(a.date || '0'))
     $('#st-count').textContent = 'Showing ' + Math.min(shown, list.length) + ' of ' + list.length + ' documents'
-    $('#st-rows').innerHTML = list.length ? list.slice(0, shown).map((d) => '<tr><td><a href="' + esc(d.url) + '" target="_blank" rel="noopener">' + esc(d.t) + '</a>' +
+    $('#st-rows').innerHTML = list.length ? list.slice(0, shown).map((d) => '<tr><td>' + (d.url ? '<a href="' + esc(d.url) + '" target="_blank" rel="noopener">' + esc(d.t) + '</a>' : esc(d.t) + '<span class="st-nofile">No file on DU</span>') +
       (d.date >= NEW_FROM && d.date <= TODAY ? '<span class="st-tag new">NEW</span>' : '') + '</td>' +
       '<td class="st-sub">' + (PROGS_WITH.includes(d.g) ? '<a class="st-prog" href="programmes.html?q=' + encodeURIComponent(d.g) + '" title="Programmes in ' + esc(d.g) + '">' + esc(d.g) + '</a>' : esc(d.g)) + '</td><td class="st-dim st-sem' + (d.sem.length ? '' : ' st-empty') + '">' + (d.sem.length ? d.sem.map((s) => ROM[s]).join(', ') : '—') + '</td><td class="st-dim st-ty">' + esc(SHORT[d.ty] || d.ty) + '</td><td class="st-dim">' + fmt(d.date) + '</td></tr>').join('')
       : '<tr><td colspan="5" class="st-none">No documents match. Remove a filter or try fewer words.</td></tr>'
@@ -710,3 +711,5 @@ const body6 = `
 </script>`
 fs.writeFileSync(path.join(DIR, 'syllabi.html'), before.replace(/<title>[^<]*<\/title>/, '<title>Courses &amp; Syllabi — University of Delhi</title>').replace('</style>', CSS6 + '</style>') + MAIN_OPEN + '\n' + body6 + '\n</main>' + after)
 console.log('syllabi.html (table) + syllabi-v4.html (cards) written')
+// Template 5 (Next.js app) reads the same rows
+fs.writeFileSync(path.join(DIR, '..', '..', '..', 'src', 'data', 'du', 'syllabi.json'), JSON.stringify({ today: TODAY, newFrom: NEW_FROM, levels: TABS6.map((t) => t[1]), cats: CATS, progsWith: [...new Set(data6.map((x) => x[3]))].filter(hasProg), docs: data6 }))

@@ -226,4 +226,7 @@ const body = `
 const html = before.replace(/<title>[^<]*<\/title>/, '<title>Colleges — University of Delhi</title>').replace('</style>', CSS + '</style>') +
   MAIN_OPEN + '\n' + body + `\n<script>(${client.toString()})(${JSON.stringify({ c: C }).replace(/</g, '\\u003c')})</script>\n</main>` + after
 fs.writeFileSync(path.join(DIR, 'colleges.html'), html)
+// Template 5 (Next.js app) reads the same rows
+const courseGroups = GROUPS.map(([g, re], gi) => [g, [...offer].filter(([n]) => re.test(n) && !GROUPS.slice(0, gi).some(([, r]) => r.test(n))).sort((a, b) => a[0].localeCompare(b[0]))]).filter(([, items]) => items.length)
+fs.writeFileSync(path.join(DIR, '..', '..', '..', 'src', 'data', 'du', 'colleges.json'), JSON.stringify({ sources: SRC.sources, seats: N.seats, courseGroups, colleges: C }))
 console.log(`colleges.html written: ${N.all} entries (${N.cuet} CUET-UG, ${N.other} other routes), ${offer.size} course options`)

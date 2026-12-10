@@ -18,6 +18,10 @@ const short = (n) => n.replace(/^Ph\.D\.\s*—\s*.*/, 'Ph.D.').replace(/^Master 
 // [id, name, faculty, phone, email, website, duPage, [[label, level, programmeId, fullName]]]
 const D = depts.map((d) => [d.id, d.name.replace(/^Department of /, ''), d.faculty.replace(/^Faculty of /, ''), d.phone, d.email, d.website, d.duPage, d.programmes.map((p) => [short(p.name), p.level, p.id, p.name])])
 const FAC = [...new Set(D.map((d) => d[2]))]
+// Department pages on the beta CMS site use DU's page= slug; link there when the slug exists (sources/beta-department-slugs.txt, from betadu.demosamarthx.du.ac.in/departments)
+const BETA = 'https://betadu.demosamarthx.du.ac.in'
+const BETA_SLUGS = new Set(fs.readFileSync(path.join(DIR, '..', 'departments', 'sources', 'beta-department-slugs.txt'), 'utf8').match(/\/[^"\s]+/g))
+D.forEach((d) => { const slug = '/' + ((d[6] || '').split('page=')[1] || ''); d[6] = BETA_SLUGS.has(slug) ? BETA + slug : /page=/.test(d[6] || '') ? d[6] : '' })
 
 const CSS = `
 .dp{padding-bottom:3rem;font-size:.84rem}
@@ -103,7 +107,7 @@ function client(DATA) {
   }
   function row(d) {
     const progs = d.progs.length ? '<div class="dp-progs">' + d.progs.map((p) => '<a class="dp-p' + (p[1] === 'Ph.D.' ? ' phd' : '') + '" href="programme.html?p=' + p[2] + '" title="' + esc(p[3]) + '">' + hl(p[0]) + '</a>').join('') + '</div>' : '<p class="dp-none">No PG or Ph.D. admission listed in the 2026-27 bulletins</p>'
-    const contact = [d.phone && '<span>' + esc(d.phone) + '</span>', d.email && '<a href="mailto:' + esc(d.email.split(/[;,\s]+/)[0]) + '">' + esc(d.email.split(/[;,\s]+/)[0]) + '</a>', d.web && '<a href="' + esc(d.web) + '" target="_blank" rel="noopener">Website ↗</a>'].filter(Boolean).join('')
+    const contact = [d.phone && '<span>' + esc(d.phone) + '</span>', d.email && '<a href="mailto:' + esc(d.email.split(/[;,\s]+/)[0]) + '">' + esc(d.email.split(/[;,\s]+/)[0]) + '</a>', d.du && '<a href="' + esc(d.du) + '">Department page →</a>', d.web && '<a href="' + esc(d.web) + '" target="_blank" rel="noopener">Website ↗</a>'].filter(Boolean).join('')
     return '<li class="dp-row" id="d-' + d.id + '"><div><span class="dp-name">' + hl(d.name) + '</span>' + progs + '</div><div class="dp-contact">' + contact + '</div></li>'
   }
   function render() {
@@ -163,4 +167,7 @@ const body = `
 const html = before.replace(/<title>[^<]*<\/title>/, '<title>Departments — University of Delhi</title>').replace('</style>', CSS + '</style>') +
   MAIN_OPEN + '\n' + body + `\n<script>(${client.toString()})(${JSON.stringify({ d: D, f: FAC }).replace(/</g, '\\u003c')})</script>\n</main>` + after
 fs.writeFileSync(path.join(DIR, 'departments.html'), html)
+// Template 5 (Next.js app) reads the same rows; department pages there are relative paths
+const APP = D.map((d) => [...d.slice(0, 6), d[6].startsWith(BETA) ? d[6].slice(BETA.length) : d[6], d[7]])
+fs.writeFileSync(path.join(DIR, '..', '..', '..', 'src', 'data', 'du', 'departments.json'), JSON.stringify({ source: SRC.source, generated: SRC.generated, faculties: FAC, departments: APP }))
 console.log(`departments.html written: ${D.length} departments in ${FAC.length} faculties, ${D.filter((d) => d[7].length).length} admit students`)

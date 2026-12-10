@@ -1,6 +1,7 @@
 // Builds syllabi.json: every syllabus / notification PDF linked from the 7 du.ac.in syllabus pages, auto-tagged.
 // Source: the du.ac.in HTML cached by src/scripts/seed-du-content.ts in %TEMP%/du-scrape (re-run that seed to refresh).
 // Usage: node docs/du-redesign/mockup/syllabi-extract.mjs
+import { syllabusRows } from './syllabi-rows.mjs'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
@@ -179,6 +180,32 @@ for (const e of byKey.values()) {
     group: e.section,
   })
 }
+// Rows DU shows that link no syllabus file (a course name only) or link a page / file our pass above skips
+// (e.g. a language centre's course page): kept so the explorer has every row the Template 5 tables had.
+const fileKey = (u) => { try { u = decodeURI(u) } catch {} return u.replace(/&amp;/g, '&').toLowerCase().split('/').pop() }
+const haveFile = new Set(docs.map((d) => fileKey(d.url)))
+let extra = 0
+for (const [page, framework, level] of PAGES) {
+  if (page === 'revised-syllabi-ug' || page === 'cbcs-syllabus') continue // not DU menu pages; their rows are on the pages above
+  const file = path.join(CACHE, page + '.html')
+  if (!fs.existsSync(file)) continue
+  for (const r of syllabusRows(fs.readFileSync(file, 'utf8'))) {
+    if (r.url && (/index\.php\?page=/i.test(r.url) || haveFile.has(fileKey(r.url)))) continue // menu links, or already listed
+    if (r.url) haveFile.add(fileKey(r.url))
+    const title = r.subject && !r.title.toLowerCase().includes(r.subject.toLowerCase()) && r.title.length < 40 ? `${r.subject} – ${r.title}` : r.title
+    const depts = []
+    for (const [re, d, f] of DEPTS) if (re.test(title) && !depts.some((x) => x[0] === d)) depts.push([d, f])
+    docs.push({
+      id: 0, title, framework, level,
+      faculty: (FAC.find(([re]) => re.test(title)) || [])[1] || depts[0]?.[1] || 'Other / University-wide',
+      departments: depts.map((d) => d[0]),
+      semesters: semesters(title), type: r.url ? kind(title) : 'Syllabus', date: r.url ? dateOf(r.url) : '', url: r.url,
+      source: `https://www.du.ac.in/index.php?page=${page}`, group: r.category,
+    })
+    extra++
+  }
+}
+console.log(`${extra} more rows from DU's page tables (course names without a file, and pages / files linked there)`)
 docs.sort((a, b) => (b.date || '0').localeCompare(a.date || '0'))
 docs.forEach((d, i) => (d.id = i + 1))
 
