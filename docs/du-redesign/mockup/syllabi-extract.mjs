@@ -18,7 +18,13 @@ const PAGES = [
   ['revised-cbcs-syllabi', 'CBCS', 'UG'],
   ['cbcs-syllabus', 'CBCS', 'UG'],
   ['other-courses', 'Certificate & Diploma', 'Cert'],
+  // DU's older menu pages (Courses & Syllabi > Under-Graduate / Post-Graduate / Ph.D. / M.Phil.)
+  ['under-graduate', 'Older UG', 'UG'],
+  ['post-graduate', 'Older PG', 'PG'],
+  ['ph.d.', 'Ph.D.', 'PhD'],
+  ['m.phil.', 'M.Phil.', 'MPhil'],
 ]
+const LATE = new Set(['under-graduate', 'post-graduate', 'ph.d.', 'm.phil.']) // their links can repeat files already listed on the framework pages
 
 // department keyword -> [department, faculty]; first match wins, so specific names come first
 const DEPTS = [
@@ -135,7 +141,9 @@ for (const [page, framework, level] of PAGES) {
 
 // one entry per (page, file): several labels pointing at the same PDF become one document covering several programmes
 const byKey = new Map()
+const seenUrl = new Set(rows.filter((r) => !LATE.has(r.page)).map((r) => r.url))
 for (const r of rows) {
+  if (LATE.has(r.page) && seenUrl.has(r.url)) continue
   const k = r.page + '|' + r.url
   if (!byKey.has(k)) byKey.set(k, { ...r, labels: [] })
   const e = byKey.get(k)
@@ -144,7 +152,9 @@ for (const r of rows) {
 
 const docs = []
 for (const e of byKey.values()) {
-  const title = e.labels.length > 1 && e.labels.every((l) => l.length < 60) ? e.labels.join(' · ') : e.labels[0] || 'Untitled'
+  let title = e.labels.length > 1 && e.labels.every((l) => l.length < 60) ? e.labels.join(' · ') : e.labels[0] || 'Untitled'
+  // generic labels on the older pages ("Annexure-I", "Syllabus") get DU's section heading so they make sense on their own
+  if (LATE.has(e.page) && e.section && /^(annexure|syllabus$|teaching schedule|notice|b\.a\.?\/b\.com$|b\.sc\.?$|b\.tech\.?$)/i.test(title)) title = `${title} — ${e.section}`
   const hay = `${title} ${e.section}`
   let level = e.level
   if (e.framework === 'UGCF 2022' && /\b(M\.?A\.?|M\.?Sc\.?|MCA|M\.?Com|PG\b|PGCF|post-?graduate|master)/.test(title) && !/\bB\.?A\b|UG\b|under-?graduate/i.test(title)) level = 'PG'

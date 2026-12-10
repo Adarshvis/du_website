@@ -6,6 +6,7 @@
 // nav row), no bordered boxes around content, photo-led cards, underline tabs, typographic dates,
 // white Oxford-style footer. Content is unchanged.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
+import { localSyllabi } from './syllabi-links.mjs'
 
 const D = JSON.parse(readFileSync('docs/du-redesign/mockup/data.json', 'utf8'))
 const IMG = JSON.parse(readFileSync('docs/du-redesign/mockup/img/map.json', 'utf8'))
@@ -1512,5 +1513,5 @@ const missing = [...new Set(required)].filter((t) => !html.includes(norm(t)) && 
 const known = { 'Study at DUAdmissions 2026-27': 'Admissions 2026-27', 'DU - Short Movie': 'DU – Short Movie', '-A A A+': 'A− A A+ buttons', '© Copyrights - University of Delhi Powered by': '© 2026 University of Delhi · Powered by (content decision 8.3)' }
 const real = missing.filter((t) => !(t in known))
 console.log(`keep-all check: ${required.length} labels, ${missing.length - real.length} intentionally reworded, ${real.length} missing${real.length ? ': ' + real.join(' | ') : ''}`)
-writeFileSync(`docs/du-redesign/mockup/${PHOTOS ? 'index' : 'index-posters'}.html`, html)
+writeFileSync(`docs/du-redesign/mockup/${PHOTOS ? 'index' : 'index-posters'}.html`, localSyllabi(html)) // syllabi links open the mock-up's syllabi page
 console.log(`index.html: ${(html.length / 1024).toFixed(0)} KB, links: ${(html.match(/<a /g) || []).length}`)
