@@ -1,14 +1,23 @@
-import type { GlobalConfig } from 'payload'
+import type { FieldAccess, GlobalConfig } from 'payload'
 import { DEFAULT_MAX_IMAGE_MB, UPLOAD_HARD_LIMIT_MB, UPLOAD_SETTINGS_SLUG, clearUploadLimitsCache } from '../collections/Media'
+import { clearMessagingConfigCache } from '../lib/adminMessaging'
 import { FONTS, THEME_ROLES, themeColorFields } from './palette'
+
+const isAdminUser: FieldAccess = ({ req }) =>
+  Boolean(req.user && req.user.collection === 'users' && (req.user as { role?: string }).role === 'admin')
 
 export const SiteSettings: GlobalConfig = {
   slug: UPLOAD_SETTINGS_SLUG,
   label: 'Site Settings & SEO',
   access: { read: () => true },
   hooks: {
-    // The Media upload hook caches these limits for 30 s; drop the cache so a save applies immediately.
-    afterChange: [() => clearUploadLimitsCache()],
+    // Upload & messaging helpers cache settings for 30 s; drop caches so a save applies immediately.
+    afterChange: [
+      () => {
+        clearUploadLimitsCache()
+        clearMessagingConfigCache()
+      },
+    ],
   },
   fields: [
     {
@@ -118,6 +127,193 @@ export const SiteSettings: GlobalConfig = {
           admin: {
             step: 1,
             description: `Applies to every image uploaded to the Media library. Larger uploads are rejected. Hard ceiling: ${UPLOAD_HARD_LIMIT_MB} MB. The web server / reverse proxy must also allow this size (see docs/UPLOADS.md).`,
+          },
+        },
+      ],
+    },
+    {
+      type: 'collapsible',
+      label: 'Email (SMTP) & SMS OTP Settings',
+      admin: {
+        initCollapsed: true,
+        description:
+          'Configure SMTP for outbound admin OTP / system emails and Twilio or HTTP Webhook for Phone SMS OTPs. Admin-only fields override .env values when enabled.',
+      },
+      fields: [
+        {
+          name: 'smtp',
+          type: 'group',
+          label: 'SMTP Server',
+          access: { read: isAdminUser, update: isAdminUser },
+          fields: [
+            {
+              name: 'enabled',
+              type: 'checkbox',
+              defaultValue: false,
+              label: 'Override .env SMTP settings from Site Settings',
+            },
+            {
+              type: 'row',
+              fields: [
+                {
+                  name: 'host',
+                  type: 'text',
+                  label: 'SMTP Host',
+                  admin: { width: '50%', placeholder: 'smtp.gmail.com' },
+                },
+                {
+                  name: 'port',
+                  type: 'number',
+                  label: 'SMTP Port',
+                  defaultValue: 587,
+                  admin: { width: '25%' },
+                },
+                {
+                  name: 'secure',
+                  type: 'checkbox',
+                  defaultValue: false,
+                  label: 'SSL/TLS (Port 465)',
+                  admin: { width: '25%' },
+                },
+              ],
+            },
+            {
+              type: 'row',
+              fields: [
+                {
+                  name: 'user',
+                  type: 'text',
+                  label: 'SMTP Username',
+                  admin: { width: '50%' },
+                },
+                {
+                  name: 'pass',
+                  type: 'text',
+                  label: 'SMTP Password / App Password',
+                  admin: {
+                    width: '50%',
+                    description: 'Stored only for Admin users (hidden from public API reads). Leave blank to fall back to .env SMTP_PASS.',
+                  },
+                },
+              ],
+            },
+            {
+              type: 'row',
+              fields: [
+                {
+                  name: 'fromAddress',
+                  type: 'email',
+                  label: 'Sender Email (From)',
+                  admin: { width: '50%', placeholder: 'noreply@du.ac.in' },
+                },
+                {
+                  name: 'fromName',
+                  type: 'text',
+                  label: 'Sender Name',
+                  admin: { width: '50%', placeholder: 'University of Delhi CMS' },
+                },
+              ],
+            },
+            {
+              name: 'ignoreTls',
+              type: 'checkbox',
+              defaultValue: false,
+              label: 'Allow self-signed TLS certificates',
+            },
+          ],
+        },
+        {
+          name: 'sms',
+          type: 'group',
+          label: 'SMS OTP Gateway (Twilio / HTTP Webhook)',
+          access: { read: isAdminUser, update: isAdminUser },
+          fields: [
+            {
+              name: 'enabled',
+              type: 'checkbox',
+              defaultValue: false,
+              label: 'Override .env SMS gateway settings from Site Settings',
+            },
+            {
+              name: 'provider',
+              type: 'select',
+              defaultValue: 'auto',
+              label: 'SMS Provider',
+              options: [
+                { label: 'Auto (Twilio if configured, else Webhook)', value: 'auto' },
+                { label: 'Twilio SMS', value: 'twilio' },
+                { label: 'Generic HTTP SMS API / Webhook', value: 'webhook' },
+              ],
+            },
+            {
+              type: 'row',
+              fields: [
+                {
+                  name: 'twilioAccountSid',
+                  type: 'text',
+                  label: 'Twilio Account SID',
+                  admin: { width: '34%' },
+                },
+                {
+                  name: 'twilioAuthToken',
+                  type: 'text',
+                  label: 'Twilio Auth Token',
+                  admin: { width: '33%' },
+                },
+                {
+                  name: 'twilioFromNumber',
+                  type: 'text',
+                  label: 'Twilio From Number',
+                  admin: { width: '33%', placeholder: '+15551234567' },
+                },
+              ],
+            },
+            {
+              type: 'row',
+              fields: [
+                {
+                  name: 'webhookUrl',
+                  type: 'text',
+                  label: 'HTTP SMS Gateway URL',
+                  admin: { width: '55%', placeholder: 'https://api.msg91.com/...' },
+                },
+                {
+                  name: 'webhookMethod',
+                  type: 'select',
+                  defaultValue: 'POST',
+                  label: 'HTTP Method',
+                  options: [
+                    { label: 'POST (JSON)', value: 'POST' },
+                    { label: 'GET (Query params)', value: 'GET' },
+                  ],
+                  admin: { width: '20%' },
+                },
+                {
+                  name: 'webhookAuthHeader',
+                  type: 'text',
+                  label: 'Auth Header',
+                  admin: { width: '25%', placeholder: 'Authorization: Bearer ...' },
+                },
+              ],
+            },
+            {
+              name: 'webhookBodyTemplate',
+              type: 'textarea',
+              label: 'Optional POST JSON Template',
+              admin: {
+                description:
+                  'Optional JSON payload supporting {{phone}}, {{otp}}, and {{message}} placeholders. Defaults to {"to","phone","otp","message"}.',
+              },
+            },
+          ],
+        },
+        {
+          name: 'messagingTest',
+          type: 'ui',
+          admin: {
+            components: {
+              Field: '/components/admin/MessagingTestPanel#MessagingTestPanel',
+            },
           },
         },
       ],

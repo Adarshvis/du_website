@@ -100,7 +100,7 @@ async function Panel({ payload, into }: Props & { into: TemplateKey }) {
                       + Customize in {intoLabel}
                     </a>
                     <span style={muted}> · </span>
-                    <a href={`/admin/collections/${fromColl}/${r.id}`}>Edit in {fromLabel}</a>
+                    <a href={`/du-admin/collections/${fromColl}/${r.id}`}>Edit in {fromLabel}</a>
                     <span style={muted}> · </span>
                     <a href={r.slug === 'home' ? '/' : `/${r.slug}`} target="_blank" rel="noopener noreferrer" title="Opens the live site in the currently active template (Site Settings → Site template)">
                       View on site

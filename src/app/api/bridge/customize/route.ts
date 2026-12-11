@@ -386,7 +386,7 @@ export async function GET(req: NextRequest) {
     // 1. Already customized: open the existing page.
     const existing = await payload.find({ collection: to, where: { slug: { equals: slug } }, limit: 1, depth: 0 })
     if (existing.docs.length > 0) {
-      return NextResponse.redirect(new URL(`/admin/collections/${to}/${existing.docs[0].id}`, req.url))
+      return NextResponse.redirect(new URL(`/du-admin/collections/${to}/${existing.docs[0].id}`, req.url))
     }
 
     // 2. The source page.
@@ -416,7 +416,7 @@ export async function GET(req: NextRequest) {
     const newDoc = await payload.create({ collection: to, data: data as any })
 
     // 6. Open the new page in its editor.
-    return NextResponse.redirect(new URL(`/admin/collections/${to}/${newDoc.id}`, req.url))
+    return NextResponse.redirect(new URL(`/du-admin/collections/${to}/${newDoc.id}`, req.url))
   } catch (error: any) {
     console.error('Error customizing page in template:', error)
     return NextResponse.json({ error: error?.message || 'Failed to customize page' }, { status: 500 })

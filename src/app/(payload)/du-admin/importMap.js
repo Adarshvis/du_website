@@ -34,6 +34,21 @@ import { SharedIntoUq as SharedIntoUq_c56eaaee76e74e8e62511d2930b234fd } from '.
 import { TableRowsEditor as TableRowsEditor_8d112a9a62ce1c7670507e4a479dc180 } from '../../../components/admin/TableRowsEditor'
 import { SharedIntoDu as SharedIntoDu_c56eaaee76e74e8e62511d2930b234fd } from '../../../components/admin/SharedPages'
 import { MediaCollectionDescription as MediaCollectionDescription_91dbc3f632299104bcd028a0b917a41d } from '../../../components/admin/UploadLimitDescription'
+import { default as default_c43158e5c18f60c658ab39e17976e82f } from '@consilioweb/payload-support/components/TicketConversation'
+import { MessagingTestPanel as MessagingTestPanel_586b400b51d58b51da9043258bcc3b93 } from '../../../components/admin/MessagingTestPanel'
+import { SupportNavLinks as SupportNavLinks_8e8e2f4e10093504e9fd218043605015 } from '../../../components/admin/SupportNavLinks'
+import { AdminLoginServerView as AdminLoginServerView_74eeb80f039f5f165ab3b39a3c831013 } from '../../../components/admin/AdminLoginServerView'
+import { TicketInboxView as TicketInboxView_4860c6c5f98d010cfbb056e3b863bef0 } from '@consilioweb/payload-support/views'
+import { SupportDashboardView as SupportDashboardView_4860c6c5f98d010cfbb056e3b863bef0 } from '@consilioweb/payload-support/views'
+import { TicketDetailView as TicketDetailView_4860c6c5f98d010cfbb056e3b863bef0 } from '@consilioweb/payload-support/views'
+import { NewTicketView as NewTicketView_4860c6c5f98d010cfbb056e3b863bef0 } from '@consilioweb/payload-support/views'
+import { TicketingSettingsView as TicketingSettingsView_4860c6c5f98d010cfbb056e3b863bef0 } from '@consilioweb/payload-support/views'
+import { LogsView as LogsView_4860c6c5f98d010cfbb056e3b863bef0 } from '@consilioweb/payload-support/views'
+import { CrmView as CrmView_4860c6c5f98d010cfbb056e3b863bef0 } from '@consilioweb/payload-support/views'
+import { BillingView as BillingView_4860c6c5f98d010cfbb056e3b863bef0 } from '@consilioweb/payload-support/views'
+import { ImportConversationView as ImportConversationView_4860c6c5f98d010cfbb056e3b863bef0 } from '@consilioweb/payload-support/views'
+import { PendingEmailsView as PendingEmailsView_4860c6c5f98d010cfbb056e3b863bef0 } from '@consilioweb/payload-support/views'
+import { EmailTrackingView as EmailTrackingView_4860c6c5f98d010cfbb056e3b863bef0 } from '@consilioweb/payload-support/views'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
 /** @type import('payload').ImportMap */
@@ -74,5 +89,20 @@ export const importMap = {
   "/components/admin/TableRowsEditor#TableRowsEditor": TableRowsEditor_8d112a9a62ce1c7670507e4a479dc180,
   "/components/admin/SharedPages#SharedIntoDu": SharedIntoDu_c56eaaee76e74e8e62511d2930b234fd,
   "/components/admin/UploadLimitDescription#MediaCollectionDescription": MediaCollectionDescription_91dbc3f632299104bcd028a0b917a41d,
+  "@consilioweb/payload-support/components/TicketConversation#default": default_c43158e5c18f60c658ab39e17976e82f,
+  "/components/admin/MessagingTestPanel#MessagingTestPanel": MessagingTestPanel_586b400b51d58b51da9043258bcc3b93,
+  "/components/admin/SupportNavLinks#SupportNavLinks": SupportNavLinks_8e8e2f4e10093504e9fd218043605015,
+  "/components/admin/AdminLoginServerView#AdminLoginServerView": AdminLoginServerView_74eeb80f039f5f165ab3b39a3c831013,
+  "@consilioweb/payload-support/views#TicketInboxView": TicketInboxView_4860c6c5f98d010cfbb056e3b863bef0,
+  "@consilioweb/payload-support/views#SupportDashboardView": SupportDashboardView_4860c6c5f98d010cfbb056e3b863bef0,
+  "@consilioweb/payload-support/views#TicketDetailView": TicketDetailView_4860c6c5f98d010cfbb056e3b863bef0,
+  "@consilioweb/payload-support/views#NewTicketView": NewTicketView_4860c6c5f98d010cfbb056e3b863bef0,
+  "@consilioweb/payload-support/views#TicketingSettingsView": TicketingSettingsView_4860c6c5f98d010cfbb056e3b863bef0,
+  "@consilioweb/payload-support/views#LogsView": LogsView_4860c6c5f98d010cfbb056e3b863bef0,
+  "@consilioweb/payload-support/views#CrmView": CrmView_4860c6c5f98d010cfbb056e3b863bef0,
+  "@consilioweb/payload-support/views#BillingView": BillingView_4860c6c5f98d010cfbb056e3b863bef0,
+  "@consilioweb/payload-support/views#ImportConversationView": ImportConversationView_4860c6c5f98d010cfbb056e3b863bef0,
+  "@consilioweb/payload-support/views#PendingEmailsView": PendingEmailsView_4860c6c5f98d010cfbb056e3b863bef0,
+  "@consilioweb/payload-support/views#EmailTrackingView": EmailTrackingView_4860c6c5f98d010cfbb056e3b863bef0,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }

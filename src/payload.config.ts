@@ -6,7 +6,11 @@ import { fileURLToPath } from 'url'
 import sharp from 'sharp'
 import { withRowLabels } from './lib/rowLabels'
 
+import { supportPlugin } from '@consilioweb/payload-support'
+import { duSmtpEmailAdapter } from './lib/emailAdapter'
+import { supportPostgresTransactionFix } from './lib/supportPostgresFix'
 import { Users } from './collections/Users'
+import { AdminNotifications } from './collections/AdminNotifications'
 import { Media } from './collections/Media'
 import { OxMedia } from './collections/OxMedia'
 import { News } from './collections/News'
@@ -51,15 +55,28 @@ const UPLOAD_HARD_LIMIT_MB = Number(process.env.UPLOAD_HARD_LIMIT_MB) > 0 ? Numb
 const UPLOAD_HARD_LIMIT_BYTES = Math.floor(UPLOAD_HARD_LIMIT_MB * 1024 * 1024)
 
 export default buildConfig({
+  routes: {
+    admin: '/du-admin',
+  },
   admin: {
     user: Users.slug,
     importMap: {
       baseDir: path.resolve(dirname),
     },
+    components: {
+      afterNavLinks: ['/components/admin/SupportNavLinks#SupportNavLinks'],
+      views: {
+        login: {
+          Component: '/components/admin/AdminLoginServerView#AdminLoginServerView',
+          path: '/login',
+        },
+      },
+    },
   },
-  collections: withRowLabels([Pages, OxPages, UbPages, UqPages, DuPages, News, Events, Locations, Media, OxMedia, UbMedia, UqMedia, DuMedia, Users]),
+  collections: withRowLabels([Pages, OxPages, UbPages, UqPages, DuPages, News, Events, Locations, Media, OxMedia, UbMedia, UqMedia, DuMedia, AdminNotifications, Users]),
   globals: withRowLabels([Alerts, Header, Footer, SiteSettings, OxThemeSettings, OxHeader, OxFooter, UbThemeSettings, UbHeader, UbFooter, UqThemeSettings, UqHeader, UqFooter, DuThemeSettings, DuHeader, DuFooter]),
   editor: lexicalEditor(),
+  email: duSmtpEmailAdapter,
   secret: process.env.PAYLOAD_SECRET || 'du_cms_super_secret_payload_encryption_key_2026_usf_portal!',
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
@@ -81,5 +98,43 @@ export default buildConfig({
     abortOnLimit: true,
     responseOnLimit: `File is larger than the server's maximum upload size of ${UPLOAD_HARD_LIMIT_MB} MB.`,
   },
+  plugins: [
+    supportPlugin({
+      features: {
+        ai: false,
+        chatbot: false,
+        chat: false,
+        timeTracking: false,
+        roundRobin: false,
+        customStatuses: false,
+        sla: true,
+        satisfaction: true,
+        emailTracking: true,
+        canned: true,
+        merge: true,
+        snooze: true,
+        externalMessages: true,
+        clientHistory: true,
+        activityLog: true,
+        splitTicket: true,
+        scheduledReplies: true,
+        autoClose: true,
+        webhooks: true,
+        macros: true,
+        collisionDetection: true,
+        signatures: true,
+        bulkActions: true,
+        commandPalette: true,
+        knowledgeBase: true,
+        pendingEmails: true,
+        authLogs: true,
+      },
+      ticketNumber: { prefix: 'DU-', padding: 4 },
+      basePath: '/support',
+      userCollectionSlug: 'users',
+      notificationSlug: 'admin-notifications',
+    }),
+    supportPostgresTransactionFix(),
+  ],
 })
 
