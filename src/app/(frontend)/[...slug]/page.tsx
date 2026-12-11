@@ -6,6 +6,7 @@ import { OxPage } from '@/components/ox/OxPage'
 import { UbPage } from '@/components/ub/UbPage'
 import { UqPage } from '@/components/unique/UqPage'
 import { DuPage } from '@/components/du/DuPage'
+import { withDuNoticeFeeds } from '@/lib/du-notices-data'
 import { DuHelpView, DuSearchView, type DuSearchHit } from '@/components/du/DuBuiltIn'
 import { UsfSearchResults } from '@/components/UsfSearchResults'
 import {
@@ -233,7 +234,7 @@ export default async function DynamicPage({ params, searchParams }: PageProps) {
       const [header, footer] = await Promise.all([getDuHeaderData(), getDuFooterData()])
       pageDoc.layout = pageDoc.layout.map((b: any) => (b?.blockType === 'duSitemap' ? { ...b, menus: { header, footer } } : b))
     }
-    return <DuPage page={pageDoc} path={`/${clean}`} />
+    return <DuPage page={await withDuNoticeFeeds(pageDoc)} path={`/${clean}`} />
   }
 
   // Pages translated from another template (any of 2–4) may carry live news / events sections.

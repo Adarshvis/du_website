@@ -210,28 +210,40 @@ export function DuFooter({ data, lastUpdated }: { data: Any; lastUpdated?: strin
               ))}
             </p>
           ) : null}
+          {/* each credit is its own span so phones can put them on separate lines; the " · " separators hide there */}
           <p className="footer__own">
-            {copyright}
+            <span>{copyright}</span>
             {str(bar.maintainedBy?.label) ? (
               <>
-                {' · Maintained by '}
-                {str(bar.maintainedBy?.url) ? <A href={bar.maintainedBy.url}>{bar.maintainedBy.label}</A> : bar.maintainedBy.label}
+                <span className="footer__sep" aria-hidden="true">{' · '}</span>
+                <span>
+                  {'Maintained by '}
+                  {str(bar.maintainedBy?.url) ? <A href={bar.maintainedBy.url}>{bar.maintainedBy.label}</A> : bar.maintainedBy.label}
+                </span>
               </>
             ) : null}
             {str(bar.poweredBy?.label) ? (
               <>
-                {' · Powered by '}
-                {str(bar.poweredBy?.url) ? (
-                  <A href={bar.poweredBy.url}>
-                    {bar.poweredBy.label}
-                    <span className="sr"> (opens external site)</span>
-                  </A>
-                ) : (
-                  bar.poweredBy.label
-                )}
+                <span className="footer__sep" aria-hidden="true">{' · '}</span>
+                <span>
+                  {'Powered by '}
+                  {str(bar.poweredBy?.url) ? (
+                    <A href={bar.poweredBy.url}>
+                      {bar.poweredBy.label}
+                      <span className="sr"> (opens external site)</span>
+                    </A>
+                  ) : (
+                    bar.poweredBy.label
+                  )}
+                </span>
               </>
             ) : null}
-            {str(bar.securityNote) ? ` · ${bar.securityNote}` : null}
+            {str(bar.securityNote) ? (
+              <>
+                <span className="footer__sep" aria-hidden="true">{' · '}</span>
+                <span>{bar.securityNote}</span>
+              </>
+            ) : null}
           </p>
           <p className="footer__upd">{updated ? `Last updated: ${updated}` : str(bar.lastUpdated)}</p>
         </div>

@@ -1198,6 +1198,7 @@ export interface Config {
     'ub-pages': UbPage;
     'uq-pages': UqPage;
     'du-pages': DuPage;
+    'du-notices': DuNotice;
     news: News;
     events: Event;
     locations: Location;
@@ -1219,6 +1220,7 @@ export interface Config {
     'ub-pages': UbPagesSelect<false> | UbPagesSelect<true>;
     'uq-pages': UqPagesSelect<false> | UqPagesSelect<true>;
     'du-pages': DuPagesSelect<false> | DuPagesSelect<true>;
+    'du-notices': DuNoticesSelect<false> | DuNoticesSelect<true>;
     news: NewsSelect<false> | NewsSelect<true>;
     events: EventsSelect<false> | EventsSelect<true>;
     locations: LocationsSelect<false> | LocationsSelect<true>;
@@ -67231,6 +67233,7 @@ export interface DuPage {
         | DuSitemapBlock
         | DuContactBlock
         | DuLinkListBlock
+        | DuNoticeListBlock
       )[]
     | null;
   updatedAt: string;
@@ -67714,7 +67717,7 @@ export interface DuFindBlock {
  */
 export interface DuNoticesBlock {
   /**
-   * Each tab holds a stack of notices. The 7th+ are behind "Show more".
+   * Used only while Template 5 → Notices is empty. Once notices are published there, the tabs (Latest first, then each category) and the events box fill themselves from that list.
    */
   tabs?:
     | {
@@ -68773,6 +68776,62 @@ export interface DuLinkListBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuNoticeListBlock".
+ */
+export interface DuNoticeListBlock {
+  title?: string | null;
+  /**
+   * The list comes from Template 5 → Notices; add or edit notices there.
+   */
+  scope?: ('notices' | 'events') | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'duNoticeList';
+}
+/**
+ * Every notice, press release, Spotlight item, lecture, media clipping, exam notice and event. Choose its one category; tick "Also show in Latest" for what matters right now. Automatic: "New" shows for 7 days, the home page shows the newest 20 per tab (pinned first), a tab hides when its category has nothing from the last 12 months, and notices move to the archive when a new session starts on 1 October.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "du-notices".
+ */
+export interface DuNotice {
+  id: number;
+  /**
+   * As it should appear in the list, e.g. "Notification regarding Headship of the Department of Persian w.e.f. 15.11.2026".
+   */
+  title: string;
+  /**
+   * Required. Pick the one category this belongs to; there is no "All".
+   */
+  category:
+    'notifications' | 'press-releases' | 'spotlight' | 'lecture-series' | 'in-media' | 'exams-results' | 'events';
+  postedOn: string;
+  /**
+   * A page or PDF address. Or attach a file instead.
+   */
+  url?: string | null;
+  /**
+   * Used when there is no link.
+   */
+  file?: (number | null) | DuMedia;
+  /**
+   * The short "what matters right now" tab on the home page. No need to post it twice.
+   */
+  showInLatest?: boolean | null;
+  /**
+   * Keeps it first in its tab (and in Latest if ticked) without changing its date.
+   */
+  pinned?: boolean | null;
+  /**
+   * Set by the import from the old website; empty for new notices.
+   */
+  duArticleId?: number | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "events".
  */
 export interface Event {
@@ -68928,6 +68987,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'du-pages';
         value: number | DuPage;
+      } | null)
+    | ({
+        relationTo: 'du-notices';
+        value: number | DuNotice;
       } | null)
     | ({
         relationTo: 'news';
@@ -94771,6 +94834,7 @@ export interface DuPagesSelect<T extends boolean = true> {
         duSitemap?: T | DuSitemapBlockSelect<T>;
         duContact?: T | DuContactBlockSelect<T>;
         duLinkList?: T | DuLinkListBlockSelect<T>;
+        duNoticeList?: T | DuNoticeListBlockSelect<T>;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -95337,6 +95401,33 @@ export interface DuLinkListBlockSelect<T extends boolean = true> {
       };
   id?: T;
   blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuNoticeListBlock_select".
+ */
+export interface DuNoticeListBlockSelect<T extends boolean = true> {
+  title?: T;
+  scope?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "du-notices_select".
+ */
+export interface DuNoticesSelect<T extends boolean = true> {
+  title?: T;
+  category?: T;
+  postedOn?: T;
+  url?: T;
+  file?: T;
+  showInLatest?: T;
+  pinned?: T;
+  duArticleId?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

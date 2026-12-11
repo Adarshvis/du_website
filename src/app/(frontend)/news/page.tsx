@@ -8,6 +8,7 @@ import { UbPage } from '@/components/ub/UbPage'
 import { UqPage } from '@/components/unique/UqPage'
 import { DuPage } from '@/components/du/DuPage'
 import { DuNewsListing } from '@/components/du/DuBuiltIn'
+import { withDuNoticeFeeds } from '@/lib/du-notices-data'
 
 type ListingProps = { searchParams: Promise<Record<string, string | string[] | undefined>> }
 
@@ -41,7 +42,7 @@ export default async function NewsListingPage({ searchParams }: ListingProps) {
   const siteSettings = await getSiteSettingsData()
   if (siteSettings?.siteTemplate === 'du') {
     const page = await resolvePage('news', 'du')
-    if (page && !page.bridgedFrom) return <DuPage page={page} path="/news" />
+    if (page && !page.bridgedFrom) return <DuPage page={await withDuNoticeFeeds(page)} path="/news" />
     return <DuNewsListing articles={await getLatestNews(50)} />
   }
   if (siteSettings?.siteTemplate === 'unique') {

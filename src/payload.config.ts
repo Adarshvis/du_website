@@ -20,6 +20,7 @@ import { UqPages } from './collections/UqPages'
 import { UqMedia } from './collections/UqMedia'
 import { DuPages } from './collections/DuPages'
 import { DuMedia } from './collections/DuMedia'
+import { DuNotices } from './collections/DuNotices'
 
 import { Alerts } from './globals/Alerts'
 import { Header } from './globals/Header'
@@ -57,7 +58,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: withRowLabels([Pages, OxPages, UbPages, UqPages, DuPages, News, Events, Locations, Media, OxMedia, UbMedia, UqMedia, DuMedia, Users]),
+  collections: withRowLabels([Pages, OxPages, UbPages, UqPages, DuPages, DuNotices, News, Events, Locations, Media, OxMedia, UbMedia, UqMedia, DuMedia, Users]),
   globals: withRowLabels([Alerts, Header, Footer, SiteSettings, OxThemeSettings, OxHeader, OxFooter, UbThemeSettings, UbHeader, UbFooter, UqThemeSettings, UqHeader, UqFooter, DuThemeSettings, DuHeader, DuFooter]),
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || 'du_cms_super_secret_payload_encryption_key_2026_usf_portal!',

@@ -172,9 +172,25 @@ export function DuFindBlock({ block, uid }: P) {
 }
 
 /* ---- 3. Notices + events ------------------------------------------------------------------ */
+/** "9 Dec 2026" → day "09", month "Dec" (Indian time, so a notice posted late evening keeps its date). */
+const dayMonth = (iso: string) => {
+  const d = new Date(iso)
+  if (Number.isNaN(d.getTime())) return { day: '', month: '' }
+  const part = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('en-GB', { ...o, timeZone: 'Asia/Kolkata' }).format(d)
+  return { day: part({ day: '2-digit' }), month: part({ month: 'short' }).slice(0, 3) } // "Sept" → "Sep", like the other months
+}
+const feedNotice = (it: Any) => ({ ...dayMonth(it.postedOn), title: it.title, url: it.url, isNew: it.isNew, tag: it.isPdf ? 'PDF' : undefined })
+/** Desktop keeps its earlier look: up to 10 notices per tab (6 + "Show more") and 6 events; phones scroll through up to 20. */
+const DESKTOP_NOTICES = 10
+
 export function DuNoticesBlock({ block, uid }: P) {
-  const tabs = arr(block?.tabs).filter((t: Any) => str(t?.label))
-  const events = arr(block?.events).filter((e: Any) => str(e?.title))
+  // live notices (Template 5 → Notices, attached by the page route) or, while that list is empty, the typed-in tabs
+  const feed = block?.feed
+  const tabs = feed
+    ? arr(feed.tabs).map((t: Any) => ({ label: t.label, notices: arr(t.items).map(feedNotice), viewAll: t.viewAll }))
+    : arr(block?.tabs).filter((t: Any) => str(t?.label))
+  const events = feed ? arr(feed.events?.items).map(feedNotice) : arr(block?.events).filter((e: Any) => str(e?.title))
+  const eventsMore = feed ? feed.events?.viewAll : block?.eventsMore
   const tint = block?.sec?.band !== 'white'
   const anchor = str(block?.sec?.anchor) || 'notices'
   const noticesHeadingId = `${uid}-notices-h`
@@ -203,7 +219,7 @@ export function DuNoticesBlock({ block, uid }: P) {
             </div>
             {tabs.map((t: Any, i: number) => {
               const notices = arr(t.notices).filter((n: Any) => str(n?.title))
-              const hiddenCount = Math.max(notices.length - 6, 4)
+              const hiddenCount = Math.max(Math.min(notices.length, DESKTOP_NOTICES) - 6, 0)
               return (
                 <div
                   key={i}
@@ -222,6 +238,12 @@ export function DuNoticesBlock({ block, uid }: P) {
                         </span>
                         <div className="notice__text">
                           <A href={n.url}>
+                            {/* phones: a small inline "New" marker before the title (desktop keeps the tag below) */}
+                            {n.isNew ? (
+                              <span className="notice__new" aria-hidden="true">
+                                New
+                              </span>
+                            ) : null}
                             {n.title}
                             <ExtSR href={n.url} />
                           </A>
@@ -239,9 +261,11 @@ export function DuNoticesBlock({ block, uid }: P) {
                     ))}
                   </ol>
                   <div className="notices__foot">
-                    <button type="button" className="more" hidden>
-                      Show {hiddenCount} more
-                    </button>
+                    {hiddenCount > 0 ? (
+                      <button type="button" className="more" hidden>
+                        Show {hiddenCount} more
+                      </button>
+                    ) : null}
                     {str(t.viewAll?.label) && str(t.viewAll?.url) ? (
                       <A href={t.viewAll.url} newTab={t.viewAll.newTab} className="textlink">
                         {t.viewAll.label} <Icon name="chevron-right" size={16} />
@@ -259,8 +283,8 @@ export function DuNoticesBlock({ block, uid }: P) {
           <aside className="ne__side" aria-labelledby={eventsHeadingId}>
             <div className="section__head">
               <h2 id={eventsHeadingId}>{str(block?.eventsTitle) || 'Latest events'}</h2>
-              {str(block?.eventsMore?.url) ? (
-                <A href={block.eventsMore.url} className="btn btn--outline btn--sm">
+              {str(eventsMore?.url) ? (
+                <A href={eventsMore.url} className="btn btn--outline btn--sm">
                   All events <Icon name="chevron-right" size={18} />
                 </A>
               ) : null}
@@ -286,10 +310,10 @@ export function DuNoticesBlock({ block, uid }: P) {
                 </li>
               ))}
             </ul>
-            {str(block?.eventsMore?.label) && str(block?.eventsMore?.url) ? (
+            {str(eventsMore?.label) && str(eventsMore?.url) ? (
               <p className="events__foot">
-                <A href={block.eventsMore.url} newTab={block.eventsMore.newTab} className="textlink">
-                  {block.eventsMore.label} <Icon name="chevron-right" size={16} />
+                <A href={eventsMore.url} newTab={eventsMore.newTab} className="textlink">
+                  {eventsMore.label} <Icon name="chevron-right" size={16} />
                 </A>
               </p>
             ) : null}

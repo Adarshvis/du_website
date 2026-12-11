@@ -1554,15 +1554,23 @@ html.hc .dt-badge{background:#000!important;color:#ffea00!important;border-color
   .hdr2__logo img{height:auto;width:min(300px,calc(100vw - 2.5rem))} /* 300px wide, like du.ac.in on phones */
   .site-header .hdr2 .logorow .logorow__in{padding-block:0} /* the directory row is empty on phones; its padding pushed the logo off-centre */
   .hdr2__logo{padding:.9rem 0}
-  /* hero: the whole photo (16:9) on top, the words below it, so neither covers the other */
-  html[data-hero=photo] .slide{min-height:0;display:block}
-  html[data-hero=photo] .slide__grid{display:flex;flex-direction:column;gap:0;padding-top:0;padding-bottom:.6rem}
-  html[data-hero=photo] .hero__controls{position:relative;bottom:auto;padding-top:.4rem;padding-bottom:calc(var(--qa-lift,40px) + 1rem)}
-  html[data-hero=photo] .slide__media{position:relative;inset:auto;order:-1;aspect-ratio:16/9;margin:0 calc(-1 * var(--gutter))}
-  html[data-hero=photo] .slide__media::after{display:none}
-  html[data-hero=photo] .slide__body{padding-top:1.1rem}
-  html[data-hero=photo] .hero__title{font-size:1.65rem;margin:.7rem 0 .5rem;text-shadow:none}
-  html[data-hero=photo] .hero__sum{font-size:1rem;margin-bottom:1.1rem}
+  /* hero, Oxford / Stanford style: the photo fills each slide and the words sit over a dark fade at its foot.
+     Compact height, type, button and controls, so the photo leads and the quick-access cards show sooner.
+     The title's small top/bottom padding keeps Hindi vowel signs (ि ी ं, ्य) from being clipped by the 3-line limit. */
+  html[data-hero=photo] .slide{display:flex;align-items:flex-end;min-height:clamp(26rem,calc(100svh - 21rem),30rem)}
+  html[data-hero=photo] .slide__grid{display:block;width:100%;padding-top:4.5rem;padding-bottom:calc(3.6rem + var(--qa-lift,40px))}
+  html[data-hero=photo] .slide__media{position:absolute;inset:0;margin:0;aspect-ratio:auto;border-radius:0;order:0}
+  html[data-hero=photo] .slide__media::after{display:block;background:linear-gradient(0deg,rgb(20 8 28/.95) 0%,rgb(20 8 28/.82) 32%,rgb(20 8 28/.4) 58%,rgb(20 8 28/0) 82%)}
+  html[data-hero=photo] .slide__body{position:relative;z-index:1;padding-top:0}
+  html[data-hero=photo] .hero .chip{font-size:.78rem;padding:.18rem .5rem}
+  html[data-hero=photo] .hero .hero__title{font-size:1.6rem;line-height:1.15;max-width:none;margin:.3rem 0 .2rem;padding:.22em 0 .16em;text-shadow:0 2px 14px rgb(0 0 0/.45);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  html[data-hero=photo] .hero .hero__sum{font-size:.94rem;line-height:1.5;margin:0 0 .8rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  html[data-hero=photo] .hero .slide .btn{padding:.5rem 1rem;font-size:.9rem;min-height:40px}
+  html[data-hero=photo] .hero__controls{position:absolute;left:0;right:0;bottom:var(--qa-lift,40px);padding-top:0;padding-bottom:.55rem;gap:.3rem}
+  html[data-hero=photo] .hero__controls button{width:38px;height:38px}
+  html[data-hero=photo] .hero__dots{gap:0;margin-left:.15rem}
+  html[data-hero=photo] .hero__dots button{width:30px;height:38px}
+  html[data-hero=photo] .hero__dots span{width:20px}
 }
 
 /* phone menu: search, sections list, then one section at a time with "Main menu" to go back */
@@ -2142,3 +2150,261 @@ a.fa-line{color:var(--c-purple-700)}
 .rspot__slides{grid-template-columns:minmax(0,1fr)}
 @media (max-width:1100px){.rspot__grid{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:767px){.rspot__slide{grid-template-columns:minmax(0,1fr)}}
+
+/* ---- Hero polish (Dec 2026) ---- */
+/* pause/play icon centred in its circle (both icons are in the button, one hidden; inline svgs sat on the text baseline) */
+.hero__pause > span{display:grid;place-items:center;line-height:0}
+.hero__pause > span[hidden]{display:none}
+.hero__controls svg{display:block}
+.hero__pause .i-play svg{transform:translateX(1px)} /* a triangle looks left-heavy when centred exactly */
+/* the label chip ("Featured highlight") was see-through on photos: frosted dark chip with a gold edge */
+html[data-hero=photo] .hero .chip--ghost{background:rgb(20 8 28/.6);color:var(--c-gold-200);border:1px solid rgb(245 200 76/.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+@media (max-width:767px){
+  /* one even row: pause on the left, dots after it, the two arrows together at the right edge */
+  html[data-hero=photo] .hero__controls{align-items:center}
+  html[data-hero=photo] .hero__controls .hero__arrow[data-dir="-1"]{margin-left:auto}
+  html[data-hero=photo] .hero__controls :is(.hero__pause,.hero__arrow){background:rgb(255 255 255/.14);border:1px solid rgb(255 255 255/.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  /* call-to-action: lighter, tidier pill */
+  html[data-hero=photo] .hero .slide .btn{padding:.5rem .95rem .5rem 1.15rem;gap:.3rem;font-weight:600;letter-spacing:.01em;box-shadow:0 6px 18px rgb(0 0 0/.28)}
+  html[data-hero=photo] .hero .slide .btn svg{width:16px;height:16px}
+}
+@media (max-width:767px){
+  /* controls row: ‹ at the left edge, pause + slide dots centred, › at the right edge; plain icons, no circles */
+  html[data-hero=photo] .hero__controls{justify-content:center;gap:.2rem}
+  html[data-hero=photo] .hero__controls .hero__arrow[data-dir="-1"]{order:1;margin-left:-.5rem;margin-right:auto}
+  html[data-hero=photo] .hero__controls .hero__pause{order:2}
+  html[data-hero=photo] .hero__controls .hero__dots{order:3;margin-left:0}
+  html[data-hero=photo] .hero__controls .hero__arrow[data-dir="1"]{order:4;margin-left:auto;margin-right:-.5rem}
+  html[data-hero=photo] .hero__controls :is(.hero__pause,.hero__arrow){background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;filter:drop-shadow(0 1px 3px rgb(0 0 0/.6))}
+  html[data-hero=photo] .hero__controls :is(.hero__pause,.hero__arrow):hover{background:rgb(255 255 255/.12)}
+  html[data-hero=photo] .hero__controls .hero__arrow svg{width:24px;height:24px}
+}
+
+/* ---- Header + hero, simpler (Dec 2026) ---- */
+/* running ticker: no "Highlights" label (screen readers still hear the region name) */
+.highlights .highlights__label{position:absolute!important;width:1px;height:1px;padding:0!important;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* Quick links: the utility row was clipped to its own height (clip-path, for its full-width background), which cut
+   the menu off as it opened on phones and tablets; keep the row above the logo row */
+.hdr2 > .ubar{position:relative;z-index:40}
+@media (max-width:1280px){
+  /* full-width lilac band drawn by a pseudo-element instead of a clipped shadow, so nothing crops the menu */
+  .hdr2 > .ubar{box-shadow:none;clip-path:none}
+  .hdr2 > .ubar::before{content:"";position:absolute;inset:0 calc(50% - 50vw);background:var(--c-purple-50);z-index:-1}
+}
+/* hero: the date / label is plain text (no coloured box); the button is a plain text link with an arrow */
+html[data-hero=photo] .hero :is(.chip,.chip--ghost){background:none;border:0;padding:0;border-radius:0;-webkit-backdrop-filter:none;backdrop-filter:none;color:var(--c-gold-200);font-size:.8rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;text-shadow:0 1px 8px rgb(0 0 0/.5)}
+html[data-hero=photo] .hero .slide .btn{background:none;border:0;box-shadow:none;padding:.35rem 0;min-height:44px;color:#fff;font-weight:600;gap:.35rem;text-decoration:underline;text-decoration-color:rgb(255 255 255/.45);text-underline-offset:5px;text-decoration-thickness:1px}
+html[data-hero=photo] .hero .slide .btn:is(:hover,:focus-visible){background:none;color:var(--c-gold-200);text-decoration-color:currentColor}
+html[data-hero=photo] .hero .slide .btn svg{transition:transform .2s}
+html[data-hero=photo] .hero .slide .btn:is(:hover,:focus-visible) svg{transform:translateX(3px)}
+@media (prefers-reduced-motion:reduce){html[data-hero=photo] .hero .slide .btn svg{transition:none}}
+
+/* ---- Header, quieter (Dec 2026) ---- */
+/* Admissions on phones only: no yellow; white text with a fine white outline on the purple bar and in the menu.
+   Desktop and tablet keep the gold button. */
+@media (max-width:767px){
+  :is(.navrow,.menu) a.hcta,:is(.navrow,.menu) a.hcta:visited{background:transparent;color:#fff;border:1px solid rgb(255 255 255/.6);font-weight:600;letter-spacing:.01em}
+  :is(.navrow,.menu) a.hcta:is(:hover,:focus-visible){background:#fff;color:var(--c-purple-800);border-color:#fff}
+}
+@media (max-width:767px){
+  /* ticker: no faded edges, so the words get the full width; they run off the screen's left edge
+     and stop at a short hairline before a plain pause icon (no circle) */
+  .marquee{-webkit-mask-image:none;mask-image:none;margin-left:calc(-1 * var(--gutter))}
+  .highlights__in{gap:0}
+  html .highlights .marquee__btn{position:relative;width:40px;height:40px;margin-right:calc(-.5 * var(--gutter));border:0;border-radius:0;background:none;color:var(--c-purple-text)}
+  .marquee__btn::before{content:"";position:absolute;left:0;top:50%;width:1px;height:18px;margin-top:-9px;background:var(--c-line)}
+  html .highlights .marquee__btn:hover{background:none;color:var(--c-purple-800)}
+  .marquee__btn svg{width:14px;height:14px}
+}
+
+/* phone hero: shorter (about 415px instead of 420-480px), so the quick-access cards show sooner */
+@media (max-width:767px){
+  html[data-hero=photo] .slide{min-height:26rem}
+  html[data-hero=photo] .slide__grid{padding-top:3rem;padding-bottom:calc(3.2rem + var(--qa-lift,40px))}
+  html[data-hero=photo] .hero .hero__title{font-size:1.45rem;-webkit-line-clamp:2}
+  html[data-hero=photo] .hero .hero__sum{font-size:.9rem;margin-bottom:.5rem}
+}
+
+/* phones: DU's own purple (#652b7c) instead of the near-black purples, e.g. the footer's bottom bar,
+   dark buttons such as Search, and the phone menu; hovers go one step darker (#51216a).
+   Desktop unchanged for now. High-contrast mode keeps its own colours. */
+@media (max-width:767px){
+  html:not(.hc){--c-purple-950:#652b7c;--c-purple-900:#51216a}
+}
+
+/* ---- Phone footer, tidied (Dec 2026): same sections, cleaner order and spacing ---- */
+@media (max-width:767px){
+  /* contact band: logo, then the two campuses stacked (one under the other), Contact us, outline social icons */
+  .footer.footer--v2 .footer__contact-in{justify-items:stretch;text-align:left;gap:1.3rem;padding-top:1.8rem;padding-bottom:1.6rem}
+  .footer.footer--v2 .footer__logo{justify-self:center}
+  .footer.footer--v2 .footer__contact .footer__addr{display:flex;flex-direction:column;gap:1rem;width:100%;padding:1rem 0;border-top:1px solid var(--c-purple-100);border-bottom:1px solid var(--c-purple-100)}
+  .footer.footer--v2 .footer__contact .footer__addr > li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.7rem;align-items:start}
+  .footer.footer--v2 .footer__pin{width:auto;height:auto;background:none;box-shadow:none;margin-top:.15rem}
+  .footer.footer--v2 .footer__pin svg{width:18px;height:18px}
+  .footer.footer--v2 .footer__addr address{display:block;font-size:.9rem;line-height:1.5;max-width:none}
+  .footer.footer--v2 .footer__addr b{display:block;font-size:.95rem;margin:0 0 .1rem}
+  .footer.footer--v2 .footer__side{width:100%;flex-direction:row;justify-content:space-between;align-items:center;gap:1rem;padding:0;border:0}
+  .footer.footer--v2 .footer__social ul{gap:.35rem}
+  .footer.footer--v2 .footer__social a{width:36px;height:36px;background:transparent;color:var(--c-purple-700);border:1px solid var(--c-purple-200)}
+  .footer.footer--v2 .footer__social a:hover{background:var(--c-purple-700);color:#fff;border-color:var(--c-purple-700)}
+  .footer.footer--v2 .footer__social svg{width:17px;height:17px}
+
+  /* campus map: shorter; heading and "View larger map" on one line, campus tabs full width below */
+  .footer.footer--v2 .footer__osm-wrap{padding-bottom:1.2rem}
+  .footer.footer--v2 .footer-osm{padding-top:1.4rem}
+  .footer.footer--v2 .footer-osm__head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.6rem 1rem}
+  .footer.footer--v2 .footer-osm__title{font-size:1.15rem}
+  .footer.footer--v2 .footer-osm__tabs{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:1fr 1fr;margin:0}
+  .footer.footer--v2 .footer-osm__tab{text-align:center;padding:.45rem .5rem}
+  .footer.footer--v2 .footer-osm__frame-wrap{height:210px!important}
+
+  /* Government of India: heading, then one link per line */
+  .footer.footer--v2 .footer__gov{display:block;padding-top:1.2rem;padding-bottom:1.2rem}
+  .footer.footer--v2 .footer__gov h2{margin:0 0 .5rem}
+  .footer.footer--v2 .footer__gov ul{display:flex;flex-direction:column;gap:0;font-size:.92rem}
+  .footer.footer--v2 .footer__gov li a{display:inline-flex;padding:.4rem 0}
+
+  /* bottom bar: policies in two even columns, then the Hindi domains, then each credit on its own line;
+     extra room at the foot so the floating accessibility button doesn't cover the last line */
+  .footer.footer--v2 .footer__bar-in{display:block;padding-top:1.3rem;padding-bottom:5.5rem}
+  .footer.footer--v2 .footer__bar nav{display:block}
+  .footer.footer--v2 .footer__legal{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem;font-size:.9rem}
+  .footer.footer--v2 .footer__legal a{display:inline-flex;padding:.45rem 0}
+  .footer.footer--v2 .footer__hi{text-align:left;margin:1rem 0 0;padding-top:1rem;border-top:1px solid rgb(255 255 255/.18);font-size:.88rem;line-height:1.8}
+  .footer.footer--v2 .footer__own{margin-top:1rem;font-size:.82rem;line-height:1.6}
+  .footer.footer--v2 .footer__own > span:not(.footer__sep){display:block}
+  .footer.footer--v2 .footer__own .footer__sep{display:none}
+  .footer.footer--v2 .footer__upd{text-align:left;margin-top:.5rem;font-size:.82rem}
+}
+
+/* ---- Phone notices & events (Dec 2026): compact rows in fixed-height boxes that scroll inside ---- */
+@media (max-width:767px){
+  /* notices: a white box about 5 rows tall that scrolls inside, up to 20 notices; "All notifications" below it.
+     Soft shadows at the top/bottom edge show there is more to scroll (they vanish at either end). */
+  .ne .notices,.ne .events{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--c-purple-200) transparent;
+    background:linear-gradient(#fff 30%,rgb(255 255 255/0)) top/100% 26px no-repeat local,linear-gradient(rgb(255 255 255/0),#fff 70%) bottom/100% 26px no-repeat local,
+      radial-gradient(farthest-side at 50% 0,rgb(41 16 54/.16),transparent) top/100% 10px no-repeat scroll,radial-gradient(farthest-side at 50% 100%,rgb(41 16 54/.16),transparent) bottom/100% 10px no-repeat scroll,#fff}
+  .ne .notices{max-height:20.5rem;border:1px solid var(--c-purple-100);border-radius:14px;padding:0 .85rem}
+  .ne .notices .notice:nth-child(n+21){display:none}
+  .ne .notices .notice:last-child{border-bottom:0}
+  .ne .notice{gap:.7rem;padding:.6rem 0;align-items:center}
+  .ne .notice:hover{background:none}
+  .ne .date,.ne .ev__date{width:2.7rem;padding:.2rem 0;font-size:.55rem;border-radius:8px}
+  .ne .date b,.ne .ev__date b{font-size:1.02rem}
+  .ne .notice__text a,.ne .ev__title{font-size:.87rem;line-height:1.4}
+  .ne .notice__meta{margin-top:.15rem}
+  .ne .notice__meta:not(:has(.tag)){display:none}
+  .ne .notices__foot{margin-top:.55rem;justify-content:flex-end}
+  .ne .notices__foot .textlink{font-size:.88rem}
+
+  /* events: same compact row, the card's list scrolls after about 4 events */
+  .ne__side{padding:.95rem .95rem .8rem}
+  .ne__side .section__head{margin-bottom:.3rem}
+  .ne .events{max-height:15.5rem;margin:0 -.2rem;padding:0 .2rem}
+  .ne .ev{gap:.7rem;padding:.6rem 0;align-items:center}
+  .ne .ev .ico{margin-top:0;width:16px;height:16px}
+}
+@media (max-width:767px){
+  /* notices and events, one pattern: heading + link above, the same white scroll box (same height), the same row,
+     and the "All … (n) ›" link right-aligned under the box */
+  .ne .ne__side{background:none;box-shadow:none;border-radius:0;padding:0}
+  .ne .ne__side .section__head{margin-bottom:.7rem}
+  .ne .ne__main .section__head h2,.ne .ne__side .section__head h2{font-size:1.5rem;line-height:1.15}
+  .ne .notices,.ne .events{height:auto;max-height:20.5rem;margin:0;padding:0 .85rem;border:1px solid var(--c-purple-100);border-radius:14px}
+  .ne .events{border-top:1px solid var(--c-purple-100)}
+  .ne .events li{border:0}
+  .ne .events li + li,.ne .notices .notice + .notice{border-top:1px solid var(--c-line)}
+  .ne .notices .notice{border-bottom:0}
+  .ne .ev{padding:.6rem 0}
+  .ne .ev .ico{display:none}
+  .ne .notice__text a,.ne .ev__title{font-weight:500;color:var(--c-ink)}
+  .ne .events__foot{display:flex;justify-content:flex-end;margin-top:.55rem}
+  .ne .events__foot .textlink,.ne .notices__foot .textlink{font-size:.88rem}
+}
+@media (max-width:767px){
+  /* one "all" link per block: the heading links ("View all notices", "All events") go to the same pages as the
+     "All … (n) ›" links under the boxes, so phones keep only the ones below */
+  .ne .section__head > a{display:none}
+  .ne .section__head{margin-bottom:.6rem}
+  /* category tabs: smaller, even pills */
+  .ne .tabs__list{gap:.4rem;margin-bottom:.7rem}
+  .ne .tabs__list [role=tab]{padding:.28rem .75rem;font-size:.8rem;min-height:32px;line-height:1.2}
+}
+
+/* notices from Template 5 → Notices: desktop keeps its earlier look (up to 10 per tab: 6 + "Show more"; 6 events);
+   phones scroll through up to 20 in their boxes */
+@media (min-width:768px){
+  .ne .notices .notice:nth-child(n+11){display:none}
+  .ne .events li:nth-child(n+7){display:none}
+}
+
+/* "New" on notices: phones show a small inline marker before the title (gold dot + NEW), not a yellow box on its own line */
+.notice__new{display:none}
+@media (max-width:767px){
+  .ne .notice__new{display:inline;margin-right:.4rem;font-size:.6rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c-purple-700);vertical-align:.12em;white-space:nowrap}
+  .ne .notice__new::before{content:"";display:inline-block;width:6px;height:6px;margin-right:.3rem;border-radius:50%;background:var(--c-gold-300);vertical-align:.1em}
+  .ne .notice__meta .tag--new{display:none}
+  .ne .notice__meta:not(:has(.tag:not(.tag--new))){display:none}
+}
+
+/* ---- Data tables on phones (Dec 2026): each row is a compact card (title, then one grey line with the other
+   columns), filters fold behind a "Filters" button, nothing scrolls sideways. Desktop and tablets unchanged. ---- */
+.dt-filters-btn{display:none}
+.dt--facets{grid-template-columns:240px minmax(0,1fr)}
+.dt-main{min-width:0}
+@media (max-width:900px){.dt--facets{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:767px){
+  /* toolbar: search full width; then Filters · count · Export on one row */
+  .dt-bar{gap:.55rem .6rem;margin-bottom:.75rem}
+  .dt-search{flex:1 1 100%;max-width:none}
+  .dt-filters-btn{display:inline-flex;align-items:center;gap:.4rem;min-height:38px;padding:.4rem .9rem;border:1px solid var(--c-purple-200);border-radius:999px;background:#fff;color:var(--c-purple-700);font:inherit;font-size:.86rem;font-weight:600;cursor:pointer}
+  .dt-filters-btn::before{content:"";width:14px;height:14px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M4 6h16M7 12h10M10 18h4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M4 6h16M7 12h10M10 18h4'/%3E%3C/svg%3E") center/contain no-repeat}
+  .dt-filters-btn[aria-expanded=true]{background:var(--c-purple-700);border-color:var(--c-purple-700);color:#fff}
+  .dt-count{flex:1;margin:0;font-size:.8rem;text-align:right}
+  .dt-export{padding:.45rem .8rem;font-size:.84rem;border-radius:999px;min-height:38px}
+  /* the filter panel: hidden until "Filters" is pressed, then shown above the results */
+  .dt--facets{display:flex;flex-direction:column;gap:0}
+  .dt--facets .dt-side{display:none;order:1;margin-bottom:.8rem}
+  .dt--facets .dt-side[data-open]{display:block}
+  .dt--facets .dt-main{order:0}
+  .dt--facets .dt-main .dt-bar{margin-bottom:.75rem}
+  .dt--facets:has(.dt-side[data-open]) .dt-main{display:contents}
+  .dt--facets:has(.dt-side[data-open]) .dt-bar{order:0}
+  .dt--facets:has(.dt-side[data-open]) .dt-scroll,.dt--facets:has(.dt-side[data-open]) .dt-more{order:2}
+
+  /* rows as cards */
+  .dt-scroll{overflow:visible;border:0;border-radius:0;background:none}
+  .dt-table,.dt-table tbody,.dt-table tr,.dt-table td{display:block}
+  .dt-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .dt-table tbody tr{background:#fff;border:1px solid var(--c-line);border-radius:12px;padding:.7rem .85rem;margin:0 0 .55rem;overflow:hidden}
+  .dt-table tbody tr:nth-child(even){background:#fff}
+  .dt-table td{display:inline;padding:0!important;border:0!important;background:none!important;font-size:.8rem;line-height:1.5;color:var(--c-muted);min-width:0;white-space:normal}
+  .dt-table td.dt-title{display:block;min-width:0;margin:0 0 .2rem;font-size:.93rem;line-height:1.4;color:var(--c-ink)}
+  .dt-table td.dt-title a{font-weight:600}
+  .dt-table .dt-title ~ td + td::before{content:" · ";white-space:pre-wrap;color:var(--c-purple-200)} /* the spaces let a line break between values, not inside one */
+  .dt-table td.dt-nil{display:none}
+  .dt-table td:not(.dt-title) .dt-links{display:inline}
+  .dt-table td:not(.dt-title) .dt-links > span + span::before{content:", "}
+  .dt-table td.dt-img{float:left;width:52px!important;margin:0 .75rem .2rem 0}
+  .dt-table td.dt-img img{width:52px;height:52px;object-fit:cover;border-radius:8px}
+  .dt-table td.dt-empty{display:block;text-align:center}
+  /* badges: minimal inline text, like the home notices ("• NEW", "PDF") */
+  .dt-table .dt-badges{margin-left:.35rem;gap:.35rem;vertical-align:.1em}
+  .dt-table .dt-badge{padding:0;border:0!important;border-radius:0;background:none!important;font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:var(--c-purple-700)}
+  .dt-table .dt-badge--new::before{content:"";display:inline-block;width:6px;height:6px;margin-right:.3rem;border-radius:50%;background:var(--c-gold-300);vertical-align:.1em}
+  .dt-more{width:100%;justify-content:center}
+}
+@media (max-width:767px){
+  /* cards: the Year column repeats the date next to it (still a filter); each value stays on one line where it fits */
+  .dt-table tr:has(td[data-label="Posted on"],td[data-label="Date"]) td[data-label="Year"]{display:none!important}
+  .dt-table td.dt-nil{display:none!important}
+  .dt-table .dt-title + td.dt-nil + td::before{content:none}
+  .dt-table td:is([data-label="Posted on"],[data-label="Date"],[data-label="Year"],[data-label="Status"]){white-space:nowrap}
+}
+@media (max-width:767px){.dt-table td.dt-dup{display:none!important}}
+@media (max-width:767px){.dt--facets .dt-side{width:100%;box-sizing:border-box}}
+@media (max-width:767px){
+  /* cards with a photo: the photo sits in a fixed left gutter, all text lines up beside it (with or without a photo) */
+  .dt-table tbody tr:has(td.dt-img){position:relative;min-height:calc(52px + 1.4rem);padding-left:calc(.85rem + 52px + .8rem)}
+  .dt-table tr:has(td.dt-img) td.dt-img{position:absolute;left:.85rem;top:.7rem;float:none;margin:0}
+}
