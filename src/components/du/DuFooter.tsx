@@ -1,7 +1,7 @@
 /**
  * Template 5 (du) footer, Dec 2026: a hybrid of Oxford, Stanford and Sydney, on one deep DU purple (#291036).
  *  1. top row, in three parts:
- *     - brand column (Oxford): the white-text DU logo, the motto (निष्ठा धृति सत्यम्) and its meaning,
+ *     - brand column (Oxford): the crest with the University's name typeset beside it, the motto (निष्ठा धृति सत्यम्) and its meaning,
  *       the campus addresses, phone / email (when set), "Contact us" and the social icons
  *     - link columns (Stanford): Study at DU, The University, Notices & Services, Student Welfare. Each is a
  *       <details>: always open on wider screens; on phones du.js closes them so each opens on a tap
@@ -9,7 +9,7 @@
  *  2. Government of India links, in bold (Stanford's row of key links)
  *  3. website policies and help links, Hindi domains, ©, maintainer, and the date the site content
  *     last changed (worked out from the CMS, not typed in)
- * Type and colour follow Sydney: plain white sans links, bold headings, serif only for the motto.
+ * Type and colour follow Sydney: plain white sans links, bold headings, serif only for the name and the motto.
  */
 import React from 'react'
 import { FooterOsmMap } from '../FooterOsmMap'
@@ -25,8 +25,11 @@ const SOCIAL_ICON: Record<string, string> = {
   globe: 'globe',
 }
 
-/** The DU logo with its lettering in white, for the dark footer (made from du-assets/images/logo.png). */
-const LOGO_ON_DARK = '/du-assets/images/logo-white.png'
+/** The crest, with the University's name typeset beside it in white (Sydney's fonts; see du.css). Hindi sits above
+ *  English, as in the official logo. The zero-width joiner after श् makes fonts draw half-श + व, as the logo
+ *  does, instead of joining them into the श्व ligature. */
+const CREST = '/du-assets/images/emblem.png'
+const NAME = { hi: 'दिल्ली विश्‍वविद्यालय', en: 'University of Delhi' }
 
 /** The University motto and its meaning. Kept in code for now; can move into the Footer settings in the CMS later. */
 const MOTTO = { sa: 'निष्ठा धृति सत्यम्', en: 'Dedication, Steadfastness, Truth' }
@@ -108,7 +111,13 @@ export function DuFooter({ data, lastUpdated }: { data: Any; lastUpdated?: strin
         <div className="footer__brandcol">
           <A href="/" className="footer__logo" aria-label={str(b.logoAlt) || 'University of Delhi — home'}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={LOGO_ON_DARK} alt="" width={600} height={174} loading="lazy" decoding="async" />
+            <img className="footer__crest" src={CREST} alt="" width={162} height={160} loading="lazy" decoding="async" />
+            <span className="footer__name">
+              <span className="footer__name-hi" lang="hi">
+                {NAME.hi}
+              </span>
+              <span className="footer__name-en">{NAME.en}</span>
+            </span>
           </A>
           <p className="footer__motto" lang="sa">
             {MOTTO.sa}
