@@ -55,10 +55,10 @@ export function DuSearchView({
             <h1>{query ? `Results for “${query}”` : 'Search University of Delhi'}</h1>
             {query ? (
               <p className="du-pagehead__lead">
-                {total ? `Showing ${total} matching result${total === 1 ? '' : 's'}${scope === 'courses' ? ' (courses & curricula)' : ''}.` : 'No matching pages, notices, or events were found.'}
+                {total ? `Showing ${total} matching result${total === 1 ? '' : 's'}${scope === 'courses' ? ' (programmes & syllabi)' : ''}.` : 'No matching pages, notices, or events were found.'}
               </p>
             ) : (
-              <p className="du-pagehead__lead">Search courses, curricula, departments, notices, news, and events across DU.</p>
+              <p className="du-pagehead__lead">Search programmes, syllabi, departments, notices, news, and events across DU.</p>
             )}
             <form className="du-search__form" action="/search" method="get" role="search">
               <div className="findbar__box">
@@ -66,7 +66,7 @@ export function DuSearchView({
                   <legend className="sr">Search in</legend>
                   <label>
                     <input type="radio" name="scope" value="courses" defaultChecked={scope === 'courses'} />
-                    <span>Courses</span>
+                    <span>Programmes</span>
                   </label>
                   <label>
                     <input type="radio" name="scope" value="site" defaultChecked={scope !== 'courses'} />

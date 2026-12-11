@@ -15,8 +15,11 @@ import {
   mediaOf,
   oxSearch,
   resolvePage,
+  getDuHeaderData,
+  getDuFooterData,
 } from '@/lib/payload'
 import { needsFeeds, templateOf, type TemplateKey } from '@/lib/bridge'
+import PROGRAMMES from '@/data/du/programmes.json'
 
 type PageProps = {
   params: Promise<{
@@ -67,8 +70,28 @@ const HELP_PAGE: Partial<Record<TemplateKey, { title: string; breadcrumbs: { lab
  * The page for a slug: the active template's own page, else the same slug in another template
  * translated (content bridge, Template 4 first — see resolvePage), else a built-in search / help page.
  */
+/**
+ * Built-in /programmes/<id> pages (Template 5): one per programme in src/data/du/programmes.json,
+ * rendered by the duProgramme block, unless a du page with that slug exists.
+ */
+function programmePage(clean: string, template: TemplateKey): any | null {
+  const m = /^programmes\/([a-z0-9-]+)$/.exec(clean)
+  if (template !== 'du' || !m) return null
+  const e = (PROGRAMMES as any).entries.find((x: any) => x.id === m[1])
+  if (!e) return null
+  return {
+    title: e.name,
+    breadcrumbs: [{ label: 'Home', url: '/' }, { label: 'Academics', url: '/courses-syllabi' }, { label: 'Programmes', url: '/programmes' }, { label: e.subject }],
+    layout: [{ id: 'p', blockType: 'duProgramme', programme: e.id }],
+  }
+}
+
 async function pageFor(clean: string, template: TemplateKey): Promise<any | null> {
   const resolved = await resolvePage(clean, template)
+  if (!resolved || resolved.bridgedFrom) {
+    const prog = programmePage(clean, template)
+    if (prog) return prog
+  }
   const search = clean === 'search' ? SEARCH_PAGE[template] : undefined
   if (search && (!resolved || resolved.bridgedFrom)) return search
   return resolved || (clean === 'help' ? HELP_PAGE[template] || null : null)
@@ -200,6 +223,16 @@ export default async function DynamicPage({ params, searchParams }: PageProps) {
       return <DuSearchView query={q} scope={scope} pages={pages} news={news} events={events} />
     }
     if (clean === 'help') return <DuHelpView page={pageDoc} />
+    // Site Map blocks list the header / footer menus: hand them the two globals
+    // Contact Us lists the addresses / phone / email and the campus map kept in the footer settings
+    if (Array.isArray(pageDoc?.layout) && pageDoc.layout.some((b: any) => b?.blockType === 'duContact')) {
+      const footer = await getDuFooterData()
+      pageDoc.layout = pageDoc.layout.map((b: any) => (b?.blockType === 'duContact' ? { ...b, footer } : b))
+    }
+    if (Array.isArray(pageDoc?.layout) && pageDoc.layout.some((b: any) => b?.blockType === 'duSitemap')) {
+      const [header, footer] = await Promise.all([getDuHeaderData(), getDuFooterData()])
+      pageDoc.layout = pageDoc.layout.map((b: any) => (b?.blockType === 'duSitemap' ? { ...b, menus: { header, footer } } : b))
+    }
     return <DuPage page={pageDoc} path={`/${clean}`} />
   }
 

@@ -141,8 +141,8 @@ const byLabel = (arr: any[], re: RegExp) => arr.find((x) => re.test(x.label || '
 const U = (re: RegExp) => byLabel(D.utility, re)
 
 /* ============================================================ du-header */
-const recog = [U(/Eminence/), U(/^NAAC/)].map((x) => L(x.label, duHref(x.href)))
-const quick = [U(/Samarth/), U(/Grievance/), U(/कुलगीत/), U(/UoD Foundation/), U(/Udhmodya/)].map((x) => L(x.label, duHref(x.href)))
+const recog = [U(/Eminence/), U(/^NAAC/), U(/Grievance/)].map((x) => L(x.label, duHref(x.href)))
+const quick = [U(/Samarth/), U(/कुलगीत/), U(/UoD Foundation/), U(/Udhmodya/)].map((x) => L(x.label, duHref(x.href)))
 
 const directories = [
   {
@@ -409,12 +409,12 @@ const layout: any[] = [
       },
     ],
     tasks: [
+      { icon: 'layers', title: 'Programmes', sub: 'Every UG, PG and Ph.D. programme', url: '/programmes' },
       { icon: 'graduation', title: 'Admissions 2026‑27', sub: 'Programmes, eligibility and how to apply', url: duHref(ic(/Study at DU/).href) },
       { icon: 'clip', title: 'Examination & Results', sub: 'Date sheets, results and notices', url: duHref(ic(/Examination/).href) },
       { icon: 'briefcase', title: 'Work with DU', sub: 'Recruitment and vacancies', url: duHref(ic(/Work with DU/).href) },
       { icon: 'book', title: 'NEP: UGCF 2022 Syllabi', sub: 'Undergraduate curriculum framework', url: duHref(sy(/UGCF/).href) },
       { icon: 'books', title: 'NEP: PGCF 2024 Syllabi', sub: 'Postgraduate curriculum framework', url: duHref(sy(/PGCF/).href) },
-      { icon: 'credit', title: 'Academic Bank of Credits (ABC)', sub: 'Registration and guidance', url: duHref(sy(/Academic Bank/).href) },
     ],
     sec: sec('white'),
   },

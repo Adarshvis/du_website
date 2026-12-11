@@ -1,0 +1,1518 @@
+{
+ "generated": "2026-12-10",
+ "source": "https://www.du.ac.in/index.php?page=departments-2",
+ "departments": [
+  {
+   "id": "arabic",
+   "name": "Department of Arabic",
+   "faculty": "Faculty of Arts",
+   "phone": "91-11-27666624",
+   "email": "head@arabic.du.ac.in",
+   "website": "",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-arabic",
+   "programmes": [
+    {
+     "name": "M.A. Arabic",
+     "level": "PG",
+     "id": "m-a-arabic"
+    },
+    {
+     "name": "Ph.D. — Arabic",
+     "level": "Ph.D.",
+     "id": "ph-d-arabic"
+    }
+   ]
+  },
+  {
+   "id": "english",
+   "name": "Department of English",
+   "faculty": "Faculty of Arts",
+   "phone": "91-11-27666757",
+   "email": "head@english.du.ac.in",
+   "website": "http://english.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-english",
+   "programmes": [
+    {
+     "name": "M.A. English",
+     "level": "PG",
+     "id": "m-a-english"
+    },
+    {
+     "name": "Ph.D. — English",
+     "level": "Ph.D.",
+     "id": "ph-d-english"
+    }
+   ]
+  },
+  {
+   "id": "germanic-romance-studies",
+   "name": "Department of Germanic & Romance Studies",
+   "faculty": "Faculty of Arts",
+   "phone": "91-11-27666426, 91-11-27667725",
+   "email": "head@grs.du.ac.in",
+   "website": "http://grs.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-germanic-romance-studies",
+   "programmes": [
+    {
+     "name": "M.A. French",
+     "level": "PG",
+     "id": "m-a-french"
+    },
+    {
+     "name": "M.A. German",
+     "level": "PG",
+     "id": "m-a-german"
+    },
+    {
+     "name": "M.A. Hispanic",
+     "level": "PG",
+     "id": "m-a-hispanic"
+    },
+    {
+     "name": "M.A. Italian Studies",
+     "level": "PG",
+     "id": "m-a-italian-studies"
+    },
+    {
+     "name": "Ph.D. — Germanic & Romance Studies",
+     "level": "Ph.D.",
+     "id": "ph-d-germanic-romance-studies"
+    }
+   ]
+  },
+  {
+   "id": "hindi",
+   "name": "Department of Hindi",
+   "faculty": "Faculty of Arts",
+   "phone": "91-11-27666628",
+   "email": "head@hindi.du.ac.in",
+   "website": "http://hindi.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-hindi",
+   "programmes": [
+    {
+     "name": "M.A. Hindi",
+     "level": "PG",
+     "id": "m-a-hindi"
+    },
+    {
+     "name": "M.A. (Hindi) Journalism",
+     "level": "PG",
+     "id": "m-a-hindi-journalism"
+    },
+    {
+     "name": "Ph.D. — Hindi",
+     "level": "Ph.D.",
+     "id": "ph-d-hindi"
+    }
+   ]
+  },
+  {
+   "id": "library-information-science",
+   "name": "Department of Library & Information Science",
+   "faculty": "Faculty of Arts",
+   "phone": "91-11-27666656",
+   "email": "head@dlis.du.ac.in",
+   "website": "http://dlis.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-library-information-science",
+   "programmes": [
+    {
+     "name": "Bachelor of Library & Information Science (B.Li.Sc.)",
+     "level": "PG",
+     "id": "bachelor-of-library-information-science-b-li-sc"
+    },
+    {
+     "name": "Master of Library & Information Science (M.Li.Sc.)",
+     "level": "PG",
+     "id": "master-of-library-information-science-m-li-sc"
+    },
+    {
+     "name": "Ph.D. — Library & Information Science",
+     "level": "Ph.D.",
+     "id": "ph-d-library-information-science"
+    }
+   ]
+  },
+  {
+   "id": "linguistics",
+   "name": "Department of Linguistics",
+   "faculty": "Faculty of Arts",
+   "phone": "91-11-27666676",
+   "email": "head@linguistics.du.ac.in",
+   "website": "",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-linguistics",
+   "programmes": [
+    {
+     "name": "M.A. Linguistics",
+     "level": "PG",
+     "id": "m-a-linguistics"
+    },
+    {
+     "name": "Ph.D. — Linguistics",
+     "level": "Ph.D.",
+     "id": "ph-d-linguistics"
+    }
+   ]
+  },
+  {
+   "id": "indian-languages-and-literary-studies",
+   "name": "Department of Indian Languages and Literary Studies",
+   "faculty": "Faculty of Arts",
+   "phone": "91-11-27666626",
+   "email": "head@mil.du.ac.in",
+   "website": "http://mil.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-modern-indian-languages-and-literary-studies",
+   "programmes": [
+    {
+     "name": "M.A. Bengali",
+     "level": "PG",
+     "id": "m-a-bengali"
+    },
+    {
+     "name": "M.A. Comparative Indian Literature",
+     "level": "PG",
+     "id": "m-a-comparative-indian-literature"
+    },
+    {
+     "name": "M.A. Tamil",
+     "level": "PG",
+     "id": "m-a-tamil"
+    },
+    {
+     "name": "Ph.D. — Indian Languages and Literary Studies",
+     "level": "Ph.D.",
+     "id": "ph-d-indian-languages-and-literary-studies"
+    }
+   ]
+  },
+  {
+   "id": "persian",
+   "name": "Department of Persian",
+   "faculty": "Faculty of Arts",
+   "phone": "91-11-27666623",
+   "email": "head@persian.du.ac.in",
+   "website": "http://persian.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-persian",
+   "programmes": [
+    {
+     "name": "M.A. Persian",
+     "level": "PG",
+     "id": "m-a-persian"
+    },
+    {
+     "name": "Ph.D. — Persian",
+     "level": "Ph.D.",
+     "id": "ph-d-persian"
+    }
+   ]
+  },
+  {
+   "id": "philosophy",
+   "name": "Department of Philosophy",
+   "faculty": "Faculty of Arts",
+   "phone": "91-11-27666629",
+   "email": "head@philosophy.du.ac.in",
+   "website": "http://www.philosophy.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-philosophy",
+   "programmes": [
+    {
+     "name": "M.A. Philosophy",
+     "level": "PG",
+     "id": "m-a-philosophy"
+    },
+    {
+     "name": "Ph.D. — Philosophy",
+     "level": "Ph.D.",
+     "id": "ph-d-philosophy"
+    }
+   ]
+  },
+  {
+   "id": "psychology",
+   "name": "Department of Psychology",
+   "faculty": "Faculty of Arts",
+   "phone": "91-11-27667455",
+   "email": "head@psychology.du.ac.in",
+   "website": "http://psychology.du.ac.in/",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-psychology",
+   "programmes": [
+    {
+     "name": "M.A. Applied Psychology",
+     "level": "PG",
+     "id": "m-a-applied-psychology"
+    },
+    {
+     "name": "M.A. Psychology",
+     "level": "PG",
+     "id": "m-a-psychology"
+    },
+    {
+     "name": "Ph.D. — Psychology",
+     "level": "Ph.D.",
+     "id": "ph-d-psychology"
+    }
+   ]
+  },
+  {
+   "id": "slavonic-finno-ugrian-studies",
+   "name": "Department of Slavonic & Finno-Ugrian Studies",
+   "faculty": "Faculty of Arts",
+   "phone": "91-11-27662226",
+   "email": "head@sfus.du.ac.in",
+   "website": "http://sfus.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-slavonic-finno-ugrian-studies",
+   "programmes": [
+    {
+     "name": "M.A. Russian Studies",
+     "level": "PG",
+     "id": "m-a-russian-studies"
+    },
+    {
+     "name": "Ph.D. — Slavonic and Finno-Ugrian Studies",
+     "level": "Ph.D.",
+     "id": "ph-d-slavonic-and-finno-ugrian-studies"
+    }
+   ]
+  },
+  {
+   "id": "sanskrit",
+   "name": "Department of Sanskrit",
+   "faculty": "Faculty of Arts",
+   "phone": "91-11-27666657",
+   "email": "head@sanskrit.du.ac.in",
+   "website": "http://sanskrit.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-sanskrit",
+   "programmes": [
+    {
+     "name": "M.A. Sanskrit",
+     "level": "PG",
+     "id": "m-a-sanskrit"
+    },
+    {
+     "name": "Ph.D. — Sanskrit",
+     "level": "Ph.D.",
+     "id": "ph-d-sanskrit"
+    }
+   ]
+  },
+  {
+   "id": "punjabi",
+   "name": "Department of Punjabi",
+   "faculty": "Faculty of Arts",
+   "phone": "91-11-27666621",
+   "email": "head@punjabi.du.ac.in",
+   "website": "http://punjabi.du.ac.in/",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-punjabi",
+   "programmes": [
+    {
+     "name": "M.A. Punjabi",
+     "level": "PG",
+     "id": "m-a-punjabi"
+    },
+    {
+     "name": "Ph.D. — Punjabi",
+     "level": "Ph.D.",
+     "id": "ph-d-punjabi"
+    }
+   ]
+  },
+  {
+   "id": "urdu",
+   "name": "Department of Urdu",
+   "faculty": "Faculty of Arts",
+   "phone": "91-11-27666627",
+   "email": "head@urdu.du.ac.in",
+   "website": "",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-urdu",
+   "programmes": [
+    {
+     "name": "M.A. Urdu",
+     "level": "PG",
+     "id": "m-a-urdu"
+    },
+    {
+     "name": "Ph.D. — Urdu",
+     "level": "Ph.D.",
+     "id": "ph-d-urdu"
+    }
+   ]
+  },
+  {
+   "id": "buddhist-studies",
+   "name": "Department of Buddhist Studies",
+   "faculty": "Faculty of Arts",
+   "phone": "91-11-27666625",
+   "email": "head@buddhist.du.ac.in",
+   "website": "http://dsa.buddhist.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-buddhist-studies",
+   "programmes": [
+    {
+     "name": "M.A. Buddhist Studies",
+     "level": "PG",
+     "id": "m-a-buddhist-studies"
+    },
+    {
+     "name": "Ph.D. — Buddhist Studies",
+     "level": "Ph.D.",
+     "id": "ph-d-buddhist-studies"
+    }
+   ]
+  },
+  {
+   "id": "finance-and-business-economics",
+   "name": "Department of Finance and Business Economics",
+   "faculty": "Faculty of Applied Social Sciences and Humanities",
+   "phone": "91-11-24111141",
+   "email": "mbeadmindu@gmail.com",
+   "website": "http://www.dbe-du.org",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-finance-and-business-economics",
+   "programmes": [
+    {
+     "name": "Ph.D. — Finance and Business Economics",
+     "level": "Ph.D.",
+     "id": "ph-d-finance-and-business-economics"
+    }
+   ]
+  },
+  {
+   "id": "commerce",
+   "name": "Department of Commerce",
+   "faculty": "Faculty of Commerce & Business Studies",
+   "phone": "91-11-27667891",
+   "email": "head@commerce.du.ac.in",
+   "website": "http://www.commerce.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-commerce",
+   "programmes": [
+    {
+     "name": "M.Com.",
+     "level": "PG",
+     "id": "m-com"
+    },
+    {
+     "name": "Bachelor of Education (B.Ed.)",
+     "level": "PG",
+     "id": "bachelor-of-education-b-ed"
+    },
+    {
+     "name": "Ph.D. — Commerce",
+     "level": "Ph.D.",
+     "id": "ph-d-commerce"
+    }
+   ]
+  },
+  {
+   "id": "education",
+   "name": "Department of Education",
+   "faculty": "Faculty of Education",
+   "phone": "91-11-27667509",
+   "email": "head.dean@cie.du.ac.in",
+   "website": "http://cie.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-education",
+   "programmes": [
+    {
+     "name": "Bachelor of Education (B.Ed.)",
+     "level": "PG",
+     "id": "bachelor-of-education-b-ed"
+    },
+    {
+     "name": "Master of Education (M.Ed.)",
+     "level": "PG",
+     "id": "master-of-education-m-ed"
+    },
+    {
+     "name": "Ph.D. — Faculty of Education",
+     "level": "Ph.D.",
+     "id": "ph-d-faculty-of-education"
+    }
+   ]
+  },
+  {
+   "id": "biochemistry",
+   "name": "Department of Biochemistry",
+   "faculty": "Faculty of Interdisciplinary & Applied Sciences",
+   "phone": "91-11-24112081",
+   "email": "head@biochem.du.ac.in",
+   "website": "http://biochem.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-biochemistry",
+   "programmes": [
+    {
+     "name": "M.Sc. Biochemistry",
+     "level": "PG",
+     "id": "m-sc-biochemistry"
+    },
+    {
+     "name": "Ph.D. — Biochemistry",
+     "level": "Ph.D.",
+     "id": "ph-d-biochemistry"
+    },
+    {
+     "name": "Ph.D. — Biochemistry (Medical Sciences)",
+     "level": "Ph.D.",
+     "id": "ph-d-biochemistry-medical-sciences"
+    }
+   ]
+  },
+  {
+   "id": "biophysics",
+   "name": "Department of Biophysics",
+   "faculty": "Faculty of Interdisciplinary & Applied Sciences",
+   "phone": "91-11-24117005, 91-11-24112231",
+   "email": "head@biophysics.du.ac.in",
+   "website": "http://biophysics.du.ac.in/",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-biophysics",
+   "programmes": [
+    {
+     "name": "M.Sc. Biophysics and Bioinformatics",
+     "level": "PG",
+     "id": "m-sc-biophysics-and-bioinformatics"
+    },
+    {
+     "name": "Ph.D. — Biophysics",
+     "level": "Ph.D.",
+     "id": "ph-d-biophysics"
+    }
+   ]
+  },
+  {
+   "id": "electronics-science",
+   "name": "Department of Electronics Science",
+   "faculty": "Faculty of Interdisciplinary & Applied Sciences",
+   "phone": "91-11-24116718",
+   "email": "head@electronics.du.ac.in",
+   "website": "http://electronics.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-electronic-science",
+   "programmes": [
+    {
+     "name": "M.Sc. Electronics",
+     "level": "PG",
+     "id": "m-sc-electronics"
+    },
+    {
+     "name": "M.Tech. Microwaves and Communication",
+     "level": "PG",
+     "id": "m-tech-microwaves-and-communication"
+    },
+    {
+     "name": "Ph.D. — Electronic Sciences",
+     "level": "Ph.D.",
+     "id": "ph-d-electronic-sciences"
+    }
+   ]
+  },
+  {
+   "id": "genetics",
+   "name": "Department of Genetics",
+   "faculty": "Faculty of Interdisciplinary & Applied Sciences",
+   "phone": "91-11-24115221",
+   "email": "head@genetics.du.ac.in",
+   "website": "http://genetics.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-genetics",
+   "programmes": [
+    {
+     "name": "M.Sc. Genetics",
+     "level": "PG",
+     "id": "m-sc-genetics"
+    },
+    {
+     "name": "Ph.D. — Genetics",
+     "level": "Ph.D.",
+     "id": "ph-d-genetics"
+    }
+   ]
+  },
+  {
+   "id": "physical-education-sports-sciences",
+   "name": "Department of Physical Education & Sports Sciences",
+   "faculty": "Faculty of Interdisciplinary & Applied Sciences",
+   "phone": "91-11-28543753",
+   "email": "office@dpess.du.ac.in",
+   "website": "http://www.dudpess.du.ac.in/",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-physical-education-sports-sciences",
+   "programmes": [
+    {
+     "name": "Bachelor of Physical Education (B.P.Ed.)",
+     "level": "PG",
+     "id": "bachelor-of-physical-education-b-p-ed"
+    },
+    {
+     "name": "Master of Physical Education (M.P.Ed.)",
+     "level": "PG",
+     "id": "master-of-physical-education-m-p-ed"
+    },
+    {
+     "name": "Ph.D. — Physical Education & Sports Sciences",
+     "level": "Ph.D.",
+     "id": "ph-d-physical-education-sports-sciences"
+    }
+   ]
+  },
+  {
+   "id": "plant-molecular-biology",
+   "name": "Department of Plant Molecular Biology",
+   "faculty": "Faculty of Interdisciplinary & Applied Sciences",
+   "phone": "91-11-24115096",
+   "email": "head@pmb.du.ac.in",
+   "website": "http://www.dpmb.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-plant-molecular-biology",
+   "programmes": [
+    {
+     "name": "M.Sc. Plant Molecular Biology & Biotechnology",
+     "level": "PG",
+     "id": "m-sc-plant-molecular-biology-biotechnology"
+    },
+    {
+     "name": "Ph.D. — Plant Molecular Biology",
+     "level": "Ph.D.",
+     "id": "ph-d-plant-molecular-biology"
+    }
+   ]
+  },
+  {
+   "id": "microbiology",
+   "name": "Department of Microbiology",
+   "faculty": "Faculty of Interdisciplinary & Applied Sciences",
+   "phone": "91-11-24157240",
+   "email": "head@microbio.du.ac.in",
+   "website": "http://www.microbio.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-microbiology",
+   "programmes": [
+    {
+     "name": "M.Sc. Microbiology",
+     "level": "PG",
+     "id": "m-sc-microbiology"
+    },
+    {
+     "name": "Ph.D. — Microbiology",
+     "level": "Ph.D.",
+     "id": "ph-d-microbiology"
+    },
+    {
+     "name": "Ph.D. — Microbiology (Medical Sciences)",
+     "level": "Ph.D.",
+     "id": "ph-d-microbiology-medical-sciences"
+    }
+   ]
+  },
+  {
+   "id": "institute-of-informatics-communication-iic",
+   "name": "Institute of Informatics & Communication (IIC)",
+   "faculty": "Faculty of Interdisciplinary & Applied Sciences",
+   "phone": "011-24157350",
+   "email": "iicoffice@south.du.ac.in",
+   "website": "http://iic.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=institute-of-informatics-communication-iic-2",
+   "programmes": [
+    {
+     "name": "M.Sc. Informatics",
+     "level": "PG",
+     "id": "m-sc-informatics"
+    },
+    {
+     "name": "Ph.D. — Institute of Informatics & Communication",
+     "level": "Ph.D.",
+     "id": "ph-d-institute-of-informatics-communication"
+    }
+   ]
+  },
+  {
+   "id": "law",
+   "name": "Department of Law",
+   "faculty": "Faculty of Law",
+   "phone": "91-11-27667483",
+   "email": "deanlawdu.so@gmail.com",
+   "website": "http://lawfaculty.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-law",
+   "programmes": [
+    {
+     "name": "LL.B.",
+     "level": "PG",
+     "id": "ll-b"
+    },
+    {
+     "name": "LL.M.",
+     "level": "PG",
+     "id": "ll-m"
+    },
+    {
+     "name": "Ph.D. — Faculty of Law",
+     "level": "Ph.D.",
+     "id": "ph-d-faculty-of-law"
+    }
+   ]
+  },
+  {
+   "id": "business-management-industrial-administration",
+   "name": "Department of Business Management & Industrial Administration",
+   "faculty": "Faculty of Management Studies",
+   "phone": "91-11-27666685",
+   "email": "adminoffice@fms.edu",
+   "website": "http://www.fms.edu",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-business-management-industrial-administration",
+   "programmes": []
+  },
+  {
+   "id": "operational-research",
+   "name": "Department of Operational Research",
+   "faculty": "Faculty of Mathematical Sciences",
+   "phone": "91-11-27666672",
+   "email": "head@or.du.ac.in",
+   "website": "http://or.du.ac.in/",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-operational-research",
+   "programmes": [
+    {
+     "name": "Master of Operational Research",
+     "level": "PG",
+     "id": "master-of-operational-research"
+    },
+    {
+     "name": "Ph.D. — Operational Research",
+     "level": "Ph.D.",
+     "id": "ph-d-operational-research"
+    }
+   ]
+  },
+  {
+   "id": "statistics",
+   "name": "Department of Statistics",
+   "faculty": "Faculty of Mathematical Sciences",
+   "phone": ".",
+   "email": "head@statistics.du.ac.in",
+   "website": "http://statistics.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-statistics",
+   "programmes": [
+    {
+     "name": "M.Sc. Statistics",
+     "level": "PG",
+     "id": "m-sc-statistics"
+    },
+    {
+     "name": "Ph.D. — Statistics",
+     "level": "Ph.D.",
+     "id": "ph-d-statistics"
+    }
+   ]
+  },
+  {
+   "id": "mathematics",
+   "name": "Department of Mathematics",
+   "faculty": "Faculty of Mathematical Sciences",
+   "phone": "91-11-27666658",
+   "email": "head@maths.du.ac.in",
+   "website": "http://maths.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-mathematics",
+   "programmes": [
+    {
+     "name": "M.Sc. Mathematics",
+     "level": "PG",
+     "id": "m-sc-mathematics"
+    },
+    {
+     "name": "Bachelor of Education (B.Ed.)",
+     "level": "PG",
+     "id": "bachelor-of-education-b-ed"
+    },
+    {
+     "name": "Ph.D. — Mathematics",
+     "level": "Ph.D.",
+     "id": "ph-d-mathematics"
+    }
+   ]
+  },
+  {
+   "id": "computer-science",
+   "name": "Department of Computer Science",
+   "faculty": "Faculty of Mathematical Sciences",
+   "phone": "91-11-27667591, 91-11-27667059, 91-11-27667725",
+   "email": "office@cs.du.ac.in",
+   "website": "http://cs.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-computer-science",
+   "programmes": [
+    {
+     "name": "Master of Computer Applications (MCA)",
+     "level": "PG",
+     "id": "master-of-computer-applications-mca"
+    },
+    {
+     "name": "M.Sc. Computer Science",
+     "level": "PG",
+     "id": "m-sc-computer-science"
+    },
+    {
+     "name": "Ph.D. — Computer Science",
+     "level": "Ph.D.",
+     "id": "ph-d-computer-science"
+    }
+   ]
+  },
+  {
+   "id": "anaesthesiology-critical-care",
+   "name": "Department of Anaesthesiology & Critical Care",
+   "faculty": "Faculty of Medical Sciences",
+   "phone": "91-11-22586262",
+   "email": "",
+   "website": "http://fmsc.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-anaesthesiology-critical-care",
+   "programmes": []
+  },
+  {
+   "id": "anatomy",
+   "name": "Department of Anatomy",
+   "faculty": "Faculty of Medical Sciences",
+   "phone": "91-11-27667647",
+   "email": "",
+   "website": "http://fmsc.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-anatomy",
+   "programmes": [
+    {
+     "name": "Ph.D. — Anatomy (Medical Sciences)",
+     "level": "Ph.D.",
+     "id": "ph-d-anatomy-medical-sciences"
+    }
+   ]
+  },
+  {
+   "id": "medical-bio-chemistry",
+   "name": "Department of Medical Bio-Chemistry",
+   "faculty": "Faculty of Medical Sciences",
+   "phone": "91-11-27667647",
+   "email": "",
+   "website": "http://fmsc.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-medical-bio-chemistry",
+   "programmes": []
+  },
+  {
+   "id": "community-medicine",
+   "name": "Department of Community Medicine",
+   "faculty": "Faculty of Medical Sciences",
+   "phone": "91-11-27667647",
+   "email": "",
+   "website": "http://fmsc.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-community-medicine",
+   "programmes": []
+  },
+  {
+   "id": "dermatology-venereology-leprosy",
+   "name": "Department of Dermatology, Venereology & Leprosy",
+   "faculty": "Faculty of Medical Sciences",
+   "phone": "91-11-27667647",
+   "email": "",
+   "website": "http://fmsc.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-dermatology-venereology-leprosy",
+   "programmes": []
+  },
+  {
+   "id": "dental-sciences",
+   "name": "Department of Dental Sciences",
+   "faculty": "Faculty of Medical Sciences",
+   "phone": "91-11-27667647",
+   "email": "",
+   "website": "http://fmsc.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-dental-sciences",
+   "programmes": [
+    {
+     "name": "Ph.D. — Dental Science",
+     "level": "Ph.D.",
+     "id": "ph-d-dental-science"
+    }
+   ]
+  },
+  {
+   "id": "opthalmology",
+   "name": "Department of Opthalmology",
+   "faculty": "Faculty of Medical Sciences",
+   "phone": "91-11-27667647",
+   "email": "",
+   "website": "http://fmsc.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-opthalmology",
+   "programmes": []
+  },
+  {
+   "id": "medical-microbiology",
+   "name": "Department of Medical Microbiology",
+   "faculty": "Faculty of Medical Sciences",
+   "phone": "91-11-27667647",
+   "email": "dean_medical@du.ac.in",
+   "website": "http://fmsc.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-medical-microbiology",
+   "programmes": []
+  },
+  {
+   "id": "medicine",
+   "name": "Department of Medicine",
+   "faculty": "Faculty of Medical Sciences",
+   "phone": "91-11-27667647",
+   "email": "dean_medical@du.ac.in",
+   "website": "http://fmsc.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-medicine",
+   "programmes": []
+  },
+  {
+   "id": "obstetrics-gyanaecology",
+   "name": "Department of Obstetrics & Gyanaecology",
+   "faculty": "Faculty of Medical Sciences",
+   "phone": "91-11-27667647",
+   "email": "dean_medical@du.ac.in",
+   "website": "http://fmsc.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-obstetrics-gyanaecology",
+   "programmes": []
+  },
+  {
+   "id": "forensic-medicine",
+   "name": "Department of Forensic Medicine",
+   "faculty": "Faculty of Medical Sciences",
+   "phone": "91-11-27667647",
+   "email": "dean_medical@du.ac.in",
+   "website": "http://fmsc.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-forensic-medicine",
+   "programmes": [
+    {
+     "name": "Ph.D. — Forensic Medicine",
+     "level": "Ph.D.",
+     "id": "ph-d-forensic-medicine"
+    }
+   ]
+  },
+  {
+   "id": "surgery",
+   "name": "Department of Surgery",
+   "faculty": "Faculty of Medical Sciences",
+   "phone": "91-11-27667647",
+   "email": "dean_medical@du.ac.in",
+   "website": "http://fmsc.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-surgery",
+   "programmes": [
+    {
+     "name": "Ph.D. — Surgery",
+     "level": "Ph.D.",
+     "id": "ph-d-surgery"
+    }
+   ]
+  },
+  {
+   "id": "radiology-radiotherapy-radiodiagnosis-radiation-medicine",
+   "name": "Department of Radiology, Radiotherapy, Radiodiagnosis & Radiation Medicine",
+   "faculty": "Faculty of Medical Sciences",
+   "phone": "91-11-27667647",
+   "email": "dean_medical@du.ac.in",
+   "website": "http://fmsc.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-radiology-radiotherapy-radiodiagnosis-radiation-medicine",
+   "programmes": []
+  },
+  {
+   "id": "pulmonary-medicine",
+   "name": "Department of Pulmonary Medicine",
+   "faculty": "Faculty of Medical Sciences",
+   "phone": "91-11-27667647",
+   "email": "dean_medical@du.ac.in",
+   "website": "http://fmsc.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-pulmonary-medicine",
+   "programmes": []
+  },
+  {
+   "id": "psychiatry",
+   "name": "Department of Psychiatry",
+   "faculty": "Faculty of Medical Sciences",
+   "phone": "91-11-27667647",
+   "email": "dean_medical@du.ac.in",
+   "website": "http://fmsc.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-psychiatry",
+   "programmes": []
+  },
+  {
+   "id": "physiology",
+   "name": "Department of Physiology",
+   "faculty": "Faculty of Medical Sciences",
+   "phone": "91-11-27667647",
+   "email": "dean_medical@du.ac.in",
+   "website": "http://fmsc.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-physiology",
+   "programmes": []
+  },
+  {
+   "id": "pharmacology",
+   "name": "Department of Pharmacology",
+   "faculty": "Faculty of Medical Sciences",
+   "phone": "91-11-27667647",
+   "email": "dean_medical@du.ac.in",
+   "website": "http://fmsc.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-pharmacology",
+   "programmes": [
+    {
+     "name": "Ph.D. — Pharmacology",
+     "level": "Ph.D.",
+     "id": "ph-d-pharmacology"
+    }
+   ]
+  },
+  {
+   "id": "pathology",
+   "name": "Department of Pathology",
+   "faculty": "Faculty of Medical Sciences",
+   "phone": "91-11-27667647",
+   "email": "dean_medical@du.ac.in",
+   "website": "http://fmsc.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-pathology",
+   "programmes": [
+    {
+     "name": "Ph.D. — Pathology",
+     "level": "Ph.D.",
+     "id": "ph-d-pathology"
+    }
+   ]
+  },
+  {
+   "id": "paediatrics",
+   "name": "Department of Paediatrics",
+   "faculty": "Faculty of Medical Sciences",
+   "phone": "91-11-27667647",
+   "email": "dean_medical@du.ac.in",
+   "website": "http://fmsc.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-paediatrics",
+   "programmes": []
+  },
+  {
+   "id": "otolaryngology",
+   "name": "Department of Otolaryngology",
+   "faculty": "Faculty of Medical Sciences",
+   "phone": "91-11-27667647",
+   "email": "dean_medical@du.ac.in",
+   "website": "http://fmsc.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-otolaryngology",
+   "programmes": []
+  },
+  {
+   "id": "orthopaedics",
+   "name": "Department of Orthopaedics",
+   "faculty": "Faculty of Medical Sciences",
+   "phone": "+91-11-27667647",
+   "email": "dean_medical@du.ac.in",
+   "website": "http://fmsc.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-orthopaedics",
+   "programmes": []
+  },
+  {
+   "id": "music",
+   "name": "Department of Music",
+   "faculty": "Faculty of Music",
+   "phone": "91-11-27667608, 91-11-27667725",
+   "email": "dean_music@du.ac.in",
+   "website": "http://music.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-music",
+   "programmes": [
+    {
+     "name": "M.A. (Hindustani Music) Vocal/Instrumental (Sitar / Sarod / Guitar / Violin / Santoor)",
+     "level": "PG",
+     "id": "m-a-hindustani-music-vocal-instrumental-sitar-sarod-guitar-violin-santoor"
+    },
+    {
+     "name": "M.A. (Karnataka Music) Vocal/Instrumental",
+     "level": "PG",
+     "id": "m-a-karnataka-music-vocal-instrumental"
+    },
+    {
+     "name": "M.A. Percussion (Tabla/Pakhawaj)",
+     "level": "PG",
+     "id": "m-a-percussion-tabla-pakhawaj"
+    },
+    {
+     "name": "Ph.D. — Music (Faculty of Music & Fine Arts)",
+     "level": "Ph.D.",
+     "id": "ph-d-music-faculty-of-music-fine-arts"
+    }
+   ]
+  },
+  {
+   "id": "fine-arts",
+   "name": "Department of Fine Arts",
+   "faculty": "Faculty of Music",
+   "phone": "+91 82878 00281 +91 96509 29013",
+   "email": "head@music.du.ac.in",
+   "website": "http://music.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-fine-arts",
+   "programmes": [
+    {
+     "name": "Ph.D. — Fine Arts",
+     "level": "Ph.D.",
+     "id": "ph-d-fine-arts"
+    }
+   ]
+  },
+  {
+   "id": "distance-continuing-education",
+   "name": "Department of Distance & Continuing Education",
+   "faculty": "Faculty of Open Learning",
+   "phone": "91-11-27666776",
+   "email": "",
+   "website": "http://sol.du.ac.in/",
+   "duPage": "https://www.du.ac.in/index.php?page=distance-continuing-education",
+   "programmes": []
+  },
+  {
+   "id": "zoology",
+   "name": "Department of Zoology",
+   "faculty": "Faculty of Science",
+   "phone": "91-11-27667985",
+   "email": "head@zoology.du.ac.in",
+   "website": "http://zoology.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-zoology",
+   "programmes": [
+    {
+     "name": "M.Sc. Zoology",
+     "level": "PG",
+     "id": "m-sc-zoology"
+    },
+    {
+     "name": "Ph.D. — Zoology",
+     "level": "Ph.D.",
+     "id": "ph-d-zoology"
+    }
+   ]
+  },
+  {
+   "id": "physics-astrophysics",
+   "name": "Department of Physics & Astrophysics",
+   "faculty": "Faculty of Science",
+   "phone": "91-11-27666796",
+   "email": "head@physics.du.ac.in",
+   "website": "http://physics.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-physics-astrophysics",
+   "programmes": [
+    {
+     "name": "M.Sc. Physics",
+     "level": "PG",
+     "id": "m-sc-physics"
+    },
+    {
+     "name": "Ph.D. — Physics & Astrophysics",
+     "level": "Ph.D.",
+     "id": "ph-d-physics-astrophysics"
+    }
+   ]
+  },
+  {
+   "id": "geology",
+   "name": "Department of Geology",
+   "faculty": "Faculty of Science",
+   "phone": "91-11-27667073",
+   "email": "head@geology.du.ac.in",
+   "website": "http://geology.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-geology",
+   "programmes": [
+    {
+     "name": "M.Sc. Geology",
+     "level": "PG",
+     "id": "m-sc-geology"
+    },
+    {
+     "name": "Ph.D. — Geology",
+     "level": "Ph.D.",
+     "id": "ph-d-geology"
+    }
+   ]
+  },
+  {
+   "id": "environmental-studies",
+   "name": "Department of Environmental Studies",
+   "faculty": "Faculty of Science",
+   "phone": "91-11-27667125",
+   "email": "head@es.du.ac.in",
+   "website": "http://es.du.ac.in/web",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-environmental-studies",
+   "programmes": [
+    {
+     "name": "M.A. Environmental Studies",
+     "level": "PG",
+     "id": "m-a-environmental-studies"
+    },
+    {
+     "name": "M.Sc. Environmental Sciences",
+     "level": "PG",
+     "id": "m-sc-environmental-sciences"
+    },
+    {
+     "name": "Ph.D. — Environmental Studies",
+     "level": "Ph.D.",
+     "id": "ph-d-environmental-studies"
+    }
+   ]
+  },
+  {
+   "id": "chemistry",
+   "name": "Department of Chemistry",
+   "faculty": "Faculty of Science",
+   "phone": "91-11-27667794",
+   "email": "head@chemistry.du.ac.in",
+   "website": "http://chemistry.du.ac.in/",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-chemistry",
+   "programmes": [
+    {
+     "name": "M.Sc. Chemistry",
+     "level": "PG",
+     "id": "m-sc-chemistry"
+    },
+    {
+     "name": "Ph.D. — Chemistry",
+     "level": "Ph.D.",
+     "id": "ph-d-chemistry"
+    }
+   ]
+  },
+  {
+   "id": "botany",
+   "name": "Department of Botany",
+   "faculty": "Faculty of Science",
+   "phone": "91-11-27667573",
+   "email": "head@botany.du.ac.in",
+   "website": "http://botany.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-botany",
+   "programmes": [
+    {
+     "name": "M.Sc. Botany",
+     "level": "PG",
+     "id": "m-sc-botany"
+    },
+    {
+     "name": "Ph.D. — Botany",
+     "level": "Ph.D.",
+     "id": "ph-d-botany"
+    }
+   ]
+  },
+  {
+   "id": "anthropology",
+   "name": "Department of Anthropology",
+   "faculty": "Faculty of Science",
+   "phone": "91-11-27667329",
+   "email": "head@anthro.du.ac.in",
+   "website": "http://anthro.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-anthropology",
+   "programmes": [
+    {
+     "name": "M.Sc. Anthropology",
+     "level": "PG",
+     "id": "m-sc-anthropology"
+    },
+    {
+     "name": "M.Sc. Forensic Science",
+     "level": "PG",
+     "id": "m-sc-forensic-science"
+    },
+    {
+     "name": "Ph.D. — Anthropology",
+     "level": "Ph.D.",
+     "id": "ph-d-anthropology"
+    }
+   ]
+  },
+  {
+   "id": "pharmacy",
+   "name": "Department of Pharmacy",
+   "faculty": "Faculty of Science",
+   "phone": "91-11-26563342, 91-11-26563771, 91-11-24364213",
+   "email": "",
+   "website": "",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-pharmacy",
+   "programmes": []
+  },
+  {
+   "id": "home-science",
+   "name": "Department of Home Science",
+   "faculty": "Faculty of Science",
+   "phone": "011-23711222",
+   "email": "director@lic.du.ac.in",
+   "website": "http://www.ladyirwin.edu.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-home-science",
+   "programmes": [
+    {
+     "name": "Ph.D. — Home Science",
+     "level": "Ph.D.",
+     "id": "ph-d-home-science"
+    }
+   ]
+  },
+  {
+   "id": "nursing",
+   "name": "Department of Nursing",
+   "faculty": "Faculty of Science",
+   "phone": "19-11-26435397, 91-11-26436788",
+   "email": "",
+   "website": "",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-nursing",
+   "programmes": []
+  },
+  {
+   "id": "sociology",
+   "name": "Department of Sociology",
+   "faculty": "Faculty of Social Sciences",
+   "phone": "91-11-27667858",
+   "email": "head@sociology.du.ac.in",
+   "website": "http://sociology.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-sociology",
+   "programmes": [
+    {
+     "name": "M.A. Sociology",
+     "level": "PG",
+     "id": "m-a-sociology"
+    },
+    {
+     "name": "Ph.D. — Sociology",
+     "level": "Ph.D.",
+     "id": "ph-d-sociology"
+    }
+   ]
+  },
+  {
+   "id": "political-science",
+   "name": "Department of Political Science",
+   "faculty": "Faculty of Social Sciences",
+   "phone": "91-11-27666670",
+   "email": "head@polscience.du.ac.in",
+   "website": "http://www.polscience.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-political-science",
+   "programmes": [
+    {
+     "name": "M.A. Political Science",
+     "level": "PG",
+     "id": "m-a-political-science"
+    },
+    {
+     "name": "Ph.D. — Political Science",
+     "level": "Ph.D.",
+     "id": "ph-d-political-science"
+    }
+   ]
+  },
+  {
+   "id": "economics",
+   "name": "Department of Economics",
+   "faculty": "Faculty of Social Sciences",
+   "phone": "91-11-27667725",
+   "email": "head@economics.du.ac.in",
+   "website": "http://econdse.org",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-economics",
+   "programmes": [
+    {
+     "name": "M.A. Economics",
+     "level": "PG",
+     "id": "m-a-economics"
+    },
+    {
+     "name": "Ph.D. — Economics",
+     "level": "Ph.D.",
+     "id": "ph-d-economics"
+    }
+   ]
+  },
+  {
+   "id": "east-asian-studies",
+   "name": "Department of East Asian Studies",
+   "faculty": "Faculty of Social Sciences",
+   "phone": "91-11-27666675",
+   "email": "head@eas.du.ac.in",
+   "website": "http://fss.du.ac.in/east.html",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-east-asian-studies",
+   "programmes": [
+    {
+     "name": "M.A. East Asian Studies",
+     "level": "PG",
+     "id": "m-a-east-asian-studies"
+    },
+    {
+     "name": "M.A. Chinese",
+     "level": "PG",
+     "id": "m-a-chinese"
+    },
+    {
+     "name": "M.A. Japanese",
+     "level": "PG",
+     "id": "m-a-japanese"
+    },
+    {
+     "name": "Ph.D. — East Asian Studies",
+     "level": "Ph.D.",
+     "id": "ph-d-east-asian-studies"
+    }
+   ]
+  },
+  {
+   "id": "delhi-school-of-journalism",
+   "name": "Delhi School of Journalism",
+   "faculty": "Faculty of Social Sciences",
+   "phone": "9811098070",
+   "email": "head@dsj.du.ac.in",
+   "website": "http://dsj.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=delhi-school-of-journalism",
+   "programmes": [
+    {
+     "name": "M.A. Journalism",
+     "level": "PG",
+     "id": "m-a-journalism"
+    }
+   ]
+  },
+  {
+   "id": "african-studies",
+   "name": "Department of African Studies",
+   "faculty": "Faculty of Social Sciences",
+   "phone": "91-11-27666673",
+   "email": "head@as.du.ac.in",
+   "website": "http://as.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-african-studies",
+   "programmes": [
+    {
+     "name": "M.A. African Studies",
+     "level": "PG",
+     "id": "m-a-african-studies"
+    },
+    {
+     "name": "Ph.D. — African Studies",
+     "level": "Ph.D.",
+     "id": "ph-d-african-studies"
+    }
+   ]
+  },
+  {
+   "id": "continuing-education-and-extension",
+   "name": "Department of Continuing Education and Extension",
+   "faculty": "Faculty of Social Sciences",
+   "phone": "011-27667280",
+   "email": "head@ace.du.ac.in",
+   "website": "http://dacee.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-adult-continuing-education-extension",
+   "programmes": [
+    {
+     "name": "M.A. Lifelong Learning and Extension",
+     "level": "PG",
+     "id": "m-a-lifelong-learning-and-extension"
+    },
+    {
+     "name": "M.A. Tourism Management",
+     "level": "PG",
+     "id": "m-a-tourism-management"
+    }
+   ]
+  },
+  {
+   "id": "geography",
+   "name": "Department of Geography",
+   "faculty": "Faculty of Social Sciences",
+   "phone": "91-11-27666491",
+   "email": "head@geography.du.ac.in",
+   "website": "http://geography.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-geography",
+   "programmes": [
+    {
+     "name": "M.A. Geography",
+     "level": "PG",
+     "id": "m-a-geography"
+    },
+    {
+     "name": "Ph.D. — Geography",
+     "level": "Ph.D.",
+     "id": "ph-d-geography"
+    }
+   ]
+  },
+  {
+   "id": "social-work",
+   "name": "Department of Social Work",
+   "faculty": "Faculty of Social Sciences",
+   "phone": "91-11-27667881,91-11-27667881",
+   "email": "head@socialwork.du.ac.in",
+   "website": "http://socialwork.du.ac.in/",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-social-work",
+   "programmes": [
+    {
+     "name": "M.A. Social Work",
+     "level": "PG",
+     "id": "m-a-social-work"
+    },
+    {
+     "name": "Ph.D. — Social Work",
+     "level": "Ph.D.",
+     "id": "ph-d-social-work"
+    }
+   ]
+  },
+  {
+   "id": "history",
+   "name": "Department of History",
+   "faculty": "Faculty of Social Sciences",
+   "phone": "91-11-27666659",
+   "email": "head@history.du.ac.in",
+   "website": "http://history.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-history",
+   "programmes": [
+    {
+     "name": "M.A. History",
+     "level": "PG",
+     "id": "m-a-history"
+    },
+    {
+     "name": "Ph.D. — History",
+     "level": "Ph.D.",
+     "id": "ph-d-history"
+    }
+   ]
+  },
+  {
+   "id": "electrical-engineering",
+   "name": "Department of Electrical Engineering",
+   "faculty": "Faculty of Technology",
+   "phone": "",
+   "email": "office@fot.du.ac.in; dean_fot@du.ac.in",
+   "website": "http://fot.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-electrical-engineering",
+   "programmes": []
+  },
+  {
+   "id": "electronics-communication-engineering",
+   "name": "Department of Electronics & Communication Engineering",
+   "faculty": "Faculty of Technology",
+   "phone": "",
+   "email": "office@fot.du.ac.in; dean_fot@du.ac.in",
+   "website": "http://fot.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-electronics-communication-engineering",
+   "programmes": []
+  },
+  {
+   "id": "computer-engineering",
+   "name": "Department of Computer Engineering",
+   "faculty": "Faculty of Technology",
+   "phone": "",
+   "email": "office@fot.du.ac.in; dean_fot@du.ac.in",
+   "website": "http://fot.du.ac.in",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-computer-engineering",
+   "programmes": []
+  },
+  {
+   "id": "applied-sciences-humanities",
+   "name": "Department of Applied Sciences & Humanities",
+   "faculty": "Faculty of Technology",
+   "phone": "",
+   "email": "office@fot.du.ac.in; dean_fot@du.ac.in",
+   "website": "",
+   "duPage": "https://www.du.ac.in/",
+   "programmes": []
+  },
+  {
+   "id": "ayurvedic-unani-medicine",
+   "name": "Department of Ayurvedic & Unani Medicine",
+   "faculty": "Affiliated Faculties",
+   "phone": "91-11-23524180",
+   "email": "",
+   "website": "",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-ayurvedic-unani-medicine",
+   "programmes": []
+  },
+  {
+   "id": "homeopathic-medicine",
+   "name": "Department of Homeopathic Medicine",
+   "faculty": "Affiliated Faculties",
+   "phone": "",
+   "email": "",
+   "website": "",
+   "duPage": "https://www.du.ac.in/index.php?page=department-of-homeopathic-medicine",
+   "programmes": []
+  }
+ ]
+}

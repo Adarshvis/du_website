@@ -210,6 +210,23 @@ export const getDuThemeSettings = () => findDuGlobal('du-theme-settings')
 export const getDuHeaderData = () => findDuGlobal('du-header')
 export const getDuFooterData = () => findDuGlobal('du-footer')
 
+/** When Template 5 content last changed: the newest of any du-page and the header / footer globals. */
+export const getDuLastUpdated = cache(async (): Promise<string | null> => {
+  const payload = await getSafePayload()
+  if (!payload) return null
+  try {
+    const [page, header, footer] = await Promise.all([
+      payload.find({ collection: 'du-pages', sort: '-updatedAt', limit: 1, depth: 0, select: { updatedAt: true } as any }),
+      findDuGlobal('du-header'),
+      findDuGlobal('du-footer'),
+    ])
+    const dates = [page.docs[0]?.updatedAt, (header as any)?.updatedAt, (footer as any)?.updatedAt].filter(Boolean).map((d) => new Date(d as string).getTime())
+    return dates.length ? new Date(Math.max(...dates)).toISOString() : null
+  } catch {
+    return null
+  }
+})
+
 export const getDuPageBySlug = cache(async (slug: string) => {
   const payload = await getSafePayload()
   if (!payload) return null
