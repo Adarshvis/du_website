@@ -2408,3 +2408,132 @@ html[data-hero=photo] .hero .slide .btn:is(:hover,:focus-visible) svg{transform:
   .dt-table tbody tr:has(td.dt-img){position:relative;min-height:calc(52px + 1.4rem);padding-left:calc(.85rem + 52px + .8rem)}
   .dt-table tr:has(td.dt-img) td.dt-img{position:absolute;left:.85rem;top:.7rem;float:none;margin:0}
 }
+@media (max-width:767px){
+  /* "New" sits at the end of the title; a new notice shows its whole title so the marker is never cut off by the 2-line limit */
+  .ne .notice__new{margin:0 0 0 .45rem}
+  .ne .notice:has(.notice__new) .notice__text a{-webkit-line-clamp:unset;display:block;overflow:visible}
+}
+
+/* ==== Footer, Dec 2026: a hybrid of Oxford, Stanford and Sydney on one deep DU purple (#291036).
+   Oxford: the logo column at the left. Stanford: compact link columns, a bold row of key links, then
+   policies and ©. Sydney: plain white sans text, bold headings, serif only for the motto, hairlines, plain
+   social glyphs. A small campus map sits in the last column. Same content as before. ==== */
+.footer.footer--hybrid{--fl:rgb(255 255 255/.14);--focus-c:var(--c-gold-300);background:#291036;border-top:0;color:#fff;font-size:1rem}
+.footer.footer--hybrid a{color:#fff;text-decoration:none}
+.footer.footer--hybrid a:hover{text-decoration:underline;text-decoration-color:var(--c-gold-300);text-underline-offset:3px}
+
+/* 1. top row: brand column · link columns · small map */
+.footer.footer--hybrid .footer__top{display:grid;grid-template-columns:minmax(220px,1.25fr) minmax(0,4fr) minmax(240px,1.3fr);gap:2.5rem;align-items:start;padding-top:clamp(3rem,2.2rem + 2vw,4.25rem);padding-bottom:3rem}
+
+.footer.footer--hybrid .footer__logo{display:inline-block}
+.footer.footer--hybrid .footer__logo img{display:block;height:60px;width:auto}
+.footer.footer--hybrid .footer__motto{margin:1.3rem 0 0;font-family:"Tiro Devanagari Sanskrit",var(--font-royal);font-size:1.3rem;line-height:1.35;color:#fff}
+.footer.footer--hybrid .footer__motto-en{margin:.1rem 0 0;font-family:var(--font-royal);font-style:italic;font-size:1.02rem;line-height:1.4;color:rgb(255 255 255/.7)}
+.footer.footer--hybrid .footer__addr{display:flex;flex-direction:column;gap:.85rem;margin:1.5rem 0 0;padding:1.4rem 0 0;border-top:1px solid var(--fl);list-style:none}
+.footer.footer--hybrid .footer__addr li{display:flex;flex-direction:row;align-items:flex-start;gap:.55rem;text-align:left}
+.footer.footer--hybrid .footer__pin{flex:none;width:auto;height:auto;margin-top:.2rem;background:none;box-shadow:none}
+.footer.footer--hybrid .footer__addr .ico{color:var(--c-gold-300)}
+.footer.footer--hybrid .footer__addr address{display:block;margin:0;font-style:normal;font-size:.9rem;line-height:1.5;color:rgb(255 255 255/.72)}
+.footer.footer--hybrid .footer__addr b{display:block;margin:0 0 .05rem;font-size:.95rem;font-weight:700;color:#fff}
+.footer.footer--hybrid .footer__addr a{color:inherit}
+.footer.footer--hybrid .footer__lines{display:flex;flex-direction:column;align-items:flex-start;gap:.35rem;margin-top:.9rem}
+.footer.footer--hybrid .footer__line{display:inline-flex;align-items:center;gap:.45rem;font-size:.9rem;color:#fff}
+.footer.footer--hybrid .footer__line .ico{color:var(--c-gold-300)}
+.footer.footer--hybrid .footer__side{display:flex;flex-direction:column;align-items:flex-start;gap:.7rem;margin-top:1.4rem}
+.footer.footer--hybrid .footer__cta{display:inline-flex;align-items:center;gap:.4rem;min-height:32px;font-weight:700;color:#fff}
+.footer.footer--hybrid .footer__social{display:block;padding:0;border:0}
+.footer.footer--hybrid .footer__social ul{display:flex;gap:.15rem;margin:0 0 0 -.6rem;padding:0;list-style:none}
+.footer.footer--hybrid .footer__social a{display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:0;background:transparent;color:#fff}
+.footer.footer--hybrid .footer__social a:hover{background:transparent;color:var(--c-gold-300)}
+
+.footer.footer--hybrid .footer__cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.75rem;padding:0}
+.footer.footer--hybrid .footer__col summary{list-style:none;display:flex;align-items:center;justify-content:space-between;cursor:default;pointer-events:none}
+.footer.footer--hybrid .footer__col summary::-webkit-details-marker{display:none}
+.footer.footer--hybrid .footer__col summary .ico{display:none}
+.footer.footer--hybrid .footer__col h2{margin:0 0 1rem;font-family:var(--font-body);font-size:1rem;font-weight:700;line-height:1.3;letter-spacing:0;text-transform:none;color:#fff}
+.footer.footer--hybrid .footer__col ul{margin:0;padding:0;list-style:none}
+.footer.footer--hybrid .footer__col li{padding:.28rem 0}
+.footer.footer--hybrid .footer__col a{font-size:.95rem;line-height:1.4;color:rgb(255 255 255/.84)}
+.footer.footer--hybrid .footer__col a:hover{color:#fff}
+.footer.footer--hybrid .footer__ext{display:inline-block;flex:none;width:.72em;height:.72em;margin:0 0 0 .3em;vertical-align:-.02em;color:rgb(255 255 255/.5);transform:none;transition:none}
+.footer.footer--hybrid a:hover .footer__ext{color:#fff;transform:none}
+
+/* the small map */
+.footer.footer--hybrid .footer-osm{padding:0;border:0}
+.footer.footer--hybrid .footer-osm__head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem;margin:0 0 .75rem}
+.footer.footer--hybrid .footer-osm__title{flex:1 0 100%;margin:0;font-family:var(--font-body);font-size:1rem;font-weight:700;line-height:1.3;color:#fff}
+.footer.footer--hybrid .footer-osm__tabs{display:inline-flex;gap:1rem;margin:0;padding:0;border:0;border-radius:0;background:none}
+.footer.footer--hybrid .footer-osm__tab{padding:.15rem 0;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;font-size:.88rem;font-weight:600;color:rgb(255 255 255/.7)}
+.footer.footer--hybrid .footer-osm__tab:hover{background:none;color:#fff}
+.footer.footer--hybrid .footer-osm__tab[aria-selected=true]{background:none;color:#fff;border-bottom-color:var(--c-gold-300)}
+.footer.footer--hybrid .footer-osm__tab:focus-visible{outline:2px solid var(--c-gold-300);outline-offset:3px}
+.footer.footer--hybrid .footer-osm__link{font-size:.85rem;font-weight:600;color:rgb(255 255 255/.84)}
+.footer.footer--hybrid .footer-osm__link :is(svg,.ico){color:rgb(255 255 255/.5)}
+.footer.footer--hybrid .footer-osm__frame-wrap{height:190px!important;border:1px solid var(--fl);border-radius:6px;background:#3a2448}
+.footer.footer--hybrid .footer-osm__stage{height:100%!important}
+
+/* 2. Government of India: Stanford's bold row of key links, after one hairline (it stops at the content edges) */
+.footer.footer--hybrid .footer__gov{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.6rem;padding-top:1.5rem;padding-bottom:1rem;border-top:0;background:linear-gradient(var(--fl),var(--fl)) var(--gutter) 0/calc(100% - 2*var(--gutter)) 1px no-repeat}
+.footer.footer--hybrid .footer__gov h2{margin:0;font-family:var(--font-body);font-size:.85rem;font-weight:600;letter-spacing:0;text-transform:none;color:rgb(255 255 255/.6)}
+.footer.footer--hybrid .footer__gov ul{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin:0;padding:0;list-style:none}
+.footer.footer--hybrid .footer__gov a{font-weight:700;color:#fff}
+
+/* 3. policies and credits */
+.footer.footer--hybrid .footer__bar{background:transparent;color:rgb(255 255 255/.66)}
+.footer.footer--hybrid .footer__bar-in{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.6rem 2rem;padding-top:0;padding-bottom:2.25rem}
+.footer.footer--hybrid .footer__legal{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;margin:0;padding:0;list-style:none;font-size:.9rem}
+.footer.footer--hybrid .footer__legal a{color:#fff}
+.footer.footer--hybrid .footer__hi{margin:0;text-align:right}
+.footer.footer--hybrid :is(.footer__own,.footer__upd){margin:0;font-size:.84rem;color:rgb(255 255 255/.66)}
+.footer.footer--hybrid .footer__upd{text-align:right}
+
+/* tablets: logo column and map side by side, the four link columns underneath */
+@media (max-width:1100px){
+  .footer.footer--hybrid .footer__top{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.5rem 2rem}
+  .footer.footer--hybrid .footer__cols{grid-column:1/-1;grid-row:2}
+  .footer.footer--hybrid .footer__mapcol{grid-column:2;grid-row:1}
+}
+@media (min-width:768px) and (max-width:900px){
+  .footer.footer--hybrid .footer__cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* phones: everything stacked (as on Sydney); the link sections open on a tap */
+@media (max-width:767px){
+  .footer.footer--hybrid .footer__top{grid-template-columns:1fr;gap:1.75rem;padding-top:2.5rem;padding-bottom:2rem}
+  .footer.footer--hybrid :is(.footer__cols,.footer__mapcol){grid-column:auto;grid-row:auto}
+  .footer.footer--hybrid .footer__logo img{height:56px}
+  .footer.footer--hybrid .footer__addr{margin-top:1.25rem;padding-top:1.25rem}
+  .footer.footer--hybrid .footer__lines{justify-content:flex-start}
+  .footer.footer--hybrid .footer__side{flex-direction:row;justify-content:space-between;align-items:center;width:100%}
+  .footer.footer--hybrid .footer__cols{grid-template-columns:1fr;gap:0;border-top:1px solid var(--fl)}
+  .footer.footer--hybrid .footer__col{border-bottom:1px solid var(--fl)}
+  .footer.footer--hybrid .footer__col summary{min-height:52px;cursor:pointer;pointer-events:auto}
+  .footer.footer--hybrid .footer__col summary .ico{display:block;color:var(--c-gold-300);transition:transform .2s}
+  .footer.footer--hybrid .footer__col[open] summary .ico{transform:rotate(180deg)}
+  .footer.footer--hybrid .footer__col summary:focus-visible{outline:2px solid var(--c-gold-300);outline-offset:2px}
+  .footer.footer--hybrid .footer__col h2{margin:0}
+  .footer.footer--hybrid .footer__col ul{padding-bottom:.8rem}
+  .footer.footer--hybrid .footer__col li{padding:0}
+  .footer.footer--hybrid .footer__col a{display:block;padding:.55rem 0;font-size:1rem}
+  .footer.footer--hybrid .footer-osm__frame-wrap{height:200px!important}
+  .footer.footer--hybrid .footer__gov{display:block;padding-top:1.4rem}
+  .footer.footer--hybrid .footer__gov h2{margin:0 0 .4rem}
+  .footer.footer--hybrid .footer__gov ul{flex-direction:column;gap:0}
+  .footer.footer--hybrid .footer__gov li a{display:inline-flex;padding:.4rem 0}
+  .footer.footer--hybrid .footer__bar-in{display:block;padding-bottom:5.5rem}
+  .footer.footer--hybrid .footer__legal{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}
+  .footer.footer--hybrid .footer__legal a{display:inline-flex;padding:.45rem 0}
+  .footer.footer--hybrid .footer__hi{margin:1rem 0 0;padding-top:1rem;border-top:1px solid var(--fl);text-align:left;font-size:.88rem;line-height:1.8}
+  .footer.footer--hybrid .footer__own{margin-top:1rem;line-height:1.6}
+  .footer.footer--hybrid .footer__own > span:not(.footer__sep){display:block}
+  .footer.footer--hybrid .footer__own .footer__sep{display:none}
+  .footer.footer--hybrid .footer__upd{margin-top:.5rem;text-align:left}
+}
+@media (prefers-reduced-motion:reduce){.footer.footer--hybrid .footer__col summary .ico{transition:none}}
+.footer.footer--hybrid .footer__nowrap{white-space:nowrap}
+.footer.footer--hybrid .footer__addr{align-items:stretch}
+@media (max-width:767px){
+  /* inline-block, not inline-flex: flex drops the space before a link's last word */
+  .footer.footer--hybrid :is(.footer__gov li a,.footer__legal a){display:inline-block}
+}
+.footer.footer--hybrid .footer__side{grid-column:auto;border-top:0;padding-top:0}

@@ -1,17 +1,19 @@
 /**
- * Template 5 (du) footer, in four parts:
- *  1. contact band: logo, campus addresses, phone / email (when set), "Contact us", social icons
- *  2. link columns (Study at DU, The University, Notices & Services, Student Welfare). Each is a
- *     <details>: always open on wider screens; on phones du.js closes them so each opens on a tap
- *  3. one line of Government of India links
- *  4. dark bar: website policies and help links, Hindi domains, ©, maintainer, and the date the
- *     site content last changed (worked out from the CMS, not typed in)
- * The campus map (OpenStreetMap, loaded only when scrolled near) sits between the columns and the
- * Government of India line; Contact Us shows it too.
+ * Template 5 (du) footer, Dec 2026: a hybrid of Oxford, Stanford and Sydney, on one deep DU purple (#291036).
+ *  1. top row, in three parts:
+ *     - brand column (Oxford): the white-text DU logo, the motto (निष्ठा धृति सत्यम्) and its meaning,
+ *       the campus addresses, phone / email (when set), "Contact us" and the social icons
+ *     - link columns (Stanford): Study at DU, The University, Notices & Services, Student Welfare. Each is a
+ *       <details>: always open on wider screens; on phones du.js closes them so each opens on a tap
+ *     - a small campus map (OpenStreetMap, loaded only when scrolled near); Contact Us shows it too
+ *  2. Government of India links, in bold (Stanford's row of key links)
+ *  3. website policies and help links, Hindi domains, ©, maintainer, and the date the site content
+ *     last changed (worked out from the CMS, not typed in)
+ * Type and colour follow Sydney: plain white sans links, bold headings, serif only for the motto.
  */
 import React from 'react'
 import { FooterOsmMap } from '../FooterOsmMap'
-import { A, arr, Img, isExternalUrl, str, type Any } from './lib'
+import { A, arr, isExternalUrl, str, type Any } from './lib'
 import { Icon } from './DuIcons'
 
 const SOCIAL_ICON: Record<string, string> = {
@@ -22,6 +24,12 @@ const SOCIAL_ICON: Record<string, string> = {
   linkedin: 'linkedin',
   globe: 'globe',
 }
+
+/** The DU logo with its lettering in white, for the dark footer (made from du-assets/images/logo.png). */
+const LOGO_ON_DARK = '/du-assets/images/logo-white.png'
+
+/** The University motto and its meaning. Kept in code for now; can move into the Footer settings in the CMS later. */
+const MOTTO = { sa: 'निष्ठा धृति सत्यम्', en: 'Dedication, Steadfastness, Truth' }
 
 /** "(opens external site)" for screen readers, plus a small "opens elsewhere" icon for everyone. */
 function Ext({ href }: { href?: string | null }) {
@@ -37,8 +45,36 @@ function Ext({ href }: { href?: string | null }) {
   )
 }
 
-/** Keeps "New Delhi – 110021" together so a city or PIN code never sits alone on a line. */
-const keepPin = (t: string) => String(t).replace(/New Delhi/g, 'New\u00a0Delhi').replace(/(\S+)\s+([–-])\s+(\d{6})/g, '$1\u00a0$2\u00a0$3')
+/** A link's words with the "opens elsewhere" icon glued to the last word, so the icon never wraps onto a line by itself. */
+function LinkText({ label, href }: { label: string; href?: string | null }) {
+  const text = String(label)
+  if (!isExternalUrl(href)) return <>{text}</>
+  const cut = text.lastIndexOf(' ')
+  return (
+    <>
+      {cut > 0 ? text.slice(0, cut + 1) : null}
+      <span className="footer__nowrap">
+        {cut > 0 ? text.slice(cut + 1) : text}
+        <Ext href={href} />
+      </span>
+    </>
+  )
+}
+
+/** Keeps "New Delhi – 110021" on one line, so a city or PIN code never sits alone (non-breaking spaces alone
+ *  are not enough: Chrome still breaks after the dash). */
+const keepPin = (t: string): React.ReactNode => {
+  const s = String(t)
+  const m = s.match(/((?:New\s+)?\S+)\s+([–-])\s+(\d{6})/)
+  if (!m || m.index === undefined) return s
+  return (
+    <>
+      {s.slice(0, m.index)}
+      <span className="footer__nowrap">{`${m[1].replace(/\s+/g, '\u00a0')}\u00a0${m[2]}\u00a0${m[3]}`}</span>
+      {s.slice(m.index + m[0].length)}
+    </>
+  )
+}
 
 const fmtDate = (iso?: string | null) => {
   if (!iso) return ''
@@ -63,48 +99,52 @@ export function DuFooter({ data, lastUpdated }: { data: Any; lastUpdated?: strin
   const year = new Date().getFullYear()
   const copyright = `© ${bar.showDynamicYear === false ? '' : `${year} `}${str(bar.copyrightText) || 'University of Delhi'}`.trim()
   const updated = fmtDate(lastUpdated)
+  const hasMap = data?.osm?.mode === 'openstreetmap'
 
   return (
-    <footer className="footer footer--v2" id="footer">
-      {/* 1. contact band */}
-      <div className="footer__contact">
-        <div className="wrap footer__contact-in">
-          {b.logo ? (
-            <A href="/" className="footer__logo" aria-label={str(b.logoAlt) || 'University of Delhi — home'}>
-              <Img media={b.logo} alt="" />
-            </A>
+    <footer className="footer footer--hybrid" id="footer">
+      {/* 1. brand column · link columns · small map */}
+      <div className="wrap footer__top">
+        <div className="footer__brandcol">
+          <A href="/" className="footer__logo" aria-label={str(b.logoAlt) || 'University of Delhi — home'}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={LOGO_ON_DARK} alt="" width={600} height={174} loading="lazy" decoding="async" />
+          </A>
+          <p className="footer__motto" lang="sa">
+            {MOTTO.sa}
+          </p>
+          <p className="footer__motto-en">{MOTTO.en}</p>
+
+          {addresses.length ? (
+            <ul className="footer__addr">
+              {addresses.map((c: Any, i: number) => (
+                <li key={i}>
+                  <span className="footer__pin" aria-hidden="true">
+                    <Icon name="map-pin" size={16} />
+                  </span>
+                  <address>
+                    {str(c.title) ? <b>{c.title}</b> : null}
+                    {str(c.url) ? <A href={c.url}>{keepPin(c.text)}</A> : <span>{keepPin(c.text)}</span>}
+                  </address>
+                </li>
+              ))}
+            </ul>
           ) : null}
-          <div className="footer__reach">
-            {addresses.length ? (
-              <ul className="footer__addr">
-                {addresses.map((c: Any, i: number) => (
-                  <li key={i}>
-                    <span className="footer__pin" aria-hidden="true">
-                      <Icon name="map-pin" size={18} />
-                    </span>
-                    <address>
-                      {str(c.title) ? <b>{c.title}</b> : null}
-                      {str(c.url) ? <A href={c.url}>{keepPin(c.text)}</A> : <span>{keepPin(c.text)}</span>}
-                    </address>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-            {reach.length ? (
-              <div className="footer__lines">
-                {reach.map((c: Any, i: number) => {
-                  const href = str(c.url) || (c.icon === 'phone' ? `tel:${String(c.text).replace(/[^\d+]/g, '')}` : c.icon === 'mail' ? `mailto:${c.text}` : '')
-                  return (
-                    <span key={i} className="footer__line">
-                      <Icon name={c.icon} size={16} />
-                      {str(c.title) ? <span className="sr">{c.title}: </span> : null}
-                      {href ? <a href={href}>{c.text}</a> : c.text}
-                    </span>
-                  )
-                })}
-              </div>
-            ) : null}
-          </div>
+          {reach.length ? (
+            <div className="footer__lines">
+              {reach.map((c: Any, i: number) => {
+                const href = str(c.url) || (c.icon === 'phone' ? `tel:${String(c.text).replace(/[^\d+]/g, '')}` : c.icon === 'mail' ? `mailto:${c.text}` : '')
+                return (
+                  <span key={i} className="footer__line">
+                    <Icon name={c.icon} size={16} />
+                    {str(c.title) ? <span className="sr">{c.title}: </span> : null}
+                    {href ? <a href={href}>{c.text}</a> : c.text}
+                  </span>
+                )
+              })}
+            </div>
+          ) : null}
+
           <div className="footer__side">
             {contactLink ? (
               <A href={contactLink.url} className="footer__cta">
@@ -119,7 +159,7 @@ export function DuFooter({ data, lastUpdated }: { data: Any; lastUpdated?: strin
                   {socialLinks.map((l: Any, i: number) => (
                     <li key={i}>
                       <A href={l.url} newTab aria-label={`${str(l.label) || l.platform} (opens external site)`}>
-                        <Icon name={SOCIAL_ICON[l.platform] || 'globe'} size={18} />
+                        <Icon name={SOCIAL_ICON[l.platform] || 'globe'} size={20} />
                       </A>
                     </li>
                   ))}
@@ -128,42 +168,39 @@ export function DuFooter({ data, lastUpdated }: { data: Any; lastUpdated?: strin
             ) : null}
           </div>
         </div>
+
+        {columns.length ? (
+          <nav className="footer__cols" aria-label="Footer">
+            {columns.map((col: Any, i: number) => (
+              <details key={i} className="footer__col" open data-footer-col="">
+                <summary>
+                  <h2>{col.heading}</h2>
+                  <Icon name="chevron-down" size={18} />
+                </summary>
+                <ul>
+                  {arr(col.links)
+                    .filter((l: Any) => str(l?.label) && str(l?.url))
+                    .map((l: Any, j: number) => (
+                      <li key={j}>
+                        <A href={l.url}>
+                          <LinkText label={l.label} href={l.url} />
+                        </A>
+                      </li>
+                    ))}
+                </ul>
+              </details>
+            ))}
+          </nav>
+        ) : null}
+
+        {hasMap ? (
+          <div className="footer__mapcol">
+            <FooterOsmMap osm={data.osm} />
+          </div>
+        ) : null}
       </div>
 
-      {/* 2. link columns */}
-      {columns.length ? (
-        <nav className="wrap footer__cols" aria-label="Footer">
-          {columns.map((col: Any, i: number) => (
-            <details key={i} className="footer__col" open data-footer-col="">
-              <summary>
-                <h2>{col.heading}</h2>
-                <Icon name="chevron-down" size={18} />
-              </summary>
-              <ul>
-                {arr(col.links)
-                  .filter((l: Any) => str(l?.label) && str(l?.url))
-                  .map((l: Any, j: number) => (
-                    <li key={j}>
-                      <A href={l.url}>
-                        {l.label}
-                        <Ext href={l.url} />
-                      </A>
-                    </li>
-                  ))}
-              </ul>
-            </details>
-          ))}
-        </nav>
-      ) : null}
-
-      {/* campus map */}
-      {data?.osm?.mode === 'openstreetmap' ? (
-        <div className="wrap footer__osm-wrap">
-          <FooterOsmMap osm={data.osm} />
-        </div>
-      ) : null}
-
-      {/* 3. Government of India */}
+      {/* 2. Government of India */}
       {govLinks.length ? (
         <div className="wrap footer__gov">
           <h2>{str(gov.title) || 'Government of India'}</h2>
@@ -171,8 +208,7 @@ export function DuFooter({ data, lastUpdated }: { data: Any; lastUpdated?: strin
             {govLinks.map((l: Any, i: number) => (
               <li key={i}>
                 <A href={l.url}>
-                  {l.label}
-                  <Ext href={l.url} />
+                  <LinkText label={l.label} href={l.url} />
                 </A>
               </li>
             ))}
@@ -180,7 +216,7 @@ export function DuFooter({ data, lastUpdated }: { data: Any; lastUpdated?: strin
         </div>
       ) : null}
 
-      {/* 4. bottom bar */}
+      {/* 3. policies and credits */}
       <div className="footer__bar">
         <div className="wrap footer__bar-in">
           {legal.length ? (
@@ -189,8 +225,7 @@ export function DuFooter({ data, lastUpdated }: { data: Any; lastUpdated?: strin
                 {legal.map((l: Any, i: number) => (
                   <li key={i}>
                     <A href={l.url}>
-                      {l.label}
-                      <Ext href={l.url} />
+                      <LinkText label={l.label} href={l.url} />
                     </A>
                   </li>
                 ))}

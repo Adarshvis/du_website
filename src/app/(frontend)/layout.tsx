@@ -297,7 +297,7 @@ export default async function FrontendLayout({
           />
           <link rel="preconnect" href="https://fonts.googleapis.com" />
           <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-          <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" precedence="du-fonts" />
+          <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Tiro+Devanagari+Sanskrit&display=swap" precedence="du-fonts" />
           {duFontLinks(duTheme).map((href) => (
             <link key={href} rel="stylesheet" href={href} precedence="du-fonts" />
           ))}

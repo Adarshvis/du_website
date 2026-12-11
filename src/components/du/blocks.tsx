@@ -238,13 +238,13 @@ export function DuNoticesBlock({ block, uid }: P) {
                         </span>
                         <div className="notice__text">
                           <A href={n.url}>
-                            {/* phones: a small inline "New" marker before the title (desktop keeps the tag below) */}
+                            {n.title}
+                            {/* phones: a small inline "New" marker at the end of the title (desktop keeps the tag below) */}
                             {n.isNew ? (
                               <span className="notice__new" aria-hidden="true">
                                 New
                               </span>
                             ) : null}
-                            {n.title}
                             <ExtSR href={n.url} />
                           </A>
                           <span className="notice__meta">
