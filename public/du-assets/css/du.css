@@ -2431,9 +2431,9 @@ html[data-hero=photo] .hero .slide .btn:is(:hover,:focus-visible) svg{transform:
 .footer.footer--hybrid .footer__logo{display:inline-flex;align-items:center;gap:11px;color:#fff}
 .footer.footer--hybrid .footer__logo:hover{text-decoration:none}
 .footer.footer--hybrid .footer__logo .footer__crest{display:block;flex:none;width:56px;height:auto}
-.footer.footer--hybrid .footer__name{display:flex;flex-direction:column;white-space:nowrap}
-.footer.footer--hybrid .footer__name-hi{padding-bottom:3px;border-bottom:1px solid rgb(255 255 255/.45);font-family:"Noto Serif Devanagari",var(--font-royal);font-weight:400;font-size:17.5px;line-height:1.3}
-.footer.footer--hybrid .footer__name-en{padding-top:5px;font-family:"Newsreader",var(--font-royal);font-variation-settings:"opsz" 72;font-weight:400;font-size:18px;line-height:1.05}
+.footer.footer--hybrid .footer__name{display:flex;flex-direction:column;white-space:nowrap;position:relative;top:2px} /* top:2px centres the letters themselves on the crest: Devanagari vowel signs rise above the line box */
+.footer.footer--hybrid .footer__name-hi{padding-bottom:0;border-bottom:1px solid rgb(255 255 255/.45);font-family:"Noto Serif Devanagari",var(--font-royal);font-weight:400;font-size:22.5px;line-height:1.2}
+.footer.footer--hybrid .footer__name-en{padding-top:7px;font-family:"Newsreader",var(--font-royal);font-variation-settings:"opsz" 72;font-weight:400;font-size:17.6px;line-height:1.05}
 .footer.footer--hybrid .footer__motto{margin:1.3rem 0 0;font-family:"Tiro Devanagari Sanskrit",var(--font-royal);font-size:1.3rem;line-height:1.35;color:#fff}
 .footer.footer--hybrid .footer__motto-en{margin:.1rem 0 0;font-family:var(--font-royal);font-style:italic;font-size:1.02rem;line-height:1.4;color:rgb(255 255 255/.7)}
 .footer.footer--hybrid .footer__addr{display:flex;flex-direction:column;gap:.85rem;margin:1.5rem 0 0;padding:1.4rem 0 0;border-top:1px solid var(--fl);list-style:none}
@@ -2543,3 +2543,133 @@ html[data-hero=photo] .hero .slide .btn:is(:hover,:focus-visible) svg{transform:
   .footer.footer--hybrid :is(.footer__gov li a,.footer__legal a){display:inline-block}
 }
 .footer.footer--hybrid .footer__side{grid-column:auto;border-top:0;padding-top:0}
+
+/* ==== Footer colours, Dec 2026: two tones. The top (logo column, link columns, map) on light lavender (#efe4f5, the
+   site's purple-100) with deep-purple text, a short antique-gold line under each heading, antique-gold pins and
+   arrows, and a faint line drawing of the Vice-Regal Lodge (the VC's office) at the bottom right. From the Government
+   of India row down, deep DU purple (#291036) with white text, edged by a thin antique-gold line with a small gold
+   diamond at its centre. Focus rings stay purple on lavender and gold on purple, for contrast. ==== */
+.footer.footer--hybrid{--fl:rgb(101 43 124/.16);--focus-c:#652b7c;--f-gold:#9c7a2a;position:relative;overflow-x:clip;background:#efe4f5;color:#291036}
+.footer.footer--hybrid a{color:#291036}
+.footer.footer--hybrid a:hover{text-decoration-color:var(--f-gold)}
+.footer.footer--hybrid .footer__logo{color:#291036}
+.footer.footer--hybrid .footer__name-hi{border-bottom-color:rgb(41 16 54/.35)}
+.footer.footer--hybrid .footer__motto{color:#291036}
+.footer.footer--hybrid .footer__motto-en{color:#5a4d63}
+.footer.footer--hybrid .footer__addr address{color:#4a4352}
+.footer.footer--hybrid .footer__addr b{color:#291036}
+.footer.footer--hybrid :is(.footer__addr .ico,.footer__line .ico,.footer__col summary .ico){color:var(--f-gold)}
+.footer.footer--hybrid :is(.footer__line,.footer__cta){color:#291036}
+.footer.footer--hybrid .footer__social a{color:#291036}
+.footer.footer--hybrid .footer__social a:hover{color:#652b7c}
+.footer.footer--hybrid .footer__col h2{color:#291036}
+.footer.footer--hybrid .footer__col a{color:#3d3546}
+.footer.footer--hybrid .footer__col a:hover{color:#291036}
+.footer.footer--hybrid .footer__ext{color:rgb(41 16 54/.45)}
+.footer.footer--hybrid a:hover .footer__ext{color:#652b7c}
+.footer.footer--hybrid .footer-osm__title{color:#291036}
+.footer.footer--hybrid .footer-osm__tab{color:#5a4d63}
+.footer.footer--hybrid .footer-osm__tab:hover,.footer.footer--hybrid .footer-osm__tab[aria-selected=true]{color:#291036}
+.footer.footer--hybrid .footer-osm__tab[aria-selected=true]{border-bottom-color:var(--f-gold)}
+.footer.footer--hybrid .footer-osm__link{color:#3d3546}
+.footer.footer--hybrid .footer-osm__link :is(svg,.ico){color:rgb(41 16 54/.45)}
+.footer.footer--hybrid .footer-osm__frame-wrap{position:relative;z-index:1;background:#e4d6ec}
+.footer.footer--hybrid .footer__col summary:focus-visible{outline-color:#652b7c}
+
+/* a short antique-gold line under each column heading and the map title (wider screens; on phones they are tap rows) */
+@media (min-width:768px){
+  .footer.footer--hybrid :is(.footer__col h2,.footer-osm__title)::after{content:"";display:block;width:28px;height:2px;margin-top:.55rem;background:var(--f-gold)}
+  .footer.footer--hybrid .footer__col h2{margin-bottom:1.1rem}
+}
+
+/* from the Government of India row down: deep DU purple, white text, gold accents */
+.footer.footer--hybrid .footer__gov{--fl:transparent;--focus-c:#f5c84c;position:relative;margin-top:0;background:#291036;border-image:conic-gradient(#291036 0 0) fill 0//0 100vmax;color:#fff}
+.footer.footer--hybrid .footer__gov::before{content:"";position:absolute;top:0;left:-100vmax;right:-100vmax;height:2px;background:var(--f-gold)}
+.footer.footer--hybrid .footer__gov::after{content:"";position:absolute;top:-4px;left:50%;width:10px;height:10px;margin-left:-5px;transform:rotate(45deg);background:var(--f-gold)}
+.footer.footer--hybrid .footer__gov h2{color:rgb(255 255 255/.7)}
+.footer.footer--hybrid .footer__gov a{color:#fff}
+.footer.footer--hybrid .footer__gov a:hover{text-decoration-color:#f5c84c}
+.footer.footer--hybrid .footer__gov .footer__ext{color:rgb(255 255 255/.6)}
+.footer.footer--hybrid .footer__bar{--fl:rgb(255 255 255/.16);--focus-c:#f5c84c;background:#291036;color:rgb(255 255 255/.78)}
+.footer.footer--hybrid .footer__bar a{color:#fff}
+.footer.footer--hybrid .footer__bar a:hover{text-decoration-color:#f5c84c}
+.footer.footer--hybrid .footer__bar :is(.footer__own,.footer__upd){color:rgb(255 255 255/.78)}
+.footer.footer--hybrid .footer__bar .footer__ext{color:rgb(255 255 255/.6)}
+/* the Hindi web addresses in the logo's Hindi font (the body font has no Devanagari, so the browser fell back to a
+   heavier system font) */
+.footer.footer--hybrid .footer__hi [lang=hi]{font-family:"Noto Serif Devanagari",var(--font-royal);font-weight:400;font-size:1rem;line-height:1.5}
+
+/* ==== Footer text colours and hover, Dec 2026. Headings in DU purple so they stand apart from the links; links a
+   softer dark grey. Hover (and keyboard focus) on the lavender: DU purple with a gold underline that fades in; on
+   the purple: gold. Social icons lift a little; the Contact us arrow nudges right. All colours pass WCAG AA. ==== */
+.footer.footer--hybrid :is(.footer__col h2,.footer-osm__title){color:#652b7c}
+.footer.footer--hybrid .footer__col a,.footer.footer--hybrid .footer-osm__link{color:#4a4352}
+.footer.footer--hybrid :is(.footer__col a,.footer-osm__link,.footer__addr a,.footer__gov a,.footer__bar a){text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:4px;transition:color .15s ease,text-decoration-color .15s ease}
+.footer.footer--hybrid :is(.footer__col a,.footer-osm__link,.footer__addr a):is(:hover,:focus-visible){color:#652b7c;text-decoration-color:var(--f-gold)}
+.footer.footer--hybrid :is(.footer__col a,.footer-osm__link):is(:hover,:focus-visible) .footer__ext{color:#652b7c}
+.footer.footer--hybrid .footer-osm__tab{transition:color .15s ease,border-color .15s ease}
+.footer.footer--hybrid .footer-osm__tab:hover{color:#652b7c}
+.footer.footer--hybrid .footer__cta{transition:color .15s ease}
+.footer.footer--hybrid .footer__cta .ico{transition:transform .15s ease}
+.footer.footer--hybrid .footer__cta:is(:hover,:focus-visible){color:#652b7c;text-decoration:none}
+.footer.footer--hybrid .footer__cta:is(:hover,:focus-visible) .ico{transform:translateX(3px)}
+.footer.footer--hybrid .footer__social a{border-radius:50%;transition:color .15s ease,background-color .15s ease,transform .15s ease}
+.footer.footer--hybrid .footer__social a:is(:hover,:focus-visible){color:#652b7c;background:#e2d0ec;transform:translateY(-2px)}
+.footer.footer--hybrid :is(.footer__gov a,.footer__bar a):is(:hover,:focus-visible){color:#f5c84c;text-decoration-color:#f5c84c}
+.footer.footer--hybrid :is(.footer__gov a,.footer__bar a):is(:hover,:focus-visible) .footer__ext{color:#f5c84c}
+@media (prefers-reduced-motion:reduce){
+  .footer.footer--hybrid :is(.footer__col a,.footer-osm__link,.footer__addr a,.footer__gov a,.footer__bar a,.footer-osm__tab,.footer__cta,.footer__cta .ico,.footer__social a){transition:none}
+  .footer.footer--hybrid :is(.footer__cta .ico,.footer__social a){transform:none!important}
+}
+
+/* ==== Footer layout, Dec 2026: the lavender holds the link columns and the map; the purple band holds four parts level at the top:
+ *  logo, motto and social icons | Campuses and Contact us | Government of India | the Vice-Regal Lodge (the sketch is a mask, so its colour is set here) */
+.footer.footer--hybrid .footer__top{grid-template-columns:minmax(0,4fr) minmax(250px,1.15fr);padding-bottom:3rem}
+/* purple band, four parts level at the top: logo | campuses | Government of India | the building */
+.footer.footer--hybrid .footer__gov{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr) auto;grid-template-areas:"brand camp text sketch";column-gap:3.5rem;align-items:start;padding-top:3.25rem;padding-bottom:2.5rem}
+.footer.footer--hybrid .footer__gov .footer__brandcol{grid-area:brand}
+.footer.footer--hybrid .footer__campus{grid-area:camp}
+.footer.footer--hybrid .footer__govtext{grid-area:text}
+.footer.footer--hybrid .footer__gov :is(.footer__campus,.footer__govtext) h2{margin:0 0 1.05rem;font-family:var(--font-body);font-size:.78rem;font-weight:600;line-height:1.3;letter-spacing:.16em;text-transform:uppercase;color:rgb(255 255 255/.62)}
+.footer.footer--hybrid .footer__govtext ul{display:grid;gap:.75rem;margin:0;padding:0;list-style:none}
+.footer.footer--hybrid .footer__govtext a{font-weight:700;font-size:1.02rem}
+.footer.footer--hybrid .footer__gov .footer__addr{display:flex;flex-direction:column;flex-wrap:nowrap;gap:.9rem;margin:0;padding:0;border-top:0}
+.footer.footer--hybrid .footer__gov .footer__cta{margin-top:1.1rem}
+.footer.footer--hybrid .footer__gov .footer__social{margin-top:1.2rem}
+.footer.footer--hybrid .footer__gov .footer__social ul{display:flex;flex-wrap:nowrap;gap:.15rem;margin:0 0 0 -.6rem}
+.footer.footer--hybrid .footer__sketchwrap{grid-area:sketch;display:flex;flex-direction:column;align-items:flex-end;padding-top:.2rem}
+.footer.footer--hybrid .footer__sketch{display:block;width:clamp(260px,25vw,380px);aspect-ratio:1200/439;background:#efe4f5;opacity:.42;pointer-events:none;
+  -webkit-mask:url("/du-assets/images/vc-office-sketch.png") no-repeat center bottom/contain;mask:url("/du-assets/images/vc-office-sketch.png") no-repeat center bottom/contain}
+.footer.footer--hybrid .footer__sketchcap{margin:.55rem 0 0;font-family:var(--font-royal);font-style:italic;font-size:.88rem;line-height:1.4;color:rgb(255 255 255/.6)}
+/* the brand block in white on the purple */
+.footer.footer--hybrid .footer__gov :is(.footer__logo,.footer__motto,.footer__addr b,.footer__cta,.footer__social a){color:#fff}
+.footer.footer--hybrid .footer__gov .footer__name-hi{border-bottom-color:rgb(255 255 255/.4)}
+.footer.footer--hybrid .footer__gov .footer__motto-en{color:rgb(255 255 255/.7)}
+.footer.footer--hybrid .footer__gov .footer__addr address{color:rgb(255 255 255/.75)}
+.footer.footer--hybrid .footer__gov .footer__addr .ico{color:#d9b25c}
+.footer.footer--hybrid .footer__gov :is(.footer__addr a,.footer__cta):is(:hover,:focus-visible){color:#f5c84c}
+.footer.footer--hybrid .footer__gov .footer__social a:is(:hover,:focus-visible){color:#f5c84c;background:rgb(255 255 255/.1)}
+.footer.footer--hybrid .footer__bar-in{align-items:baseline;padding-top:1.4rem;background:linear-gradient(rgb(255 255 255/.16),rgb(255 255 255/.16)) var(--gutter) 0/calc(100% - 2*var(--gutter)) 1px no-repeat}
+@media (max-width:1100px){
+  .footer.footer--hybrid .footer__top{grid-template-columns:1fr}
+  .footer.footer--hybrid .footer__cols{grid-row:auto}
+  .footer.footer--hybrid .footer__mapcol{grid-column:auto;grid-row:auto}
+  .footer.footer--hybrid .footer__gov{grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);grid-template-areas:"brand camp text" "sketch sketch sketch";row-gap:2.5rem}
+}
+@media (max-width:767px){
+  .footer.footer--hybrid .footer__gov{grid-template-columns:1fr;grid-template-areas:"brand" "camp" "text" "sketch";row-gap:2.25rem;padding-top:2.5rem}
+  .footer.footer--hybrid .footer__govtext ul{gap:0}
+  .footer.footer--hybrid .footer__sketchwrap{align-items:stretch}
+  .footer.footer--hybrid .footer__sketch{width:100%}
+  .footer.footer--hybrid .footer__sketchcap{text-align:right}
+}
+@media (max-width:767px){
+  .footer.footer--hybrid .footer__gov .footer__social ul{flex-direction:row}
+  .footer.footer--hybrid .footer__gov .footer__social li a{display:grid;padding:0}
+  .footer.footer--hybrid .footer__gov .footer__addr li a{display:inline;padding:0}
+}
+/* Government of India links: still bold, but a soft grey-lilac so they sit back behind the logo and campuses; gold on hover */
+.footer.footer--hybrid .footer__govtext a{color:#c9bfd0}
+.footer.footer--hybrid .footer__govtext a .ext-ico,.footer.footer--hybrid .footer__govtext a svg{opacity:.75}
+.footer.footer--hybrid .footer__govtext a:is(:hover,:focus-visible){color:#f5c84c}
+.footer.footer--hybrid .footer__govtext a:is(:hover,:focus-visible) svg{opacity:1}
