@@ -224,6 +224,11 @@ export default async function DynamicPage({ params, searchParams }: PageProps) {
     }
     if (clean === 'help') return <DuHelpView page={pageDoc} />
     // Site Map blocks list the header / footer menus: hand them the two globals
+    // Contact Us lists the addresses / phone / email and the campus map kept in the footer settings
+    if (Array.isArray(pageDoc?.layout) && pageDoc.layout.some((b: any) => b?.blockType === 'duContact')) {
+      const footer = await getDuFooterData()
+      pageDoc.layout = pageDoc.layout.map((b: any) => (b?.blockType === 'duContact' ? { ...b, footer } : b))
+    }
     if (Array.isArray(pageDoc?.layout) && pageDoc.layout.some((b: any) => b?.blockType === 'duSitemap')) {
       const [header, footer] = await Promise.all([getDuHeaderData(), getDuFooterData()])
       pageDoc.layout = pageDoc.layout.map((b: any) => (b?.blockType === 'duSitemap' ? { ...b, menus: { header, footer } } : b))

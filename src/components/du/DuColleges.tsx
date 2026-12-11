@@ -1,11 +1,12 @@
 'use client'
 /**
  * Colleges directory (port of docs/du-redesign/mockup/colleges.html): every DU college with the
- * courses it offers and its seats (UG Seat Matrix 2026-27). Search, course filter, college-type
+ * programmes it offers and its seats (UG Seat Matrix 2026-27). Search, course filter, college-type
  * filters, sort, "Show more"; state kept in the URL. Styles: `.cl*` in /du-assets/css/du.css.
  */
 import React, { useEffect, useMemo, useState } from 'react'
 import DATA from '../../data/du/colleges.json'
+import { ExtIcon } from '@/components/du/ExtIcon'
 
 type Prog = [string, string, number, string] // seat-matrix name, programme, seats, programme id
 type Row = [string, string, string, number, number, string, number, string, Prog[]]
@@ -84,8 +85,8 @@ export function DuColleges({ title }: { title?: string }) {
         <div className="wrap">
           <h1>{title || 'Colleges'}</h1>
           <form className="cl-search" role="search" onSubmit={(e) => e.preventDefault()}>
-            <label className="sr" htmlFor="cl-q">Search colleges or courses</label>
-            <input id="cl-q" type="search" placeholder="College or course, e.g. Hindu College, B.Com." autoComplete="off" value={q} onChange={(e) => { setQ(e.target.value); reset() }} />
+            <label className="sr" htmlFor="cl-q">Search colleges or programmes</label>
+            <input id="cl-q" type="search" placeholder="College or programme, e.g. Hindu College, B.Com." autoComplete="off" value={q} onChange={(e) => { setQ(e.target.value); reset() }} />
             <button type="submit" aria-label="Search">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5L21 21" /></svg>
             </button>
@@ -97,7 +98,7 @@ export function DuColleges({ title }: { title?: string }) {
           <b>How DU works:</b> College · Department · Faculty <span aria-hidden="true">{howOpen ? '−' : '+'}</span>
         </button>
         <div className={'cl-how' + (howOpen ? ' is-open' : '')} id="cl-how">
-          <div><b>College</b>Where undergraduates study. For most UG courses you apply through CUET-UG and choose a course <i>and</i> a college.</div>
+          <div><b>College</b>Where undergraduates study. For most UG programmes you apply through CUET-UG and choose a programme <i>and</i> a college.</div>
           <div><b>Department</b>Teaches postgraduate and Ph.D. programmes, and sets the syllabus colleges follow. <a href="/departments">Departments</a></div>
           <div><b>Faculty</b>A group of related departments, such as the Faculty of Science. <a href="/faculties">Faculties</a></div>
         </div>
@@ -106,9 +107,9 @@ export function DuColleges({ title }: { title?: string }) {
             <p className="cl-refine">Refine {list.length} result{list.length === 1 ? '' : 's'}:</p>
             <aside className="cl-side" aria-label="Filters">
               <div className="cl-f">
-                <h2><label htmlFor="cl-course">Course</label></h2>
+                <h2><label htmlFor="cl-course">Programme</label></h2>
                 <select className="cl-sel" id="cl-course" value={course} onChange={(e) => pickCourse(e.target.value)}>
-                  <option value="">Any course</option>
+                  <option value="">Any programme</option>
                   {GROUPS.map(([g, items]) => (
                     <optgroup key={g} label={g}>
                       {items.map(([n, k]) => (
@@ -117,7 +118,7 @@ export function DuColleges({ title }: { title?: string }) {
                     </optgroup>
                   ))}
                 </select>
-                <p className="cl-hint">Pick a course to see every college that offers it, with its seats.</p>
+                <p className="cl-hint">Pick a programme to see every college that offers it, with its seats.</p>
               </div>
               <div className="cl-f">
                 <h2>Type of college</h2>
@@ -134,7 +135,7 @@ export function DuColleges({ title }: { title?: string }) {
               </div>
             </aside>
             <p className="cl-src">
-              Courses and seats: <a href={J.sources.seatMatrix} target="_blank" rel="noopener noreferrer">UG Seat Matrix 2026-27</a> ({Number(J.seats).toLocaleString('en-IN')} seats, excluding supernumerary). Colleges: <a href={J.sources.list} target="_blank" rel="noopener noreferrer">du.ac.in</a>. Minority colleges: UG Bulletin of Information 2026-27.
+              Programmes and seats: <a href={J.sources.seatMatrix} target="_blank" rel="noopener noreferrer">UG Seat Matrix 2026-27</a> ({Number(J.seats).toLocaleString('en-IN')} seats, excluding supernumerary). Colleges: <a href={J.sources.list} target="_blank" rel="noopener noreferrer">du.ac.in</a>. Minority colleges: UG Bulletin of Information 2026-27.
             </p>
           </div>
           <div className="cl-main">
@@ -181,21 +182,21 @@ export function DuColleges({ title }: { title?: string }) {
                           ) : null}
                           <span className="cl-sub">
                             {!d.csas ? (
-                              'Not part of CUET-UG (CSAS) admissions — see the college website for how to apply'
+                              'Not part of CUET-UG (CSAS) admissions. See the college website for how to apply'
                             ) : course ? (
-                              <><b>{cs} seats</b> in {shortCourse(course)} · {new Set(d.progs.map((p) => p[1])).size} courses in all</>
+                              <><b>{cs} seats</b> in {shortCourse(course)} · {new Set(d.progs.map((p) => p[1])).size} programmes in all</>
                             ) : (
-                              new Set(d.progs.map((p) => p[1] || p[0])).size + ' courses · ' + d.seats.toLocaleString('en-IN') + ' seats'
+                              new Set(d.progs.map((p) => p[1] || p[0])).size + ' programmes · ' + d.seats.toLocaleString('en-IN') + ' seats'
                             )}
                           </span>
                         </div>
                         {d.progs.length ? (
-                          <button type="button" className="cl-more" aria-expanded={isOpen} aria-controls={'p-' + d.id} onClick={() => toggleOpen(d.id)}>{isOpen ? '− Courses' : '+ Courses'}</button>
+                          <button type="button" className="cl-more" aria-expanded={isOpen} aria-controls={'p-' + d.id} onClick={() => toggleOpen(d.id)}>{isOpen ? '− Programmes' : '+ Programmes'}</button>
                         ) : <span />}
-                        {d.url ? <a className="cl-web" href={d.url} target="_blank" rel="noopener noreferrer">Website ↗</a> : <span />}
+                        {d.url ? <a className="cl-web" href={d.url} target="_blank" rel="noopener noreferrer">Website <ExtIcon /><span className="sr"> (opens external site)</span></a> : <span />}
                       </div>
                       {d.progs.length ? (
-                        <ul className="cl-progs" id={'p-' + d.id} aria-label={'Courses and seats at ' + d.name}>
+                        <ul className="cl-progs" id={'p-' + d.id} aria-label={'Programmes and seats at ' + d.name}>
                           {d.progs.slice().sort((a, b) => a[0].localeCompare(b[0])).map((p, i) => (
                             <li key={i} className={(course && p[1] === course) || (t && norm(p[0]).includes(norm(t))) ? 'is-hit' : undefined}>
                               {p[3] ? <a href={'/programmes/' + p[3]}>{p[0]}</a> : p[0]}
@@ -208,7 +209,7 @@ export function DuColleges({ title }: { title?: string }) {
                   )
                 })
               ) : (
-                <li className="cl-none">No college matches. Try another course or clear a filter.</li>
+                <li className="cl-none">No college matches. Try another programme or clear a filter.</li>
               )}
             </ul>
             {list.length > shown ? (

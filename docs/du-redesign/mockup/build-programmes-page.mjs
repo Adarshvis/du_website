@@ -125,7 +125,7 @@ for (const p of PROGS) {
   const route = ROUTE[p.bulletin]
   const base = { name: p.name, subject, area: areaOf(subject), level: p.level, faculty: /^(|NCWEB)$/.test(p.faculty) || p.bulletin === 'ug-2026-27' ? '' : p.faculty /* UG bulletin groups are not faculties */, offeredBy: p.offeredBy || '', note: p.note || '' }
   ENTRIES.push({ ...base, id: slug(p.name + (route === 'NCWEB' ? ' ncweb' : '')), deg: route === 'NCWEB' ? deg + ' · NCWEB' : deg, route, bulletin: p.bulletin, duration: duration(p, route), alsoNcweb: !!p.ncweb })
-  if (p.oneYear) ENTRIES.push({ ...base, id: slug(p.name + ' one year'), deg: deg + ' 1-yr', route: 'One-year PG', bulletin: 'pg-one-year-2026-27', duration: '1 year', oneYearOf: slug(p.name) })
+  if (p.oneYear) ENTRIES.push({ ...base, id: slug(p.name + ' one year'), name: p.name + ' (1 yr)', deg: deg + ' (1 yr)', route: 'One-year PG', bulletin: 'pg-one-year-2026-27', duration: '1 year', oneYearOf: slug(p.name) })
 }
 const ids = new Set(); for (const e of ENTRIES) { if (ids.has(e.id)) throw new Error('dup id ' + e.id); ids.add(e.id) }
 // Syllabus button: search words that DU's syllabus titles actually use (checked against syllabi.json, 10 Dec);
@@ -375,11 +375,14 @@ const body = `
   <nav class="pg-az" id="pg-az" aria-label="Jump to letter"></nav>
   <div class="pg-meta" id="pg-meta" aria-live="polite"></div>
   <div id="pg-list"></div>
-  <p class="pg-key"><span><i class="pg-deg ug">UG</i>Undergraduate</span><span><i class="pg-deg pg">PG</i>Two-year postgraduate</span><span><i class="pg-deg yr">1-yr</i>One-year PG (DU four-year graduates)</span><span><i class="pg-deg phd">Ph.D.</i>Doctoral</span></p>
+  <p class="pg-key"><span><i class="pg-deg ug">UG</i>Undergraduate</span><span><i class="pg-deg pg">PG</i>Two-year postgraduate</span><span><i class="pg-deg yr">(1 yr)</i>One-year PG (DU four-year graduates)</span><span><i class="pg-deg phd">Ph.D.</i>Doctoral</span></p>
   <p class="pg-src">All programmes offered for admission in 2026-27, as listed in the University's Bulletins of Information.</p>
 </div>`
 fs.writeFileSync(path.join(DIR, 'programmes.html'), page('Programmes', body, listPage))
 fs.writeFileSync(path.join(DIR, 'programme.html'), page('Programme', '<div class="wrap pp" id="pp"></div>' + CRUMB_JS, detailPage))
 console.log('programmes.html + programme.html written')
 // Template 5 (Next.js app) reads the same data
+// no em dashes in what visitors read (Oxford/Stanford style): "Ph.D. — English" -> "Ph.D. English", "Music — Vocal" -> "Music (Vocal)"
+const undash = (t) => typeof t !== 'string' ? t : t.replace(/^Ph\.D\. — /, 'Ph.D. ').replace(/^(.+?) — (.+)$/, '$1 ($2)')
+for (const e of DATA.entries || []) { e.name = undash(e.name); e.subject = undash(e.subject) }
 fs.writeFileSync(path.join(DIR, '..', '..', '..', 'src', 'data', 'du', 'programmes.json'), JSON.stringify(DATA))

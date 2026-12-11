@@ -80,6 +80,8 @@
       menu.scrollTop = 0
       menu.querySelector('.menu__back')?.focus()
     }, opts))
+    // footer: on phones each link column starts closed and opens on a tap (they stay open without JS)
+    if (matchMedia('(max-width:767px)').matches) document.querySelectorAll('[data-footer-col]').forEach(d => { d.open = false })
     menu.querySelector('[data-menu-back]')?.addEventListener('click', () => {
       menu.classList.remove('is-drilled')
       menu.querySelector('.menu__list [aria-selected=true]')?.focus()
@@ -1235,4 +1237,79 @@
     syncA11y()
     runFx()
   }
+})()
+
+/* DU at a glance: numbers count up once, the first time the strip comes into view.
+   Only plain numbers animate (1922, 16, 86, 91, 7); "A++" and the "lakh+" suffix are left as they are.
+   Skipped for reduced motion / the accessibility panel's "Stop animations". */
+;(function () {
+  const run = () => {
+    const strip = document.querySelector('.stats')
+    if (!strip || strip.dataset.counted) return
+    strip.dataset.counted = '1'
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-stop')
+    if (still || !('IntersectionObserver' in window)) return
+    const nums = []
+    strip.querySelectorAll('.stats__list b').forEach((b) => {
+      const node = [...b.childNodes].find((n) => n.nodeType === 3 && /\d/.test(n.textContent))
+      if (!node) return
+      const m = node.textContent.match(/^(\s*)([\d,]+)(.*)$/s)
+      if (!m) return
+      const end = +m[2].replace(/,/g, '')
+      if (!end) return
+      // keep the width steady while counting, so the row does not jump
+      b.style.minWidth = b.getBoundingClientRect().width + 'px'
+      b.setAttribute('aria-label', b.textContent.trim())
+      nums.push({ node, pre: m[1], post: m[3], end, comma: m[2].includes(',') })
+      node.textContent = m[1] + '0' + m[3]
+    })
+    if (!nums.length) return
+    const go = () => {
+      const t0 = performance.now(), dur = 1600
+      const step = (now) => {
+        const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3)
+        nums.forEach((n) => {
+          const v = Math.round(n.end * e)
+          n.node.textContent = n.pre + (n.comma ? v.toLocaleString('en-IN') : v) + n.post
+        })
+        if (k < 1) requestAnimationFrame(step)
+      }
+      requestAnimationFrame(step)
+    }
+    const io = new IntersectionObserver((es) => {
+      if (es.some((x) => x.isIntersecting)) { io.disconnect(); go() }
+    }, { threshold: 0.35 })
+    io.observe(strip)
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run)
+  else run()
+  // client-side navigation back to the home page renders a fresh strip
+  new MutationObserver(() => { const s = document.querySelector('.stats'); if (s && !s.dataset.counted) run() }).observe(document.documentElement, { childList: true, subtree: true })
+})()
+
+/* Spotlight card: dots switch stories; it also advances every 7s until the visitor interacts
+   (never for reduced motion / "Stop animations"). */
+;(function () {
+  const wire = (card) => {
+    if (card.dataset.wired) return
+    card.dataset.wired = '1'
+    const slides = [...card.querySelectorAll('.rspot__slide')], dots = [...card.querySelectorAll('[data-rspot-dot]')]
+    if (slides.length < 2) return
+    let cur = 0, timer = 0
+    const show = (n) => {
+      cur = (n + slides.length) % slides.length
+      slides.forEach((s, i) => { s.classList.toggle('is-active', i === cur); if (i === cur) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true') })
+      dots.forEach((d, i) => { if (i === cur) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current') })
+    }
+    const stop = () => { clearInterval(timer); timer = 0 }
+    dots.forEach((d) => d.addEventListener('click', () => { stop(); show(+d.dataset.rspotDot) }))
+    card.addEventListener('focusin', stop)
+    card.addEventListener('mouseenter', stop)
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-stop')
+    if (!still) timer = setInterval(() => show(cur + 1), 7000)
+  }
+  const run = () => document.querySelectorAll('[data-rspot]').forEach(wire)
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run)
+  else run()
+  new MutationObserver(run).observe(document.documentElement, { childList: true, subtree: true })
 })()

@@ -6,6 +6,7 @@
  */
 import React, { useEffect, useMemo, useState } from 'react'
 import DATA from '../../data/du/departments.json'
+import { ExtIcon } from '@/components/du/ExtIcon'
 
 type Prog = [string, string, string, string] // label, level, id, full name
 type Row = [string, string, string, string, string, string, string, Prog[]] // id, name, faculty, phone, email, web, deptPage, programmes
@@ -71,7 +72,7 @@ export function DuDepartments({ title }: { title?: string }) {
   const chips: [string, string, () => void][] = [
     ...(t ? [['q', 'Search: ' + t, () => setQ('')] as [string, string, () => void]] : []),
     ...(adm ? [['adm', 'Admits students', () => setAdm(false)] as [string, string, () => void]] : []),
-    ...[...fac].map((f) => ['f:' + f, f, () => toggleFac(f, false)] as [string, string, () => void]),
+    ...[...fac].map((f) => ['f:' + f, f === 'Affiliated Faculties' ? f : 'Faculty of ' + f, () => toggleFac(f, false)] as [string, string, () => void]),
   ]
 
   return (
@@ -100,7 +101,7 @@ export function DuDepartments({ title }: { title?: string }) {
               <div className="dp-f">
                 <h2>Faculty</h2>
                 {FAC.map((f) => (
-                  <Opt key={f} checked={fac.has(f)} onChange={(on) => toggleFac(f, on)} label={f} count={D.filter((d) => passQ(d) && passAdm(d) && d.fac === f).length} />
+                  <Opt key={f} checked={fac.has(f)} onChange={(on) => toggleFac(f, on)} label={f === 'Affiliated Faculties' ? f : 'Faculty of ' + f} count={D.filter((d) => passQ(d) && passAdm(d) && d.fac === f).length} />
                 ))}
               </div>
             </aside>
@@ -154,7 +155,7 @@ export function DuDepartments({ title }: { title?: string }) {
                               {d.phone ? <span>{d.phone}</span> : null}
                               {d.email ? <a href={'mailto:' + firstEmail(d.email)}>{firstEmail(d.email)}</a> : null}
                               {d.page ? <a href={d.page}>Department page →</a> : null}
-                              {d.web ? <a href={d.web} target="_blank" rel="noopener noreferrer">Website ↗</a> : null}
+                              {d.web ? <a href={d.web} target="_blank" rel="noopener noreferrer">Website <ExtIcon /><span className="sr"> (opens external site)</span></a> : null}
                             </div>
                           </li>
                         ))}

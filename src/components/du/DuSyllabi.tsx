@@ -144,7 +144,7 @@ export function DuSyllabi({ title, level }: { title?: string; level?: string }) 
     <div className={'st' + (filtersOpen ? ' is-f' : '')} id="st">
       <section className="st-hero">
         <div className="wrap">
-          <h1>{title || 'Courses & Syllabi'}</h1>
+          <h1>{title || 'Programmes & Syllabi'}</h1>
           <div className="st-ltabs" role="group" aria-label="Syllabus section">
             {[['', 'All'], ...LEVELS.map((l) => [l, l])].map(([v, t]) => (
               <button key={v || 'all'} type="button" className="st-ltab" aria-pressed={v ? sel.lv.has(v) && sel.lv.size === 1 : !sel.lv.size}

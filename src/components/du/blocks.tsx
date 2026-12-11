@@ -5,7 +5,7 @@
  */
 import { DuDataTable } from './DuDataTable'
 import React from 'react'
-import { A, arr, cx, Head, Img, isExternalUrl, Section, str, type Any } from './lib'
+import { A, arr, cx, hasLink, Head, Img, isExternalUrl, Section, str, type Any } from './lib'
 import { Icon, PausePlay } from './DuIcons'
 import { DuRichText } from './DuRichText'
 
@@ -381,13 +381,16 @@ export function DuStatsBlock({ block, uid }: P) {
   const anchor = str(block?.sec?.anchor)
   const headingId = `${uid}-stats-h`
   return (
-    <section className="stats" id={anchor || undefined} aria-labelledby={headingId}>
+    <section className="stats royal" id={anchor || undefined} aria-labelledby={headingId}>
+      <img className="royal__bg" src="/api/du-media/file/college.webp" alt="" aria-hidden="true" loading="lazy" />
       <div className="wrap">
-        {str(block?.kicker) ? (
+        <header className="royal__head">
+          <p className="royal__eyebrow">{str(block?.eyebrow) || 'University of Delhi'}</p>
           <h2 id={headingId} className="stats__title">
-            {block.kicker}
+            {str(block?.kicker) || 'DU at a glance'}
           </h2>
-        ) : null}
+          <p className="royal__tag">{str(block?.tagline) || 'A legacy of excellence, a commitment to the future'}</p>
+        </header>
         <ul className="stats__list">
           {items.map((i: Any, k: number) => {
             const linked = Boolean(str(i.url))
@@ -414,6 +417,7 @@ export function DuStatsBlock({ block, uid }: P) {
             return <li key={k}>{linked ? <A href={i.url}>{inner}</A> : inner}</li>
           })}
         </ul>
+        <div className="royal__rule" aria-hidden="true"><span /></div>
       </div>
     </section>
   )
@@ -422,28 +426,57 @@ export function DuStatsBlock({ block, uid }: P) {
 /* ---- 6. Spotlight ------------------------------------------------------------------------- */
 export function DuSpotlightBlock({ block, uid }: P) {
   const items = arr(block?.items).filter((i: Any) => str(i?.heading))
+  const head = block?.head || {}
+  const hid = `${uid}-spot-h`
+  if (!items.length) return null
   return (
-    <Section sec={block?.sec}>
-      <Head head={block?.head} id={`${uid}-spot-h`} />
-      <div className="spot">
-        {items.map((i: Any, k: number) => (
-          <article key={k} className={cx('spot__item', k % 2 === 1 && 'spot__item--rev')}>
-            <div className="spot__media">
-              <Img media={i.image} />
+    <section className={cx('section rspot royal', block?.sec?.band === 'tint' && 'section--tint')} id={str(block?.sec?.anchor) || undefined} aria-labelledby={hid}>
+      <div className="wrap rspot__grid">
+        <div className="rspot__intro">
+          <p className="royal__eyebrow royal__eyebrow--left">In focus</p>
+          <h2 id={hid}>{str(head.title) || 'Spotlight'}</h2>
+          <p className="royal__tag">{str(head.subtitle) || 'Key moments, milestones and achievements from the University'}</p>
+          {hasLink(head.link) ? (
+            <A href={head.link.url} newTab={head.link.newTab} className="rspot__more">
+              {head.link.label} <Icon name="arrow-right" size={20} />
+            </A>
+          ) : null}
+        </div>
+        <div className="rspot__card" data-rspot>
+          <div className="rspot__slides" aria-live="polite">
+            {items.map((i: Any, k: number) => (
+              <article key={k} className={cx('rspot__slide', k === 0 && 'is-active')} aria-hidden={k !== 0 ? true : undefined} aria-label={`${k + 1} of ${items.length}`}>
+                <div className="rspot__media">
+                  <Img media={i.image} />
+                </div>
+                <div className="rspot__body">
+                  <p className="rspot__kicker">{str(i.label) || (k === 0 ? 'Featured' : 'Spotlight')}</p>
+                  <h3>
+                    <A href={i.url}>
+                      {i.heading}
+                      <ExtSR href={i.url} />
+                    </A>
+                  </h3>
+                  {str(i.text) ? <p>{i.text}</p> : null}
+                  <span className="rspot__go" aria-hidden="true">
+                    <Icon name="arrow-right" size={20} />
+                  </span>
+                </div>
+              </article>
+            ))}
+          </div>
+          {items.length > 1 ? (
+            <div className="rspot__dots" role="group" aria-label="Choose a spotlight story">
+              {items.map((i: Any, k: number) => (
+                <button key={k} type="button" aria-label={`Show story ${k + 1}: ${str(i.heading)}`} aria-current={k === 0 ? 'true' : undefined} data-rspot-dot={k}>
+                  <span />
+                </button>
+              ))}
             </div>
-            <div className={cx('spot__panel', i.tone === 'gold' ? 'spot__panel--gold' : 'spot__panel--purple')}>
-              <h3>
-                <A href={i.url}>
-                  {i.heading} <Icon name="arrow-right" size={24} />
-                  <ExtSR href={i.url} />
-                </A>
-              </h3>
-              {str(i.text) ? <p>{i.text}</p> : null}
-            </div>
-          </article>
-        ))}
+          ) : null}
+        </div>
       </div>
-    </Section>
+    </section>
   )
 }
 

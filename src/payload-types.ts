@@ -67227,7 +67227,10 @@ export interface DuPage {
         | DuProgrammeBlock
         | DuSyllabiBlock
         | DuCentresBlock
+        | DuFacultiesBlock
         | DuSitemapBlock
+        | DuContactBlock
+        | DuLinkListBlock
       )[]
     | null;
   updatedAt: string;
@@ -68702,6 +68705,20 @@ export interface DuCentresBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuFacultiesBlock".
+ */
+export interface DuFacultiesBlock {
+  title?: string | null;
+  /**
+   * Rows come from src/data/du/faculties.json (Dean contacts) and src/data/du/departments.json.
+   */
+  note?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'duFaculties';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "DuSitemapBlock".
  */
 export interface DuSitemapBlock {
@@ -68712,6 +68729,47 @@ export interface DuSitemapBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'duSitemap';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuContactBlock".
+ */
+export interface DuContactBlock {
+  title?: string | null;
+  intro?: string | null;
+  /**
+   * Campus addresses, phone, email and the campus map come from the Template 5 footer settings.
+   */
+  links?:
+    | {
+        label: string;
+        url: string;
+        note?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'duContact';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuLinkListBlock".
+ */
+export interface DuLinkListBlock {
+  title: string;
+  intro?: string | null;
+  links?:
+    | {
+        label: string;
+        url: string;
+        note?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'duLinkList';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -94709,7 +94767,10 @@ export interface DuPagesSelect<T extends boolean = true> {
         duProgramme?: T | DuProgrammeBlockSelect<T>;
         duSyllabi?: T | DuSyllabiBlockSelect<T>;
         duCentres?: T | DuCentresBlockSelect<T>;
+        duFaculties?: T | DuFacultiesBlockSelect<T>;
         duSitemap?: T | DuSitemapBlockSelect<T>;
+        duContact?: T | DuContactBlockSelect<T>;
+        duLinkList?: T | DuLinkListBlockSelect<T>;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -95224,10 +95285,56 @@ export interface DuCentresBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuFacultiesBlock_select".
+ */
+export interface DuFacultiesBlockSelect<T extends boolean = true> {
+  title?: T;
+  note?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "DuSitemapBlock_select".
  */
 export interface DuSitemapBlockSelect<T extends boolean = true> {
   title?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuContactBlock_select".
+ */
+export interface DuContactBlockSelect<T extends boolean = true> {
+  title?: T;
+  intro?: T;
+  links?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        note?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuLinkListBlock_select".
+ */
+export interface DuLinkListBlockSelect<T extends boolean = true> {
+  title?: T;
+  intro?: T;
+  links?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        note?: T;
+        id?: T;
+      };
   id?: T;
   blockName?: T;
 }
@@ -97785,6 +97892,16 @@ export interface DuFooter {
         }[]
       | null;
   };
+  gov?: {
+    title?: string | null;
+    links?:
+      | {
+          label: string;
+          url: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
   bottomBar?: {
     copyrightText?: string | null;
     showDynamicYear?: boolean | null;
@@ -97811,6 +97928,9 @@ export interface DuFooter {
           id?: string | null;
         }[]
       | null;
+    /**
+     * The footer now shows the date the site content last changed, worked out automatically. This text is used only if that date cannot be read.
+     */
     lastUpdated?: string | null;
   };
   osm?: {
@@ -99014,6 +99134,18 @@ export interface DuFooterSelect<T extends boolean = true> {
           | T
           | {
               platform?: T;
+              label?: T;
+              url?: T;
+              id?: T;
+            };
+      };
+  gov?:
+    | T
+    | {
+        title?: T;
+        links?:
+          | T
+          | {
               label?: T;
               url?: T;
               id?: T;

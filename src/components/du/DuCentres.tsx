@@ -7,6 +7,7 @@
  */
 import React, { useEffect, useMemo, useState } from 'react'
 import DATA from '../../data/du/centres.json'
+import { ExtIcon } from '@/components/du/ExtIcon'
 
 type Centre = { id: string; name: string; web: string; page: string; programmes: [string, string, string, string][] }
 const C: Centre[] = (DATA as any).centres
@@ -85,12 +86,12 @@ export function DuCentres({ title }: { title?: string }) {
                           ))}
                         </div>
                       ) : (
-                        <p className="dp-none">Research centre — no programme admission listed in the 2026-27 bulletins</p>
+                        <p className="dp-none">Research centre. No programme admission listed in the 2026-27 bulletins</p>
                       )}
                     </div>
                     <div className="dp-contact">
                       {c.page ? <a href={c.page}>Centre page →</a> : null}
-                      {c.web ? <a href={c.web} target="_blank" rel="noopener noreferrer">Website ↗</a> : null}
+                      {c.web ? <a href={c.web} target="_blank" rel="noopener noreferrer">Website <ExtIcon /><span className="sr"> (opens external site)</span></a> : null}
                     </div>
                   </li>
                 ))}

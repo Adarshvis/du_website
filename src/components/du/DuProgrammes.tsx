@@ -7,6 +7,7 @@
  */
 import React, { useEffect, useMemo, useState } from 'react'
 import DATA from '../../data/du/programmes.json'
+import { ExtIcon } from '@/components/du/ExtIcon'
 
 type Entry = {
   id: string; name: string; subject: string; area: string; level: string; faculty: string; offeredBy: string; note: string
@@ -73,7 +74,7 @@ export function DuProgrammes({ title }: { title?: string }) {
       <li className="pg-row">
         <div className="pg-sub"><b>{sub}</b><small>{fac ? 'Faculty of ' + fac : AREA_NAME[l[0].area]}</small></div>
         <div className="pg-degs">
-          {l.map((e) => <a key={e.id} className={'pg-deg ' + cls(e)} href={programmeHref(e.id)} title={e.name + ' — ' + e.route}>{e.deg}</a>)}
+          {l.map((e) => <a key={e.id} className={'pg-deg ' + cls(e)} href={programmeHref(e.id)} title={e.name + ' (' + e.route + ')'}>{e.deg}</a>)}
         </div>
       </li>
     )
@@ -161,7 +162,7 @@ export function DuProgrammes({ title }: { title?: string }) {
         </div>
         <p className="pg-key">
           <span><i className="pg-deg ug">UG</i>Undergraduate</span><span><i className="pg-deg pg">PG</i>Two-year postgraduate</span>
-          <span><i className="pg-deg yr">1-yr</i>One-year PG (DU four-year graduates)</span><span><i className="pg-deg phd">Ph.D.</i>Doctoral</span>
+          <span><i className="pg-deg yr">(1 yr)</i>One-year PG (DU four-year graduates)</span><span><i className="pg-deg phd">Ph.D.</i>Doctoral</span>
         </p>
         <p className="pg-src">All programmes offered for admission in 2026-27, as listed in the University&apos;s Bulletins of Information.</p>
       </div>
@@ -183,13 +184,13 @@ export function DuProgramme({ id }: { id: string }) {
       <p className="pp-kicker"><Icon k={e.area} />{AREA_NAME[e.area]}</p>
       <h1>
         {e.name}
-        {e.route === 'One-year PG' ? <> <small style={small}>(one-year)</small></> : null}
+        
         {e.route === 'NCWEB' ? <> <small style={small}>(NCWEB)</small></> : null}
       </h1>
       <div className="pp-cta">
-        <a className="is-main" href={J.portal[e.route]} target="_blank" rel="noopener noreferrer">Apply — {e.route} portal ↗</a>
+        <a className="is-main" href={J.portal[e.route]} target="_blank" rel="noopener noreferrer">Apply on the {e.route} portal <ExtIcon /><span className="sr"> (opens external site)</span></a>
         {e.level !== 'Ph.D.' && e.syl ? <a href={syllabusHref(e)}>Syllabus</a> : null}
-        <a href={bUrl} target="_blank" rel="noopener noreferrer">Bulletin (PDF) ↗</a>
+        <a href={bUrl} target="_blank" rel="noopener noreferrer">Bulletin (PDF) <ExtIcon /><span className="sr"> (opens external site)</span></a>
       </div>
       <dl className="pp-facts">
         {facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
@@ -230,7 +231,7 @@ export function DuProgramme({ id }: { id: string }) {
         </>
       ) : null}
       <h2>Source</h2>
-      <p className="pp-src">{bName} — <a href={bUrl} target="_blank" rel="noopener noreferrer">download PDF</a>. Eligibility, seats and the full programme description are in the bulletin.</p>
+      <p className="pp-src">{bName}: <a href={bUrl} target="_blank" rel="noopener noreferrer">download PDF</a>. Eligibility, seats and the full programme description are in the bulletin.</p>
     </div>
   )
 }

@@ -62,7 +62,7 @@ export const DuSyllabi: Block = {
   labels: { singular: 'Syllabi explorer', plural: 'Syllabi explorers' },
   interfaceName: 'DuSyllabiBlock',
   fields: [
-    { name: 'title', type: 'text', label: 'Page heading', defaultValue: 'Courses & Syllabi' },
+    { name: 'title', type: 'text', label: 'Page heading', defaultValue: 'Programmes & Syllabi' },
     {
       name: 'level',
       type: 'select',
@@ -80,6 +80,21 @@ export const DuSyllabi: Block = {
         { label: 'Other Courses', value: 'Other Courses' },
       ],
       admin: { description: 'Rows come from src/data/du/syllabi.json (node docs/du-redesign/mockup/syllabi-extract.mjs, then build-syllabi.mjs).' },
+    },
+  ],
+}
+
+export const DuFaculties: Block = {
+  slug: 'duFaculties',
+  labels: { singular: 'Faculties directory', plural: 'Faculties directories' },
+  interfaceName: 'DuFacultiesBlock',
+  fields: [
+    { name: 'title', type: 'text', label: 'Page heading', defaultValue: 'Faculties' },
+    {
+      name: 'note',
+      type: 'text',
+      label: 'Data note',
+      admin: { description: 'Rows come from src/data/du/faculties.json (Dean contacts) and src/data/du/departments.json.' },
     },
   ],
 }
@@ -107,4 +122,47 @@ export const DuSitemap: Block = {
   fields: [{ name: 'title', type: 'text', label: 'Page heading', defaultValue: 'Site Map', admin: { description: 'The links come from the Template 5 header and footer menus; edit those to change the site map.' } }],
 }
 
-export const duDirectoryBlocks: Block[] = [DuDepartments, DuColleges, DuProgrammes, DuProgramme, DuSyllabi, DuCentres, DuSitemap]
+export const DuContact: Block = {
+  slug: 'duContact',
+  labels: { singular: 'Contact us', plural: 'Contact us' },
+  interfaceName: 'DuContactBlock',
+  fields: [
+    { name: 'title', type: 'text', label: 'Page heading', defaultValue: 'Contact Us' },
+    { name: 'intro', type: 'textarea', label: 'Intro' },
+    {
+      name: 'links',
+      type: 'array',
+      label: 'Who to contact (links)',
+      dbName: 'du_ct_lk',
+      admin: { description: 'Campus addresses, phone, email and the campus map come from the Template 5 footer settings.' },
+      fields: [
+        { name: 'label', type: 'text', required: true },
+        { name: 'url', type: 'text', required: true },
+        { name: 'note', type: 'text', label: 'One-line description' },
+      ],
+    },
+  ],
+}
+
+export const DuLinkList: Block = {
+  slug: 'duLinkList',
+  labels: { singular: 'Link list', plural: 'Link lists' },
+  interfaceName: 'DuLinkListBlock',
+  fields: [
+    { name: 'title', type: 'text', label: 'Page heading', required: true },
+    { name: 'intro', type: 'textarea', label: 'Intro' },
+    {
+      name: 'links',
+      type: 'array',
+      label: 'Links',
+      dbName: 'du_ll_lk',
+      fields: [
+        { name: 'label', type: 'text', required: true },
+        { name: 'url', type: 'text', required: true },
+        { name: 'note', type: 'text', label: 'One-line description' },
+      ],
+    },
+  ],
+}
+
+export const duDirectoryBlocks: Block[] = [DuDepartments, DuColleges, DuProgrammes, DuProgramme, DuSyllabi, DuCentres, DuFaculties, DuSitemap, DuContact, DuLinkList]

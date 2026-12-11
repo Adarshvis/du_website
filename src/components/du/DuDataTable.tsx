@@ -4,6 +4,7 @@
  * CSV export of the filtered rows and "Show more" paging. Markup styled by `.dt*` in du.css.
  */
 import React, { useMemo, useState } from 'react'
+import { ExtIcon } from '@/components/du/ExtIcon'
 
 export type CellBadge = { label: string; tone?: 'new' | 'consortium' }
 export type CellLink = { text: string; url: string }
@@ -134,7 +135,7 @@ export function DuDataTable({ columns, rows, searchable = true, exportable = tru
     return (
       <a href={rawUrl} {...(ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
         {label || rawUrl}
-        {ext ? <span className="dt-ext" aria-label=" (opens in new tab)">↗</span> : null}
+        {ext ? <><ExtIcon /><span className="sr"> (opens in new tab)</span></> : null}
       </a>
     )
   }

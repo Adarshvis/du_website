@@ -1,0 +1,118 @@
+{
+ "source": "https://www.du.ac.in/index.php?page=faculties (via the beta site /faculties table)",
+ "generated": "2026-12-11",
+ "faculties": [
+  {
+   "id": "faculty-of-arts",
+   "name": "Faculty of Arts",
+   "key": "Arts",
+   "phone": "91-11-27662223",
+   "email": "dean_arts@du.ac.in",
+   "page": "/faculty-of-arts"
+  },
+  {
+   "id": "faculty-of-applied-social-sciences-and-humanities",
+   "name": "Faculty of Applied Social Sciences and Humanities",
+   "key": "Applied Social Sciences and Humanities",
+   "phone": "91-11-24111141",
+   "email": "mbeadmindu@gmail.com",
+   "page": "/faculty-of-applied-social-sciences-and-humanities"
+  },
+  {
+   "id": "faculty-of-commerce-business-studies",
+   "name": "Faculty of Commerce & Business Studies",
+   "key": "Commerce & Business Studies",
+   "phone": "91-11-24111552, 91-11-24116570",
+   "email": "dean@commerce.du.ac.in",
+   "page": "/faculty-of-commerce-business-studies"
+  },
+  {
+   "id": "faculty-of-education",
+   "name": "Faculty of Education",
+   "key": "Education",
+   "phone": "91-11-27666377, 91-11-27667509",
+   "email": "head.dean@cie.du.ac.in",
+   "page": "/faculty-of-education"
+  },
+  {
+   "id": "faculty-of-interdisciplinary-applied-sciences",
+   "name": "Faculty of Interdisciplinary & Applied Sciences",
+   "key": "Interdisciplinary & Applied Sciences",
+   "phone": "91-11-24112081",
+   "email": "dean_idas@du.ac.in",
+   "page": "/faculty-of-interdisciplinary-applied-sciences"
+  },
+  {
+   "id": "faculty-of-law",
+   "name": "Faculty of Law",
+   "key": "Law",
+   "phone": "91-11-27667483",
+   "email": "dean_law@du.ac.in",
+   "page": "/faculty-of-law"
+  },
+  {
+   "id": "faculty-of-management-studies",
+   "name": "Faculty of Management Studies",
+   "key": "Management Studies",
+   "phone": "91-11-27666382, 91-11-27666383",
+   "email": "adminoffice@fms.edu",
+   "page": "/faculty-of-management-studies"
+  },
+  {
+   "id": "faculty-of-mathematical-sciences",
+   "name": "Faculty of Mathematical Sciences",
+   "key": "Mathematical Sciences",
+   "phone": "91-11-27666041",
+   "email": "dean_mathsci@du.ac.in",
+   "page": "/faculty-of-mathematical-sciences"
+  },
+  {
+   "id": "faculty-of-medical-sciences",
+   "name": "Faculty of Medical Sciences",
+   "key": "Medical Sciences",
+   "phone": "91-11-27662763",
+   "email": "dean_medical@du.ac.in",
+   "page": "/faculty-of-medical-sciences"
+  },
+  {
+   "id": "faculty-of-music",
+   "name": "Faculty of Music",
+   "key": "Music",
+   "phone": "91-11-27667608, 91-11-27667725",
+   "email": "dean_music@du.ac.in",
+   "page": "/faculty-of-music"
+  },
+  {
+   "id": "faculty-of-science",
+   "name": "Faculty of Science",
+   "key": "Science",
+   "phone": "91-11-27667794",
+   "email": "dean_sci@du.ac.in",
+   "page": "/faculty-of-science"
+  },
+  {
+   "id": "faculty-of-social-sciences",
+   "name": "Faculty of Social Sciences",
+   "key": "Social Sciences",
+   "phone": "91-11-27662081, 91-11-27667866",
+   "email": "office@fss.du.ac.in; socialscienceoffice@gmail.com",
+   "page": "/faculty-of-social-sciences"
+  },
+  {
+   "id": "faculty-of-technology",
+   "name": "Faculty of Technology",
+   "key": "Technology",
+   "phone": "",
+   "email": "office@fot.du.ac.in; dean_fot@du.ac.in",
+   "page": "/faculty-of-technology"
+  },
+  {
+   "id": "affiliated-faculties",
+   "name": "Affiliated Faculties",
+   "key": "Affiliated Faculties",
+   "phone": "",
+   "email": "",
+   "page": "/affiliated-faculties"
+  }
+ ]
+}

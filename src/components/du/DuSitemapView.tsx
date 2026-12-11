@@ -1,6 +1,7 @@
 'use client'
 /** Client half of the Site Map: header with a filter box, sections in columns. See DuSitemap.tsx. */
 import React, { useState } from 'react'
+import { ExtIcon } from '@/components/du/ExtIcon'
 
 export type SmSection = { title: string; groups: { heading: string; links: { label?: string; url?: string }[] }[] }
 const norm = (s: string) => s.toLowerCase().replace(/[.()&,]/g, ' ').replace(/\s+/g, ' ').trim()
@@ -48,7 +49,7 @@ export function DuSitemapView({ title, sections }: { title: string; sections: Sm
                       {g.links.map((l) => (
                         <li key={l.url}>
                           {external(l.url!) ? (
-                            <a href={l.url} target="_blank" rel="noopener noreferrer">{l.label}<span className="sm-ext" aria-hidden="true"> ↗</span><span className="sr"> (opens external site)</span></a>
+                            <a href={l.url} target="_blank" rel="noopener noreferrer">{l.label} <ExtIcon /><span className="sr"> (opens external site)</span></a>
                           ) : (
                             <a href={l.url}>{l.label}</a>
                           )}
