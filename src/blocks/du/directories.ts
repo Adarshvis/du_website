@@ -165,4 +165,25 @@ export const DuLinkList: Block = {
   ],
 }
 
-export const duDirectoryBlocks: Block[] = [DuDepartments, DuColleges, DuProgrammes, DuProgramme, DuSyllabi, DuCentres, DuFaculties, DuSitemap, DuContact, DuLinkList]
+/** /news and /events: every published notice from Template 5 → Notices, with search and filters. */
+export const DuNoticeList: Block = {
+  slug: 'duNoticeList',
+  labels: { singular: 'Notice list', plural: 'Notice lists' },
+  interfaceName: 'DuNoticeListBlock',
+  fields: [
+    { name: 'title', type: 'text', label: 'Page heading', defaultValue: 'Notices & Updates' },
+    {
+      name: 'scope',
+      type: 'select',
+      label: 'Shows',
+      defaultValue: 'notices',
+      options: [
+        { label: 'All notices (every category except Events)', value: 'notices' },
+        { label: 'Events', value: 'events' },
+      ],
+      admin: { description: 'The list comes from Template 5 → Notices; add or edit notices there.' },
+    },
+  ],
+}
+
+export const duDirectoryBlocks: Block[] = [DuDepartments, DuColleges, DuProgrammes, DuProgramme, DuSyllabi, DuCentres, DuFaculties, DuSitemap, DuContact, DuLinkList, DuNoticeList]

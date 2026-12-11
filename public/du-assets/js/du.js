@@ -152,6 +152,8 @@
   const applyMore = () => $$('.notices').forEach(ol => {
     const btn = ol.parentElement?.querySelector('.more')
     if (!btn) return
+    // phones: the list is a box that scrolls inside (du.css), so nothing is collapsed and there is no "Show more"
+    if (mq.matches) { ol.classList.remove('collapsed'); btn.hidden = true; return }
     if (ol.children.length > 6 && !ol.dataset.expanded) { ol.classList.add('collapsed'); btn.hidden = false }
     else { ol.classList.remove('collapsed'); btn.hidden = true }
   })

@@ -24,6 +24,7 @@ import { UqPages } from './collections/UqPages'
 import { UqMedia } from './collections/UqMedia'
 import { DuPages } from './collections/DuPages'
 import { DuMedia } from './collections/DuMedia'
+import { DuNotices } from './collections/DuNotices'
 
 import { Alerts } from './globals/Alerts'
 import { Header } from './globals/Header'
@@ -73,7 +74,7 @@ export default buildConfig({
       },
     },
   },
-  collections: withRowLabels([Pages, OxPages, UbPages, UqPages, DuPages, News, Events, Locations, Media, OxMedia, UbMedia, UqMedia, DuMedia, AdminNotifications, Users]),
+  collections: withRowLabels([Pages, OxPages, UbPages, UqPages, DuPages, DuNotices, News, Events, Locations, Media, OxMedia, UbMedia, UqMedia, DuMedia, AdminNotifications, Users]),
   globals: withRowLabels([Alerts, Header, Footer, SiteSettings, OxThemeSettings, OxHeader, OxFooter, UbThemeSettings, UbHeader, UbFooter, UqThemeSettings, UqHeader, UqFooter, DuThemeSettings, DuHeader, DuFooter]),
   editor: lexicalEditor(),
   email: duSmtpEmailAdapter,

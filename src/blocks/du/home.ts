@@ -142,7 +142,7 @@ export const DuNotices: Block = {
       label: 'Notice tabs',
       dbName: subTable('tabs'),
       minRows: 1,
-      admin: { initCollapsed: true, description: 'Each tab holds a stack of notices. The 7th+ are behind "Show more".' },
+      admin: { initCollapsed: true, description: 'Used only while Template 5 → Notices is empty. Once notices are published there, the tabs (Latest first, then each category) and the events box fill themselves from that list.' },
       fields: [
         { name: 'label', type: 'text', label: 'Tab label', required: true },
         {

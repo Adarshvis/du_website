@@ -3,7 +3,7 @@
  * Template 5 data table: search, sidebar facet filters (columns flagged `filter`), live counter,
  * CSV export of the filtered rows and "Show more" paging. Markup styled by `.dt*` in du.css.
  */
-import React, { useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import { ExtIcon } from '@/components/du/ExtIcon'
 
 export type CellBadge = { label: string; tone?: 'new' | 'consortium' }
@@ -67,11 +67,32 @@ function Facet({ col, counts, picked, onToggle }: { col: string; counts: [string
   )
 }
 
-export function DuDataTable({ columns, rows, searchable = true, exportable = true, pageSize = 25, noun = 'entries', title = 'table' }: { columns: Col[]; rows: Cell[][]; searchable?: boolean; exportable?: boolean; pageSize?: number; noun?: string; title?: string }) {
+const slugOf = (v: string) => v.toLowerCase().replace(/&/g, ' ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+
+export function DuDataTable({ columns, rows, searchable = true, exportable = true, pageSize = 25, noun = 'entries', title = 'table', urlFilters }: { columns: Col[]; rows: Cell[][]; searchable?: boolean; exportable?: boolean; pageSize?: number; noun?: string; title?: string; urlFilters?: Record<string, string> }) {
   const [q, setQ] = useState('')
   const [limit, setLimit] = useState(pageSize)
   const [picked, setPicked] = useState<Record<number, Set<string>>>({})
+  const [filtersOpen, setFiltersOpen] = useState(false) // phones: the filter panel folds behind a "Filters" button
   const facetCols = columns.map((c, i) => (c.filter ? i : -1)).filter((i) => i >= 0)
+
+  // urlFilters maps a query parameter to a filter column, e.g. { category: 'Category' }: /news?category=press-releases
+  // opens with "Press Releases" ticked (matched by its slug or its exact text)
+  useEffect(() => {
+    if (!urlFilters) return
+    const sp = new URLSearchParams(window.location.search)
+    const next: Record<number, Set<string>> = {}
+    for (const [param, label] of Object.entries(urlFilters)) {
+      const want = sp.get(param)
+      const ci = columns.findIndex((c) => c.label === label && c.filter)
+      if (!want || ci < 0) continue
+      const values = new Set(rows.map((r) => text(r[ci]).trim()))
+      const hit = [...values].find((v) => v === want || slugOf(v) === slugOf(want))
+      if (hit) next[ci] = new Set([hit])
+    }
+    if (Object.keys(next).length) setPicked(next)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const facets = useMemo(
     () =>
@@ -157,12 +178,13 @@ export function DuDataTable({ columns, rows, searchable = true, exportable = tru
   const isImg = columns.map((_, i) => rows.some((r) => r[i] && typeof r[i] === 'object' && Boolean((r[i] as any).img)))
   const titleCol = isImg.findIndex((v) => !v)
   const anyPicked = Object.values(picked).some((s) => s.size)
+  const pickedCount = Object.values(picked).reduce((n, s) => n + s.size, 0)
   const visible = filtered.slice(0, limit)
 
   return (
     <div className={facetCols.length ? 'dt dt--facets' : 'dt'}>
       {facetCols.length ? (
-        <aside className="dt-side" aria-label="Filters">
+        <aside className="dt-side" id={`${title}-filters`.replace(/[^\w-]+/g, '-')} aria-label="Filters" data-open={filtersOpen ? 'true' : undefined}>
           {facets.map(([ci, counts]) => (
             <Facet key={ci} col={columns[ci].label} counts={counts} picked={picked[ci] || new Set()} onToggle={(v) => toggle(ci, v)} />
           ))}
@@ -178,6 +200,17 @@ export function DuDataTable({ columns, rows, searchable = true, exportable = tru
           <div className="dt-bar">
             {searchable ? (
               <input className="dt-search" type="search" placeholder={`Search ${noun}…`} value={q} onChange={(e) => (setQ(e.target.value), setLimit(pageSize))} aria-label={`Search ${noun}`} />
+            ) : null}
+            {facetCols.length ? (
+              <button
+                type="button"
+                className="dt-filters-btn"
+                aria-expanded={filtersOpen}
+                aria-controls={`${title}-filters`.replace(/[^\w-]+/g, '-')}
+                onClick={() => setFiltersOpen(!filtersOpen)}
+              >
+                Filters{pickedCount ? ` (${pickedCount})` : ''}
+              </button>
             ) : null}
             <p className="dt-count" aria-live="polite">
               Showing {visible.length} of {filtered.length} {noun}
@@ -205,11 +238,12 @@ export function DuDataTable({ columns, rows, searchable = true, exportable = tru
                 <tr key={ri}>
                   {columns.map((_, ci) => {
                     const c = r[ci]
-                    if (isImg[ci]) return <td key={ci} className="dt-img">{c && typeof c === 'object' && c.img ? <img src={c.img} alt={c.text || ''} loading="lazy" /> : null}</td>
+                    const label = columns[ci].label
+                    if (isImg[ci]) return <td key={ci} className="dt-img" data-label={label}>{c && typeof c === 'object' && c.img ? <img src={c.img} alt={c.text || ''} loading="lazy" /> : null}</td>
                     const links = cellLinks(c)
                     if (links.length) {
                       return (
-                        <td key={ci} className={ci === titleCol ? 'dt-title' : undefined}>
+                        <td key={ci} className={ci === titleCol ? 'dt-title' : links.every((l) => /^[-–—]?$/.test((l.text || '').trim())) ? 'dt-nil' : undefined} data-label={label}>
                           <div className="dt-links">
                             {links.map((l, li) => (
                               <span key={li}>{renderCellLink(l.text || l.url, l.url)}</span>
@@ -221,14 +255,26 @@ export function DuDataTable({ columns, rows, searchable = true, exportable = tru
                     }
                     if (c && typeof c === 'object' && c.url) {
                       return (
-                        <td key={ci} className={ci === titleCol ? 'dt-title' : undefined}>
+                        <td key={ci} className={ci === titleCol ? 'dt-title' : /^[-–—]$/.test(String(c.text || '').trim()) ? 'dt-nil' : undefined} data-label={label}>
                           {renderCellLink(c.text || c.url, c.url)}
                           {renderBadges(c)}
                         </td>
                       )
                     }
                     return (
-                      <td key={ci} className={ci === 0 ? 'dt-title dt-title--plain' : undefined}>
+                      <td
+                        key={ci}
+                        className={
+                          ci === 0
+                            ? 'dt-title dt-title--plain'
+                            : /^[-–—]?$/.test(text(c).trim()) // empty or a placeholder dash: phones leave it out
+                              ? 'dt-nil'
+                              : text(c).trim() === text(r[ci - 1]).trim()
+                                ? 'dt-dup' // same as the column before (e.g. Department and Category): phones show it once
+                                : undefined
+                        }
+                        data-label={label}
+                      >
                         {text(c) || '—'}
                         {renderBadges(c)}
                       </td>
