@@ -31,6 +31,7 @@ import { withoutMissingMedia } from '@/lib/unique-media'
 import { DuHeader } from '@/components/du/DuHeader'
 import { DuFooter } from '@/components/du/DuFooter'
 import { DuA11yFab } from '@/components/du/DuA11yPanel'
+import { DuToTop } from '@/components/du/DuToTop'
 import { duFontLinks, duLookAttrs, duThemeCss } from '@/components/du/theme'
 import { getDuLastUpdated, getDuThemeSettings } from '@/lib/payload'
 
@@ -301,7 +302,7 @@ export default async function FrontendLayout({
           {duFontLinks(duTheme).map((href) => (
             <link key={href} rel="stylesheet" href={href} precedence="du-fonts" />
           ))}
-          <link rel="stylesheet" href="/du-assets/css/du.css?v=91" precedence="du" />
+          <link rel="stylesheet" href="/du-assets/css/du.css?v=94" precedence="du" />
           <link rel="stylesheet" href="/assets/css/footer-osm.css?v=1" precedence="du" />
           {duCss && <style href={`du-theme-${duCss.length}`} precedence="du-theme" dangerouslySetInnerHTML={{ __html: duCss }} />}
           {site.href && <link rel="stylesheet" href={site.href} precedence="site-font" />}
@@ -312,6 +313,7 @@ export default async function FrontendLayout({
           {children}
           <DuFooter data={duFooterData} lastUpdated={duUpdated} />
           <DuA11yFab />
+          <DuToTop />
         </body>
       </html>
     )
