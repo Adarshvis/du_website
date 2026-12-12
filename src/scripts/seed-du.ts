@@ -82,7 +82,7 @@ const ALT: Record<string, string> = {
   'pride-2': 'Central Science Library at the University of Delhi',
   'pride-3': 'Heritage colonnade at the University of Delhi',
   'service-1': 'Delhi University Computer Centre workstation',
-  'service-2': 'Central Placement Cell student interaction',
+  'service-2': 'Counselling Sessions student interaction',
   'service-3': 'HR and Training workshop at the University of Delhi',
   'service-4': 'Cyber security awareness session at DU',
 }
@@ -632,7 +632,7 @@ const layout: any[] = [
     head: head('Services'),
     items: [
       { image: await img('service-1'), title: D.services[0]?.label || 'IT Services (DUCC)', url: duHref(D.services[0]?.href) },
-      { image: await img('service-2'), title: D.services[1]?.label || 'Placement Cell', url: duHref(D.services[1]?.href) },
+      { image: await img('service-2'), title: D.services[1]?.label || 'Counselling Sessions', url: duHref(D.services[1]?.href) },
       { image: await img('service-3'), title: D.services[2]?.label || 'HR & Trainings', url: duHref(D.services[2]?.href) },
       { image: await img('service-4'), title: D.services[3]?.label || 'Cyber Security', url: duHref(D.services[3]?.href) },
     ],
