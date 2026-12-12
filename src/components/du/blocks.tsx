@@ -321,13 +321,61 @@ export function DuNoticesBlock({ block, uid }: P) {
   )
 }
 
+const FOCUS_FOURTH_ITEM: Record<string, { meta: string; title: string; url: string }> = {
+  'Recent Activities': {
+    meta: '10 SEPTEMBER 2026',
+    title: 'National Conference on Science Meets Social Science',
+    url: 'https://glimpses.du.ac.in/index.php?/category/431',
+  },
+  'New Initiatives': {
+    meta: 'DIGITAL CAMPUS',
+    title: 'Samarth e-Gov & Digital University Campus Initiative',
+    url: '/samarthdu',
+  },
+  Awards: {
+    meta: 'RECOGNITION',
+    title: 'Institution of Eminence (IoE) & NAAC A++ Accreditation',
+    url: '/institution-of-eminence',
+  },
+  'Global Linkages': {
+    meta: 'GLOBAL',
+    title: 'Foreign Students Registry & International Admissions',
+    url: 'https://fsr.du.ac.in/',
+  },
+}
+
 /* ---- 4. DU in Focus ----------------------------------------------------------------------- */
 export function DuFocusBlock({ block, uid }: P) {
   const tabs = arr(block?.tabs).filter((t: Any) => str(t?.label))
   const headingId = `${uid}-act-h`
+  const head = block?.head
+  const headTitle = str(head?.title) || 'DU in Focus'
+  const headSub = str(head?.subtitle) || 'Events, achievements and milestones from across the University.'
+  const headLink = hasLink(head?.link) ? head.link : null
   return (
-    <Section sec={block?.sec}>
-      <Head head={block?.head} id={headingId} />
+    <Section sec={block?.sec} className="focus-sec">
+      <div className="focus-head">
+        <div className="focus-head__left">
+          <span className="focus-head__eyebrow">Latest Highlights &amp; Activities</span>
+          <h2 id={headingId}>
+            {headTitle === 'DU in Focus' ? (
+              <>
+                DU <em>in</em> Focus
+              </>
+            ) : (
+              headTitle
+            )}
+            {str(head?.highlight) ? <span className="h-hi"> {str(head.highlight)}</span> : null}
+          </h2>
+          {headSub ? <p className="focus-head__sub">{headSub}</p> : null}
+        </div>
+        {headLink ? (
+          <A href={headLink.url} newTab={headLink.newTab} className="focus-head__more">
+            {headLink.label} <Icon name="arrow-right" size={16} />
+            <ExtSR href={headLink.url} />
+          </A>
+        ) : null}
+      </div>
       <div className="tabs" data-tabs="">
         <div className="tabs__list" role="tablist" aria-label="Activity categories">
           {tabs.map((t: Any, i: number) => (
@@ -346,7 +394,15 @@ export function DuFocusBlock({ block, uid }: P) {
         </div>
         {tabs.map((t: Any, i: number) => {
           const f = t.feature || {}
-          const items = arr(t.items).filter((it: Any) => str(it?.title))
+          const rawItems = arr(t.items).filter((it: Any) => str(it?.title))
+          const extra = FOCUS_FOURTH_ITEM[str(t.label)]
+          const items = rawItems.length < 4 && extra ? [...rawItems, extra].slice(0, 4) : rawItems.slice(0, 4)
+          const isConvocation = str(f.title).toLowerCase().includes('103rd annual convocation')
+          const summaryText =
+            str(f.summary) ||
+            (isConvocation
+              ? 'The University of Delhi celebrated its 103rd Annual Convocation, honouring the achievements of its graduating students and scholars.'
+              : '')
           return (
             <div
               key={i}
@@ -359,28 +415,57 @@ export function DuFocusBlock({ block, uid }: P) {
               <div className="focus">
                 <A href={f.url} className="focus__feature">
                   <span className="focus__img">
-                    <Img media={f.image} />
+                    <Img
+                      media={
+                        isConvocation
+                          ? {
+                              url: '/du-assets/images/convocation-103.jpg',
+                              alt: '103rd Annual Convocation at the University of Delhi',
+                            }
+                          : f.image
+                      }
+                    />
                   </span>
                   <span className="focus__body">
-                    {str(f.tag) ? <span className="focus__tag">{f.tag}</span> : null}
-                    {str(f.date) ? <span className="focus__date">{f.date}</span> : null}
+                    {str(f.tag) ? (
+                      <span className="focus__tag">
+                        <span className="focus__tag-dot" aria-hidden="true" />
+                        {f.tag}
+                      </span>
+                    ) : null}
+                    {str(f.date) ? (
+                      <span className="focus__date">
+                        <Icon name="calendar" size={14} />
+                        {f.date}
+                      </span>
+                    ) : null}
                     <span className="focus__title">{f.title}</span>
-                    <span className="focus__go">
-                      <Icon name="arrow-right" size={20} />
+                    {summaryText ? <span className="focus__sum">{summaryText}</span> : null}
+                    <span className="focus__read">
+                      Read More <Icon name="arrow-right" size={15} />
                     </span>
                   </span>
+                  <svg className="focus__orn" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                    <path d="M24 120V64a36 36 0 0 1 72 0v56" stroke="currentColor" strokeWidth="1.4" />
+                    <path d="M40 120V68a20 20 0 0 1 40 0v52" stroke="currentColor" strokeWidth="1.2" />
+                    <path d="M56 120V74a4 4 0 0 1 8 0v46" stroke="currentColor" strokeWidth="1" />
+                    <circle cx="60" cy="40" r="3" stroke="currentColor" strokeWidth="1.2" />
+                  </svg>
                   <ExtSR href={f.url} />
                 </A>
                 <ul className="focus__list">
                   {items.map((it: Any, j: number) => (
                     <li key={j}>
                       <A href={it.url} className="focus__item">
-                        <span className="focus__thumb">
-                          <Img media={it.image} />
+                        <span className="focus__ico" aria-hidden="true">
+                          <Icon name="calendar" size={16} />
                         </span>
                         <span className="focus__text">
                           {str(it.meta) ? <span className="story__meta">{it.meta}</span> : null}
                           <span className="focus__ttl">{it.title}</span>
+                        </span>
+                        <span className="focus__arrow" aria-hidden="true">
+                          <Icon name="arrow-right" size={14} />
                         </span>
                         <ExtSR href={it.url} />
                       </A>
@@ -782,40 +867,94 @@ export function DuMosaicBlock({ block, uid }: P) {
 }
 
 /* ---- 12. Points of pride ------------------------------------------------------------------ */
+function PrideIcon({ idx }: { idx: number }) {
+  const s = (paths: React.ReactNode) => (
+    <svg className="ico" width="26" height="26" viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {paths}
+    </svg>
+  )
+  if (idx === 0) {
+    // Heritage Trophy / Eminence Cup with gold star
+    return s(<>
+      <path d="M8.5 5.5h11v6.2a5.5 5.5 0 0 1-11 0V5.5Z" />
+      <path d="M8.5 7.5H5.8a1.8 1.8 0 0 0-1.8 1.8v.9a3 3 0 0 0 3 3h1.6M19.5 7.5h2.7a1.8 1.8 0 0 1 1.8 1.8v.9a3 3 0 0 1-3 3h-1.6" />
+      <path d="M14 17.2V21M10 22.5h8" />
+      <path d="m14 8.6.7 1.5 1.6.2-1.2 1.1.3 1.6-1.4-.8-1.4.8.3-1.6-1.2-1.1 1.6-.2Z" stroke="#d4a234" fill="#d4a234" strokeWidth="1" />
+    </>)
+  }
+  if (idx === 1) {
+    // Classical Temple / NAAC Accreditation Seal with gold emblem
+    return s(<>
+      <path d="M14 4.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Z" />
+      <path d="M10.5 16.5 9 23.5l5-2.3 5 2.3-1.5-7" />
+      <path d="m14 8 .8 1.6 1.8.3-1.3 1.2.3 1.8-1.6-.9-1.6.9.3-1.8-1.3-1.2 1.8-.3Z" stroke="#d4a234" fill="#d4a234" strokeWidth="1" />
+    </>)
+  }
+  if (idx === 2) {
+    // Mortarboard with gold tassel & ranking bars
+    return s(<>
+      <path d="M3 10.5 14 5.5l11 5-11 5-11-5Z" />
+      <path d="M7.5 12.6v5c0 1.6 2.9 2.9 6.5 2.9s6.5-1.3 6.5-2.9v-5" />
+      <path d="M23 11.5v6.5" stroke="#d4a234" />
+      <circle cx="23" cy="19.2" r="1.2" fill="#d4a234" stroke="#d4a234" />
+    </>)
+  }
+  // Heritage Building with gold flag (DU / Rankings)
+  return s(<>
+    <path d="M14 3.5v4" stroke="#d4a234" />
+    <path d="M14 3.8h3.8l-.8 1.5.8 1.5H14" fill="#d4a234" stroke="#d4a234" strokeWidth="1" />
+    <path d="M4.5 11.5 14 7l9.5 4.5h-19Z" />
+    <path d="M7 11.5V21M11.5 11.5V21M16.5 11.5V21M21 11.5V21" />
+    <path d="M4 21h20M3 23.5h22" />
+  </>)
+}
+
+function prideHeading(text: string) {
+  const words = text.trim().split(/\s+/)
+  if (words.length < 2) return text
+  const last = words.pop()
+  return (
+    <>
+      {words.join(' ')} <em>{last}</em>
+    </>
+  )
+}
+
 export function DuPrideBlock({ block, uid }: P) {
-  const photos = arr(block?.photos)
   const tiles = arr(block?.tiles).filter((t: Any) => str(t?.text))
   const anchor = str(block?.sec?.anchor)
   const headingId = `${uid}-pride-h`
   return (
     <section className="pride" id={anchor || undefined} aria-labelledby={headingId}>
-      {photos.length ? (
-        <div className="pride__photos">
-          {photos.map((p: Any, i: number) => (
-            <Img key={i} media={p.image} />
-          ))}
-        </div>
-      ) : null}
-      <div className="wrap">
-        <div className="pride__card">
-          <h2 id={headingId}>{str(block?.heading) || 'Points of pride'}</h2>
-          <ul className="pride__list">
-            {tiles.map((t: Any, k: number) => (
-              <li key={k} className={cx('pride__tile', `pride__tile--${t.tone || 'p1'}`)}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="pride__wm" src="/api/du-media/file/college.webp" alt="" aria-hidden="true" loading="lazy" />
+      <div className="wrap pride__wrap">
+        <header className="pride__head">
+          <p className="pride__eyebrow">University of Delhi</p>
+          <h2 id={headingId}>{prideHeading(str(block?.heading) || 'Points of pride')}</h2>
+        </header>
+        <ul className="pride__list">
+          {tiles.map((t: Any, k: number) => (
+            <li key={k} className="pride__tile">
+              <div className="pride__top">
                 <span className="pride__ico">
-                  <Icon name={t.icon || 'award'} size={24} />
+                  <PrideIcon idx={k % 4} />
                 </span>
-                <p>{t.text}</p>
-                {str(t.button?.label) && str(t.button?.url) ? (
-                  <A href={t.button.url} newTab={t.button.newTab} className="btn btn--sm pride__btn">
-                    {t.button.label} <Icon name="arrow-right" size={16} />
-                    <ExtSR href={t.button.url} />
-                  </A>
-                ) : null}
-              </li>
-            ))}
-          </ul>
-        </div>
+                <span className="pride__sep" aria-hidden="true" />
+              </div>
+              <p>{t.text}</p>
+              {str(t.button?.label) && str(t.button?.url) ? (
+                <A href={t.button.url} newTab={t.button.newTab} className="pride__link">
+                  <span>{t.button.label}</span>
+                  <span className="pride__go" aria-hidden="true">
+                    <Icon name="arrow-right" size={14} />
+                  </span>
+                  <ExtSR href={t.button.url} />
+                </A>
+              ) : null}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )

@@ -1446,4 +1446,29 @@
     } catch {}
   }
   new MutationObserver(snapTop).observe(document.documentElement, { childList: true, subtree: true })
+
+  // Scroll-in reveals across home sections (Points of Pride 3D turn + shimmer, stats, cards, CPC, Admissions)
+  const revealTargets = [...document.querySelectorAll('.pride, .stats.royal, .aud, .grid4:has(.svc), .cpc, .adm-cta, .explore, .mosaic')]
+  if (revealTargets.length) {
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return
+          e.target.classList.add('is-in')
+          e.target.removeAttribute('data-anim')
+          io.unobserve(e.target)
+        })
+      }, { threshold: 0.01, rootMargin: '0px 0px -40px 0px' })
+      revealTargets.forEach((el) => {
+        if (el.getBoundingClientRect().top < window.innerHeight * 0.95) {
+          el.classList.add('is-in')
+        } else {
+          el.setAttribute('data-anim', 'ready')
+          io.observe(el)
+        }
+      })
+    } else {
+      revealTargets.forEach((el) => el.classList.add('is-in'))
+    }
+  }
 })()
