@@ -273,10 +273,10 @@ await payload.updateGlobal({
       logo: logoId,
       logoAlt: 'University of Delhi',
       contacts: [
-        { icon: 'map-pin', title: 'North Campus', text: 'Delhi – 110007' },
-        { icon: 'map-pin', title: 'South Campus', text: 'Benito Juarez Marg, South Moti Bagh, New Delhi – 110021' },
+        { icon: 'map-pin', title: 'North Campus', text: 'Delhi – 110007', url: 'https://maps.app.goo.gl/TWCPqrEffwNUj13WA' },
+        { icon: 'map-pin', title: 'South Campus', text: 'Benito Juarez Marg, South Moti Bagh, New Delhi – 110021', url: 'https://maps.app.goo.gl/1Zo3EKiJwByMhCnJ7' },
       ],
-      mapLink: { label: 'DU Map', url: 'https://maps.google.com/?q=University+of+Delhi' },
+      mapLink: { label: 'DU Map', url: 'https://maps.app.goo.gl/TWCPqrEffwNUj13WA' },
     },
     columns: [...footerGroups, { heading: 'Website policies', links: policyLinks }],
     social: {
@@ -354,11 +354,6 @@ const ml = (menuRe: RegExp, linkRe: RegExp) => {
   return (m && m.links.find((l: any) => linkRe.test(l.label))) || { href: '#' }
 }
 
-const colleges = D.colleges
-  .flatMap((g: any) => g.links)
-  .filter((l: any) => l.label)
-  .map((l: any) => ({ name: l.label.trim(), url: duHref(l.href) }))
-
 const rajWord = (D.quick.rajbhasha.word.match(/आज का शब्द\s*-\s*(.+)/) || [])[1] || 'उत्पादकता - Productivity'
 const [wHi, wEn] = rajWord.split(/\s*-\s*/)
 
@@ -433,7 +428,6 @@ const layout: any[] = [
       L('Postgraduate', duHref(ml(/Courses/, /^Post-Graduate$/).href)),
       L('Ph.D.', duHref(ml(/Courses/, /^Ph\.D\.$/).href)),
       L('Colleges', duHref(ml(/Academics/, /^Colleges$/).href)),
-      L('Departments', duHref(ml(/Academics/, /^Departments$/).href)),
       L('Academic calendar', duHref(ml(/Academics/, /^Academic Calendar$/).href)),
     ],
     sec: sec('white'),
@@ -531,18 +525,6 @@ const layout: any[] = [
         text: 'The year at DU in one report: academics, research, students, sport and the University’s achievements (PDF).',
       },
     ],
-    sec: sec('white'),
-  },
-  {
-    blockType: 'duCollege',
-    image: await img('college'),
-    kicker: 'Find a college',
-    heading: `${colleges.length} colleges and institutions, one University`,
-    placeholder: 'Type a college name, e.g. Hindu',
-    buttonLabel: 'Find',
-    caption: 'Vice Regal Lodge, University of Delhi',
-    browseAll: L('Browse all colleges A–Z', duHref(st(/Colleges/).href)),
-    colleges,
     sec: sec('white'),
   },
   {

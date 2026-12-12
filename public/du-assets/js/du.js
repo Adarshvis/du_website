@@ -1348,31 +1348,74 @@
   new MutationObserver(() => { const s = document.querySelector('.stats'); if (s && !s.dataset.counted) run() }).observe(document.documentElement, { childList: true, subtree: true })
 })()
 
-/* Spotlight card: dots switch stories; it also advances every 7s until the visitor interacts
-   (never for reduced motion / "Stop animations"). */
+/* Spotlight card: arrow & dots switch stories reliably; auto-advances every 7s until interacted. */
 ;(function () {
+  const prevCleanup = typeof window !== 'undefined' ? window.__duCleanup : null
+  const rspotAc = typeof AbortController !== 'undefined' ? new AbortController() : null
+  const rspotOpts = rspotAc ? { signal: rspotAc.signal } : undefined
+  if (typeof window !== 'undefined') {
+    window.__duCleanup = () => {
+      prevCleanup?.()
+      rspotAc?.abort()
+    }
+  }
+  const show = (card, n) => {
+    const slides = [...card.querySelectorAll('.rspot__slide')]
+    const dots = [...card.querySelectorAll('[data-rspot-dot]')]
+    if (slides.length < 2) return
+    const curIdx = Math.max(0, slides.findIndex((s) => s.classList.contains('is-active')))
+    const nextIdx = (typeof n === 'number' ? n : curIdx + 1 + slides.length) % slides.length
+    const target = ((nextIdx % slides.length) + slides.length) % slides.length
+    slides.forEach((s, i) => {
+      s.classList.toggle('is-active', i === target)
+      if (i === target) s.removeAttribute('aria-hidden')
+      else s.setAttribute('aria-hidden', 'true')
+    })
+    dots.forEach((d, i) => {
+      if (i === target) d.setAttribute('aria-current', 'true')
+      else d.removeAttribute('aria-current')
+    })
+  }
+  const stopCard = (card) => {
+    const tid = Number(card?.dataset?.rspotTimer || 0)
+    if (tid) { clearInterval(tid); delete card.dataset.rspotTimer }
+  }
+  document.addEventListener('click', (e) => {
+    const next = e.target.closest?.('[data-rspot-next]')
+    if (next) {
+      e.preventDefault(); e.stopPropagation()
+      const card = next.closest('[data-rspot]')
+      if (card) { stopCard(card); show(card) }
+      return
+    }
+    const dot = e.target.closest?.('[data-rspot-dot]')
+    if (dot) {
+      e.preventDefault(); e.stopPropagation()
+      const card = dot.closest('[data-rspot]')
+      if (card) { stopCard(card); show(card, +dot.dataset.rspotDot) }
+    }
+  }, rspotOpts)
   const wire = (card) => {
     if (card.dataset.wired) return
     card.dataset.wired = '1'
-    const slides = [...card.querySelectorAll('.rspot__slide')], dots = [...card.querySelectorAll('[data-rspot-dot]')]
+    const slides = card.querySelectorAll('.rspot__slide')
     if (slides.length < 2) return
-    let cur = 0, timer = 0
-    const show = (n) => {
-      cur = (n + slides.length) % slides.length
-      slides.forEach((s, i) => { s.classList.toggle('is-active', i === cur); if (i === cur) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true') })
-      dots.forEach((d, i) => { if (i === cur) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current') })
-    }
-    const stop = () => { clearInterval(timer); timer = 0 }
-    dots.forEach((d) => d.addEventListener('click', () => { stop(); show(+d.dataset.rspotDot) }))
-    card.addEventListener('focusin', stop)
-    card.addEventListener('mouseenter', stop)
+    const stop = () => stopCard(card)
+    card.addEventListener('focusin', stop, rspotOpts)
+    card.addEventListener('mouseenter', stop, rspotOpts)
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-stop')
-    if (!still) timer = setInterval(() => show(cur + 1), 7000)
+    if (!still) {
+      const tid = setInterval(() => show(card), 7000)
+      card.dataset.rspotTimer = String(tid)
+      rspotAc?.signal?.addEventListener('abort', () => clearInterval(tid), { once: true })
+    }
   }
   const run = () => document.querySelectorAll('[data-rspot]').forEach(wire)
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run)
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run, rspotOpts)
   else run()
-  new MutationObserver(run).observe(document.documentElement, { childList: true, subtree: true })
+  const mo = new MutationObserver(run)
+  mo.observe(document.documentElement, { childList: true, subtree: true })
+  rspotAc?.signal?.addEventListener('abort', () => mo.disconnect(), { once: true })
 })()
 
 /* Lazy-load official Facebook Page Plugin & X widgets only when .social scrolls into view */

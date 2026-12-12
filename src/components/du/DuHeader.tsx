@@ -177,6 +177,19 @@ export function DuHeader({ data, currentPath }: { data: Any; currentPath?: strin
               </span>
             ) : null}
 
+            {quick.length ? (
+              <span className="ubar__quick">
+                {quick.map((l: Any, i: number) => (
+                  <React.Fragment key={i}>
+                    {i > 0 || recognitions.length ? <span className="ubar__dot" aria-hidden="true" /> : null}
+                    <A href={l.url}>
+                      <ExtLabel href={l.url} label={l.label} />
+                    </A>
+                  </React.Fragment>
+                ))}
+              </span>
+            ) : null}
+
             <span className="quick">
               <button type="button" className="utility__toggle" aria-expanded="false" aria-controls="quicklinks">
                 {str(u.quickLinksLabel) || 'Quick links'}
@@ -201,9 +214,6 @@ export function DuHeader({ data, currentPath }: { data: Any; currentPath?: strin
             </span>
 
             <span className="tools" role="group" aria-label="Accessibility and language">
-              <A href={str(u.srAccess?.url) || '/screen-reader-access'} className="tools__sr">
-                {str(u.srAccess?.label) || 'Screen reader access'}
-              </A>
               {/* opens the built-in Accessibility Adjustments panel (DuA11yPanel; behaviour in du.js) */}
               <button
                 type="button"
@@ -218,11 +228,11 @@ export function DuHeader({ data, currentPath }: { data: Any; currentPath?: strin
                 <Accessibility size={20} />
               </button>
               <span className="lang" role="group" aria-label="Language switch">
-                <button type="button" data-du-lang="hi" lang="hi" aria-pressed="false">
-                  {str(u.hindiLabel) || 'हिंदी'}
+                <button type="button" data-du-lang="hi" lang="hi" aria-label="Hindi" title="हिंदी में देखें" aria-pressed="false">
+                  हि
                 </button>
-                <button type="button" data-du-lang="en" aria-pressed="true" aria-current="true">
-                  {str(u.englishLabel) || 'English'}
+                <button type="button" data-du-lang="en" aria-label="English" title="View in English" aria-pressed="true" aria-current="true">
+                  EN
                 </button>
               </span>
             </span>

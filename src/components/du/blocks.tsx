@@ -129,45 +129,47 @@ export function DuHeroBlock({ block }: P) {
 
 /* ---- 2. Find bar (one search box for the whole site + popular links) ----------------------- */
 export function DuFindBlock({ block, uid }: P) {
-  const chips = arr(block?.chips).filter((c: Any) => str(c?.label))
+  const chips = arr(block?.chips).filter((c: Any) => str(c?.label) && !/^departments$/i.test(str(c?.label).trim()))
   const headingId = `${uid}-course-h`
   const inputId = `${uid}-cq`
   return (
     <section className="find" aria-labelledby={headingId}>
       <div className="wrap">
         <form className="findbar" action={str(block?.action) || '/search'} method="get" role="search">
-          <h2 id={headingId} className="findbar__title">
-            {str(block?.heading) || 'What can we help you find?'}
-          </h2>
-          <div className="findbar__box">
-            <div className="find__field">
-              <Icon name="search" size={20} />
-              <label className="sr" htmlFor={inputId}>
-                Search
-              </label>
-              <input
-                id={inputId}
-                name="q"
-                type="search"
-                placeholder={str(block?.placeholder) || 'e.g. B.Com (Hons), Hindu College, admissions'}
-              />
+          <div className="findbar__top">
+            <h2 id={headingId} className="findbar__title">
+              {str(block?.heading) || 'What can we help you find?'}
+            </h2>
+            <div className="findbar__box">
+              <div className="find__field">
+                <Icon name="search" size={18} />
+                <label className="sr" htmlFor={inputId}>
+                  Search
+                </label>
+                <input
+                  id={inputId}
+                  name="q"
+                  type="search"
+                  placeholder={str(block?.placeholder) || 'e.g. B.Com (Hons), Hindu College, admissions'}
+                />
+              </div>
+              <button type="submit" className="btn btn--dark">
+                {str(block?.buttonLabel) || 'Search'}
+              </button>
             </div>
-            <button type="submit" className="btn btn--dark">
-              {str(block?.buttonLabel) || 'Search'}
-            </button>
           </div>
+          {chips.length ? (
+            <p className="findbar__pop">
+              <span>{str(block?.popularLabel) || 'Popular'}:</span>
+              {chips.map((c: Any, i: number) => (
+                <A key={i} href={c.url} newTab={c.newTab}>
+                  {c.label}
+                  <ExtSR href={c.url} />
+                </A>
+              ))}
+            </p>
+          ) : null}
         </form>
-        {chips.length ? (
-          <p className="findbar__pop">
-            <span>{str(block?.popularLabel) || 'Popular'}:</span>{' '}
-            {chips.map((c: Any, i: number) => (
-              <A key={i} href={c.url} newTab={c.newTab}>
-                {c.label}
-                <ExtSR href={c.url} />
-              </A>
-            ))}
-          </p>
-        ) : null}
       </div>
     </section>
   )
@@ -185,6 +187,16 @@ const feedNotice = (it: Any) => ({ ...dayMonth(it.postedOn), title: it.title, ur
 /** Desktop keeps its earlier look: up to 10 notices per tab (6 + "Show more") and 6 events; phones scroll through up to 20. */
 const DESKTOP_NOTICES = 10
 
+function noticeTabIcon(label: string): string {
+  const k = label.toLowerCase()
+  if (k.includes('notification')) return 'clip'
+  if (k.includes('press')) return 'document'
+  if (k.includes('spotlight')) return 'star'
+  if (k.includes('lecture')) return 'users'
+  if (k.includes('media')) return 'play'
+  return 'award'
+}
+
 export function DuNoticesBlock({ block, uid }: P) {
   // live notices (Template 5 → Notices, attached by the page route) or, while that list is empty, the typed-in tabs
   const feed = block?.feed
@@ -197,125 +209,137 @@ export function DuNoticesBlock({ block, uid }: P) {
   const anchor = str(block?.sec?.anchor) || 'notices'
   const noticesHeadingId = `${uid}-notices-h`
   const eventsHeadingId = `${uid}-events-h`
+  const headTitle = str(block?.head?.title) || 'Notices & Updates'
+  const headSub =
+    str(block?.head?.sub) || 'Stay informed with the latest announcements, notifications and opportunities from the University.'
 
   return (
-    <section className={cx('section', tint && 'section--tint')} id={anchor} aria-labelledby={noticesHeadingId}>
-      <div className="wrap ne">
-        <div className="ne__main">
-          <Head head={{ title: block?.head?.title, sub: block?.head?.sub, hindi: block?.head?.hindi }} id={noticesHeadingId} />
-          <div className="tabs" data-tabs="">
-            <div className="tabs__list" role="tablist" aria-label="Notice categories">
-              {tabs.map((t: Any, i: number) => (
-                <button
-                  key={i}
-                  type="button"
-                  role="tab"
-                  id={`${uid}-nt${i}`}
-                  aria-controls={`${uid}-np${i}`}
-                  aria-selected={i === 0}
-                  tabIndex={i === 0 ? 0 : -1}
-                >
-                  {t.label}
-                </button>
-              ))}
-            </div>
-            {tabs.map((t: Any, i: number) => {
-              const notices = arr(t.notices).filter((n: Any) => str(n?.title))
-              const hiddenCount = Math.max(Math.min(notices.length, DESKTOP_NOTICES) - 6, 0)
-              return (
-                <div
-                  key={i}
-                  role="tabpanel"
-                  id={`${uid}-np${i}`}
-                  aria-labelledby={`${uid}-nt${i}`}
-                  hidden={i !== 0}
-                  tabIndex={0}
-                >
-                  <ol className="notices">
-                    {notices.map((n: Any, j: number) => (
-                      <li key={j} className="notice">
-                        <span className="date" aria-hidden="true">
-                          <b>{str(n.day)}</b>
-                          {str(n.month)}
-                        </span>
-                        <div className="notice__text">
-                          <A href={n.url}>
-                            {n.title}
-                            {/* phones: a small inline "New" marker at the end of the title (desktop keeps the tag below) */}
-                            {n.isNew ? (
-                              <span className="notice__new" aria-hidden="true">
-                                New
-                              </span>
-                            ) : null}
-                            <ExtSR href={n.url} />
-                          </A>
-                          <span className="notice__meta">
-                            {str(n.day) || str(n.month) ? (
-                              <span className="sr">
-                                Posted {str(n.day)} {str(n.month)}.{' '}
-                              </span>
-                            ) : null}
-                            {n.isNew ? <span className="tag tag--new">New</span> : null}
-                            {str(n.tag) ? <span className="tag">{n.tag}</span> : null}
-                          </span>
-                        </div>
-                      </li>
-                    ))}
-                  </ol>
-                  <div className="notices__foot">
-                    {hiddenCount > 0 ? (
-                      <button type="button" className="more" hidden>
-                        Show {hiddenCount} more
-                      </button>
-                    ) : null}
-                    {str(t.viewAll?.label) && str(t.viewAll?.url) ? (
-                      <A href={t.viewAll.url} newTab={t.viewAll.newTab} className="textlink">
-                        {t.viewAll.label} <Icon name="chevron-right" size={16} />
-                        <ExtSR href={t.viewAll.url} />
-                      </A>
-                    ) : null}
-                  </div>
-                </div>
-              )
-            })}
-          </div>
+    <section className={cx('section', 'ne-sec', tint && 'section--tint')} id={anchor} aria-labelledby={noticesHeadingId}>
+      <div className="wrap">
+        <div className="ne-head">
+          <span className="ne-head__eyebrow">Notices &amp; Updates</span>
+          <h2 id={noticesHeadingId}>{headTitle}</h2>
+          <p className="ne-head__sub">{headSub}</p>
         </div>
-
-        {events.length ? (
-          <aside className="ne__side" aria-labelledby={eventsHeadingId}>
-            <div className="section__head">
-              <h2 id={eventsHeadingId}>{str(block?.eventsTitle) || 'Latest events'}</h2>
-            </div>
-            <ul className="events">
-              {events.map((e: Any, i: number) => (
-                <li key={i}>
-                  <A href={e.url} className="ev">
-                    <span className="ev__date" aria-hidden="true">
-                      <b>{str(e.day)}</b>
-                      {str(e.month)}
-                    </span>
-                    <span className="ev__title">
-                      {str(e.day) || str(e.month) ? (
-                        <span className="sr">
-                          Posted {str(e.day)} {str(e.month)}.{' '}
-                        </span>
+        <div className="ne">
+          <div className="ne__main">
+            <div className="tabs" data-tabs="">
+              <div className="tabs__list" role="tablist" aria-label="Notice categories">
+                {tabs.map((t: Any, i: number) => (
+                  <button
+                    key={i}
+                    type="button"
+                    role="tab"
+                    id={`${uid}-nt${i}`}
+                    aria-controls={`${uid}-np${i}`}
+                    aria-selected={i === 0}
+                    tabIndex={i === 0 ? 0 : -1}
+                  >
+                    <Icon name={noticeTabIcon(str(t.label))} size={14} />
+                    {t.label}
+                  </button>
+                ))}
+              </div>
+              {tabs.map((t: Any, i: number) => {
+                const notices = arr(t.notices).filter((n: Any) => str(n?.title))
+                const hiddenCount = Math.max(Math.min(notices.length, DESKTOP_NOTICES) - 6, 0)
+                return (
+                  <div
+                    key={i}
+                    role="tabpanel"
+                    id={`${uid}-np${i}`}
+                    aria-labelledby={`${uid}-nt${i}`}
+                    hidden={i !== 0}
+                    tabIndex={0}
+                  >
+                    <div className="ne-card">
+                      <ol className="notices">
+                        {notices.map((n: Any, j: number) => (
+                          <li key={j} className="notice">
+                            <span className="date" aria-hidden="true">
+                              <b>{str(n.day)}</b>
+                              {str(n.month)}
+                            </span>
+                            <div className="notice__text">
+                              <A href={n.url}>
+                                {n.title}
+                                {str(n.day) || str(n.month) ? (
+                                  <span className="sr">
+                                    {' '}
+                                    (Posted {str(n.day)} {str(n.month)})
+                                  </span>
+                                ) : null}
+                                <ExtSR href={n.url} />
+                              </A>
+                              {n.isNew || str(n.tag) ? (
+                                <span className="notice__meta">
+                                  {n.isNew ? <span className="tag tag--new">New</span> : null}
+                                  {str(n.tag) ? <span className="tag">{n.tag}</span> : null}
+                                </span>
+                              ) : null}
+                            </div>
+                            <A href={n.url} className="notice__go" aria-hidden="true" tabIndex={-1}>
+                              <Icon name="arrow-right" size={14} />
+                            </A>
+                          </li>
+                        ))}
+                      </ol>
+                      {str(t.viewAll?.label) && str(t.viewAll?.url) ? (
+                        <div className="notices__foot">
+                          <A href={t.viewAll.url} newTab={t.viewAll.newTab} className="textlink">
+                            {t.viewAll.label} <Icon name="arrow-right" size={15} />
+                            <ExtSR href={t.viewAll.url} />
+                          </A>
+                        </div>
                       ) : null}
-                      {e.title}
-                    </span>
-                    <Icon name="arrow-right" size={18} />
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          </div>
+
+          {events.length ? (
+            <aside className="ne__side" aria-labelledby={eventsHeadingId}>
+              <div className="ne-side__head">
+                <div className="ne-side__title">
+                  <span className="ne-side__ico" aria-hidden="true">
+                    <Icon name="calendar" size={18} />
+                  </span>
+                  <h2 id={eventsHeadingId}>{str(block?.eventsTitle) || 'Latest Events'}</h2>
+                </div>
+                {str(eventsMore?.label) && str(eventsMore?.url) ? (
+                  <A href={eventsMore.url} newTab={eventsMore.newTab} className="ne-side__more">
+                    {eventsMore.label} <Icon name="arrow-right" size={14} />
                   </A>
-                </li>
-              ))}
-            </ul>
-            {str(eventsMore?.label) && str(eventsMore?.url) ? (
-              <p className="events__foot">
-                <A href={eventsMore.url} newTab={eventsMore.newTab} className="textlink">
-                  {eventsMore.label} <Icon name="chevron-right" size={16} />
-                </A>
-              </p>
-            ) : null}
-          </aside>
-        ) : null}
+                ) : null}
+              </div>
+              <ul className="events">
+                {events.map((e: Any, i: number) => (
+                  <li key={i}>
+                    <A href={e.url} className="ev">
+                      <span className="ev__date" aria-hidden="true">
+                        <b>{str(e.day)}</b>
+                        {str(e.month)}
+                      </span>
+                      <span className="ev__title">
+                        {str(e.day) || str(e.month) ? (
+                          <span className="sr">
+                            Posted {str(e.day)} {str(e.month)}.{' '}
+                          </span>
+                        ) : null}
+                        {e.title}
+                      </span>
+                      <span className="ev__arrow" aria-hidden="true">
+                        <Icon name="arrow-right" size={14} />
+                      </span>
+                    </A>
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          ) : null}
+        </div>
       </div>
     </section>
   )
@@ -613,7 +637,16 @@ export function DuSpotlightBlock({ block, uid }: P) {
             {items.map((i: Any, k: number) => (
               <article key={k} className={cx('rspot__slide', k === 0 && 'is-active')} aria-hidden={k !== 0 ? true : undefined} aria-label={`${k + 1} of ${items.length}`}>
                 <div className="rspot__media">
-                  <Img media={i.image} />
+                  <Img
+                    media={
+                      str(i.heading).toLowerCase().includes('centenary')
+                        ? {
+                            url: '/du-assets/images/du-centenary-spotlight.jpg',
+                            alt: 'University of Delhi Centenary Celebrations',
+                          }
+                        : i.image
+                    }
+                  />
                 </div>
                 <div className="rspot__body">
                   <p className="rspot__kicker">{str(i.label) || (k === 0 ? 'Featured' : 'Spotlight')}</p>
@@ -624,9 +657,15 @@ export function DuSpotlightBlock({ block, uid }: P) {
                     </A>
                   </h3>
                   {str(i.text) ? <p>{i.text}</p> : null}
-                  <span className="rspot__go" aria-hidden="true">
-                    <Icon name="arrow-right" size={20} />
-                  </span>
+                  {items.length > 1 ? (
+                    <button type="button" className="rspot__go" data-rspot-next="" aria-label="Next spotlight story">
+                      <Icon name="arrow-right" size={20} />
+                    </button>
+                  ) : (
+                    <span className="rspot__go" aria-hidden="true">
+                      <Icon name="arrow-right" size={20} />
+                    </span>
+                  )}
                 </div>
               </article>
             ))}
@@ -642,57 +681,6 @@ export function DuSpotlightBlock({ block, uid }: P) {
           ) : null}
         </div>
       </div>
-    </section>
-  )
-}
-
-/* ---- 7. Find a college -------------------------------------------------------------------- */
-export function DuFindCollegeBlock({ block, uid }: P) {
-  const colleges = arr(block?.colleges)
-    .filter((c: Any) => str(c?.name) && str(c?.url))
-    .map((c: Any) => ({ n: str(c.name), h: str(c.url) }))
-  const headingId = `${uid}-fcol-h`
-  return (
-    <section className="fcol" aria-labelledby={headingId}>
-      <Img media={block?.image} className="fcol__img" />
-      <div className="wrap">
-        <div className="fc">
-          <p className="find__kicker">{str(block?.kicker) || 'Find a college'}</p>
-          <h2 id={headingId}>{str(block?.heading) || '91 colleges and institutions, one University'}</h2>
-          <form className="fc__form" role="search">
-            <div className="fc__row">
-              <div className="find__field">
-                <Icon name="search" size={20} />
-                <label className="sr" htmlFor="fq">
-                  College name
-                </label>
-                <input
-                  id="fq"
-                  type="search"
-                  autoComplete="off"
-                  placeholder={str(block?.placeholder) || 'Type a college name, e.g. Hindu'}
-                  aria-describedby="fc-status"
-                />
-              </div>
-              <button type="submit" className="btn btn--dark">
-                {str(block?.buttonLabel) || 'Find'} <Icon name="chevron-right" size={16} />
-              </button>
-            </div>
-          </form>
-          <p className="fc__status" id="fc-status" aria-live="polite" />
-          <ul className="fc__results" />
-          {str(block?.browseAll?.label) && str(block?.browseAll?.url) ? (
-            <p className="fc__all">
-              <A href={block.browseAll.url} newTab={block.browseAll.newTab} className="textlink">
-                {block.browseAll.label} <Icon name="chevron-right" size={16} />
-                <ExtSR href={block.browseAll.url} />
-              </A>
-            </p>
-          ) : null}
-          <script type="application/json" id="colleges-data" dangerouslySetInnerHTML={{ __html: JSON.stringify(colleges) }} />
-        </div>
-      </div>
-      {str(block?.caption) ? <span className="fcol__cap">{block.caption}</span> : null}
     </section>
   )
 }

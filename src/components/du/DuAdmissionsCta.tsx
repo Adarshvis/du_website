@@ -25,26 +25,18 @@ function renderHeading(text: string) {
 
 export function DuAdmissionsCta({ block, headingId }: { block: Any; headingId: string }) {
   const [idx, setIdx] = useState(0)
-  const [paused, setPaused] = useState(false)
 
   useEffect(() => {
-    if (paused) return
-    const id = setInterval(() => setIdx((i) => (i + 1) % PHOTOS.length), 4500)
+    const id = setInterval(() => setIdx((i) => (i + 1) % PHOTOS.length), 3500)
     return () => clearInterval(id)
-  }, [paused])
+  }, [])
 
   const heading = str(block?.heading) || 'Ready to start your exciting journey?'
   const btnLabel = str(block?.button?.label)
   const btnUrl = str(block?.button?.url)
 
   return (
-    <section
-      className="section adm-cta"
-      id={str(block?.sec?.anchor) || undefined}
-      aria-labelledby={headingId}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-    >
+    <section className="section adm-cta" id={str(block?.sec?.anchor) || undefined} aria-labelledby={headingId}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img className="adm-cta__wm" src="/api/du-media/file/college.webp" alt="" aria-hidden="true" loading="lazy" />
       <div className="wrap adm-cta__grid">

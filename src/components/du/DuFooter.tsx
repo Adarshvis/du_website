@@ -190,17 +190,27 @@ export function DuFooter({ data, lastUpdated }: { data: Any; lastUpdated?: strin
           <h2>Campuses</h2>
           {addresses.length ? (
             <ul className="footer__addr">
-              {addresses.map((c: Any, i: number) => (
-                <li key={i}>
-                  <span className="footer__pin" aria-hidden="true">
-                    <Icon name="map-pin" size={16} />
-                  </span>
-                  <address>
-                    {str(c.title) ? <b>{c.title}</b> : null}
-                    {str(c.url) ? <A href={c.url}>{keepPin(c.text)}</A> : <span>{keepPin(c.text)}</span>}
-                  </address>
-                </li>
-              ))}
+              {addresses.map((c: Any, i: number) => {
+                const titleLower = str(c.title).toLowerCase()
+                const isNorth = titleLower.includes('north')
+                const isSouth = titleLower.includes('south')
+                const url = isNorth
+                  ? 'https://maps.app.goo.gl/TWCPqrEffwNUj13WA'
+                  : isSouth
+                    ? 'https://maps.app.goo.gl/1Zo3EKiJwByMhCnJ7'
+                    : str(c.url)
+                return (
+                  <li key={i}>
+                    <span className="footer__pin" aria-hidden="true">
+                      <Icon name="map-pin" size={16} />
+                    </span>
+                    <address>
+                      {str(c.title) ? <b>{c.title}</b> : null}
+                      {url ? <A href={url}>{keepPin(c.text)}</A> : <span>{keepPin(c.text)}</span>}
+                    </address>
+                  </li>
+                )
+              })}
             </ul>
           ) : null}
           {reach.length ? (
