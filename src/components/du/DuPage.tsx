@@ -76,13 +76,22 @@ export function DuPage({ page, path, headerNav }: { page: Any; path: string; hea
     const sectionNav = findSectionNav(headerNav, path)
     const linkListBlock = blocks.find((b: Any) => b?.blockType === 'duLinkList')
     const extraLinks = arr(linkListBlock?.links).filter((l: Any) => str(l?.label) && str(l?.url))
-    const articleBlocks = blocks.filter((b: Any, idx: number) => idx !== firstHeadIdx && b !== linkListBlock)
+    const rawLead = str(page?.metaDescription).trim()
+    const lead = rawLead && /[.!?।]$/.test(rawLead) ? rawLead : ''
+    const richPlain = (node: Any): string =>
+      !node || typeof node !== 'object' ? '' : typeof node.text === 'string' ? node.text : arr(node.children).map(richPlain).join(' ')
+    const normTxt = (s: string) => s.replace(/\s+/g, ' ').trim().toLowerCase()
+    const articleBlocks = blocks.filter((b: Any, idx: number) => {
+      if (idx === firstHeadIdx || b === linkListBlock) return false
+      if (lead && b?.blockType === 'duRich' && !str(b?.head?.title) && normTxt(richPlain(b?.body?.root)) === normTxt(lead)) return false
+      return true
+    })
 
     const sideHeading = sectionNav?.heading || str(linkListBlock?.title) || 'In this section'
     const sideLinks = sectionNav?.links?.length ? sectionNav.links : extraLinks
     const kicker = sectionNav ? [sectionNav.parent, sectionNav.heading !== sectionNav.parent ? sectionNav.heading : ''].filter(Boolean).join(' · ') : ''
-    const rawLead = str(page?.metaDescription).trim()
-    const lead = rawLead && /[.!?।]$/.test(rawLead) ? rawLead : ''
+    const hasTable = articleBlocks.some((b: Any) => b?.blockType === 'duTable')
+    const tableSideNav = hasTable && sideLinks.length ? { heading: sideHeading, links: sideLinks, currentPath: path } : undefined
 
     return (
       <>
@@ -95,11 +104,11 @@ export function DuPage({ page, path, headerNav }: { page: Any; path: string; hea
               {lead ? <p className="du-art-hero__lead">{lead}</p> : null}
             </div>
           </section>
-          <div className={sideLinks.length ? 'wrap du-art-grid' : 'wrap du-art-single'}>
+          <div className={sideLinks.length && !hasTable ? 'wrap du-art-grid' : 'wrap du-art-single'}>
             <div className="du-art-main">
-              <DuBlocks blocks={articleBlocks} />
+              <DuBlocks blocks={articleBlocks} sideNav={tableSideNav} />
             </div>
-            {sideLinks.length ? (
+            {sideLinks.length && !hasTable ? (
               <aside className="du-art-side" aria-label={sideHeading}>
                 <div className="du-sidecard">
                   <h2>{sideHeading}</h2>

@@ -4,7 +4,10 @@
  * CSV export of the filtered rows and "Show more" paging. Markup styled by `.dt*` in du.css.
  */
 import React, { useEffect, useMemo, useState } from 'react'
+import Link from 'next/link'
 import { ExtIcon } from '@/components/du/ExtIcon'
+
+export type SideNav = { heading: string; links: { label: string; url: string }[]; currentPath: string }
 
 export type CellBadge = { label: string; tone?: 'new' | 'consortium' }
 export type CellLink = { text: string; url: string }
@@ -67,7 +70,7 @@ function Facet({ col, counts, picked, onToggle }: { col: string; counts: [string
 
 const slugOf = (v: string) => v.toLowerCase().replace(/&/g, ' ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
-export function DuDataTable({ columns, rows, searchable = true, exportable = false, pageSize = 25, noun = 'entries', title = 'table', urlFilters }: { columns: Col[]; rows: Cell[][]; searchable?: boolean; exportable?: boolean; pageSize?: number; noun?: string; title?: string; urlFilters?: Record<string, string> }) {
+export function DuDataTable({ columns, rows, searchable = true, exportable = false, pageSize = 25, noun = 'entries', title = 'table', urlFilters, sideNav }: { columns: Col[]; rows: Cell[][]; searchable?: boolean; exportable?: boolean; pageSize?: number; noun?: string; title?: string; urlFilters?: Record<string, string>; sideNav?: SideNav }) {
   const [q, setQ] = useState('')
   const [limit, setLimit] = useState(pageSize)
   const [picked, setPicked] = useState<Record<number, Set<string>>>({})
@@ -179,17 +182,48 @@ export function DuDataTable({ columns, rows, searchable = true, exportable = fal
   const pickedCount = Object.values(picked).reduce((n, s) => n + s.size, 0)
   const visible = filtered.slice(0, limit)
 
+  const hasLeftCol = facetCols.length > 0 || Boolean(sideNav?.links?.length)
+  const norm = (u: string) => u.replace(/\/+$/, '') || '/'
+
   return (
     <div className={'st' + (filtersOpen ? ' is-f' : '')}>
-      <div className={facetCols.length ? 'st-grid' : undefined}>
-        {facetCols.length ? (
+      <div className={hasLeftCol ? 'st-grid' : undefined}>
+        {hasLeftCol ? (
           <div className="st-sidecol">
-            <p className="st-refine">Refine {filtered.length} results:</p>
-            <aside className="st-side" id={`${title}-filters`.replace(/[^\w-]+/g, '-')} aria-label="Filters">
-              {facets.map(([ci, counts]) => (
-                <Facet key={ci} col={columns[ci].label} counts={counts} picked={picked[ci] || new Set()} onToggle={(v) => toggle(ci, v)} />
-              ))}
-            </aside>
+            {facetCols.length ? (
+              <>
+                <p className="st-refine">Refine {filtered.length} results:</p>
+                <aside className="st-side" id={`${title}-filters`.replace(/[^\w-]+/g, '-')} aria-label="Filters">
+                  {facets.map(([ci, counts]) => (
+                    <Facet key={ci} col={columns[ci].label} counts={counts} picked={picked[ci] || new Set()} onToggle={(v) => toggle(ci, v)} />
+                  ))}
+                </aside>
+              </>
+            ) : null}
+            {sideNav?.links?.length ? (
+              <aside className="du-sidecard du-sidecard--inline" aria-label={sideNav.heading}>
+                <h2>{sideNav.heading}</h2>
+                <ul>
+                  {sideNav.links.map((l, i) => {
+                    const active = norm(l.url) === norm(sideNav.currentPath)
+                    const ext = /^https?:\/\//i.test(l.url)
+                    return (
+                      <li key={i}>
+                        {ext ? (
+                          <a href={l.url} target="_blank" rel="noopener noreferrer" className={active ? 'is-active' : undefined} aria-current={active ? 'page' : undefined}>
+                            {l.label}
+                          </a>
+                        ) : (
+                          <Link href={l.url} className={active ? 'is-active' : undefined} aria-current={active ? 'page' : undefined}>
+                            {l.label}
+                          </Link>
+                        )}
+                      </li>
+                    )
+                  })}
+                </ul>
+              </aside>
+            ) : null}
           </div>
         ) : null}
         <div className="st-main">

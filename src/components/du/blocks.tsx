@@ -3,7 +3,7 @@
  * docs/du-redesign/mockup/index.html 1:1, with /public/du-assets/js/du.js handling
  * tabs, show-more, carousel, college filter, and marquee controls.
  */
-import { DuDataTable } from './DuDataTable'
+import { DuDataTable, type SideNav } from './DuDataTable'
 import React from 'react'
 import { A, arr, cx, hasLink, Head, Img, isExternalUrl, Section, str, type Any } from './lib'
 import { Icon, PausePlay } from './DuIcons'
@@ -616,6 +616,8 @@ export function DuCtaBlock({ block, uid }: P) {
           <img src={CPC_PHOTO.src} srcSet={CPC_PHOTO.srcSet} sizes="(max-width: 767px) 100vw, 53vw" alt={CPC_PHOTO.alt} width={2000} height={1369} loading="lazy" decoding="async" />
         </div>
         <div className="cpc__panel">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="cpc__wm" src="/du-assets/images/cpc-white.png" alt="" aria-hidden="true" loading="lazy" decoding="async" />
           <div className="cpc__in">
             {str(block?.kicker) ? <p className="cpc__kicker">{block.kicker}</p> : null}
             <h2 id={headingId}>{block?.heading}</h2>
@@ -944,7 +946,7 @@ export function DuSearchResultsBlock({ block }: P) {
   )
 }
 
-export function DuTableBlock({ block, uid }: P) {
+export function DuTableBlock({ block, uid, sideNav }: P & { sideNav?: SideNav }) {
   const columns = arr<Any>(block?.columns).filter((c) => str(c?.label)).map((c) => ({ label: str(c.label), filter: Boolean(c.filter) }))
   const rows = arr<Any[]>(block?.rows).filter(Array.isArray)
   if (!columns.length) return null
@@ -969,6 +971,7 @@ export function DuTableBlock({ block, uid }: P) {
           pageSize={Number(block?.pageSize) || 25}
           noun={str(block?.noun) || 'entries'}
           title={title || 'table'}
+          sideNav={sideNav}
         />
       </div>
     </div>

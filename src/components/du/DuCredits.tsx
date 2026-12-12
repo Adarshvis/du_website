@@ -14,7 +14,7 @@ const ORG = [
 
 const TEAM = {
   name: 'Design Team (SamarthX eGov)',
-  note: 'SamarthX eGov design and development team',
+  note: 'SamarthX eGov design team',
   people: [
     { name: 'Jagdish Kumar', org: 'IIC, University of Delhi', role: 'Website design', url: 'https://www.linkedin.com/in/jagdish-kr/' },
     { name: 'Utkarsh Bajpai', org: 'IIC, University of Delhi', role: 'Development and management' },

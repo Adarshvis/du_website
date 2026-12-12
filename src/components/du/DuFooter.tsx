@@ -289,7 +289,7 @@ export function DuFooter({ data, lastUpdated }: { data: Any; lastUpdated?: strin
               <>
                 <span className="footer__sep" aria-hidden="true">{' · '}</span>
                 <span>
-                  {'Powered by '}
+                  {'Designed & Developed by '}
                   {str(bar.poweredBy?.url) ? (
                     <A href={bar.poweredBy.url}>
                       {bar.poweredBy.label}

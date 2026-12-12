@@ -34,8 +34,9 @@ import { DuSitemapBlock } from './DuSitemap'
 import { DuContactBlock, DuLinkListBlock } from './DuContact'
 import { DuNoticeListBlock } from './DuNoticeList'
 import { DuCreditsBlock } from './DuCredits'
+import type { SideNav } from './DuDataTable'
 
-const COMPONENTS: Record<string, (p: { block: Any; uid: string }) => React.ReactNode | Promise<React.ReactNode>> = {
+const COMPONENTS: Record<string, (p: { block: Any; uid: string; sideNav?: SideNav }) => React.ReactNode | Promise<React.ReactNode>> = {
   duHero: DuHeroBlock,
   duFind: DuFindBlock,
   duNotices: DuNoticesBlock,
@@ -68,7 +69,7 @@ const COMPONENTS: Record<string, (p: { block: Any; uid: string }) => React.React
   duCredits: DuCreditsBlock,
 }
 
-export function DuBlocks({ blocks }: { blocks: Any[] }) {
+export function DuBlocks({ blocks, sideNav }: { blocks: Any[]; sideNav?: SideNav }) {
   const list = Array.isArray(blocks) ? blocks : []
   return (
     <>
@@ -79,7 +80,7 @@ export function DuBlocks({ blocks }: { blocks: Any[] }) {
           return null
         }
         const uid = str(block?.sec?.anchor) || str(block?.id) || `b${i + 1}`
-        return <Comp key={block?.id || i} block={block} uid={uid} />
+        return <Comp key={block?.id || i} block={block} uid={uid} sideNav={sideNav} />
       })}
     </>
   )
