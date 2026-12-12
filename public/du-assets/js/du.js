@@ -63,6 +63,8 @@
     opener?.focus()
   }
   if (menu) {
+    // phones: the menu is two steps. Tapping a section shows only its links, with "Main menu" to go back
+    const phoneMenu = () => matchMedia('(max-width:767px)').matches
     $$('.menu-btn').forEach(b => b.addEventListener('click', () => {
       opener = b
       closeAll()
@@ -70,16 +72,18 @@
       b.setAttribute('aria-expanded', 'true')
       document.body.style.overflow = 'hidden'
       menu.classList.remove('is-drilled')
-      ;(phoneMenu() ? menu.querySelector('.menu__list [role=tab]') : menu.querySelector('[aria-selected=true]'))?.focus()
+      menu.scrollTop = 0
+      ;(phoneMenu() ? menu.querySelector('[data-close="menu"]') : menu.querySelector('[aria-selected=true]'))?.focus()
     }, opts))
-    // phones: the menu is two steps. Tapping a section shows only its links, with "Main menu" to go back
-    const phoneMenu = () => matchMedia('(max-width:767px)').matches
     menu.querySelectorAll('.menu__list [role=tab]').forEach(t => t.addEventListener('click', () => {
       if (!phoneMenu()) return
       menu.classList.add('is-drilled')
       menu.scrollTop = 0
       menu.querySelector('.menu__back')?.focus()
     }, opts))
+    menu.addEventListener('click', (e) => {
+      if (e.target instanceof Element && e.target.closest('a[href]')) closeMenu()
+    }, opts)
     // footer: on phones each link column starts closed and opens on a tap (they stay open without JS)
     if (matchMedia('(max-width:767px)').matches) document.querySelectorAll('[data-footer-col]').forEach(d => { d.open = false })
     menu.querySelector('[data-menu-back]')?.addEventListener('click', () => {

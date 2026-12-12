@@ -344,7 +344,15 @@ export function DuHeader({ data, currentPath }: { data: Any; currentPath?: strin
       <div className="menu" id="menu" hidden role="dialog" aria-modal="true" aria-label="Main menu">
         <div className="wrap">
           <div className="menu__top">
-            <BrandLogo className="menu__logo" />
+            <A href="/" className="menu__brand" aria-label={`${siteName} — home`}>
+              <CompactEmblem />
+              <span className="menu__brand-text">
+                <span className="menu__brand-hi" lang="hi">
+                  दिल्ली विश्&#x200D;वविद्यालय
+                </span>
+                <span className="menu__brand-en">{siteName}</span>
+              </span>
+            </A>
             <button type="button" className="iconbtn iconbtn--light" data-close="menu">
               <Icon name="close" size={22} />
               <span>Close</span>
@@ -360,21 +368,47 @@ export function DuHeader({ data, currentPath }: { data: Any; currentPath?: strin
           <div className="menu__body">
             <ul className="menu__list" role="tablist" aria-orientation="vertical">
               {directories.map((d: Any, di: number) => (
-                <li key={`dir-${di}`} role="presentation">
+                <li key={`dir-${di}`} role="presentation" className={cx(di === directories.length - 1 && 'menu__dir-end')}>
                   <button type="button" role="tab" id={`mt-d${di}`} aria-controls={`mp-d${di}`} aria-selected={di === 0}>
                     {d.buttonLabel}
                     <Icon name="arrow-right" size={22} />
                   </button>
                 </li>
               ))}
-              {nav.map((n: Any, ni: number) => (
-                <li key={`nav-${ni}`} role="presentation">
-                  <button type="button" role="tab" id={`mt-${ni}`} aria-controls={`mp-${ni}`} aria-selected={directories.length === 0 && ni === 0}>
-                    {n.label}
-                    <Icon name="arrow-right" size={22} />
-                  </button>
-                </li>
-              ))}
+              {nav.map((n: Any, ni: number) => {
+                const groups = arr(n.groups).filter((g: Any) => arr(g.links).length)
+                const mega = n.mega || {}
+                const hasMegaExtra =
+                  mega.enabled &&
+                  (arr(mega.box?.links).some((l: Any) => str(l?.label)) ||
+                    arr(mega.also).some((l: Any) => str(l?.label)))
+                if (!groups.length && !hasMegaExtra && str(n.url)) {
+                  const target = str(n.url)
+                  const isCurr = currentPath ? currentPath === target : target === '/'
+                  return (
+                    <li key={`nav-${ni}`} role="presentation">
+                      <A href={target} className="menu__direct" aria-current={isCurr ? 'page' : undefined}>
+                        {n.label}
+                        <Icon name="arrow-right" size={22} />
+                      </A>
+                    </li>
+                  )
+                }
+                return (
+                  <li key={`nav-${ni}`} role="presentation">
+                    <button
+                      type="button"
+                      role="tab"
+                      id={`mt-${ni}`}
+                      aria-controls={`mp-${ni}`}
+                      aria-selected={directories.length === 0 && ni === 0}
+                    >
+                      {n.label}
+                      <Icon name="arrow-right" size={22} />
+                    </button>
+                  </li>
+                )
+              })}
             </ul>
             <div className="menu__panels">
               <button type="button" className="menu__back" data-menu-back="">
@@ -385,7 +419,7 @@ export function DuHeader({ data, currentPath }: { data: Any; currentPath?: strin
                 <div key={`dirp-${di}`} role="tabpanel" id={`mp-d${di}`} aria-labelledby={`mt-d${di}`} hidden={di !== 0}>
                   <h2>{d.panelTitle}</h2>
                   {arr(d.groups)
-                    .filter((g: Any) => str(g?.heading))
+                    .filter((g: Any) => str(g?.heading) && arr(g.links).some((l: Any) => str(l?.label)))
                     .map((g: Any, gi: number) => (
                       <React.Fragment key={gi}>
                         <h3 className="menu__group">{g.heading}</h3>
@@ -405,11 +439,16 @@ export function DuHeader({ data, currentPath }: { data: Any; currentPath?: strin
                 </div>
               ))}
               {nav.map((n: Any, ni: number) => {
-                const groups = arr(n.groups).filter((g: Any) => arr(g.links).length)
+                const groups = arr(n.groups).filter((g: Any) => arr(g.links).some((l: Any) => str(l?.label)))
+                const mega = n.mega || {}
+                const boxLinks = mega.enabled ? arr(mega.box?.links).filter((l: Any) => str(l?.label)) : []
+                const alsoLinks = mega.enabled ? arr(mega.also).filter((l: Any) => str(l?.label)) : []
+                if (!groups.length && !boxLinks.length && !alsoLinks.length && str(n.url)) return null
                 const isFirst = directories.length === 0 && ni === 0
                 return (
                   <div key={`navp-${ni}`} role="tabpanel" id={`mp-${ni}`} aria-labelledby={`mt-${ni}`} hidden={!isFirst}>
                     <h2>{n.label}</h2>
+                    {mega.enabled && str(mega.intro) ? <p className="menu__intro">{mega.intro}</p> : null}
                     {groups.map((g: Any, gi: number) => (
                       <React.Fragment key={gi}>
                         {str(g.heading) ? <h3 className="menu__group">{g.heading}</h3> : null}
@@ -426,7 +465,35 @@ export function DuHeader({ data, currentPath }: { data: Any; currentPath?: strin
                         </ul>
                       </React.Fragment>
                     ))}
-                    {n.url && !groups.length ? (
+                    {boxLinks.length ? (
+                      <>
+                        {str(mega.box?.heading) ? <h3 className="menu__group">{mega.box.heading}</h3> : null}
+                        <ul>
+                          {boxLinks.map((l: Any, li: number) => (
+                            <li key={`box-${li}`}>
+                              <A href={l.url}>
+                                <ExtLabel href={l.url} label={l.label} />
+                              </A>
+                            </li>
+                          ))}
+                        </ul>
+                      </>
+                    ) : null}
+                    {alsoLinks.length ? (
+                      <>
+                        <h3 className="menu__group">Also in {n.label}</h3>
+                        <ul>
+                          {alsoLinks.map((l: Any, li: number) => (
+                            <li key={`also-${li}`}>
+                              <A href={l.url}>
+                                <ExtLabel href={l.url} label={l.label} />
+                              </A>
+                            </li>
+                          ))}
+                        </ul>
+                      </>
+                    ) : null}
+                    {n.url && !groups.length && !boxLinks.length && !alsoLinks.length ? (
                       <p>
                         <A href={n.url}>Go to {n.label}</A>
                       </p>
@@ -443,17 +510,20 @@ export function DuHeader({ data, currentPath }: { data: Any; currentPath?: strin
                 <ExtLabel href={cta.url} label={cta.label} />
               </A>
             ) : null}
-            {recognitions.length ? (
-              <ul>
-                {recognitions.map((r: Any, i: number) => (
-                  <li key={i}>
-                    <A href={r.url}>
-                      <ExtLabel href={r.url} label={r.label} />
-                    </A>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
+            <ul>
+              {recognitions.map((r: Any, i: number) => (
+                <li key={i}>
+                  <A href={r.url}>
+                    <ExtLabel href={r.url} label={r.label} />
+                  </A>
+                </li>
+              ))}
+              <li>
+                <A href={str(u.srAccess?.url) || '/screen-reader-access'}>
+                  {str(u.srAccess?.label) || 'Screen reader access'}
+                </A>
+              </li>
+            </ul>
           </div>
         </div>
       </div>

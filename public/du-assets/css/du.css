@@ -28,7 +28,7 @@ html.hc :is(a,.textlink,.more,.dirbtns button,.navrow__menus > li > a,.navrow__m
 html.hc :is(.btn,.hcta,.chip,.tag,.tabs__list [role=tab][aria-selected=true],.lang :is(a,button)[aria-current],.tsize button[aria-pressed=true],.contrast[aria-pressed=true]){background:#ffea00!important;color:#000!important;border:1.5px solid #ffea00!important}
 html.hc :is(.hsearch input,.find__field input,.search__row input){background:#000!important;color:#fff!important}
 html.hc :is(.hsearch input,.find__field input,.search__row input)::placeholder{color:#ffea00!important;opacity:.85}
-html.hc :is(.logo img,.navrow__emblem img,.menu__logo,.footer__brand img){background:#fff;border-radius:6px;padding:3px 6px}
+html.hc :is(.logo img,.navrow__emblem img,.menu__brand img,.footer__brand img){background:#fff;border-radius:6px;padding:3px 6px}
 html.hc .photo__link::after,html.hc .mosaic__tile::after,html.hc[data-hero=photo] .slide__media::after{background:linear-gradient(0deg,#000 0%,rgb(0 0 0/.78) 55%,rgb(0 0 0/.2) 100%)!important}
 html.hc .marquee{mask-image:none!important;-webkit-mask-image:none!important}
 *{box-sizing:border-box}html{font-size:var(--root,100%);scroll-behavior:smooth}
@@ -131,14 +131,25 @@ html:is([data-sticky=compact],[data-sticky=smart]) .navrow.is-stuck .navrow__com
 .search label{display:block;font-family:var(--font-heading);font-weight:700;font-size:var(--fs-xl);color:var(--c-purple-text);margin-bottom:.8rem}
 .search__row{display:flex;gap:.5rem}.search__row input{flex:1;min-width:0;padding:.85rem 1.25rem;border:1px solid #8a8291;border-radius:999px;font:inherit;background:#fff}
 /* menu overlay */
-.menu{position:fixed;inset:0;z-index:300;background:var(--c-purple-950);color:#fff;overflow:auto;padding-bottom:3rem}
-.menu__top{display:flex;justify-content:space-between;align-items:center;min-height:104px}
-.menu__logo{height:56px;width:auto;background:#fff;border-radius:6px;padding:4px 8px}
+.menu{position:fixed;inset:0;z-index:596;background:var(--c-purple-950);color:#fff;overflow:auto;padding-bottom:3rem}
+.menu__top{display:flex;justify-content:space-between;align-items:center;min-height:84px;gap:1rem}
+.menu__brand{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
+.menu__brand img{display:block;flex:none;width:44px;height:auto}
+.menu__brand-text{display:flex;flex-direction:column;white-space:nowrap;position:relative;top:1px}
+.menu__brand-hi{padding-bottom:1px;border-bottom:1px solid rgb(255 255 255/.4);font-family:"Noto Serif Devanagari",var(--font-royal);font-weight:400;font-size:18px;line-height:1.2}
+.menu__brand-en{padding-top:5px;font-family:"Newsreader",var(--font-royal);font-variation-settings:"opsz" 72;font-weight:400;font-size:14.5px;line-height:1.05}
 .menu__body{display:grid;grid-template-columns:minmax(280px,1fr) 1.8fr;gap:4rem;margin-top:1rem}
-.menu__list button{width:100%;display:flex;justify-content:space-between;align-items:center;background:none;border:0;border-bottom:1px solid rgb(255 255 255/.14);color:#fff;font-family:var(--font-heading);font-weight:600;letter-spacing:-.01em;font-size:var(--fs-xl);padding:.7rem 0;text-align:left}
-.menu__list button .ico{color:var(--c-gold-300);opacity:0;transition:opacity .2s}
-.menu__list button[aria-selected=true],.menu__list button:hover{color:var(--c-gold-300)}.menu__list button[aria-selected=true] .ico,.menu__list button:hover .ico{opacity:1}
-.menu__panels h2{color:#fff;font-size:var(--fs-3xl);margin-bottom:1.2rem}
+.menu__list :is(button,a.menu__direct){width:100%;display:flex;justify-content:space-between;align-items:center;background:none;border:0;border-bottom:1px solid rgb(255 255 255/.14);color:#fff;font-family:var(--font-heading);font-weight:600;letter-spacing:-.01em;font-size:var(--fs-xl);padding:.7rem 0;text-align:left;text-decoration:none}
+.menu__dir-end{margin-bottom:.65rem;border-bottom:1px solid rgb(255 255 255/.24)}
+.menu__list :is(button,a.menu__direct) .ico{color:var(--c-gold-300);opacity:0;transition:opacity .2s}
+.menu__list :is(button:hover,a.menu__direct:hover,a.menu__direct[aria-current=page]){color:var(--c-gold-300)}
+.menu__list :is(button:hover,a.menu__direct:hover,a.menu__direct[aria-current=page]) .ico{opacity:1}
+@media (min-width:768px){
+  .menu__list button[aria-selected=true]{color:var(--c-gold-300)}
+  .menu__list button[aria-selected=true] .ico{opacity:1}
+}
+.menu__panels h2{color:#fff;font-size:var(--fs-3xl);margin-bottom:.75rem}
+.menu__intro{margin:0 0 1.25rem;color:var(--c-purple-100);font-size:.96rem;line-height:1.55;max-width:54ch}
 .menu__group{font-family:var(--font-body);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--c-gold-200);margin:1.2rem 0 .3rem}
 .menu__panels ul{columns:2;column-gap:2.5rem}.menu__panels li{break-inside:avoid;padding:.45rem 0;border-bottom:1px solid rgb(255 255 255/.08)}
 .menu__panels a{color:var(--c-purple-100);text-decoration:none}.menu__panels a:hover{color:#fff;text-decoration:underline}
@@ -366,7 +377,7 @@ html.hc .footer .footer-osm__title{color:#fff!important}
 .mockflag{position:fixed;right:12px;bottom:12px;z-index:150;background:var(--c-ink);color:#fff;font-size:12px;padding:5px 10px;border-radius:999px;opacity:.85;pointer-events:none}
 
 /* serif headings at the weight that is actually loaded (500), like Oxford; never synthesize bold */
-h1,h2,h3,.hero__title,.task__text b,.story__title,.date b,.stats b,.photo__title,.menu__list button,.search label,.footer__col h2{font-weight:500;letter-spacing:-.005em}
+h1,h2,h3,.hero__title,.task__text b,.story__title,.date b,.stats b,.photo__title,.menu__list button,.menu__list a.menu__direct,.search label,.footer__col h2{font-weight:500;letter-spacing:-.005em}
 html{font-synthesis:none}
 
 /* responsive */
@@ -1584,10 +1595,11 @@ html.hc .dt-badge{background:#000!important;color:#ffea00!important;border-color
   .menu__body{margin-top:0}
   .menu:not(.is-drilled) .menu__panels{display:none}
   .menu.is-drilled :is(.menu__list,.menu__search,.menu__extra){display:none}
-  .menu__list button{min-height:56px;font-size:1.22rem}
-  .menu__list button .ico{opacity:.75}
+  .menu__list :is(button,a.menu__direct){min-height:54px;font-size:1.2rem}
+  .menu__list :is(button,a.menu__direct) .ico{opacity:.75}
   .menu__list button[aria-selected=true]{color:#fff}
-  .menu__list button:hover,.menu__list button:focus-visible{color:var(--c-gold-300)}
+  .menu__list :is(button,a.menu__direct):is(:hover,:focus-visible){color:var(--c-gold-300)}
+  .menu__list :is(button,a.menu__direct):is(:hover,:focus-visible) .ico{opacity:1}
   .menu.is-drilled .menu__back{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;margin:0 0 .4rem;padding:0;border:0;background:none;color:var(--c-gold-300);font:inherit;font-weight:600}
   .menu__back svg{transform:rotate(180deg)}
   .menu.is-drilled .menu__panels{animation:du-menu-in .22s ease-out}
@@ -2230,6 +2242,7 @@ html[data-hero=photo] .hero .slide .btn:is(:hover,:focus-visible) svg{transform:
    Desktop unchanged for now. High-contrast mode keeps its own colours. */
 @media (max-width:767px){
   html:not(.hc){--c-purple-950:#652b7c;--c-purple-900:#51216a}
+  html:not(.hc) .menu{background:#51216a}
 }
 
 /* ---- Phone footer, tidied (Dec 2026): same sections, cleaner order and spacing ---- */
@@ -2544,36 +2557,35 @@ html[data-hero=photo] .hero .slide .btn:is(:hover,:focus-visible) svg{transform:
 }
 .footer.footer--hybrid .footer__side{grid-column:auto;border-top:0;padding-top:0}
 
-/* ==== Footer colours, Dec 2026: two tones. The top (logo column, link columns, map) on light lavender (#efe4f5, the
-   site's purple-100) with deep-purple text, a short antique-gold line under each heading, antique-gold pins and
-   arrows, and a faint line drawing of the Vice-Regal Lodge (the VC's office) at the bottom right. From the Government
-   of India row down, deep DU purple (#291036) with white text, edged by a thin antique-gold line with a small gold
-   diamond at its centre. Focus rings stay purple on lavender and gold on purple, for contrast. ==== */
-.footer.footer--hybrid{--fl:rgb(101 43 124/.16);--focus-c:#652b7c;--f-gold:#9c7a2a;position:relative;overflow-x:clip;background:#efe4f5;color:#291036}
-.footer.footer--hybrid a{color:#291036}
+/* ==== Footer colours, Dec 2026: two tones. The top (link columns and map) on clean Oxford off-white (#f8f7f9) with
+   a subtle top hairline, DU royal-purple headings (#652b7c), a short antique-gold line under each heading, and
+   lighter readable DU purple links (#73498c, ~6.4:1 contrast). From the Government of India row down, deep DU purple
+   (#291036) with white text, edged by a thin antique-gold line with a small gold diamond at its centre. ==== */
+.footer.footer--hybrid{--fl:rgb(41 16 54/.12);--focus-c:#652b7c;--f-gold:#9a6d14;position:relative;overflow-x:clip;background:#f8f7f9;border-top:1px solid #e5e1ea;color:#51216a}
+.footer.footer--hybrid a{color:#652b7c}
 .footer.footer--hybrid a:hover{text-decoration-color:var(--f-gold)}
-.footer.footer--hybrid .footer__logo{color:#291036}
-.footer.footer--hybrid .footer__name-hi{border-bottom-color:rgb(41 16 54/.35)}
-.footer.footer--hybrid .footer__motto{color:#291036}
-.footer.footer--hybrid .footer__motto-en{color:#5a4d63}
-.footer.footer--hybrid .footer__addr address{color:#4a4352}
-.footer.footer--hybrid .footer__addr b{color:#291036}
+.footer.footer--hybrid .footer__logo{color:#51216a}
+.footer.footer--hybrid .footer__name-hi{border-bottom-color:rgb(81 33 106/.35)}
+.footer.footer--hybrid .footer__motto{color:#51216a}
+.footer.footer--hybrid .footer__motto-en{color:#6e4b85}
+.footer.footer--hybrid .footer__addr address{color:#65467a}
+.footer.footer--hybrid .footer__addr b{color:#51216a}
 .footer.footer--hybrid :is(.footer__addr .ico,.footer__line .ico,.footer__col summary .ico){color:var(--f-gold)}
-.footer.footer--hybrid :is(.footer__line,.footer__cta){color:#291036}
-.footer.footer--hybrid .footer__social a{color:#291036}
+.footer.footer--hybrid :is(.footer__line,.footer__cta){color:#51216a}
+.footer.footer--hybrid .footer__social a{color:#51216a}
 .footer.footer--hybrid .footer__social a:hover{color:#652b7c}
-.footer.footer--hybrid .footer__col h2{color:#291036}
-.footer.footer--hybrid .footer__col a{color:#3d3546}
-.footer.footer--hybrid .footer__col a:hover{color:#291036}
-.footer.footer--hybrid .footer__ext{color:rgb(41 16 54/.45)}
-.footer.footer--hybrid a:hover .footer__ext{color:#652b7c}
-.footer.footer--hybrid .footer-osm__title{color:#291036}
-.footer.footer--hybrid .footer-osm__tab{color:#5a4d63}
-.footer.footer--hybrid .footer-osm__tab:hover,.footer.footer--hybrid .footer-osm__tab[aria-selected=true]{color:#291036}
+.footer.footer--hybrid .footer__col h2{color:#652b7c}
+.footer.footer--hybrid .footer__col a{color:#73498c}
+.footer.footer--hybrid .footer__col a:hover{color:#4a1c63}
+.footer.footer--hybrid .footer__ext{color:rgb(115 73 140/.65)}
+.footer.footer--hybrid a:hover .footer__ext{color:#9a6d14}
+.footer.footer--hybrid .footer-osm__title{color:#652b7c}
+.footer.footer--hybrid .footer-osm__tab{color:#73498c}
+.footer.footer--hybrid .footer-osm__tab:hover,.footer.footer--hybrid .footer-osm__tab[aria-selected=true]{color:#51216a}
 .footer.footer--hybrid .footer-osm__tab[aria-selected=true]{border-bottom-color:var(--f-gold)}
-.footer.footer--hybrid .footer-osm__link{color:#3d3546}
-.footer.footer--hybrid .footer-osm__link :is(svg,.ico){color:rgb(41 16 54/.45)}
-.footer.footer--hybrid .footer-osm__frame-wrap{position:relative;z-index:1;background:#e4d6ec}
+.footer.footer--hybrid .footer-osm__link{color:#73498c}
+.footer.footer--hybrid .footer-osm__link :is(svg,.ico){color:rgb(115 73 140/.65)}
+.footer.footer--hybrid .footer-osm__frame-wrap{position:relative;z-index:1;border-color:#dfdbe3;background:#ece9f0}
 .footer.footer--hybrid .footer__col summary:focus-visible{outline-color:#652b7c}
 
 /* a short antique-gold line under each column heading and the map title (wider screens; on phones they are tap rows) */
@@ -2599,27 +2611,33 @@ html[data-hero=photo] .hero .slide .btn:is(:hover,:focus-visible) svg{transform:
    heavier system font) */
 .footer.footer--hybrid .footer__hi [lang=hi]{font-family:"Noto Serif Devanagari",var(--font-royal);font-weight:400;font-size:1rem;line-height:1.5}
 
-/* ==== Footer text colours and hover, Dec 2026. Headings in DU purple so they stand apart from the links; links a
-   softer dark grey. Hover (and keyboard focus) on the lavender: DU purple with a gold underline that fades in; on
-   the purple: gold. Social icons lift a little; the Contact us arrow nudges right. All colours pass WCAG AA. ==== */
+/* ==== Footer text colours and hover, Dec 2026. Headings in DU purple (#652b7c, ~9.0:1); links in lighter readable
+   DU purple (#73498c, ~6.4:1 on #f8f7f9). Hover deepens to #4a1c63 with an antique-gold underline and smooth
+   4px glide (plus diagonal lift on external arrows); on the dark band, gold. ==== */
 .footer.footer--hybrid :is(.footer__col h2,.footer-osm__title){color:#652b7c}
-.footer.footer--hybrid .footer__col a,.footer.footer--hybrid .footer-osm__link{color:#4a4352}
-.footer.footer--hybrid :is(.footer__col a,.footer-osm__link,.footer__addr a,.footer__gov a,.footer__bar a){text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:4px;transition:color .15s ease,text-decoration-color .15s ease}
-.footer.footer--hybrid :is(.footer__col a,.footer-osm__link,.footer__addr a):is(:hover,:focus-visible){color:#652b7c;text-decoration-color:var(--f-gold)}
-.footer.footer--hybrid :is(.footer__col a,.footer-osm__link):is(:hover,:focus-visible) .footer__ext{color:#652b7c}
-.footer.footer--hybrid .footer-osm__tab{transition:color .15s ease,border-color .15s ease}
-.footer.footer--hybrid .footer-osm__tab:hover{color:#652b7c}
-.footer.footer--hybrid .footer__cta{transition:color .15s ease}
-.footer.footer--hybrid .footer__cta .ico{transition:transform .15s ease}
+.footer.footer--hybrid .footer__col a,.footer.footer--hybrid .footer-osm__link{color:#73498c}
+.footer.footer--hybrid .footer__ext,.footer.footer--hybrid .footer-osm__link :is(svg,.ico){color:rgb(115 73 140/.65);transition:color .2s ease,transform .22s cubic-bezier(.22,1,.36,1)}
+.footer.footer--hybrid :is(.footer__col a,.footer-osm__link,.footer__addr a,.footer__gov a,.footer__bar a){text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1.5px;text-underline-offset:4px;transition:color .2s ease,text-decoration-color .22s ease,transform .22s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover) and (min-width:768px){
+  .footer.footer--hybrid .footer__col a{display:inline-block;max-width:100%}
+  .footer.footer--hybrid .footer__col a:hover{transform:translateX(4px)}
+}
+.footer.footer--hybrid :is(.footer__col a,.footer-osm__link,.footer__addr a):is(:hover,:focus-visible){color:#4a1c63;text-decoration-color:var(--f-gold)}
+.footer.footer--hybrid :is(.footer__col a,.footer-osm__link):is(:hover,:focus-visible) .footer__ext{color:#9a6d14;transform:translate(2px,-2px)}
+.footer.footer--hybrid .footer-osm__link:is(:hover,:focus-visible) :is(svg,.ico){color:#4a1c63}
+.footer.footer--hybrid .footer-osm__tab{color:#73498c;transition:color .18s ease,border-color .18s ease}
+.footer.footer--hybrid .footer-osm__tab:hover,.footer.footer--hybrid .footer-osm__tab[aria-selected=true]{color:#51216a}
+.footer.footer--hybrid .footer__cta{transition:color .18s ease}
+.footer.footer--hybrid .footer__cta .ico{transition:transform .2s cubic-bezier(.22,1,.36,1)}
 .footer.footer--hybrid .footer__cta:is(:hover,:focus-visible){color:#652b7c;text-decoration:none}
 .footer.footer--hybrid .footer__cta:is(:hover,:focus-visible) .ico{transform:translateX(3px)}
-.footer.footer--hybrid .footer__social a{border-radius:50%;transition:color .15s ease,background-color .15s ease,transform .15s ease}
-.footer.footer--hybrid .footer__social a:is(:hover,:focus-visible){color:#652b7c;background:#e2d0ec;transform:translateY(-2px)}
+.footer.footer--hybrid .footer__social a{border-radius:50%;transition:color .18s ease,background-color .18s ease,transform .18s ease}
+.footer.footer--hybrid .footer__social a:is(:hover,:focus-visible){color:#652b7c;background:#ece8f0;transform:translateY(-2px)}
 .footer.footer--hybrid :is(.footer__gov a,.footer__bar a):is(:hover,:focus-visible){color:#f5c84c;text-decoration-color:#f5c84c}
 .footer.footer--hybrid :is(.footer__gov a,.footer__bar a):is(:hover,:focus-visible) .footer__ext{color:#f5c84c}
 @media (prefers-reduced-motion:reduce){
-  .footer.footer--hybrid :is(.footer__col a,.footer-osm__link,.footer__addr a,.footer__gov a,.footer__bar a,.footer-osm__tab,.footer__cta,.footer__cta .ico,.footer__social a){transition:none}
-  .footer.footer--hybrid :is(.footer__cta .ico,.footer__social a){transform:none!important}
+  .footer.footer--hybrid :is(.footer__col a,.footer-osm__link,.footer__addr a,.footer__gov a,.footer__bar a,.footer-osm__tab,.footer__cta,.footer__cta .ico,.footer__social a,.footer__ext){transition:none}
+  .footer.footer--hybrid :is(.footer__col a,.footer__cta .ico,.footer__social a,.footer__ext){transform:none!important}
 }
 
 /* ==== Footer layout, Dec 2026: the lavender holds the link columns and the map; the purple band holds four parts level at the top:
@@ -2637,10 +2655,10 @@ html[data-hero=photo] .hero .slide .btn:is(:hover,:focus-visible) svg{transform:
 .footer.footer--hybrid .footer__gov .footer__cta{margin-top:1.1rem}
 .footer.footer--hybrid .footer__gov .footer__social{margin-top:1.2rem}
 .footer.footer--hybrid .footer__gov .footer__social ul{display:flex;flex-wrap:nowrap;gap:.15rem;margin:0 0 0 -.6rem}
-.footer.footer--hybrid .footer__sketchwrap{grid-area:sketch;display:flex;flex-direction:column;align-items:flex-end;padding-top:.2rem}
+.footer.footer--hybrid .footer__sketchwrap{grid-area:sketch;display:flex;flex-direction:column;align-items:center;padding-top:.2rem}
 .footer.footer--hybrid .footer__sketch{display:block;width:clamp(260px,25vw,380px);aspect-ratio:1200/439;background:#efe4f5;opacity:.42;pointer-events:none;
   -webkit-mask:url("/du-assets/images/vc-office-sketch.png") no-repeat center bottom/contain;mask:url("/du-assets/images/vc-office-sketch.png") no-repeat center bottom/contain}
-.footer.footer--hybrid .footer__sketchcap{margin:.55rem 0 0;font-family:var(--font-royal);font-style:italic;font-size:.88rem;line-height:1.4;color:rgb(255 255 255/.6)}
+.footer.footer--hybrid .footer__sketchcap{margin:.55rem 0 0;text-align:center;font-family:var(--font-royal);font-style:italic;font-size:.88rem;line-height:1.4;color:rgb(255 255 255/.6)}
 /* the brand block in white on the purple */
 .footer.footer--hybrid .footer__gov :is(.footer__logo,.footer__motto,.footer__addr b,.footer__cta,.footer__social a){color:#fff}
 .footer.footer--hybrid .footer__gov .footer__name-hi{border-bottom-color:rgb(255 255 255/.4)}
@@ -2657,15 +2675,16 @@ html[data-hero=photo] .hero .slide .btn:is(:hover,:focus-visible) svg{transform:
   .footer.footer--hybrid .footer__gov{grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);grid-template-areas:"brand camp text" "sketch sketch sketch";row-gap:2.5rem}
 }
 @media (max-width:767px){
-  .footer.footer--hybrid .footer__gov{grid-template-columns:1fr;grid-template-areas:"brand" "camp" "text" "sketch";row-gap:2.25rem;padding-top:2.5rem}
+  .footer.footer--hybrid .footer__gov{grid-template-columns:1fr;grid-template-areas:"brand" "camp" "text" "sketch";row-gap:1.75rem;padding-top:2rem;padding-bottom:1.75rem}
   .footer.footer--hybrid .footer__govtext ul{gap:0}
-  .footer.footer--hybrid .footer__sketchwrap{align-items:stretch}
-  .footer.footer--hybrid .footer__sketch{width:100%}
-  .footer.footer--hybrid .footer__sketchcap{text-align:right}
+  .footer.footer--hybrid .footer__sketchwrap{align-items:center;padding-top:0}
+  .footer.footer--hybrid .footer__sketch{width:min(74%,260px)}
+  .footer.footer--hybrid .footer__sketchcap{text-align:center;font-size:.82rem}
 }
 @media (max-width:767px){
-  .footer.footer--hybrid .footer__gov .footer__social ul{flex-direction:row}
-  .footer.footer--hybrid .footer__gov .footer__social li a{display:grid;padding:0}
+  .footer.footer--hybrid .footer__gov .footer__social ul{flex-direction:row;gap:.45rem;margin-left:-.45rem}
+  .footer.footer--hybrid .footer__gov .footer__social li a{display:grid;width:46px;height:46px;padding:0}
+  .footer.footer--hybrid .footer__gov .footer__social li a svg{width:25px;height:25px}
   .footer.footer--hybrid .footer__gov .footer__addr li a{display:inline;padding:0}
 }
 /* Government of India links: still bold, but a soft grey-lilac so they sit back behind the logo and campuses; gold on hover */
