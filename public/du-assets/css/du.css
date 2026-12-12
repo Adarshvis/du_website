@@ -2526,14 +2526,14 @@ html[data-hero=photo] .hero .slide .btn:is(:hover,:focus-visible) svg{transform:
   .footer.footer--hybrid .footer__side{flex-direction:row;justify-content:space-between;align-items:center;width:100%}
   .footer.footer--hybrid .footer__cols{grid-template-columns:1fr;gap:0;border-top:1px solid var(--fl)}
   .footer.footer--hybrid .footer__col{border-bottom:1px solid var(--fl)}
-  .footer.footer--hybrid .footer__col summary{min-height:52px;cursor:pointer;pointer-events:auto}
+  .footer.footer--hybrid .footer__col summary{min-height:48px;cursor:pointer;pointer-events:auto}
   .footer.footer--hybrid .footer__col summary .ico{display:block;color:var(--c-gold-300);transition:transform .2s}
   .footer.footer--hybrid .footer__col[open] summary .ico{transform:rotate(180deg)}
   .footer.footer--hybrid .footer__col summary:focus-visible{outline:2px solid var(--c-gold-300);outline-offset:2px}
   .footer.footer--hybrid .footer__col h2{margin:0}
-  .footer.footer--hybrid .footer__col ul{padding-bottom:.8rem}
+  .footer.footer--hybrid .footer__col ul{padding-bottom:.9rem}
   .footer.footer--hybrid .footer__col li{padding:0}
-  .footer.footer--hybrid .footer__col a{display:block;padding:.55rem 0;font-size:1rem}
+  .footer.footer--hybrid .footer__col a{display:block;padding:.4rem 0;font-size:.98rem;line-height:1.4}
   .footer.footer--hybrid .footer-osm__frame-wrap{height:200px!important}
   .footer.footer--hybrid .footer__gov{display:block;padding-top:1.4rem}
   .footer.footer--hybrid .footer__gov h2{margin:0 0 .4rem}
@@ -2558,33 +2558,34 @@ html[data-hero=photo] .hero .slide .btn:is(:hover,:focus-visible) svg{transform:
 .footer.footer--hybrid .footer__side{grid-column:auto;border-top:0;padding-top:0}
 
 /* ==== Footer colours, Dec 2026: two tones. The top (link columns and map) on clean Oxford off-white (#f8f7f9) with
-   a subtle top hairline, DU royal-purple headings (#652b7c), a short antique-gold line under each heading, and
-   lighter readable DU purple links (#73498c, ~6.4:1 contrast). From the Government of India row down, deep DU purple
-   (#291036) with white text, edged by a thin antique-gold line with a small gold diamond at its centre. ==== */
-.footer.footer--hybrid{--fl:rgb(41 16 54/.12);--focus-c:#652b7c;--f-gold:#9a6d14;position:relative;overflow-x:clip;background:#f8f7f9;border-top:1px solid #e5e1ea;color:#51216a}
+   a subtle top hairline, vibrant DU purple headings (#51216a, ~11.6:1), a short antique-gold line under each
+   heading, and top-bar DU purple links (#652b7c, ~9.0:1, weight 500 for crisp legibility).
+   From the Government of India row down, deep DU purple (#291036) with white text, edged by a thin antique-gold
+   line with a small gold diamond at its centre. ==== */
+.footer.footer--hybrid{--fl:rgb(101 43 124/.14);--focus-c:#652b7c;--f-gold:#9a6d14;position:relative;overflow-x:clip;background:#f8f7f9;border-top:1px solid #e5e1ea;color:#51216a}
 .footer.footer--hybrid a{color:#652b7c}
 .footer.footer--hybrid a:hover{text-decoration-color:var(--f-gold)}
 .footer.footer--hybrid .footer__logo{color:#51216a}
 .footer.footer--hybrid .footer__name-hi{border-bottom-color:rgb(81 33 106/.35)}
 .footer.footer--hybrid .footer__motto{color:#51216a}
-.footer.footer--hybrid .footer__motto-en{color:#6e4b85}
-.footer.footer--hybrid .footer__addr address{color:#65467a}
+.footer.footer--hybrid .footer__motto-en{color:#652b7c}
+.footer.footer--hybrid .footer__addr address{color:#652b7c}
 .footer.footer--hybrid .footer__addr b{color:#51216a}
 .footer.footer--hybrid :is(.footer__addr .ico,.footer__line .ico,.footer__col summary .ico){color:var(--f-gold)}
 .footer.footer--hybrid :is(.footer__line,.footer__cta){color:#51216a}
 .footer.footer--hybrid .footer__social a{color:#51216a}
 .footer.footer--hybrid .footer__social a:hover{color:#652b7c}
-.footer.footer--hybrid .footer__col h2{color:#652b7c}
-.footer.footer--hybrid .footer__col a{color:#73498c}
-.footer.footer--hybrid .footer__col a:hover{color:#4a1c63}
-.footer.footer--hybrid .footer__ext{color:rgb(115 73 140/.65)}
+.footer.footer--hybrid .footer__col h2{color:#51216a;font-weight:700;font-size:1.04rem}
+.footer.footer--hybrid .footer__col a{color:#652b7c;font-weight:500}
+.footer.footer--hybrid .footer__col a:hover{color:#3e1952}
+.footer.footer--hybrid .footer__ext{color:rgb(101 43 124/.65)}
 .footer.footer--hybrid a:hover .footer__ext{color:#9a6d14}
-.footer.footer--hybrid .footer-osm__title{color:#652b7c}
-.footer.footer--hybrid .footer-osm__tab{color:#73498c}
+.footer.footer--hybrid .footer-osm__title{color:#51216a;font-weight:700;font-size:1.04rem}
+.footer.footer--hybrid .footer-osm__tab{color:#652b7c}
 .footer.footer--hybrid .footer-osm__tab:hover,.footer.footer--hybrid .footer-osm__tab[aria-selected=true]{color:#51216a}
 .footer.footer--hybrid .footer-osm__tab[aria-selected=true]{border-bottom-color:var(--f-gold)}
-.footer.footer--hybrid .footer-osm__link{color:#73498c}
-.footer.footer--hybrid .footer-osm__link :is(svg,.ico){color:rgb(115 73 140/.65)}
+.footer.footer--hybrid .footer-osm__link{color:#652b7c;font-weight:500}
+.footer.footer--hybrid .footer-osm__link :is(svg,.ico){color:rgb(101 43 124/.65)}
 .footer.footer--hybrid .footer-osm__frame-wrap{position:relative;z-index:1;border-color:#dfdbe3;background:#ece9f0}
 .footer.footer--hybrid .footer__col summary:focus-visible{outline-color:#652b7c}
 
@@ -2611,21 +2612,21 @@ html[data-hero=photo] .hero .slide .btn:is(:hover,:focus-visible) svg{transform:
    heavier system font) */
 .footer.footer--hybrid .footer__hi [lang=hi]{font-family:"Noto Serif Devanagari",var(--font-royal);font-weight:400;font-size:1rem;line-height:1.5}
 
-/* ==== Footer text colours and hover, Dec 2026. Headings in DU purple (#652b7c, ~9.0:1); links in lighter readable
-   DU purple (#73498c, ~6.4:1 on #f8f7f9). Hover deepens to #4a1c63 with an antique-gold underline and smooth
-   4px glide (plus diagonal lift on external arrows); on the dark band, gold. ==== */
-.footer.footer--hybrid :is(.footer__col h2,.footer-osm__title){color:#652b7c}
-.footer.footer--hybrid .footer__col a,.footer.footer--hybrid .footer-osm__link{color:#73498c}
-.footer.footer--hybrid .footer__ext,.footer.footer--hybrid .footer-osm__link :is(svg,.ico){color:rgb(115 73 140/.65);transition:color .2s ease,transform .22s cubic-bezier(.22,1,.36,1)}
+/* ==== Footer text colours and hover, Dec 2026. Headings in DU purple (#51216a, ~11.6:1, bold); links in the top-bar
+   DU purple (#652b7c, ~9.0:1, weight 500 on #f8f7f9). Hover deepens to #3e1952 with an antique-gold underline
+   and smooth 4px glide (plus diagonal lift on external arrows); on the dark band, gold. ==== */
+.footer.footer--hybrid :is(.footer__col h2,.footer-osm__title){color:#51216a}
+.footer.footer--hybrid .footer__col a,.footer.footer--hybrid .footer-osm__link{color:#652b7c}
+.footer.footer--hybrid .footer__ext,.footer.footer--hybrid .footer-osm__link :is(svg,.ico){color:rgb(101 43 124/.65);transition:color .2s ease,transform .22s cubic-bezier(.22,1,.36,1)}
 .footer.footer--hybrid :is(.footer__col a,.footer-osm__link,.footer__addr a,.footer__gov a,.footer__bar a){text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1.5px;text-underline-offset:4px;transition:color .2s ease,text-decoration-color .22s ease,transform .22s cubic-bezier(.22,1,.36,1)}
 @media (hover:hover) and (min-width:768px){
   .footer.footer--hybrid .footer__col a{display:inline-block;max-width:100%}
   .footer.footer--hybrid .footer__col a:hover{transform:translateX(4px)}
 }
-.footer.footer--hybrid :is(.footer__col a,.footer-osm__link,.footer__addr a):is(:hover,:focus-visible){color:#4a1c63;text-decoration-color:var(--f-gold)}
+.footer.footer--hybrid :is(.footer__col a,.footer-osm__link,.footer__addr a):is(:hover,:focus-visible){color:#3e1952;text-decoration-color:var(--f-gold)}
 .footer.footer--hybrid :is(.footer__col a,.footer-osm__link):is(:hover,:focus-visible) .footer__ext{color:#9a6d14;transform:translate(2px,-2px)}
-.footer.footer--hybrid .footer-osm__link:is(:hover,:focus-visible) :is(svg,.ico){color:#4a1c63}
-.footer.footer--hybrid .footer-osm__tab{color:#73498c;transition:color .18s ease,border-color .18s ease}
+.footer.footer--hybrid .footer-osm__link:is(:hover,:focus-visible) :is(svg,.ico){color:#3e1952}
+.footer.footer--hybrid .footer-osm__tab{color:#652b7c;transition:color .18s ease,border-color .18s ease}
 .footer.footer--hybrid .footer-osm__tab:hover,.footer.footer--hybrid .footer-osm__tab[aria-selected=true]{color:#51216a}
 .footer.footer--hybrid .footer__cta{transition:color .18s ease}
 .footer.footer--hybrid .footer__cta .ico{transition:transform .2s cubic-bezier(.22,1,.36,1)}
