@@ -740,11 +740,26 @@
     const btn = hl.querySelector('.marquee__btn')
     if (mqEl && lists.length) {
       const fit = () => {
-        lists.forEach(l => { l.style.minWidth = '' })
+        lists.forEach(l => {
+          l.style.minWidth = ''
+          l.querySelectorAll('[data-mq-dup]').forEach(el => el.remove())
+        })
         const w = lists[0].scrollWidth
         const box = mqEl.clientWidth
-        if (w < box) lists.forEach(l => { l.style.minWidth = box + 'px' })
-        mqEl.style.setProperty('--mq-dur', (Math.max(w, box) / 50).toFixed(1) + 's')
+        const reps = w > 0 && w < box ? Math.ceil(box / w) : 1
+        if (reps > 1) {
+          lists.forEach(l => {
+            const orig = Array.from(l.children)
+            for (let r = 1; r < reps; r++) {
+              orig.forEach(item => {
+                const clone = item.cloneNode(true)
+                clone.setAttribute('data-mq-dup', '1')
+                l.appendChild(clone)
+              })
+            }
+          })
+        }
+        mqEl.style.setProperty('--mq-dur', (Math.max(w * reps, box) / 50).toFixed(1) + 's')
       }
       fit()
       addEventListener('resize', fit, opts)

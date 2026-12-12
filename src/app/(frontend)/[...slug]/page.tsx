@@ -226,7 +226,8 @@ export default async function DynamicPage({ params, searchParams }: PageProps) {
       const [header, footer] = await Promise.all([getDuHeaderData(), getDuFooterData()])
       pageDoc.layout = pageDoc.layout.map((b: any) => (b?.blockType === 'duSitemap' ? { ...b, menus: { header, footer } } : b))
     }
-    return <DuPage page={await withDuNoticeFeeds(pageDoc)} path={`/${clean}`} />
+    const headerNav = clean && clean !== 'home' ? await getDuHeaderData() : undefined
+    return <DuPage page={await withDuNoticeFeeds(pageDoc)} path={`/${clean}`} headerNav={headerNav} />
   }
 
   // Pages translated from another template (any of 2–4) may carry live news / events sections.

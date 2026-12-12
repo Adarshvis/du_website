@@ -214,7 +214,7 @@ export function DuColleges({ title }: { title?: string }) {
               )}
             </ul>
             {list.length > shown ? (
-              <button type="button" className="cl-showmore" onClick={() => setShown((n) => n + PAGE)}>Show {Math.min(PAGE, list.length - shown)} more</button>
+              <button type="button" className="cl-showmore" onClick={() => setShown(list.length)}>Show full list ({list.length})</button>
             ) : null}
           </div>
         </div>

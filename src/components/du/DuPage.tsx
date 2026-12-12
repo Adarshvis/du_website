@@ -21,11 +21,110 @@ export function Breadcrumb({ items }: { items: { label: string; url?: string }[]
   )
 }
 
-export function DuPage({ page, path }: { page: Any; path: string }) {
+const NON_ARTICLE_BLOCKS = new Set([
+  'duHero',
+  'duSyllabi',
+  'duColleges',
+  'duDepartments',
+  'duCentres',
+  'duFaculties',
+  'duProgrammes',
+  'duProgramme',
+  'duNoticeList',
+  'duContact',
+  'duCredits',
+  'duSitemap',
+  'duSearchResults',
+])
+
+const normPath = (u?: string | null) => {
+  const s = str(u).trim()
+  if (!s || s === '/') return s
+  return s.replace(/\/+$/, '')
+}
+
+function findSectionNav(headerNav: Any, path: string): { parent: string; heading: string; links: { label: string; url: string }[] } | null {
+  const target = normPath(path)
+  if (!target) return null
+  for (const item of arr(headerNav?.nav)) {
+    const parent = str(item?.label)
+    const groups = [...arr(item?.groups), ...(item?.mega?.box ? [item.mega.box] : [])]
+    for (const g of groups) {
+      const links = arr(g?.links).filter((l: Any) => str(l?.label) && str(l?.url))
+      if (links.some((l: Any) => normPath(l.url) === target)) {
+        return { parent, heading: str(g?.heading) || parent, links }
+      }
+    }
+  }
+  return null
+}
+
+export function DuPage({ page, path, headerNav }: { page: Any; path: string; headerNav?: Any }) {
   const crumbs = arr<{ label: string; url?: string }>(page?.breadcrumbs).filter((c) => str(c?.label))
   const isHome = path === '/' || path === '/home'
   const blocks = arr(page?.layout)
   const hasHeroSrTitle = blocks.some((b: Any) => b?.blockType === 'duHero' && str(b?.srTitle))
+
+  const isStaticArticle =
+    !isHome &&
+    blocks.some((b: Any) => b?.blockType === 'duRich') &&
+    !blocks.some((b: Any) => NON_ARTICLE_BLOCKS.has(str(b?.blockType)))
+
+  if (isStaticArticle) {
+    const firstHeadIdx = blocks.findIndex((b: Any) => b?.blockType === 'duHeading')
+    const h1Title = (firstHeadIdx >= 0 ? str(blocks[firstHeadIdx]?.text) : '') || str(page?.title)
+    const sectionNav = findSectionNav(headerNav, path)
+    const linkListBlock = blocks.find((b: Any) => b?.blockType === 'duLinkList')
+    const extraLinks = arr(linkListBlock?.links).filter((l: Any) => str(l?.label) && str(l?.url))
+    const articleBlocks = blocks.filter((b: Any, idx: number) => idx !== firstHeadIdx && b !== linkListBlock)
+
+    const sideHeading = sectionNav?.heading || str(linkListBlock?.title) || 'In this section'
+    const sideLinks = sectionNav?.links?.length ? sectionNav.links : extraLinks
+    const kicker = sectionNav ? [sectionNav.parent, sectionNav.heading !== sectionNav.parent ? sectionNav.heading : ''].filter(Boolean).join(' · ') : ''
+    const rawLead = str(page?.metaDescription).trim()
+    const lead = rawLead && /[.!?।]$/.test(rawLead) ? rawLead : ''
+
+    return (
+      <>
+        <Breadcrumb items={crumbs} />
+        <main id="main" tabIndex={-1} className="du-interior du-article-page">
+          <section className="du-art-hero">
+            <div className="wrap">
+              {kicker ? <p className="du-art-hero__kicker">{kicker}</p> : null}
+              <h1>{h1Title}</h1>
+              {lead ? <p className="du-art-hero__lead">{lead}</p> : null}
+            </div>
+          </section>
+          <div className={sideLinks.length ? 'wrap du-art-grid' : 'wrap du-art-single'}>
+            <div className="du-art-main">
+              <DuBlocks blocks={articleBlocks} />
+            </div>
+            {sideLinks.length ? (
+              <aside className="du-art-side" aria-label={sideHeading}>
+                <div className="du-sidecard">
+                  <h2>{sideHeading}</h2>
+                  <ul>
+                    {sideLinks.map((l: Any, i: number) => {
+                      const active = normPath(l.url) === normPath(path)
+                      return (
+                        <li key={i}>
+                          <A href={l.url} className={active ? 'is-active' : undefined} aria-current={active ? 'page' : undefined}>
+                            {l.label}
+                          </A>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </div>
+              </aside>
+            ) : null}
+          </div>
+        </main>
+        <DuRuntime />
+      </>
+    )
+  }
+
   return (
     <>
       <Breadcrumb items={crumbs} />
