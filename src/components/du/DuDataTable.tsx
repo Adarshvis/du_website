@@ -42,34 +42,32 @@ function Facet({ col, counts, picked, onToggle }: { col: string; counts: [string
   const list = counts.filter(([v]) => !q || v.toLowerCase().includes(q.toLowerCase()))
   const shown = all || q ? list : list.slice(0, FACET_PREVIEW)
   return (
-    <fieldset className="dt-facet">
-      <legend>{col}</legend>
+    <div className="st-f">
+      <h2>{col}</h2>
       {counts.length > 10 ? (
-        <input className="dt-facet__search" type="search" placeholder={`Search ${col.toLowerCase()}…`} value={q} onChange={(e) => setQ(e.target.value)} aria-label={`Search ${col}`} />
+        <input type="search" placeholder={`Search ${col.toLowerCase()}…`} value={q} onChange={(e) => setQ(e.target.value)} aria-label={`Search ${col}`} />
       ) : null}
-      <ul>
+      <div className="st-opts">
         {shown.map(([v, n]) => (
-          <li key={v}>
-            <label>
-              <input type="checkbox" checked={picked.has(v)} onChange={() => onToggle(v)} />
-              <span>{v}</span>
-              <small>{n}</small>
-            </label>
-          </li>
+          <label key={v} className="st-opt">
+            <input type="checkbox" checked={picked.has(v)} onChange={() => onToggle(v)} />
+            <span title={v}>{v}</span>
+            <small>{n}</small>
+          </label>
         ))}
-      </ul>
+      </div>
       {!q && list.length > FACET_PREVIEW ? (
-        <button type="button" className="dt-facet__more" onClick={() => setAll(!all)}>
-          {all ? 'Show fewer' : `Show all (${list.length})`}
+        <button type="button" className="st-more" onClick={() => setAll(!all)}>
+          {all ? 'Show less' : `Show all (${list.length})`}
         </button>
       ) : null}
-    </fieldset>
+    </div>
   )
 }
 
 const slugOf = (v: string) => v.toLowerCase().replace(/&/g, ' ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
-export function DuDataTable({ columns, rows, searchable = true, exportable = true, pageSize = 25, noun = 'entries', title = 'table', urlFilters }: { columns: Col[]; rows: Cell[][]; searchable?: boolean; exportable?: boolean; pageSize?: number; noun?: string; title?: string; urlFilters?: Record<string, string> }) {
+export function DuDataTable({ columns, rows, searchable = true, exportable = false, pageSize = 25, noun = 'entries', title = 'table', urlFilters }: { columns: Col[]; rows: Cell[][]; searchable?: boolean; exportable?: boolean; pageSize?: number; noun?: string; title?: string; urlFilters?: Record<string, string> }) {
   const [q, setQ] = useState('')
   const [limit, setLimit] = useState(pageSize)
   const [picked, setPicked] = useState<Record<number, Set<string>>>({})
@@ -182,29 +180,27 @@ export function DuDataTable({ columns, rows, searchable = true, exportable = tru
   const visible = filtered.slice(0, limit)
 
   return (
-    <div className={facetCols.length ? 'dt dt--facets' : 'dt'}>
-      {facetCols.length ? (
-        <aside className="dt-side" id={`${title}-filters`.replace(/[^\w-]+/g, '-')} aria-label="Filters" data-open={filtersOpen ? 'true' : undefined}>
-          {facets.map(([ci, counts]) => (
-            <Facet key={ci} col={columns[ci].label} counts={counts} picked={picked[ci] || new Set()} onToggle={(v) => toggle(ci, v)} />
-          ))}
-          {anyPicked ? (
-            <button type="button" className="dt-facet__more" onClick={() => setPicked({})}>
-              Clear filters
-            </button>
-          ) : null}
-        </aside>
-      ) : null}
-      <div className="dt-main">
-        {searchable || exportable ? (
-          <div className="dt-bar">
+    <div className={'st' + (filtersOpen ? ' is-f' : '')}>
+      <div className={facetCols.length ? 'st-grid' : undefined}>
+        {facetCols.length ? (
+          <div className="st-sidecol">
+            <p className="st-refine">Refine {filtered.length} results:</p>
+            <aside className="st-side" id={`${title}-filters`.replace(/[^\w-]+/g, '-')} aria-label="Filters">
+              {facets.map(([ci, counts]) => (
+                <Facet key={ci} col={columns[ci].label} counts={counts} picked={picked[ci] || new Set()} onToggle={(v) => toggle(ci, v)} />
+              ))}
+            </aside>
+          </div>
+        ) : null}
+        <div className="st-main">
+          <div className="st-bar">
             {searchable ? (
-              <input className="dt-search" type="search" placeholder={`Search ${noun}…`} value={q} onChange={(e) => (setQ(e.target.value), setLimit(pageSize))} aria-label={`Search ${noun}`} />
+              <input className="st-q" type="search" placeholder={`Search ${noun}…`} value={q} onChange={(e) => (setQ(e.target.value), setLimit(pageSize))} aria-label={`Search ${noun}`} />
             ) : null}
             {facetCols.length ? (
               <button
                 type="button"
-                className="dt-filters-btn"
+                className="st-ftoggle"
                 aria-expanded={filtersOpen}
                 aria-controls={`${title}-filters`.replace(/[^\w-]+/g, '-')}
                 onClick={() => setFiltersOpen(!filtersOpen)}
@@ -212,18 +208,27 @@ export function DuDataTable({ columns, rows, searchable = true, exportable = tru
                 Filters{pickedCount ? ` (${pickedCount})` : ''}
               </button>
             ) : null}
-            <p className="dt-count" aria-live="polite">
+            <span className="st-count" aria-live="polite">
               Showing {visible.length} of {filtered.length} {noun}
-            </p>
-            {exportable ? (
-              <button type="button" className="dt-export" onClick={exportCsv}>
-                Export <span>{filtered.length}</span>
-              </button>
-            ) : null}
+            </span>
           </div>
-        ) : null}
-        <div className="dt-scroll">
-          <table className="dt-table">
+          {anyPicked ? (
+            <div className="st-chips">
+              {Object.entries(picked).flatMap(([ci, set]) =>
+                [...set].map((v) => (
+                  <button key={`${ci}-${v}`} type="button" className="st-chip" aria-label={`Remove ${v}`} onClick={() => toggle(Number(ci), v)}>
+                    {v} ×
+                  </button>
+                )),
+              )}
+              {pickedCount > 1 ? (
+                <button type="button" className="st-chip clear" onClick={() => setPicked({})}>
+                  Clear all
+                </button>
+              ) : null}
+            </div>
+          ) : null}
+          <table className="st-table">
             <thead>
               <tr>
                 {columns.map((c, i) => (
@@ -284,19 +289,19 @@ export function DuDataTable({ columns, rows, searchable = true, exportable = tru
               ))}
               {!visible.length ? (
                 <tr>
-                  <td colSpan={columns.length} className="dt-empty">
+                  <td colSpan={columns.length} className="st-none">
                     No {noun} match your search.
                   </td>
                 </tr>
               ) : null}
             </tbody>
           </table>
+          {filtered.length > limit ? (
+            <button type="button" className="st-load" onClick={() => setLimit(limit + pageSize * 2)}>
+              Show more ({filtered.length - limit} remaining)
+            </button>
+          ) : null}
         </div>
-        {filtered.length > limit ? (
-          <button type="button" className="btn btn--outline dt-more" onClick={() => setLimit(limit + pageSize * 2)}>
-            Show more ({filtered.length - limit} remaining)
-          </button>
-        ) : null}
       </div>
     </div>
   )

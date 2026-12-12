@@ -927,7 +927,7 @@ export function DuHeadingBlock({ block }: P) {
   const Tag = block?.level === 'h3' ? 'h3' : 'h2'
   const anchor = str(block?.anchor)
   return (
-    <section className="section" style={{ paddingBottom: 0 }}>
+    <section className="section du-headblock">
       <div className="wrap">
         <Tag id={anchor || undefined}>{block?.text}</Tag>
       </div>
@@ -948,18 +948,29 @@ export function DuTableBlock({ block, uid }: P) {
   const columns = arr<Any>(block?.columns).filter((c) => str(c?.label)).map((c) => ({ label: str(c.label), filter: Boolean(c.filter) }))
   const rows = arr<Any[]>(block?.rows).filter(Array.isArray)
   if (!columns.length) return null
+  const title = str(block?.head?.title)
+  const sub = str(block?.head?.sub)
   return (
-    <Section sec={block?.sec}>
-      <Head head={block?.head} id={`${uid}-table-h`} />
-      <DuDataTable
-        columns={columns}
-        rows={rows}
-        searchable={block?.searchable !== false}
-        exportable={block?.exportable !== false}
-        pageSize={Number(block?.pageSize) || 25}
-        noun={str(block?.noun) || 'entries'}
-        title={str(block?.head?.title) || 'table'}
-      />
-    </Section>
+    <div className="st" id={str(block?.sec?.anchor) || undefined}>
+      {title ? (
+        <section className="st-hero" aria-labelledby={`${uid}-table-h`}>
+          <div className="wrap">
+            <h1 id={`${uid}-table-h`}>{title}</h1>
+            {sub ? <p className="st-lead">{sub}</p> : null}
+          </div>
+        </section>
+      ) : null}
+      <div className="wrap">
+        <DuDataTable
+          columns={columns}
+          rows={rows}
+          searchable={block?.searchable !== false}
+          exportable={false}
+          pageSize={Number(block?.pageSize) || 25}
+          noun={str(block?.noun) || 'entries'}
+          title={title || 'table'}
+        />
+      </div>
+    </div>
   )
 }

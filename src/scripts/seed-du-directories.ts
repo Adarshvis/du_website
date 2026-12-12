@@ -251,6 +251,7 @@ for (const p of [
       { label: 'Copyright Policy', url: '/copyright-policy', note: 'Text awaiting the University’s approval' },
       { label: 'Hyperlinking Policy', url: '/hyperlinking-policy', note: 'Text awaiting the University’s approval' },
       { label: 'Disclaimer', url: '/disclaimer', note: 'Limits of the information on this website' },
+      { label: 'Website Credits', url: '/website-credits', note: 'Who manages, designed and developed this website' },
     ] }],
   },
 ]) {

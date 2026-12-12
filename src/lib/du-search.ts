@@ -173,6 +173,23 @@ export const duSearch = cache(async (rawQ: string, scope?: string): Promise<DuSe
         summary: p.metaDescription || undefined,
       }))
 
+    if (!coursesOnly) {
+      const builtIn: Array<DuSearchHit & { searchText: string }> = [
+        {
+          title: 'Website Credits',
+          url: '/website-credits',
+          summary: 'Managed by DUCC, Powered by Samarth, Designed & Developed by Design Team (SamarthX eGov).',
+          searchText:
+            'Website Credits DUCC Delhi University Computer Centre Samarth SamarthX eGov Design Team Jagdish Kumar Utkarsh Bajpai IIC University of Delhi',
+        },
+      ]
+      for (const b of builtIn) {
+        if (matchesSearch(b.searchText, q) && !pages.some((p) => p.url === b.url)) {
+          pages.push({ title: b.title, url: b.url, summary: b.summary })
+        }
+      }
+    }
+
     let news: DuSearchHit[] = []
     let events: DuSearchHit[] = []
 

@@ -68,6 +68,13 @@ const HELP_PAGE: Partial<Record<TemplateKey, { title: string; breadcrumbs: { lab
   du: { title: 'Help', breadcrumbs: [{ label: 'Home', url: '/' }, { label: 'Help' }], layout: [] },
 }
 
+/** Built-in /website-credits page (Template 5): the duCredits block, unless a du page with that slug exists. */
+const CREDITS_PAGE = {
+  title: 'Website Credits',
+  breadcrumbs: [{ label: 'Home', url: '/' }, { label: 'Website Policies', url: '/website-policies' }, { label: 'Website Credits' }],
+  layout: [{ id: 'credits', blockType: 'duCredits' }],
+}
+
 /**
  * The page for a slug: the active template's own page, else the same slug in another template
  * translated (content bridge, Template 4 first — see resolvePage), else a built-in search / help page.
@@ -93,6 +100,7 @@ async function pageFor(clean: string, template: TemplateKey): Promise<any | null
   if (!resolved || resolved.bridgedFrom) {
     const prog = programmePage(clean, template)
     if (prog) return prog
+    if (clean === 'website-credits' && template === 'du') return CREDITS_PAGE
   }
   const search = clean === 'search' ? SEARCH_PAGE[template] : undefined
   if (search && (!resolved || resolved.bridgedFrom)) return search
