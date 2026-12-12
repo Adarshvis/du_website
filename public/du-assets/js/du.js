@@ -1400,3 +1400,28 @@
   else run()
   new MutationObserver(run).observe(document.documentElement, { childList: true, subtree: true })
 })()
+
+/* Clicking the header DU logo always lands at the exact top (y = 0), even across Next.js App Router navigations
+   where Next.js otherwise scrolls to the <main> page segment below the layout header. */
+;(function () {
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('.logo, .navrow__emblem')
+    if (!a) return
+    const href = a.getAttribute('href')
+    if (href !== '/' && href !== '/home') return
+    if (location.pathname === '/' || location.pathname === '/home') {
+      e.preventDefault()
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    } else {
+      try { sessionStorage.setItem('du-top', '1') } catch {}
+    }
+  })
+  const snapTop = () => {
+    try {
+      if (!sessionStorage.getItem('du-top')) return
+      sessionStorage.removeItem('du-top')
+      requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+    } catch {}
+  }
+  new MutationObserver(snapTop).observe(document.documentElement, { childList: true, subtree: true })
+})()

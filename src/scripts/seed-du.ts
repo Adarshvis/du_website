@@ -586,6 +586,15 @@ const layout: any[] = [
     sec: sec('white'),
   },
   {
+    blockType: 'duCta',
+    kicker: 'Central Placement Cell (CPC) · Office of DSW',
+    heading: 'Careers & Placements',
+    text: 'Connecting University of Delhi talent with leading employers through campus placements, internships, career workshops, and flagship fairs like Avasar.',
+    button: L('Explore Opportunities & Recruiters', 'https://placement.du.ac.in/'),
+    image: await img('aud-2'),
+    sec: sec('tint'),
+  },
+  {
     blockType: 'duMosaic',
     head: head('DU in pictures and film', {
       subtitle: 'A century of the University of Delhi, its campus and its people.',

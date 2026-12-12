@@ -89,8 +89,8 @@ main{position:relative}
 .hsearch input{flex:1;min-width:0;border:0;padding:.55rem .6rem .55rem 1rem;background:none;font:inherit;font-size:.95rem;outline:none}
 .hsearch:focus-within{outline:2px solid var(--focus-c);outline-offset:2px}
 .hsearch button{border:0;background:var(--c-purple-700);color:#fff;width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center}.hsearch button:hover{background:var(--c-purple-800)}
-.hcta{display:inline-flex;align-items:center;background:var(--c-gold-300);color:var(--c-purple-950);text-decoration:none;font-weight:700;font-size:var(--fs-sm);padding:.75rem 1.35rem;border-radius:999px;white-space:nowrap;min-height:44px}
-.hcta:hover{background:var(--c-gold-200);color:var(--c-purple-950)}
+.hcta{display:inline-flex;align-items:center;background:#e5b53a;color:var(--c-purple-950);text-decoration:none;font-weight:700;font-size:var(--fs-sm);padding:.75rem 1.35rem;border-radius:999px;white-space:nowrap;min-height:44px;transition:background .2s}
+.hcta:hover{background:#d4a024;color:var(--c-purple-950)}
 .hcta--sm{padding:.5rem .9rem;min-height:40px;font-size:.92rem}
 /* purple nav row: sticky */
 .navrow{position:sticky;top:0;z-index:200;background:var(--c-purple-700);color:#fff;transition:transform .25s ease,box-shadow .25s ease}
@@ -169,7 +169,7 @@ html:is([data-sticky=compact],[data-sticky=smart]) .navrow.is-stuck .navrow__com
 .marquee__list li::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--c-gold-300);margin:0 1.4rem}
 .highlights a{color:var(--c-purple-950);text-decoration:none}.highlights a:hover,.highlights a:focus-visible{text-decoration:underline}
 .highlights .tag{font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--c-red-700);color:#fff;padding:.1rem .4rem;border-radius:3px}
-.marquee__btn{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid var(--c-line);background:#fff;color:var(--c-purple-text);cursor:pointer}
+.marquee__btn{flex:none;display:grid;place-items:center;width:32px;height:32px;padding:0;border-radius:50%;border:1px solid var(--c-line);background:#fff;color:var(--c-purple-text);cursor:pointer}
 .marquee__btn:hover{background:#f4effa}
 /* ---- look trials (26 Nov): ?hero=white|tint|photo  ?bar=white|lavender|gold ---- */
 /* hero: light backgrounds (white / DU lavender tint) */
@@ -305,10 +305,14 @@ html[data-bar=gold] .marquee__btn{border-color:rgb(41 16 54/.25);background:rgb(
 
 /* CTA (split banner: clean text panel + framed photo) */
 .cta{display:grid;grid-template-columns:1.15fr 1fr;border-radius:var(--r);overflow:hidden;background:var(--c-purple-950);color:#fff}
-.cta__in{padding:clamp(2rem,4vw,3.5rem);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.cta__in{min-width:0;overflow:hidden;padding:clamp(2rem,4vw,3.5rem);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
 .cta__kicker{color:var(--c-gold-200);margin:0 0 .5rem;font-size:var(--fs-sm);font-weight:500}.cta h2{color:#fff;font-size:var(--fs-3xl);max-width:17ch}.cta p{max-width:42ch;margin:.8rem 0 1.6rem;color:var(--c-purple-100)}
 .cta__media{position:relative;min-height:280px;background:var(--c-purple-900)}
 .cta__img{width:100%;height:100%;object-fit:cover;display:block}
+.cta--placements .cta__in{padding:clamp(1.75rem,3vw,2.6rem)}
+.cta--placements .cta__media{min-height:0;background:transparent}
+.cta__collage{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;height:100%;max-height:340px}
+.cta__collage img{width:100%;height:100%;aspect-ratio:16/10;object-fit:cover;border-radius:6px;display:block}
 
 /* media split */
 .split{display:grid;grid-template-columns:1.25fr 1fr;border-radius:var(--r);overflow:hidden;background:var(--c-purple-950);color:#fff}
@@ -2226,7 +2230,7 @@ html[data-hero=photo] .hero .slide .btn:is(:hover,:focus-visible) svg{transform:
      and stop at a short hairline before a plain pause icon (no circle) */
   .marquee{-webkit-mask-image:none;mask-image:none;margin-left:calc(-1 * var(--gutter))}
   .highlights__in{gap:0}
-  html .highlights .marquee__btn{position:relative;width:40px;height:40px;margin-right:calc(-.5 * var(--gutter));border:0;border-radius:0;background:none;color:var(--c-purple-text)}
+  html .highlights .marquee__btn{position:relative;width:40px;height:40px;padding:0;margin-right:0;border:0;border-radius:0;background:none;color:var(--c-purple-text)}
   .marquee__btn::before{content:"";position:absolute;left:0;top:50%;width:1px;height:18px;margin-top:-9px;background:var(--c-line)}
   html .highlights .marquee__btn:hover{background:none;color:var(--c-purple-800)}
   .marquee__btn svg{width:14px;height:14px}
@@ -2444,8 +2448,8 @@ html[data-hero=photo] .hero .slide .btn:is(:hover,:focus-visible) svg{transform:
 /* the crest with the University's name typeset beside it, in Sydney's fonts: Newsreader (a free look-alike of
    Sydney's Lyon) for English and Noto Serif Devanagari for Hindi, both at regular weight. Hindi above English with
    a hairline between, as in the official logo. Sized in px like the image it replaces, so it always fits the column */
-.footer.footer--hybrid .footer__logo{display:inline-flex;align-items:center;gap:11px;color:#fff}
-.footer.footer--hybrid .footer__logo:hover{text-decoration:none}
+.footer.footer--hybrid .footer__logo{display:inline-flex;align-items:center;gap:11px;color:#fff;text-decoration:none}
+.footer.footer--hybrid .footer__logo:is(:hover,:focus-visible),.footer.footer--hybrid .footer__gov .footer__logo:is(:hover,:focus-visible){text-decoration:none}
 .footer.footer--hybrid .footer__logo .footer__crest{display:block;flex:none;width:56px;height:auto}
 .footer.footer--hybrid .footer__name{display:flex;flex-direction:column;white-space:nowrap;position:relative;top:2px} /* top:2px centres the letters themselves on the crest: Devanagari vowel signs rise above the line box */
 .footer.footer--hybrid .footer__name-hi{padding-bottom:0;border-bottom:1px solid rgb(255 255 255/.45);font-family:"Noto Serif Devanagari",var(--font-royal);font-weight:400;font-size:22.5px;line-height:1.2}
