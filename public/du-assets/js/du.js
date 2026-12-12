@@ -1352,3 +1352,51 @@
   else run()
   new MutationObserver(run).observe(document.documentElement, { childList: true, subtree: true })
 })()
+
+/* Lazy-load official Facebook Page Plugin & X widgets only when .social scrolls into view */
+;(function () {
+  let fbLoaded = false, xLoaded = false
+  const loadScript = (id, src, onload) => {
+    if (document.getElementById(id)) return
+    const s = document.createElement('script')
+    s.id = id; s.async = true; s.defer = true; s.crossOrigin = 'anonymous'; s.src = src
+    if (onload) s.onload = onload
+    document.body.appendChild(s)
+  }
+  const activate = (container) => {
+    if (container.querySelector('[data-social-embed="facebook"]')) {
+      if (!fbLoaded) {
+        fbLoaded = true
+        loadScript('du-fb-sdk', 'https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v21.0', () => {
+          if (window.FB && window.FB.XFBML) window.FB.XFBML.parse(container)
+        })
+      } else if (window.FB && window.FB.XFBML) {
+        window.FB.XFBML.parse(container)
+      }
+    }
+    if (container.querySelector('[data-social-embed="x"]')) {
+      if (!xLoaded) {
+        xLoaded = true
+        loadScript('du-x-widgets', 'https://platform.x.com/widgets.js', () => {
+          if (window.twttr && window.twttr.widgets) window.twttr.widgets.load(container)
+        })
+      } else if (window.twttr && window.twttr.widgets) {
+        window.twttr.widgets.load(container)
+      }
+    }
+  }
+  const wire = (section) => {
+    if (section.dataset.socialWired) return
+    section.dataset.socialWired = '1'
+    if (!section.querySelector('[data-social-embed]')) return
+    if (!('IntersectionObserver' in window)) { activate(section); return }
+    const io = new IntersectionObserver((es) => {
+      if (es.some((e) => e.isIntersecting)) { io.disconnect(); activate(section) }
+    }, { rootMargin: '200px 0px' })
+    io.observe(section)
+  }
+  const run = () => document.querySelectorAll('.social').forEach(wire)
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run)
+  else run()
+  new MutationObserver(run).observe(document.documentElement, { childList: true, subtree: true })
+})()

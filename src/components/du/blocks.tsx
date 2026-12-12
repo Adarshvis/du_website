@@ -8,6 +8,7 @@ import React from 'react'
 import { A, arr, cx, hasLink, Head, Img, isExternalUrl, Section, str, type Any } from './lib'
 import { Icon, PausePlay } from './DuIcons'
 import { DuRichText } from './DuRichText'
+import { extractXStatusUrl, fetchLatestYouTubeVideos, isAllowedFacebookUrl } from '@/lib/du-social'
 
 type P = { block: Any; uid: string }
 
@@ -200,7 +201,7 @@ export function DuNoticesBlock({ block, uid }: P) {
     <section className={cx('section', tint && 'section--tint')} id={anchor} aria-labelledby={noticesHeadingId}>
       <div className="wrap ne">
         <div className="ne__main">
-          <Head head={block?.head} id={noticesHeadingId} />
+          <Head head={{ title: block?.head?.title, sub: block?.head?.sub, hindi: block?.head?.hindi }} id={noticesHeadingId} />
           <div className="tabs" data-tabs="">
             <div className="tabs__list" role="tablist" aria-label="Notice categories">
               {tabs.map((t: Any, i: number) => (
@@ -283,19 +284,14 @@ export function DuNoticesBlock({ block, uid }: P) {
           <aside className="ne__side" aria-labelledby={eventsHeadingId}>
             <div className="section__head">
               <h2 id={eventsHeadingId}>{str(block?.eventsTitle) || 'Latest events'}</h2>
-              {str(eventsMore?.url) ? (
-                <A href={eventsMore.url} className="btn btn--outline btn--sm">
-                  All events <Icon name="chevron-right" size={18} />
-                </A>
-              ) : null}
             </div>
             <ul className="events">
               {events.map((e: Any, i: number) => (
                 <li key={i}>
                   <A href={e.url} className="ev">
                     <span className="ev__date" aria-hidden="true">
-                      <span>{str(e.month)}</span>
                       <b>{str(e.day)}</b>
+                      {str(e.month)}
                     </span>
                     <span className="ev__title">
                       {str(e.day) || str(e.month) ? (
@@ -776,14 +772,50 @@ export function DuServicesBlock({ block, uid }: P) {
 }
 
 /* ---- 14. Social --------------------------------------------------------------------------- */
-export function DuSocialBlock({ block, uid }: P) {
+export async function DuSocialBlock({ block, uid }: P) {
   const cols = arr(block?.cols).filter((c: Any) => str(c?.title))
+  const resolvedCols = await Promise.all(
+    cols.map(async (c: Any) => {
+      const staticLinks = arr(c.links).filter((l: Any) => str(l?.label) && str(l?.url))
+      const icon = str(c.icon).toLowerCase()
+      const footUrl = str(c.foot?.url)
+
+      const isYouTube = icon === 'youtube' || /youtube\.com|youtu\.be/i.test(footUrl)
+      if (isYouTube) {
+        const liveVideos = await fetchLatestYouTubeVideos(footUrl || staticLinks[0]?.url, 4)
+        return { col: c, kind: 'youtube' as const, links: liveVideos.length ? liveVideos : staticLinks, embedUrl: null }
+      }
+
+      const fbUrl = icon === 'facebook' || /facebook\.com/i.test(footUrl) ? isAllowedFacebookUrl(footUrl) : null
+      if (fbUrl) {
+        return { col: c, kind: 'facebook' as const, links: staticLinks, embedUrl: fbUrl }
+      }
+
+      const isX = icon === 'x' || /x\.com|twitter\.com/i.test(footUrl)
+      if (isX) {
+        const tweetUrl = extractXStatusUrl([footUrl, ...staticLinks.map((l: Any) => l.url)])
+        return { col: c, kind: 'x' as const, links: staticLinks, embedUrl: tweetUrl }
+      }
+
+      return { col: c, kind: 'default' as const, links: staticLinks, embedUrl: null }
+    }),
+  )
+
   return (
     <Section sec={block?.sec}>
       <Head head={block?.head} id={`${uid}-social-h`} />
       <div className="social">
-        {cols.map((c: Any, k: number) => {
-          const links = arr(c.links).filter((l: Any) => str(l?.label))
+        {resolvedCols.map(({ col: c, kind, links, embedUrl }, k: number) => {
+          const rawDesc = str(c.desc)
+          const cleanDesc = /posts load when this section scrolls into view/i.test(rawDesc) ? '' : rawDesc
+          const fallbackCopy =
+            kind === 'facebook'
+              ? 'Official updates and campus announcements from the University of Delhi on Facebook.'
+              : kind === 'x'
+                ? 'Follow official updates and announcements on X.'
+                : ''
+          const descToShow = cleanDesc || (!links.length && !embedUrl ? fallbackCopy : '')
+
           return (
             <div key={k} className="social__col">
               <div className="social__head">
@@ -792,8 +824,36 @@ export function DuSocialBlock({ block, uid }: P) {
                 </span>
                 <h3>{c.title}</h3>
               </div>
-              {str(c.desc) ? <p>{c.desc}</p> : null}
-              {links.length ? (
+              {kind === 'facebook' && embedUrl ? (
+                <div className="social__embed" data-social-embed="facebook">
+                  <div
+                    className="fb-page"
+                    data-href={embedUrl}
+                    data-tabs="timeline"
+                    data-width=""
+                    data-height="300"
+                    data-small-header="true"
+                    data-adapt-container-width="true"
+                    data-hide-cover="false"
+                    data-show-facepile="false"
+                  >
+                    <blockquote cite={embedUrl} className="fb-xfbml-parse-ignore">
+                      <p className="social__fallback">{cleanDesc || fallbackCopy}</p>
+                    </blockquote>
+                  </div>
+                </div>
+              ) : null}
+              {kind === 'x' && embedUrl ? (
+                <div className="social__embed" data-social-embed="x">
+                  <blockquote className="twitter-tweet" data-dnt="true">
+                    <a href={embedUrl} target="_blank" rel="noopener noreferrer">
+                      View latest post on X
+                    </a>
+                  </blockquote>
+                </div>
+              ) : null}
+              {descToShow ? <p>{descToShow}</p> : null}
+              {links.length && !(kind === 'x' && embedUrl) ? (
                 <ul>
                   {links.map((l: Any, j: number) => (
                     <li key={j}>
