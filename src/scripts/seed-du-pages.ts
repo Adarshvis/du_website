@@ -35,7 +35,7 @@ type Def = {
 
 const SEC = {
   about: ['About DU', '/about-du'] as [string, string],
-  acad: ['Academics', '/courses-syllabi'] as [string, string],
+  acad: ['Academics', '/academics'] as [string, string],
   adm: ['Admissions', '/study-at-du'] as [string, string],
   res: ['Research', '/research-profile'] as [string, string],
   amenities: ['Amenities', '/computer-centre'] as [string, string],

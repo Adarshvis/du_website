@@ -97,7 +97,7 @@ export function DuDepartments({ title }: { title?: string }) {
             <aside className="dp-side" aria-label="Filters">
               <div className="dp-f">
                 <h2>Admissions</h2>
-                <Opt checked={adm} onChange={setAdm} label="Admits students (runs a PG or Ph.D. programme)" count={D.filter((d) => passQ(d) && passFac(d) && d.progs.length).length} />
+                <Opt checked={adm} onChange={setAdm} label="Offers PG or Ph.D. programmes" count={D.filter((d) => passQ(d) && passFac(d) && d.progs.length).length} />
               </div>
               <div className="dp-f">
                 <h2>Faculty</h2>
@@ -112,10 +112,13 @@ export function DuDepartments({ title }: { title?: string }) {
           </div>
           <div className="dp-main">
             <div className="dp-head">
-              <h2 className="dp-cap">Departments ({list.length})</h2>
-              <div className="dp-meta">
-                <button type="button" className="dp-fbtn" aria-expanded={open} onClick={() => setOpen((o) => !o)}>Filters</button>
-                <span>{list.filter((d) => d.progs.length).length} admit students</span>
+              <span className="dp-col-label">Faculties</span>
+              <div className="dp-head__right">
+                <h2 className="dp-cap">Departments ({list.length})</h2>
+                <div className="dp-meta">
+                  <button type="button" className="dp-fbtn" aria-expanded={open} onClick={() => setOpen((o) => !o)}>Filters</button>
+                  <span>{list.filter((d) => d.progs.length).length} offer PG / Ph.D. programmes</span>
+                </div>
               </div>
             </div>
             <div className="dp-chips">

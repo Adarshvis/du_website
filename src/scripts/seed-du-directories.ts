@@ -14,31 +14,31 @@ const PAGES = [
   {
     slug: 'departments',
     title: 'Departments',
-    breadcrumbs: [{ label: 'Home', url: '/' }, { label: 'Academics', url: '/courses-syllabi' }, { label: 'Departments' }],
+    breadcrumbs: [{ label: 'Home', url: '/' }, { label: 'Academics', url: '/academics' }, { label: 'Departments' }],
     layout: [{ blockType: 'duDepartments', title: 'Departments' }],
   },
   {
     slug: 'academics/colleges',
     title: 'Colleges',
-    breadcrumbs: [{ label: 'Home', url: '/' }, { label: 'Academics', url: '/courses-syllabi' }, { label: 'Colleges' }],
+    breadcrumbs: [{ label: 'Home', url: '/' }, { label: 'Academics', url: '/academics' }, { label: 'Colleges' }],
     layout: [{ blockType: 'duColleges', title: 'Colleges' }],
   },
   {
     slug: 'programmes',
     title: 'Programmes',
-    breadcrumbs: [{ label: 'Home', url: '/' }, { label: 'Academics', url: '/courses-syllabi' }, { label: 'Programmes' }],
+    breadcrumbs: [{ label: 'Home', url: '/' }, { label: 'Academics', url: '/academics' }, { label: 'Programmes' }],
     layout: [{ blockType: 'duProgrammes', title: 'Programmes' }],
   },
   {
     slug: 'faculties',
     title: 'Faculties',
-    breadcrumbs: [{ label: 'Home', url: '/' }, { label: 'Academics', url: '/courses-syllabi' }, { label: 'Faculties' }],
+    breadcrumbs: [{ label: 'Home', url: '/' }, { label: 'Academics', url: '/academics' }, { label: 'Faculties' }],
     layout: [{ blockType: 'duFaculties', title: 'Faculties' }],
   },
   {
     slug: 'centersinstitutes',
     title: 'Centres & Institutes',
-    breadcrumbs: [{ label: 'Home', url: '/' }, { label: 'Academics', url: '/courses-syllabi' }, { label: 'Centres & Institutes' }],
+    breadcrumbs: [{ label: 'Home', url: '/' }, { label: 'Academics', url: '/academics' }, { label: 'Centres & Institutes' }],
     layout: [{ blockType: 'duCentres', title: 'Centres & Institutes' }],
   },
   {

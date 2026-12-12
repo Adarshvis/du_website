@@ -76,17 +76,29 @@ export function DuPage({ page, path, headerNav }: { page: Any; path: string; hea
     const sectionNav = findSectionNav(headerNav, path)
     const linkListBlock = blocks.find((b: Any) => b?.blockType === 'duLinkList')
     const extraLinks = arr(linkListBlock?.links).filter((l: Any) => str(l?.label) && str(l?.url))
-    const sideHeading = sectionNav?.heading || str(linkListBlock?.title) || 'In this section'
-    const sideLinks = sectionNav?.links?.length ? sectionNav.links : extraLinks
+    const richPlain = (node: Any): string =>
+      !node || typeof node !== 'object' ? '' : typeof node.text === 'string' ? node.text : arr(node.children).map(richPlain).join(' ')
+    const richLinks = (node: Any, out: { label: string; url: string }[] = []): { label: string; url: string }[] => {
+      if (!node || typeof node !== 'object') return out
+      if (node.type === 'link' && str(node.fields?.url)) {
+        const label = richPlain(node).trim()
+        if (label) out.push({ label, url: str(node.fields.url) })
+        return out
+      }
+      for (const ch of arr(node.children)) richLinks(ch, out)
+      return out
+    }
+    const moreBlock = blocks.find((b: Any) => b?.blockType === 'duRich' && /^More in\b/i.test(str(b?.head?.title)))
+    const moreLinks = moreBlock ? richLinks(moreBlock?.body?.root) : []
+    const sideHeading = sectionNav?.heading || str(linkListBlock?.title) || (moreBlock ? str(moreBlock.head?.title).replace(/^More in\s+/i, '') : '') || 'In this section'
+    const sideLinks = sectionNav?.links?.length ? sectionNav.links : extraLinks.length ? extraLinks : moreLinks
     const kicker = sectionNav ? [sectionNav.parent, sectionNav.heading !== sectionNav.parent ? sectionNav.heading : ''].filter(Boolean).join(' · ') : ''
     const rawLead = str(page?.metaDescription).trim()
     const lead = rawLead && /[.!?।]$/.test(rawLead) ? rawLead : ''
-    const richPlain = (node: Any): string =>
-      !node || typeof node !== 'object' ? '' : typeof node.text === 'string' ? node.text : arr(node.children).map(richPlain).join(' ')
     const normTxt = (s: string) => s.replace(/\s+/g, ' ').trim().toLowerCase()
     const articleBlocks = blocks.filter((b: Any, idx: number) => {
       if (idx === firstHeadIdx || b === linkListBlock) return false
-      if (sideLinks.length && b?.blockType === 'duRich' && /^More in\b/i.test(str(b?.head?.title))) return false
+      if (sideLinks.length && b?.blockType === 'duRich' && /^(More in\b|Offices, bodies & committees$)/i.test(str(b?.head?.title))) return false
       if (lead && b?.blockType === 'duRich' && !str(b?.head?.title) && normTxt(richPlain(b?.body?.root)) === normTxt(lead)) return false
       return true
     })
