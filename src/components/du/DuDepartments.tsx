@@ -72,7 +72,7 @@ export function DuDepartments({ title }: { title?: string }) {
   const toggleFac = (f: string, on: boolean) => setFac((s) => { const n = new Set(s); on ? n.add(f) : n.delete(f); return n })
   const chips: [string, string, () => void][] = [
     ...(t ? [['q', 'Search: ' + t, () => setQ('')] as [string, string, () => void]] : []),
-    ...(adm ? [['adm', 'Admits students', () => setAdm(false)] as [string, string, () => void]] : []),
+    ...(adm ? [['adm', 'Offers PG / Ph.D.', () => setAdm(false)] as [string, string, () => void]] : []),
     ...[...fac].map((f) => ['f:' + f, f === 'Affiliated Faculties' ? f : 'Faculty of ' + f, () => toggleFac(f, false)] as [string, string, () => void]),
   ]
 

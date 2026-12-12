@@ -292,7 +292,7 @@ await payload.updateGlobal({
     bottomBar: {
       copyrightText: 'University of Delhi',
       showDynamicYear: true,
-      poweredBy: { label: 'Samarth', url: 'https://du.samarth.ac.in' },
+      poweredBy: { label: 'Samarth', url: 'https://samarth.edu.in/' },
       maintainedBy: { label: 'DUCC', url: '/ducc' },
       securityNote: 'Security audited (OWASP Top 10)',
       hindiDomains: D.footer.all

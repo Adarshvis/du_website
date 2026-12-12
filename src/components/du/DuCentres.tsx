@@ -59,7 +59,7 @@ export function DuCentres({ title }: { title?: string }) {
                 <h2>Admissions</h2>
                 <label className={'dp-opt' + (admCount ? '' : ' is-zero')}>
                   <input type="checkbox" checked={adm} onChange={(e) => setAdm(e.target.checked)} />
-                  <span>Admits students (runs a PG or Ph.D. programme)</span>
+                  <span>Offers PG or Ph.D. programmes</span>
                   <small>{admCount}</small>
                 </label>
               </div>
@@ -71,7 +71,7 @@ export function DuCentres({ title }: { title?: string }) {
           <div className="dp-main">
             <div className="dp-head">
               <h2 className="dp-cap">Centres &amp; Institutes ({list.length})</h2>
-              <div className="dp-meta"><span>{list.filter((c) => c.programmes.length).length} admit students</span></div>
+              <div className="dp-meta"><span>{list.filter((c) => c.programmes.length).length} offer PG / Ph.D. programmes</span></div>
             </div>
             {list.length ? (
               <ul className="dp-list dp-list--flat" aria-live="polite">

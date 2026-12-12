@@ -4,6 +4,7 @@
  * tabs, show-more, carousel, college filter, and marquee controls.
  */
 import { DuDataTable, type SideNav } from './DuDataTable'
+import { DuAdmissionsCta } from './DuAdmissionsCta'
 import React from 'react'
 import { A, arr, cx, hasLink, Head, Img, isExternalUrl, Section, str, type Any } from './lib'
 import { Icon, PausePlay } from './DuIcons'
@@ -396,6 +397,66 @@ export function DuFocusBlock({ block, uid }: P) {
 }
 
 /* ---- 5. Stats ----------------------------------------------------------------------------- */
+function StatCrestIcon({ label, icon }: { label: string; icon?: string }) {
+  const k = label.toLowerCase()
+  const svg = (paths: React.ReactNode) => (
+    <svg className="ico" width={34} height={34} viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {paths}
+    </svg>
+  )
+  if (/established|founded|1922/.test(k)) {
+    return svg(<>
+      <path d="M3 12 16 6l13 6-13 6-13-6Z" />
+      <path d="M8.5 14.8v6.4c0 1.8 3.4 3.3 7.5 3.3s7.5-1.5 7.5-3.3v-6.4" />
+      <path d="M26 13.5v7.5" />
+      <circle cx="26" cy="22.5" r="1.2" />
+    </>)
+  }
+  if (/facult/.test(k)) {
+    return svg(<>
+      <path d="M4 12 16 5l12 7H4Z" />
+      <path d="M9.5 10.2h13" strokeWidth="1.1" />
+      <path d="M6.5 12v12M11 12v12M16 12v12M21 12v12M25.5 12v12" />
+      <path d="M4 24h24M3 27h26" />
+    </>)
+  }
+  if (/department/.test(k)) {
+    return svg(<>
+      <circle cx="16" cy="10.5" r="3.5" />
+      <path d="M9.5 24.5c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6" />
+      <circle cx="8" cy="13" r="2.6" />
+      <path d="M3.5 24.5c0-2.6 2-4.5 4.5-4.5 1.1 0 2.1.3 2.9.9" />
+      <circle cx="24" cy="13" r="2.6" />
+      <path d="M28.5 24.5c0-2.6-2-4.5-4.5-4.5-1.1 0-2.1.3-2.9.9" />
+    </>)
+  }
+  if (/college/.test(k)) {
+    return svg(<>
+      <path d="M8 7.5a2.5 2.5 0 0 1 2.5-2.5h11A2.5 2.5 0 0 1 24 7.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 8 7.5Z" />
+      <circle cx="10.2" cy="7.5" r="1" />
+      <circle cx="21.8" cy="7.5" r="1" />
+      <path d="M11 10v13M14.3 10v13M17.7 10v13M21 10v13" />
+      <path d="M8.5 23h15M7 26.5h18" />
+    </>)
+  }
+  if (/student/.test(k)) {
+    return svg(<>
+      <circle cx="16" cy="10.5" r="4" />
+      <path d="M7.5 26c0-4.4 3.8-7.5 8.5-7.5s8.5 3.1 8.5 7.5" />
+      <path d="M12.5 19.2 16 23l3.5-3.8" />
+      <rect x="19" y="21.5" width="4.5" height="3" rx=".6" />
+    </>)
+  }
+  if (/naac|grade|rank|accredit/.test(k)) {
+    return svg(<>
+      <path d="M16 4.5 18.2 6l2.6-.3 1.3 2.3 2.5.9-.1 2.6 1.8 1.9-1.3 2.3.5 2.6-2.2 1.4-.9 2.5-2.6-.1-1.9 1.7-2.2-1.2-2.2 1.2-1.9-1.7-2.6.1-.9-2.5-2.2-1.4.5-2.6-1.3-2.3 1.8-1.9-.1-2.6 2.5-.9L11.2 5.7 13.8 6 16 4.5Z" />
+      <circle cx="16" cy="14" r="4.5" />
+      <path d="M12 20.5 10.5 28l5.5-2.6L21.5 28 20 20.5" />
+    </>)
+  }
+  return <Icon name={icon || 'star'} size={30} />
+}
+
 export function DuStatsBlock({ block, uid }: P) {
   const items = arr(block?.items).filter((i: Any) => str(i?.value))
   const anchor = str(block?.sec?.anchor)
@@ -417,7 +478,7 @@ export function DuStatsBlock({ block, uid }: P) {
             const inner = (
               <>
                 <span className="stats__ico">
-                  <Icon name={i.icon || 'star'} size={30} />
+                  <StatCrestIcon label={str(i.label)} icon={i.icon} />
                 </span>
                 <b>
                   {i.value}
@@ -633,26 +694,7 @@ export function DuCtaBlock({ block, uid }: P) {
       </section>
     )
   }
-  return (
-    <Section sec={block?.sec}>
-      <div className="cta">
-        <div className="cta__in">
-          {str(block?.kicker) ? <p className="cta__kicker">{block.kicker}</p> : null}
-          <h2 id={headingId}>{block?.heading}</h2>
-          {str(block?.text) ? <p>{block.text}</p> : null}
-          {str(block?.button?.label) && str(block?.button?.url) ? (
-            <A href={block.button.url} newTab={block.button.newTab} className="btn btn--accent">
-              {block.button.label} <Icon name="chevron-right" size={18} />
-              <ExtSR href={block.button.url} />
-            </A>
-          ) : null}
-        </div>
-        <div className="cta__media">
-          <Img media={block?.image} className="cta__img" />
-        </div>
-      </div>
-    </Section>
-  )
+  return <DuAdmissionsCta block={block} headingId={headingId} />
 }
 
 /* ---- 10. Information for ------------------------------------------------------------------- */

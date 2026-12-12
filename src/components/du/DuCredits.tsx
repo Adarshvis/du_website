@@ -9,7 +9,7 @@ import { A, isExternalUrl } from './lib'
 
 const ORG = [
   { role: 'Managed by', name: 'Delhi University Computer Centre (DUCC)', url: '/ducc' },
-  { role: 'Powered by', name: 'Samarth egov', url: 'https://du.samarth.ac.in' },
+  { role: 'Powered by', name: 'Samarth egov', url: 'https://samarth.edu.in/' },
 ]
 
 const TEAM = {

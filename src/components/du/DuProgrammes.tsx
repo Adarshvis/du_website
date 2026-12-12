@@ -211,17 +211,17 @@ export function DuProgramme({ id }: { id: string }) {
         <>
           <h2>Where it is offered</h2>
           <p>
-            {e.colleges.length} college{e.colleges.length === 1 ? '' : 's'} · {e.colleges.reduce((a, c) => a + c[1], 0).toLocaleString('en-IN')} seats in 2026-27.{' '}
+            {e.colleges.length} college{e.colleges.length === 1 ? '' : 's'}.{' '}
             <a href={'/academics/colleges?course=' + encodeURIComponent(e.name)}>Compare colleges&nbsp;→</a>
           </p>
           <ul className="pp-cols">
-            {e.colleges.map((c) => <li key={c[0]}><b>{c[0]}{c[2] && !/women/i.test(c[0]) ? <> <i>(women)</i></> : null}</b><span>{c[1]}</span></li>)}
+            {e.colleges.map((c) => <li key={c[0]}><b>{c[0]}{c[2] && !/women/i.test(c[0]) ? <> <i>(women)</i></> : null}</b></li>)}
           </ul>
         </>
       ) : e.level === 'UG' && e.route === 'CUET-UG' ? (
         <>
           <h2>Where it is offered</h2>
-          <p>Colleges and seats are listed in the CSAS (UG) seat matrix on <a href="https://admission.uod.ac.in/" target="_blank" rel="noopener noreferrer">admission.uod.ac.in</a>.</p>
+          <p>Colleges and seat matrices are listed on <a href="https://admission.uod.ac.in/" target="_blank" rel="noopener noreferrer">admission.uod.ac.in</a>.</p>
         </>
       ) : null}
       {e.alsoNcweb ? <p>Also offered through <b>NCWEB</b> for women residing in Delhi.</p> : null}
@@ -232,7 +232,7 @@ export function DuProgramme({ id }: { id: string }) {
         </>
       ) : null}
       <h2>Source</h2>
-      <p className="pp-src">{bName}: <a href={bUrl} target="_blank" rel="noopener noreferrer">download PDF</a>. Eligibility, seats and the full programme description are in the bulletin.</p>
+      <p className="pp-src">{bName}: <a href={bUrl} target="_blank" rel="noopener noreferrer">download PDF</a>. Eligibility and the full programme description are in the bulletin.</p>
     </div>
   )
 }

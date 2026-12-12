@@ -225,6 +225,13 @@
     })
     setMegaOpen()
   }
+  document.addEventListener('click', (e) => {
+    if (e.target && e.target.closest && e.target.closest('.panel a, .dd__panel a')) {
+      closeAll()
+      closeDd()
+    }
+  }, opts)
+  addEventListener('popstate', () => { closeAll(); closeDd() }, opts)
 
   // directory buttons (logo row) - their panels sit under the purple bar, so the pointer crosses the
   // bar to reach them: a grace period keeps the panel open on the way, and the bar's menus wait longer

@@ -7,13 +7,14 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import DATA from '../../data/du/colleges.json'
 import { ExtIcon } from '@/components/du/ExtIcon'
+import { Icon } from '@/components/du/DuIcons'
 import { handleDirectorySearchSubmit, matchesSearch } from '@/lib/du-match'
 
 type Prog = [string, string, number, string] // seat-matrix name, programme, seats, programme id
 type Row = [string, string, string, number, number, string, number, string, Prog[]]
 const J = DATA as any
 const D = (J.colleges as Row[]).map(([id, name, url, women, evening, minority, csas, kind, progs]) => ({
-  id, name, url, women: !!women, evening: !!evening, minority, csas: !!csas, kind, progs, seats: progs.reduce((a, p) => a + p[2], 0),
+  id, name, url, women: !!women, evening: !!evening, minority, csas: !!csas, kind, progs,
 }))
 type College = (typeof D)[number]
 const GROUPS: [string, [string, number][]][] = J.courseGroups
@@ -32,7 +33,6 @@ export function DuColleges({ title }: { title?: string }) {
   const [q, setQ] = useState('')
   const [course, setCourse] = useState('')
   const [types, setTypes] = useState<Set<string>>(new Set())
-  const [sort, setSort] = useState('az')
   const [shown, setShown] = useState(PAGE)
   const [open, setOpen] = useState<Set<string>>(new Set())
   const [filtersOpen, setFiltersOpen] = useState(false)
@@ -44,7 +44,6 @@ export function DuColleges({ title }: { title?: string }) {
     const c = P.get('course') || ''
     setQ(P.get('q') || '')
     setCourse(c)
-    setSort(P.get('sort') || (c ? 'seats' : 'az'))
     setTypes(new Set(P.getAll('type')))
     setReady(true)
   }, [])
@@ -53,25 +52,23 @@ export function DuColleges({ title }: { title?: string }) {
     const u = new URLSearchParams()
     if (q) u.set('q', q)
     if (course) u.set('course', course)
-    if (sort !== (course ? 'seats' : 'az')) u.set('sort', sort)
     types.forEach((t) => u.append('type', t))
     history.replaceState(history.state, '', u.toString() ? '?' + u : location.pathname)
-  }, [q, course, sort, types, ready])
+  }, [q, course, types, ready])
 
   const t = q.trim()
-  const courseSeats = (d: College) => (course ? d.progs.filter((p) => p[1] === course).reduce((a, p) => a + p[2], 0) : 0)
   const passQ = (d: College) => !t || matchesSearch(d.name, t) || d.progs.some((p) => matchesSearch(p[0], t))
   const passType = (d: College) => !types.size || TYPES.filter(([k]) => types.has(k)).every(([, , f]) => f(d))
   const passCourse = (d: College) => !course || d.progs.some((p) => p[1] === course)
 
   const list = useMemo(() => {
     const l = D.filter((d) => passQ(d) && passType(d) && passCourse(d))
-    return l.sort(sort === 'seats' ? (a, b) => (courseSeats(b) || b.seats) - (courseSeats(a) || a.seats) || a.name.localeCompare(b.name) : (a, b) => a.name.localeCompare(b.name))
-  }, [t, course, types, sort]) // eslint-disable-line react-hooks/exhaustive-deps
+    return l.sort((a, b) => a.name.localeCompare(b.name))
+  }, [t, course, types]) // eslint-disable-line react-hooks/exhaustive-deps
   const base = D.filter((d) => passQ(d) && passCourse(d))
 
   const reset = () => setShown(PAGE)
-  const pickCourse = (c: string) => { setCourse(c); setSort(c ? 'seats' : 'az'); reset() }
+  const pickCourse = (c: string) => { setCourse(c); reset() }
   const toggleType = (k: string, on: boolean) => { setTypes((s) => { const n = new Set(s); on ? n.add(k) : n.delete(k); return n }); reset() }
   const toggleOpen = (id: string) => setOpen((s) => { const n = new Set(s); n.has(id) ? n.delete(id) : n.add(id); return n })
   const chips: [string, string, () => void][] = [
@@ -99,9 +96,21 @@ export function DuColleges({ title }: { title?: string }) {
           <b>How DU works:</b> College · Department · Faculty <span aria-hidden="true">{howOpen ? '−' : '+'}</span>
         </button>
         <div className={'cl-how' + (howOpen ? ' is-open' : '')} id="cl-how">
-          <div><b>College</b>Where undergraduates study. For most UG programmes you apply through CUET-UG and choose a programme <i>and</i> a college.</div>
-          <div><b>Department</b>Teaches postgraduate and Ph.D. programmes, and sets the syllabus colleges follow. <a href="/departments">Departments</a></div>
-          <div><b>Faculty</b>A group of related departments, such as the Faculty of Science. <a href="/faculties">Faculties</a></div>
+          <div className="cl-how__card">
+            <b>College</b>
+            <p>Where students study UG, PG, and other programmes. For official seat matrices, visit the Admissions portal.</p>
+            <a href="/programmes">Browse all programmes <span className="cl-how__arr" aria-hidden="true"><Icon name="arrow-right" size={15} /></span></a>
+          </div>
+          <div className="cl-how__card">
+            <b>Department</b>
+            <p>Teaches PG and Ph.D. programmes, and sets the syllabus colleges follow.</p>
+            <a href="/departments">Explore Departments <span className="cl-how__arr" aria-hidden="true"><Icon name="arrow-right" size={15} /></span></a>
+          </div>
+          <div className="cl-how__card">
+            <b>Faculty</b>
+            <p>Groups related departments by discipline (such as the Faculty of Science).</p>
+            <a href="/faculties">Explore Faculties <span className="cl-how__arr" aria-hidden="true"><Icon name="arrow-right" size={15} /></span></a>
+          </div>
         </div>
         <div className="cl-grid">
           <div className="cl-sidecol">
@@ -119,7 +128,7 @@ export function DuColleges({ title }: { title?: string }) {
                     </optgroup>
                   ))}
                 </select>
-                <p className="cl-hint">Pick a programme to see every college that offers it, with its seats.</p>
+                <p className="cl-hint">Pick a programme to see every college that offers it.</p>
               </div>
               <div className="cl-f">
                 <h2>Type of college</h2>
@@ -136,7 +145,7 @@ export function DuColleges({ title }: { title?: string }) {
               </div>
             </aside>
             <p className="cl-src">
-              Programmes and seats: <a href={J.sources.seatMatrix} target="_blank" rel="noopener noreferrer">UG Seat Matrix 2026-27</a> ({Number(J.seats).toLocaleString('en-IN')} seats, excluding supernumerary). Colleges: <a href={J.sources.list} target="_blank" rel="noopener noreferrer">du.ac.in</a>. Minority colleges: UG Bulletin of Information 2026-27.
+              Colleges: <a href={J.sources.list} target="_blank" rel="noopener noreferrer">du.ac.in</a>. Official seat matrices &amp; admissions: <a href="https://admission.uod.ac.in/" target="_blank" rel="noopener noreferrer">admission.uod.ac.in</a>.
             </p>
           </div>
           <div className="cl-main">
@@ -145,14 +154,6 @@ export function DuColleges({ title }: { title?: string }) {
               <div className="cl-meta">
                 <button type="button" className="cl-fbtn" aria-expanded={filtersOpen} onClick={() => setFiltersOpen((o) => !o)}>Filters</button>
                 <span>{list.length ? 'Showing ' + Math.min(shown, list.length) + ' of ' + list.length : ''}</span>
-                {list.length ? (
-                  <label>Sort{' '}
-                    <select className="cl-sort" value={sort} onChange={(e) => setSort(e.target.value)}>
-                      <option value="az">A–Z</option>
-                      <option value="seats">Most seats</option>
-                    </select>
-                  </label>
-                ) : null}
               </div>
             </div>
             <div className="cl-chips">
@@ -167,7 +168,6 @@ export function DuColleges({ title }: { title?: string }) {
               {list.length ? (
                 list.slice(0, shown).map((d) => {
                   const isOpen = open.has(d.id)
-                  const cs = courseSeats(d)
                   return (
                     <li className={'cl-row' + (isOpen ? ' is-open' : '')} id={'c-' + d.id} key={d.id}>
                       <div className="cl-top">
@@ -183,11 +183,11 @@ export function DuColleges({ title }: { title?: string }) {
                           ) : null}
                           <span className="cl-sub">
                             {!d.csas ? (
-                              'Not part of CUET-UG (CSAS) admissions. See the college website for how to apply'
+                              'See the college website for programmes and admission details'
                             ) : course ? (
-                              <><b>{cs} seats</b> in {shortCourse(course)} · {new Set(d.progs.map((p) => p[1])).size} programmes in all</>
+                              <>Offers {shortCourse(course)} · {new Set(d.progs.map((p) => p[1])).size} programmes listed</>
                             ) : (
-                              new Set(d.progs.map((p) => p[1] || p[0])).size + ' programmes · ' + d.seats.toLocaleString('en-IN') + ' seats'
+                              new Set(d.progs.map((p) => p[1] || p[0])).size + ' programmes listed'
                             )}
                           </span>
                         </div>
@@ -197,11 +197,10 @@ export function DuColleges({ title }: { title?: string }) {
                         {d.url ? <a className="cl-web" href={d.url} target="_blank" rel="noopener noreferrer">Website <ExtIcon /><span className="sr"> (opens external site)</span></a> : <span />}
                       </div>
                       {d.progs.length ? (
-                        <ul className="cl-progs" id={'p-' + d.id} aria-label={'Programmes and seats at ' + d.name}>
+                        <ul className="cl-progs" id={'p-' + d.id} aria-label={'Programmes at ' + d.name}>
                           {d.progs.slice().sort((a, b) => a[0].localeCompare(b[0])).map((p, i) => (
                             <li key={i} className={(course && p[1] === course) || (t && norm(p[0]).includes(norm(t))) ? 'is-hit' : undefined}>
                               {p[3] ? <a href={'/programmes/' + p[3]}>{p[0]}</a> : p[0]}
-                              <span>{p[2]}</span>
                             </li>
                           ))}
                         </ul>
