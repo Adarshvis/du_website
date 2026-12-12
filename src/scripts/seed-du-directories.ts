@@ -272,6 +272,39 @@ if (heroBlock && (!(heroBlock.tasks || []).some((t: any) => t.url === '/programm
   console.log(`home: quick-access cards now ${heroBlock.tasks.map((t: any) => t.title).join(' · ')}`)
 } else console.log('home: Programmes card already there')
 
+// Careers & Placements on the home page (Sydney's half photo, half panel), after "Information for".
+// Added if missing; the earlier wording is brought up to date. Admins' own edits are left alone.
+{
+  const hp: any = (await payload.find({ collection: 'du-pages', where: { slug: { equals: 'home' } }, limit: 1, depth: 0 })).docs[0]
+  if (hp) {
+    const cpc = {
+      blockType: 'duCta',
+      kicker: 'The Office of Dean Students’ Welfare',
+      heading: 'Careers & Placements',
+      text: "The Central Placement Cell (CPC) connects University of Delhi talent with leading employers through campus placements, internships, career workshops and flagship fairs like Avasar.",
+      button: { label: 'Explore opportunities', url: 'https://placement.du.ac.in/' },
+      sec: { anchor: 'placements' },
+    }
+    const layout = hp.layout || []
+    const cur = layout.find((b: any) => b.blockType === 'duCta' && /placements/i.test(b.heading || ''))
+    let note = ''
+    if (!cur) {
+      const i = layout.findIndex((b: any) => b.blockType === 'duAud')
+      layout.splice(i < 0 ? layout.length : i + 1, 0, cpc)
+      note = 'added'
+    } else if (/Office of DSW|^Central Placement Cell$|^Office of the Dean of Students/.test(cur.kicker || '') || /Opportunities & Recruiters/.test(cur.button?.label || '')) {
+      cur.kicker = cpc.kicker
+      cur.text = cpc.text
+      cur.button = { ...(cur.button || {}), label: cpc.button.label }
+      note = 'wording updated'
+    }
+    if (note) {
+      await payload.update({ collection: 'du-pages', id: hp.id, data: { layout } as any })
+      console.log(`home: Careers & Placements ${note}`)
+    } else console.log('home: Careers & Placements already there')
+  }
+}
+
 // Brand images (Dec 2026 logos): the files in public/media-du/ come with the repo, so only the size details
 // stored with each upload need to match them. Changes nothing when they already do.
 {

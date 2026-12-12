@@ -587,10 +587,10 @@ const layout: any[] = [
   },
   {
     blockType: 'duCta',
-    kicker: 'Central Placement Cell (CPC) · Office of DSW',
+    kicker: 'The Office of Dean Students’ Welfare',
     heading: 'Careers & Placements',
-    text: 'Connecting University of Delhi talent with leading employers through campus placements, internships, career workshops, and flagship fairs like Avasar.',
-    button: L('Explore Opportunities & Recruiters', 'https://placement.du.ac.in/'),
+    text: "The Central Placement Cell (CPC) connects University of Delhi talent with leading employers through campus placements, internships, career workshops and flagship fairs like Avasar.",
+    button: L('Explore opportunities', 'https://placement.du.ac.in/'),
     image: await img('aud-2'),
     sec: sec('tint'),
   },

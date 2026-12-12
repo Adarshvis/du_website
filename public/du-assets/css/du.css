@@ -309,10 +309,6 @@ html[data-bar=gold] .marquee__btn{border-color:rgb(41 16 54/.25);background:rgb(
 .cta__kicker{color:var(--c-gold-200);margin:0 0 .5rem;font-size:var(--fs-sm);font-weight:500}.cta h2{color:#fff;font-size:var(--fs-3xl);max-width:17ch}.cta p{max-width:42ch;margin:.8rem 0 1.6rem;color:var(--c-purple-100)}
 .cta__media{position:relative;min-height:280px;background:var(--c-purple-900)}
 .cta__img{width:100%;height:100%;object-fit:cover;display:block}
-.cta--placements .cta__in{padding:clamp(1.75rem,3vw,2.6rem)}
-.cta--placements .cta__media{min-height:0;background:transparent}
-.cta__collage{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;height:100%;max-height:340px}
-.cta__collage img{width:100%;height:100%;aspect-ratio:16/10;object-fit:cover;border-radius:6px;display:block}
 
 /* media split */
 .split{display:grid;grid-template-columns:1.25fr 1fr;border-radius:var(--r);overflow:hidden;background:var(--c-purple-950);color:#fff}
@@ -2714,3 +2710,31 @@ html[data-hero=photo] .hero .slide .btn:is(:hover,:focus-visible) svg{transform:
 @media (max-width:480px){.to-top{right:1rem;bottom:max(1rem,env(safe-area-inset-bottom));width:3rem;height:3rem}}
 @media (prefers-reduced-motion:reduce){.to-top,.to-top.is-shown{transform:none}.to-top__bar{transition:none}}
 @media print{.to-top{display:none}}
+
+/* ==== Careers & Placements, Dec 2026: compact half photo, half DU purple panel, edge to edge; on phones the photo, then the panel */
+.section.cpc{--focus-c:#f5c84c;display:grid;grid-template-columns:1.12fr 1fr;min-height:clamp(420px,31.5vw,540px);padding:0;margin-block:clamp(1.5rem,1rem + 1.5vw,2.5rem);background:#652b7c;color:#fff}
+.cpc__img{position:relative}
+.cpc__img img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+.cpc__panel{display:flex;align-items:center;padding:2.5rem var(--gutter) 2.5rem clamp(2rem,5vw,4.5rem)}
+.cpc__in{max-width:34rem}
+.cpc__kicker{margin:0 0 .6rem;font-family:var(--font-body);font-size:.95rem;font-weight:500;line-height:1.4;color:#ead9f3}
+#main .cpc h2{margin:0;font-family:"EB Garamond",var(--font-royal),serif;font-weight:400;font-size:clamp(2.1rem,1.5rem + 1.6vw,2.9rem);line-height:1.08;letter-spacing:-.01em;color:#fff}
+.cpc__in > p:not(.cpc__kicker){margin:1rem 0 1.5rem;font-family:var(--font-body);font-size:clamp(1rem,.95rem + .2vw,1.125rem);line-height:1.6;color:rgb(255 255 255/.86)}
+.cpc__link{display:inline-flex;align-items:center;gap:.5rem;padding-bottom:4px;border-bottom:1px solid currentColor;font-family:var(--font-body);font-weight:600;font-size:1rem;color:#fff;text-decoration:none}
+.cpc__link:is(:hover,:focus-visible){color:#f5c84c}
+.cpc__link .ico{transition:transform .2s ease}.cpc__link:hover .ico{transform:translateX(4px)}
+@media (max-width:767px){
+  .section.cpc{grid-template-columns:1fr;min-height:0}
+  .cpc__img{aspect-ratio:3/2}
+  .cpc__panel{padding:1.75rem var(--gutter) 2rem}
+}
+/* tablets and up: the photo sits slightly lower than the panel, so it starts below the band's top edge and hangs past its bottom edge */
+@media (min-width:768px){
+  .section.cpc{--cpc-drop:clamp(2.25rem,3.8vw,4rem);margin-bottom:calc(clamp(1.5rem,1rem + 1.5vw,2.5rem) + var(--cpc-drop))}
+  .cpc__img img{inset:var(--cpc-drop) 0 auto;height:100%}
+}
+@media (prefers-reduced-motion:reduce){.cpc__link .ico{transition:none}}
+
+/* Footer logo: no hover or focus highlight of any kind on the name (keyboard users still get the focus ring) */
+.footer.footer--hybrid .footer__logo,.footer.footer--hybrid .footer__logo *{text-decoration:none!important;transition:none!important}
+.footer.footer--hybrid .footer__gov .footer__logo:is(:hover,:focus,:active){color:#fff!important}

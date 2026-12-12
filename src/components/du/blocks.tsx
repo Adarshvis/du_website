@@ -596,20 +596,44 @@ export function DuExploreBlock({ block, uid }: P) {
   )
 }
 
-/* ---- 9. Admissions CTA -------------------------------------------------------------------- */
-const CPC_COLLAGE = [
-  { src: '/du-assets/images/cpc-job-mela.jpeg', alt: 'DU Central Placement Cell Job Mela' },
-  { src: '/du-assets/images/cpc/cpc-1.jpg', alt: 'Students interacting with recruiters at DU Job Mela' },
-  { src: '/du-assets/images/cpc/cpc-2.jpg', alt: 'Campus placement drive at University of Delhi' },
-  { src: '/du-assets/images/cpc/cpc-3.jpg', alt: 'Placement cell registration and career fair' },
-]
+/* ---- 9. Admissions CTA ------------------------------------------------------------------- */
+/** Careers & Placements photo (Sydney's half photo, half panel). Made from the CPC's original (4096×2803) at 2000 and 1200px wide. */
+const CPC_PHOTO = {
+  src: '/du-assets/images/cpc-job-mela-2000.jpg',
+  srcSet: '/du-assets/images/cpc-job-mela-1200.jpg 1200w, /du-assets/images/cpc-job-mela-2000.jpg 2000w',
+  alt: 'Students at the University of Delhi Job Mela',
+}
 
 export function DuCtaBlock({ block, uid }: P) {
   const headingId = `${uid}-cta-h`
   const isPlacements = str(block?.sec?.anchor) === 'placements' || /placements/i.test(str(block?.heading))
+  if (isPlacements) {
+    // edge to edge and compact: photo on one half, a DU purple panel on the other; on phones the photo, then the panel
+    return (
+      <section className="section cpc" id={str(block?.sec?.anchor) || 'placements'} aria-labelledby={headingId}>
+        <div className="cpc__img">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={CPC_PHOTO.src} srcSet={CPC_PHOTO.srcSet} sizes="(max-width: 767px) 100vw, 53vw" alt={CPC_PHOTO.alt} width={2000} height={1369} loading="lazy" decoding="async" />
+        </div>
+        <div className="cpc__panel">
+          <div className="cpc__in">
+            {str(block?.kicker) ? <p className="cpc__kicker">{block.kicker}</p> : null}
+            <h2 id={headingId}>{block?.heading}</h2>
+            {str(block?.text) ? <p>{block.text}</p> : null}
+            {str(block?.button?.label) && str(block?.button?.url) ? (
+              <A href={block.button.url} newTab={block.button.newTab} className="cpc__link">
+                {block.button.label} <Icon name="arrow-right" size={18} />
+                <ExtSR href={block.button.url} />
+              </A>
+            ) : null}
+          </div>
+        </div>
+      </section>
+    )
+  }
   return (
     <Section sec={block?.sec}>
-      <div className={cx('cta', isPlacements && 'cta--placements')}>
+      <div className="cta">
         <div className="cta__in">
           {str(block?.kicker) ? <p className="cta__kicker">{block.kicker}</p> : null}
           <h2 id={headingId}>{block?.heading}</h2>
@@ -622,15 +646,7 @@ export function DuCtaBlock({ block, uid }: P) {
           ) : null}
         </div>
         <div className="cta__media">
-          {isPlacements ? (
-            <div className="cta__collage">
-              {CPC_COLLAGE.map((im) => (
-                <img key={im.src} src={im.src} alt={im.alt} loading="lazy" />
-              ))}
-            </div>
-          ) : (
-            <Img media={block?.image} className="cta__img" />
-          )}
+          <Img media={block?.image} className="cta__img" />
         </div>
       </div>
     </Section>
