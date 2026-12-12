@@ -34,7 +34,7 @@ import { DuSitemapBlock } from './DuSitemap'
 import { DuContactBlock, DuLinkListBlock } from './DuContact'
 import { DuNoticeListBlock } from './DuNoticeList'
 
-const COMPONENTS: Record<string, (p: { block: Any; uid: string }) => React.ReactNode> = {
+const COMPONENTS: Record<string, (p: { block: Any; uid: string }) => React.ReactNode | Promise<React.ReactNode>> = {
   duHero: DuHeroBlock,
   duFind: DuFindBlock,
   duNotices: DuNoticesBlock,

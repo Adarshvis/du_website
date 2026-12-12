@@ -5,8 +5,9 @@
  */
 import React from 'react'
 import Link from 'next/link'
-import { A, arr, str, type Any } from './lib'
+import { A, arr, isExternalUrl, str, type Any } from './lib'
 import { Accessibility, Icon } from './DuIcons'
+import { ExtIcon } from './ExtIcon'
 import { DuBlocks } from './DuBlocks'
 import { Breadcrumb } from './DuPage'
 import { DuRichText } from './DuRichText'
@@ -29,20 +30,29 @@ export type DuSearchHit = { title: string; url: string; meta?: string; summary?:
 export function DuSearchView({
   query,
   scope,
+  programmes = [],
+  directories = [],
+  syllabi = [],
   pages,
   news,
   events,
 }: {
   query: string
   scope?: string
+  programmes?: DuSearchHit[]
+  directories?: DuSearchHit[]
+  syllabi?: DuSearchHit[]
   pages: DuSearchHit[]
   news: DuSearchHit[]
   events: DuSearchHit[]
 }) {
-  const total = pages.length + news.length + events.length
+  const total = programmes.length + directories.length + syllabi.length + pages.length + news.length + events.length
   const scopes: { heading: string; hits: DuSearchHit[] }[] = [
-    { heading: 'Pages & Programmes', hits: pages },
-    { heading: 'News & Notices', hits: news },
+    { heading: 'Programmes', hits: programmes },
+    { heading: 'Colleges, Departments & Centres', hits: directories },
+    { heading: 'Syllabi', hits: syllabi },
+    { heading: 'Pages', hits: pages },
+    { heading: 'Notices & News', hits: news },
     { heading: 'Events', hits: events },
   ].filter((g) => g.hits.length > 0)
 
@@ -114,7 +124,15 @@ export function DuSearchView({
                   <ul className="du-search__list">
                     {g.hits.map((h, j) => (
                       <li key={j}>
-                        <A href={h.url}>{h.title}</A>
+                        <A href={h.url}>
+                          {h.title}
+                          {isExternalUrl(h.url) ? (
+                            <>
+                              <ExtIcon />
+                              <span className="sr"> (opens external site)</span>
+                            </>
+                          ) : null}
+                        </A>
                         {h.meta || h.summary ? (
                           <p>{[h.meta, h.summary].filter(Boolean).join(' · ')}</p>
                         ) : null}

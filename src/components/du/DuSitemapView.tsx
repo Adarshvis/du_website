@@ -2,19 +2,19 @@
 /** Client half of the Site Map: header with a filter box, sections in columns. See DuSitemap.tsx. */
 import React, { useState } from 'react'
 import { ExtIcon } from '@/components/du/ExtIcon'
+import { handleDirectorySearchSubmit, matchesSearch } from '@/lib/du-match'
 
 export type SmSection = { title: string; groups: { heading: string; links: { label?: string; url?: string }[] }[] }
-const norm = (s: string) => s.toLowerCase().replace(/[.()&,]/g, ' ').replace(/\s+/g, ' ').trim()
 const external = (u: string) => /^https?:\/\//i.test(u) && !/^https?:\/\/(www\.)?du\.ac\.in\/?$/i.test(u)
 
 export function DuSitemapView({ title, sections }: { title: string; sections: SmSection[] }) {
   const [q, setQ] = useState('')
-  const t = norm(q)
+  const t = q.trim()
   const shown = sections
     .map((s) => ({
       ...s,
       groups: s.groups
-        .map((g) => ({ ...g, links: g.links.filter((l) => !t || norm(l.label || '').includes(t) || norm(g.heading).includes(t) || norm(s.title).includes(t)) }))
+        .map((g) => ({ ...g, links: g.links.filter((l) => !t || matchesSearch(`${s.title} ${g.heading} ${l.label || ''}`, t)) }))
         .filter((g) => g.links.length),
     }))
     .filter((s) => s.groups.length)
@@ -26,7 +26,7 @@ export function DuSitemapView({ title, sections }: { title: string; sections: Sm
       <section className="dp-hero sm-hero">
         <div className="wrap">
           <h1>{title}</h1>
-          <form className="dp-search" role="search" onSubmit={(e) => e.preventDefault()}>
+          <form className="dp-search" role="search" onSubmit={handleDirectorySearchSubmit}>
             <label className="sr" htmlFor="sm-q">Find a page</label>
             <input id="sm-q" type="search" placeholder="Find a page, e.g. Hostels, Tenders, RTI" autoComplete="off" value={q} onChange={(e) => setQ(e.target.value)} />
             <button type="submit" aria-label="Find">

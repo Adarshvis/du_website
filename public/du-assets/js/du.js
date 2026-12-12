@@ -63,6 +63,8 @@
     opener?.focus()
   }
   if (menu) {
+    // phones: the menu is two steps. Tapping a section shows only its links, with "Main menu" to go back
+    const phoneMenu = () => matchMedia('(max-width:767px)').matches
     $$('.menu-btn').forEach(b => b.addEventListener('click', () => {
       opener = b
       closeAll()
@@ -70,16 +72,18 @@
       b.setAttribute('aria-expanded', 'true')
       document.body.style.overflow = 'hidden'
       menu.classList.remove('is-drilled')
-      ;(phoneMenu() ? menu.querySelector('.menu__list [role=tab]') : menu.querySelector('[aria-selected=true]'))?.focus()
+      menu.scrollTop = 0
+      ;(phoneMenu() ? menu.querySelector('[data-close="menu"]') : menu.querySelector('[aria-selected=true]'))?.focus()
     }, opts))
-    // phones: the menu is two steps. Tapping a section shows only its links, with "Main menu" to go back
-    const phoneMenu = () => matchMedia('(max-width:767px)').matches
     menu.querySelectorAll('.menu__list [role=tab]').forEach(t => t.addEventListener('click', () => {
       if (!phoneMenu()) return
       menu.classList.add('is-drilled')
       menu.scrollTop = 0
       menu.querySelector('.menu__back')?.focus()
     }, opts))
+    menu.addEventListener('click', (e) => {
+      if (e.target instanceof Element && e.target.closest('a[href]')) closeMenu()
+    }, opts)
     // footer: on phones each link column starts closed and opens on a tap (they stay open without JS)
     if (matchMedia('(max-width:767px)').matches) document.querySelectorAll('[data-footer-col]').forEach(d => { d.open = false })
     menu.querySelector('[data-menu-back]')?.addEventListener('click', () => {
@@ -324,7 +328,21 @@
     }
     if (!e.target.closest('.dd')) closeDd()
     if (!e.target.closest('.quick')) setQuick(false)
+    if (!e.target.closest('.panel') && !e.target.closest('[aria-controls^="p-"]')) closeAll()
   }, opts)
+
+  // site search bars: trim whitespace; focus input when submitted empty; close open search panel/menu
+  $$('form.hsearch, form.search, form.menu__search, form.findbar').forEach((f) => {
+    f.addEventListener('submit', (e) => {
+      const inp = f.querySelector('input[type="search"], input[name="q"]')
+      if (!inp) return
+      const v = inp.value.trim()
+      if (!v) { e.preventDefault(); inp.focus(); return }
+      inp.value = v
+      if (f.closest('.panel')) closeAll()
+      if (menu && !menu.hidden && f.closest('#menu')) closeMenu()
+    }, opts)
+  })
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       const open = dds.find(b => b.getAttribute('aria-expanded') === 'true')
@@ -755,28 +773,47 @@
     const out = fc.querySelector('.fc__results')
     const status = fc.querySelector('.fc__status')
     const norm = (t) => String(t || '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim()
+    const matchCollege = (name, rawQ) => {
+      const q = norm(rawQ)
+      if (!q) return false
+      const h = norm(name)
+      if (q.split(' ').every((w) => h.includes(w))) return true
+      const qc = q.replace(/\s+/g, '')
+      return qc.length >= 3 && h.replace(/\s+/g, '').includes(qc)
+    }
     const render = () => {
       if (!inp || !out || !status) return
       const q = norm(inp.value)
       out.textContent = ''
       if (!q) { status.textContent = ''; return }
-      const hits = list.filter((c) => norm(c.n).includes(q))
+      const hits = list.filter((c) => matchCollege(c.n, q))
       status.textContent = hits.length ? hits.length + (hits.length === 1 ? ' match' : ' matches') + (hits.length > 6 ? ', showing 6' : '') : 'No college matches that name. Try part of the name, or browse all colleges A–Z.'
       hits.slice(0, 6).forEach((c) => {
         const li = document.createElement('li')
         const a = document.createElement('a')
         a.href = c.h
         a.textContent = c.n
-        if (/^https?:\/\//i.test(c.h)) { a.target = '_blank'; a.rel = 'noopener noreferrer' }
+        if (/^https?:\/\//i.test(c.h)) {
+          a.target = '_blank'; a.rel = 'noopener noreferrer'
+          const sr = document.createElement('span')
+          sr.className = 'sr'
+          sr.textContent = ' (opens external site)'
+          a.appendChild(sr)
+        }
         li.appendChild(a)
         out.appendChild(li)
       })
     }
     inp?.addEventListener('input', render, opts)
+    render()
     fc.querySelector('form')?.addEventListener('submit', (e) => {
       e.preventDefault()
+      if (!inp?.value.trim()) { inp?.focus(); return }
+      render()
       const a = out?.querySelector('a')
-      if (a) window.open(a.href, a.target || '_self')
+      if (!a) { inp.focus(); return }
+      if (a.target === '_blank') window.open(a.href, '_blank', 'noopener,noreferrer')
+      else location.assign(a.href)
     }, opts)
   }
 
@@ -1311,6 +1348,54 @@
     if (!still) timer = setInterval(() => show(cur + 1), 7000)
   }
   const run = () => document.querySelectorAll('[data-rspot]').forEach(wire)
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run)
+  else run()
+  new MutationObserver(run).observe(document.documentElement, { childList: true, subtree: true })
+})()
+
+/* Lazy-load official Facebook Page Plugin & X widgets only when .social scrolls into view */
+;(function () {
+  let fbLoaded = false, xLoaded = false
+  const loadScript = (id, src, onload) => {
+    if (document.getElementById(id)) return
+    const s = document.createElement('script')
+    s.id = id; s.async = true; s.defer = true; s.crossOrigin = 'anonymous'; s.src = src
+    if (onload) s.onload = onload
+    document.body.appendChild(s)
+  }
+  const activate = (container) => {
+    if (container.querySelector('[data-social-embed="facebook"]')) {
+      if (!fbLoaded) {
+        fbLoaded = true
+        loadScript('du-fb-sdk', 'https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v21.0', () => {
+          if (window.FB && window.FB.XFBML) window.FB.XFBML.parse(container)
+        })
+      } else if (window.FB && window.FB.XFBML) {
+        window.FB.XFBML.parse(container)
+      }
+    }
+    if (container.querySelector('[data-social-embed="x"]')) {
+      if (!xLoaded) {
+        xLoaded = true
+        loadScript('du-x-widgets', 'https://platform.x.com/widgets.js', () => {
+          if (window.twttr && window.twttr.widgets) window.twttr.widgets.load(container)
+        })
+      } else if (window.twttr && window.twttr.widgets) {
+        window.twttr.widgets.load(container)
+      }
+    }
+  }
+  const wire = (section) => {
+    if (section.dataset.socialWired) return
+    section.dataset.socialWired = '1'
+    if (!section.querySelector('[data-social-embed]')) return
+    if (!('IntersectionObserver' in window)) { activate(section); return }
+    const io = new IntersectionObserver((es) => {
+      if (es.some((e) => e.isIntersecting)) { io.disconnect(); activate(section) }
+    }, { rootMargin: '200px 0px' })
+    io.observe(section)
+  }
+  const run = () => document.querySelectorAll('.social').forEach(wire)
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run)
   else run()
   new MutationObserver(run).observe(document.documentElement, { childList: true, subtree: true })

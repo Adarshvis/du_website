@@ -8,6 +8,7 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import DATA from '../../data/du/programmes.json'
 import { ExtIcon } from '@/components/du/ExtIcon'
+import { handleDirectorySearchSubmit, matchesSearch } from '@/lib/du-match'
 
 type Entry = {
   id: string; name: string; subject: string; area: string; level: string; faculty: string; offeredBy: string; note: string
@@ -55,7 +56,7 @@ export function DuProgrammes({ title }: { title?: string }) {
     (skip === 'lv' || s.lv === 'all' || e.level === s.lv) &&
     (skip === 'area' || !s.area || e.area === s.area) &&
     (skip === 'route' || !s.route || e.route === s.route || (s.route === 'NCWEB' && !!e.alsoNcweb)) &&
-    (!q || norm(q).split(' ').every((w) => norm(e.subject + ' ' + e.name + ' ' + e.deg).includes(w)))
+    (!q || matchesSearch(`${e.subject} ${e.name} ${e.deg}`, q))
   const count = (skip: string, f: (e: Entry) => boolean) => E.filter((e) => match(e, skip) && f(e)).length
 
   const { hits, bySub, subs, letters } = useMemo(() => {
@@ -86,7 +87,7 @@ export function DuProgrammes({ title }: { title?: string }) {
       <section className="pg-hero">
         <div className="wrap">
           <h1>{title || 'Programmes'}</h1>
-          <form className="pg-search" role="search" onSubmit={(e) => e.preventDefault()}>
+          <form className="pg-search" role="search" onSubmit={handleDirectorySearchSubmit}>
             <label className="sr" htmlFor="pg-q">Search programmes</label>
             <input className="pg-q" id="pg-q" type="search" placeholder="E.g. History, B.Com, M.Sc. Physics, LL.B." autoComplete="off" value={s.q} onChange={(e) => set({ q: e.target.value })} />
             <button type="submit" aria-label="Search">

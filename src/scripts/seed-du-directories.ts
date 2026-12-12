@@ -203,6 +203,17 @@ if ((footerG.columns || [])[0]?.heading !== 'Study at DU') {
   console.log('footer: new layout (4 columns, Government of India line, policies bar)')
 } else console.log('footer: already on the new layout')
 
+// Dean of Students' Welfare heads the footer's Student Welfare column (idempotent)
+{
+  const fg: any = await payload.findGlobal({ slug: 'du-footer', depth: 0 })
+  const col = (fg.columns || []).find((c: any) => c?.heading === 'Student Welfare')
+  if (col && !(col.links || []).some((l: any) => /dsw\.du\.ac\.in/.test(String(l.url)))) {
+    col.links = [{ label: "Dean of Students' Welfare", url: 'https://dsw.du.ac.in/', newTab: false }, ...(col.links || [])]
+    await payload.updateGlobal({ slug: 'du-footer', data: fg })
+    console.log("footer: Dean of Students' Welfare link added")
+  }
+}
+
 // Faculties sits beside Departments in the footer's Study at DU column (idempotent)
 {
   const fg: any = await payload.findGlobal({ slug: 'du-footer', depth: 0 })

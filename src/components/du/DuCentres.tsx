@@ -8,10 +8,10 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import DATA from '../../data/du/centres.json'
 import { ExtIcon } from '@/components/du/ExtIcon'
+import { handleDirectorySearchSubmit, matchesSearch } from '@/lib/du-match'
 
 type Centre = { id: string; name: string; web: string; page: string; programmes: [string, string, string, string][] }
 const C: Centre[] = (DATA as any).centres
-const norm = (s: string) => s.toLowerCase().replace(/[.()]/g, '').replace(/\s+/g, ' ')
 
 export function DuCentres({ title }: { title?: string }) {
   const [q, setQ] = useState('')
@@ -32,7 +32,7 @@ export function DuCentres({ title }: { title?: string }) {
   }, [q, adm, ready])
 
   const t = q.trim()
-  const passQ = (c: Centre) => !t || norm(c.name).includes(norm(t)) || c.programmes.some((p) => norm(p[3]).includes(norm(t)))
+  const passQ = (c: Centre) => !t || matchesSearch(c.name, t) || c.programmes.some((p) => matchesSearch(p[3], t))
   const list = useMemo(() => C.filter((c) => passQ(c) && (!adm || c.programmes.length)), [t, adm]) // eslint-disable-line react-hooks/exhaustive-deps
   const admCount = C.filter((c) => passQ(c) && c.programmes.length).length
 
@@ -41,7 +41,7 @@ export function DuCentres({ title }: { title?: string }) {
       <section className="dp-hero">
         <div className="wrap">
           <h1>{title || 'Centres & Institutes'}</h1>
-          <form className="dp-search" role="search" onSubmit={(e) => e.preventDefault()}>
+          <form className="dp-search" role="search" onSubmit={handleDirectorySearchSubmit}>
             <label className="sr" htmlFor="ct-q">Search centres or programmes</label>
             <input id="ct-q" type="search" placeholder="Centre or programme, e.g. Biomedical, Informatics" autoComplete="off" value={q} onChange={(e) => setQ(e.target.value)} />
             <button type="submit" aria-label="Search">
