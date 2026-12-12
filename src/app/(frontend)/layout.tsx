@@ -302,7 +302,7 @@ export default async function FrontendLayout({
           {duFontLinks(duTheme).map((href) => (
             <link key={href} rel="stylesheet" href={href} precedence="du-fonts" />
           ))}
-          <link rel="stylesheet" href="/du-assets/css/du.css?v=190" precedence="du" />
+          <link rel="stylesheet" href="/du-assets/css/du.css?v=202" precedence="du" />
           <link rel="stylesheet" href="/assets/css/footer-osm.css?v=1" precedence="du" />
           {duCss && <style href={`du-theme-${duCss.length}`} precedence="du-theme" dangerouslySetInnerHTML={{ __html: duCss }} />}
           {site.href && <link rel="stylesheet" href={site.href} precedence="site-font" />}

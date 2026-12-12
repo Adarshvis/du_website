@@ -9,7 +9,7 @@ import { useEffect } from 'react'
 export function DuRuntime() {
   useEffect(() => {
     const s = document.createElement('script')
-    s.src = '/du-assets/js/du.js?v=13'
+    s.src = '/du-assets/js/du.js?v=14'
     s.defer = true
     document.body.appendChild(s)
     return () => {

@@ -685,47 +685,76 @@ export function DuSpotlightBlock({ block, uid }: P) {
   )
 }
 
-/* ---- 8. Explore --------------------------------------------------------------------------- */
+/* ---- 8. Explore (Sydney-style editorial list + featured campus photo & Word of the Day) -------- */
 export function DuExploreBlock({ block, uid }: P) {
-  const items = arr(block?.items).filter((i: Any) => str(i?.title))
+  const rawItems = arr(block?.items).filter((i: Any) => str(i?.title))
   const word = block?.word
+  const head = block?.head
+  const headTitle = str(head?.title) || 'Explore the University'
+  const headSub =
+    str(head?.subtitle) ||
+    'From 90 colleges and 86 departments to libraries, student welfare, hostels and statutory disclosures — discover everything across Delhi University.'
+  const headLink = hasLink(head?.link) ? head.link : null
+
+  const exploreLinks: { label: string; url: string }[] = [
+    { label: str(rawItems[0]?.title) || 'Colleges A–Z', url: str(rawItems[0]?.url) || '/academics/colleges' },
+    { label: str(rawItems[1]?.title) || 'Departments by Faculty', url: str(rawItems[1]?.url) || '/academics/departments' },
+    { label: 'Libraries & Information Services', url: '/libraries' },
+    { label: 'Dean of Students’ Welfare', url: 'https://dsw.du.ac.in/' },
+    { label: 'Hostels & Campus Stay', url: '/hostels-at-university-of-delhi' },
+    { label: 'Scholarships & Opportunities', url: '/opportunities-scholarships' },
+    { label: str(rawItems[2]?.title) || 'Public Self Disclosure', url: str(rawItems[2]?.url) || '/public-self-disclosure' },
+  ]
+
   return (
-    <Section sec={block?.sec}>
-      <Head head={block?.head} id={`${uid}-explore-h`} />
-      <ul className="explore">
-        {items.map((i: Any, k: number) => (
-          <li key={k} className="story">
-            <A href={i.url} className="story__link">
-              <span className="story__img">
-                <Img media={i.image} />
-              </span>
-              {str(i.meta) ? <span className="story__meta">{i.meta}</span> : null}
-              <span className="story__title">{i.title}</span>
-              {str(i.text) ? <span className="story__text">{i.text}</span> : null}
-              <ExtSR href={i.url} />
-            </A>
-          </li>
-        ))}
-        {word?.enabled ? (
-          <li className="word">
-            {str(word.label?.label) ? (
-              <span className="word__label">
-                <A href={word.label?.url || '#'}>
-                  <span lang="hi">{word.label.label}</span>
-                  <ExtSR href={word.label?.url} />
+    <Section sec={block?.sec} className="explore-sec">
+      <div className="explore-syd">
+        <div className="explore-syd__left">
+          <span className="explore-head__eyebrow">University of Delhi</span>
+          <h2 id={`${uid}-explore-h`}>{headTitle}</h2>
+          <p className="explore-syd__intro">{headSub}</p>
+          {word?.enabled ? (
+            <div className="word-banner word-banner--compact">
+              <div className="word-banner__meta">
+                {str(word.label?.label) ? (
+                  <A href={word.label?.url || '#'} className="word-banner__pill">
+                    <span lang="hi">{word.label.label}</span>
+                    <ExtSR href={word.label?.url} />
+                  </A>
+                ) : null}
+                {str(word.kicker) ? (
+                  <span className="word-banner__kicker" lang="hi">
+                    {word.kicker}
+                  </span>
+                ) : null}
+              </div>
+              <div className="word-banner__term">
+                {str(word.hindi) ? <b lang="hi">{word.hindi}</b> : null}
+                {str(word.english) ? <span className="word-banner__en">{word.english}</span> : null}
+              </div>
+            </div>
+          ) : null}
+        </div>
+        <div className="explore-syd__right">
+          <ul className="explore-syd__list">
+            {exploreLinks.map((lnk, idx) => (
+              <li key={idx}>
+                <A href={lnk.url} className="explore-syd__row">
+                  <span>{lnk.label}</span>
+                  <Icon name="chevron-right" size={16} />
+                  <ExtSR href={lnk.url} />
                 </A>
-              </span>
-            ) : null}
-            {str(word.kicker) ? (
-              <span className="word__kicker" lang="hi">
-                {word.kicker}
-              </span>
-            ) : null}
-            {str(word.hindi) ? <b lang="hi">{word.hindi}</b> : null}
-            {str(word.english) ? <span className="word__en">{word.english}</span> : null}
-          </li>
-        ) : null}
-      </ul>
+              </li>
+            ))}
+          </ul>
+          {headLink ? (
+            <A href={headLink.url} newTab={headLink.newTab} className="explore-syd__cta">
+              {headLink.label}
+              <ExtSR href={headLink.url} />
+            </A>
+          ) : null}
+        </div>
+      </div>
     </Section>
   )
 }
@@ -963,7 +992,9 @@ export function DuServicesBlock({ block, uid }: P) {
               </span>
               <span className="svc__body">
                 <span className="svc__title">{i.title}</span>
-                <Icon name="arrow-right" size={18} />
+                <span className="svc__go" aria-hidden="true">
+                  <Icon name="arrow-right" size={18} />
+                </span>
               </span>
               <ExtSR href={i.url} />
             </A>

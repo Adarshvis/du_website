@@ -500,7 +500,7 @@ const layout: any[] = [
       { icon: 'calendar', value: '1922', label: 'Established' },
       { icon: 'layers', value: '16', label: 'Faculties', url: duHref(st(/Faculties/).href) },
       { icon: 'building', value: '86', label: 'Departments', url: duHref(st(/Departments/).href) },
-      { icon: 'columns', value: '91', label: 'Colleges', url: duHref(st(/Colleges/).href) },
+      { icon: 'columns', value: '90', label: 'Colleges', url: duHref(st(/Colleges/).href) },
       { icon: 'users', value: '7', suffix: ' lakh+', label: 'Students' },
       { icon: 'award', value: 'A++', label: 'NAAC grade' },
     ],
@@ -531,7 +531,7 @@ const layout: any[] = [
     blockType: 'duExplore',
     head: head('Explore the University', { linkStyle: 'outline', link: L('More about DU', '/about-du') }),
     items: [
-      { image: await img('gallery-1'), title: 'Colleges A–Z', text: 'Links to all 91 colleges of the University of Delhi.', url: duHref(st(/Colleges/).href) },
+      { image: await img('gallery-1'), title: 'Colleges A–Z', text: 'Links to all 90 colleges and recognised institutions of the University of Delhi.', url: duHref(st(/Colleges/).href) },
       { image: await img('gallery-2'), title: 'Departments by faculty', text: '86 departments across the University’s 16 faculties.', url: duHref(st(/Departments/).href) },
       { image: await img('gallery-3'), title: 'Public Self Disclosure', text: 'Statutory disclosures of the University.', url: duHref(D.quick.psd.href) },
     ],
@@ -636,13 +636,13 @@ const layout: any[] = [
 const existing = await payload.find({ collection: 'du-pages', where: { slug: { equals: 'home' } }, limit: 1, depth: 0 })
 if (existing.docs[0]) {
   await payload.update({ collection: 'du-pages', id: existing.docs[0].id as any, data: { title: 'Home', layout } as any })
-  log('du-pages home updated (14 sections, 91 colleges, all mockup media).')
+  log('du-pages home updated (14 sections, 90 colleges, all mockup media).')
 } else {
   await payload.create({
     collection: 'du-pages',
     data: { title: 'Home', slug: 'home', metaDescription: 'University of Delhi — admissions, academics, research, colleges, notices and events.', layout } as any,
   })
-  log('du-pages home created (14 sections, 91 colleges, all mockup media).')
+  log('du-pages home created (14 sections, 90 colleges, all mockup media).')
 }
 
 if (process.argv.includes('--activate')) {

@@ -55,31 +55,56 @@
 
   const menu = document.getElementById('menu')
   let opener = null
+  let closeTimer = null
+  const syncMenuPanes = (drilled) => {
+    if (!menu) return
+    const phone = matchMedia('(max-width:767px)').matches
+    const homePane = menu.querySelector('.menu__home')
+    const panelsPane = menu.querySelector('.menu__panels')
+    if (homePane) homePane.inert = phone && !!drilled
+    if (panelsPane) panelsPane.inert = phone && !drilled
+  }
   const closeMenu = () => {
     if (!menu) return
-    menu.hidden = true
+    if (closeTimer) { clearTimeout(closeTimer); closeTimer = null }
+    menu.classList.remove('is-open')
     $$('.menu-btn').forEach(b => b.setAttribute('aria-expanded', 'false'))
     document.body.style.overflow = ''
-    opener?.focus()
+    const finish = () => {
+      if (closeTimer) { clearTimeout(closeTimer); closeTimer = null }
+      if (!menu.classList.contains('is-open')) {
+        menu.hidden = true
+        menu.classList.remove('is-drilled')
+        syncMenuPanes(false)
+      }
+      opener?.focus({ preventScroll: true })
+    }
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { finish(); return }
+    closeTimer = setTimeout(finish, 280)
   }
   if (menu) {
-    // phones: the menu is two steps. Tapping a section shows only its links, with "Main menu" to go back
+    // phones: the menu is a silky two-pane push/pop slide. Tapping a section slides cleanly into its links
     const phoneMenu = () => matchMedia('(max-width:767px)').matches
     $$('.menu-btn').forEach(b => b.addEventListener('click', () => {
       opener = b
+      if (closeTimer) { clearTimeout(closeTimer); closeTimer = null }
       closeAll()
+      menu.classList.remove('is-drilled')
+      syncMenuPanes(false)
       menu.hidden = false
       b.setAttribute('aria-expanded', 'true')
       document.body.style.overflow = 'hidden'
-      menu.classList.remove('is-drilled')
       menu.scrollTop = 0
-      ;(phoneMenu() ? menu.querySelector('[data-close="menu"]') : menu.querySelector('[aria-selected=true]'))?.focus()
+      void menu.offsetWidth
+      requestAnimationFrame(() => menu.classList.add('is-open'))
+      ;(phoneMenu() ? menu.querySelector('[data-close="menu"]') : menu.querySelector('[aria-selected=true]'))?.focus({ preventScroll: true })
     }, opts))
     menu.querySelectorAll('.menu__list [role=tab]').forEach(t => t.addEventListener('click', () => {
       if (!phoneMenu()) return
       menu.classList.add('is-drilled')
+      syncMenuPanes(true)
       menu.scrollTop = 0
-      menu.querySelector('.menu__back')?.focus()
+      menu.querySelector('.menu__back')?.focus({ preventScroll: true })
     }, opts))
     menu.addEventListener('click', (e) => {
       if (e.target instanceof Element && e.target.closest('a[href]')) closeMenu()
@@ -88,8 +113,12 @@
     if (matchMedia('(max-width:767px)').matches) document.querySelectorAll('[data-footer-col]').forEach(d => { d.open = false })
     menu.querySelector('[data-menu-back]')?.addEventListener('click', () => {
       menu.classList.remove('is-drilled')
-      menu.querySelector('.menu__list [aria-selected=true]')?.focus()
+      syncMenuPanes(false)
+      menu.scrollTop = 0
+      menu.querySelector('.menu__list [aria-selected=true]')?.focus({ preventScroll: true })
     }, opts)
+    matchMedia('(max-width:767px)').addEventListener('change', () => syncMenuPanes(menu.classList.contains('is-drilled')), opts)
+    syncMenuPanes(false)
     menu.addEventListener('keydown', e => {
       if (e.key !== 'Tab') return
       const f = $$('a,button', menu).filter(x => x.offsetParent)

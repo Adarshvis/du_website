@@ -66,6 +66,15 @@ export function DuColleges({ title }: { title?: string }) {
     return l.sort((a, b) => a.name.localeCompare(b.name))
   }, [t, course, types]) // eslint-disable-line react-hooks/exhaustive-deps
   const base = D.filter((d) => passQ(d) && passCourse(d))
+  const collegeCount = list.filter((d) => d.kind === 'college').length
+  const deptCount = list.filter((d) => d.kind === 'department').length
+  const caption = course
+    ? `${collegeCount ? 'Colleges' : 'Departments'}${collegeCount && deptCount ? ' & departments' : ''} offering ${shortCourse(course)} (${list.length})`
+    : types.has('dept') && !collegeCount
+      ? `University departments (${deptCount})`
+      : !t && !types.size && deptCount
+        ? `All colleges & institutions (${collegeCount} + ${deptCount} UG departments)`
+        : `All colleges & institutions (${list.length})`
 
   const reset = () => setShown(PAGE)
   const pickCourse = (c: string) => { setCourse(c); reset() }
@@ -145,12 +154,12 @@ export function DuColleges({ title }: { title?: string }) {
               </div>
             </aside>
             <p className="cl-src">
-              Colleges: <a href={J.sources.list} target="_blank" rel="noopener noreferrer">du.ac.in</a>. Official seat matrices &amp; admissions: <a href="https://admission.uod.ac.in/" target="_blank" rel="noopener noreferrer">admission.uod.ac.in</a>.
+              Colleges: <a href={J.sources.list} target="_blank" rel="noopener noreferrer">du.ac.in</a> (90 unique active colleges &amp; affiliated institutions listed; DU’s prospectus headline states 91). Official UG seat matrices &amp; admissions (65 colleges + 4 departments = 69 CSAS institutions, {J.seats.toLocaleString('en-IN')} regular seats): <a href="https://admission.uod.ac.in/" target="_blank" rel="noopener noreferrer">admission.uod.ac.in</a>.
             </p>
           </div>
           <div className="cl-main">
             <div className="cl-head">
-              <h2 className="cl-cap">{(course ? 'Colleges offering ' + shortCourse(course) : 'All colleges') + ' (' + list.length + ')'}</h2>
+              <h2 className="cl-cap">{caption}</h2>
               <div className="cl-meta">
                 <button type="button" className="cl-fbtn" aria-expanded={filtersOpen} onClick={() => setFiltersOpen((o) => !o)}>Filters</button>
                 <span>{list.length ? 'Showing ' + Math.min(shown, list.length) + ' of ' + list.length : ''}</span>

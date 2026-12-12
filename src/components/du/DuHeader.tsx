@@ -363,22 +363,23 @@ export function DuHeader({ data, currentPath }: { data: Any; currentPath?: strin
                 <span className="menu__brand-en">{siteName}</span>
               </span>
             </A>
-            <button type="button" className="iconbtn iconbtn--light" data-close="menu">
-              <Icon name="close" size={22} />
-              <span>Close</span>
+            <button type="button" className="iconbtn iconbtn--light menu__close" data-close="menu" aria-label="Close navigation menu">
+              <Icon name="close" size={20} />
+              <span className="menu__close-lbl">Close</span>
             </button>
           </div>
-          <form className="menu__search" action={str(search.action) || '/search'} method="get" role="search">
-            <label className="sr" htmlFor="menu-q">
-              Search {siteName}
-            </label>
-            <input id="menu-q" name="q" type="search" placeholder="Search programmes, colleges, notices…" />
-            <button type="submit" aria-label="Search">
-              <Icon name="search" size={18} />
-            </button>
-          </form>
           <div className="menu__body">
-            <ul className="menu__list" role="tablist" aria-orientation="vertical">
+            <div className="menu__home">
+              <form className="menu__search" action={str(search.action) || '/search'} method="get" role="search">
+                <label className="sr" htmlFor="menu-q">
+                  Search {siteName}
+                </label>
+                <input id="menu-q" name="q" type="search" placeholder="Search programmes, colleges, notices…" />
+                <button type="submit" aria-label="Search">
+                  <Icon name="search" size={18} />
+                </button>
+              </form>
+              <ul className="menu__list" role="tablist" aria-orientation="vertical">
               {directories.map((d: Any, di: number) => (
                 <li key={`dir-${di}`} role="presentation" className={cx(di === directories.length - 1 && 'menu__dir-end')}>
                   <button type="button" role="tab" id={`mt-d${di}`} aria-controls={`mp-d${di}`} aria-selected={di === 0}>
@@ -421,7 +422,30 @@ export function DuHeader({ data, currentPath }: { data: Any; currentPath?: strin
                   </li>
                 )
               })}
-            </ul>
+              </ul>
+              {/* phones: the shortcuts from the header rows above, so the menu works on its own */}
+              <div className="menu__extra">
+                {str(cta.label) && str(cta.url) ? (
+                  <A href={cta.url} className="hcta">
+                    <ExtLabel href={cta.url} label={cta.label} />
+                  </A>
+                ) : null}
+                <ul>
+                  {recognitions.map((r: Any, i: number) => (
+                    <li key={i}>
+                      <A href={r.url}>
+                        <ExtLabel href={r.url} label={r.label} />
+                      </A>
+                    </li>
+                  ))}
+                  <li>
+                    <A href={str(u.srAccess?.url) || '/screen-reader-access'}>
+                      {str(u.srAccess?.label) || 'Screen reader access'}
+                    </A>
+                  </li>
+                </ul>
+              </div>
+            </div>
             <div className="menu__panels">
               <button type="button" className="menu__back" data-menu-back="">
                 <Icon name="chevron-right" size={20} />
@@ -514,28 +538,6 @@ export function DuHeader({ data, currentPath }: { data: Any; currentPath?: strin
                 )
               })}
             </div>
-          </div>
-          {/* phones: the shortcuts from the header rows above, so the menu works on its own */}
-          <div className="menu__extra">
-            {str(cta.label) && str(cta.url) ? (
-              <A href={cta.url} className="hcta">
-                <ExtLabel href={cta.url} label={cta.label} />
-              </A>
-            ) : null}
-            <ul>
-              {recognitions.map((r: Any, i: number) => (
-                <li key={i}>
-                  <A href={r.url}>
-                    <ExtLabel href={r.url} label={r.label} />
-                  </A>
-                </li>
-              ))}
-              <li>
-                <A href={str(u.srAccess?.url) || '/screen-reader-access'}>
-                  {str(u.srAccess?.label) || 'Screen reader access'}
-                </A>
-              </li>
-            </ul>
           </div>
         </div>
       </div>
