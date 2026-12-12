@@ -7,7 +7,8 @@ import { UbPage } from '@/components/ub/UbPage'
 import { UqPage } from '@/components/unique/UqPage'
 import { DuPage } from '@/components/du/DuPage'
 import { withDuNoticeFeeds } from '@/lib/du-notices-data'
-import { DuHelpView, DuSearchView, type DuSearchHit } from '@/components/du/DuBuiltIn'
+import { duSearch } from '@/lib/du-search'
+import { DuHelpView, DuSearchView } from '@/components/du/DuBuiltIn'
 import { UsfSearchResults } from '@/components/UsfSearchResults'
 import {
   getLatestNews,
@@ -203,25 +204,8 @@ export default async function DynamicPage({ params, searchParams }: PageProps) {
       const q = Array.isArray(rawQ) ? rawQ[0] || '' : rawQ || ''
       const rawScope = sp.scope
       const scope = Array.isArray(rawScope) ? rawScope[0] : rawScope
-      const found = await oxSearch(q)
-      const pages: DuSearchHit[] = found.pages.map((p: any) => ({
-        title: p.title || p.slug,
-        url: p.slug === 'home' ? '/' : `/${p.slug}`,
-        summary: p.metaDescription || undefined,
-      }))
-      const news: DuSearchHit[] = found.news.map((n: any) => ({
-        title: n.title,
-        url: n.externalUrl || `/news/${n.slug}`,
-        meta: n.category || 'News',
-        summary: n.excerpt || undefined,
-      }))
-      const events: DuSearchHit[] = found.events.map((ev: any) => ({
-        title: ev.title,
-        url: ev.externalUrl || `/events/${ev.slug}`,
-        meta: ev.location || 'Event',
-        summary: ev.description || undefined,
-      }))
-      return <DuSearchView query={q} scope={scope} pages={pages} news={news} events={events} />
+      const found = await duSearch(q, scope)
+      return <DuSearchView query={q} scope={scope} {...found} />
     }
     if (clean === 'help') return <DuHelpView page={pageDoc} />
     // Site Map blocks list the header / footer menus: hand them the two globals

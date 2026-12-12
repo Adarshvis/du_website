@@ -362,8 +362,10 @@ export function DuHeader({ data, currentPath }: { data: Any; currentPath?: strin
             <label className="sr" htmlFor="menu-q">
               Search {siteName}
             </label>
-            <Icon name="search" size={20} />
             <input id="menu-q" name="q" type="search" placeholder="Search programmes, colleges, notices…" />
+            <button type="submit" aria-label="Search">
+              <Icon name="search" size={18} />
+            </button>
           </form>
           <div className="menu__body">
             <ul className="menu__list" role="tablist" aria-orientation="vertical">

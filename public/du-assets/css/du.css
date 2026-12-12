@@ -20,14 +20,15 @@ html.hc{
   --focus-c:#ffea00;
 }
 html.hc body,html.hc .site-header,html.hc .logorow,html.hc .ubar,html.hc .highlights,html.hc .hero,html.hc .band,html.hc .section,html.hc .section--tint,html.hc .find,html.hc .qa,html.hc .qa__list,html.hc .ne__side,html.hc .find__card,html.hc .findbar,html.hc .fc,html.hc .social__col,html.hc .pride,html.hc .pride__card,html.hc .pride__tile,html.hc .cta,html.hc .split,html.hc .stats,html.hc .word,html.hc .footer,html.hc .footer__bar,html.hc .dd__panel,html.hc .dd__panel.mega,html.hc .mega__box,html.hc .mega__also,html.hc .panel,html.hc .quick__menu,html.hc .menu,html.hc .du-pagehead,html.hc .du-breadcrumb,html.hc .aud__bar,html.hc .svc__link{background:#000!important;background-image:none!important;color:#fff!important}
-html.hc :is(.site-header,.ubar,.navrow,.highlights,.qa__list,.ne__side,.find__card,.findbar,.fc,.social__col,.pride__card,.pride__tile,.cta,.split,.word,.dd__panel,.panel,.quick__menu,.mega__box,.svc__link,.aud__link,.tabs__list [role=tab],.hsearch,.find__field,.search__row input,.footer,.footer__social,.footer__bar){border-color:#fff!important}
+html.hc :is(.site-header,.ubar,.navrow,.highlights,.qa__list,.ne__side,.find__card,.findbar,.fc,.social__col,.pride__card,.pride__tile,.cta,.split,.word,.dd__panel,.panel,.quick__menu,.mega__box,.svc__link,.aud__link,.tabs__list [role=tab],.hsearch,.find__field,.search__row input,.dp-search,.cl-search,.pg-search,.st-search,.fa-search,.dt-search,.dp-f input[type=search],.st-f input[type=search],.footer,.footer__social,.footer__bar){border-color:#fff!important}
 html.hc :is(.navrow,.highlights,.footer,.footer__bar){border-top:1px solid #fff;border-bottom:1px solid #fff}
 html.hc :is(.qa__list,.ne__side,.find__card,.findbar,.fc,.social__col,.pride__card,.pride__tile,.word,.dd__panel,.panel,.quick__menu,.aud__link,.cta,.split){border:1.5px solid #ffea00!important}
 html.hc :is(h1,h2,h3,.hero__title,.story__title,.task__text b,.qa__link b,.focus__ttl,.mega__title,.mega__h,.mega__boxh,.word b,.word__en,.find__links b,.stats b,.photo__title,.aud__bar b,.svc__title){color:#ffea00!important}
 html.hc :is(a,.textlink,.more,.dirbtns button,.navrow__menus > li > a,.navrow__menus > li > button,.utility__toggle,.tsize button,.contrast,.dd__panel a,.panel__group a,.footer__col a,.footer__bar a,.highlights a,.qa__link,.find__links a,.chips a){color:#ffea00!important}
-html.hc :is(.btn,.hcta,.chip,.tag,.tabs__list [role=tab][aria-selected=true],.lang :is(a,button)[aria-current],.tsize button[aria-pressed=true],.contrast[aria-pressed=true]){background:#ffea00!important;color:#000!important;border:1.5px solid #ffea00!important}
-html.hc :is(.hsearch input,.find__field input,.search__row input){background:#000!important;color:#fff!important}
-html.hc :is(.hsearch input,.find__field input,.search__row input)::placeholder{color:#ffea00!important;opacity:.85}
+html.hc :is(.btn,.hcta,.chip,.tag,.tabs__list [role=tab][aria-selected=true],.lang :is(a,button)[aria-current],.tsize button[aria-pressed=true],.contrast[aria-pressed=true],.hsearch button,.menu__search button,.dp-search button,.cl-search button,.pg-search button,.st-search button){background:#ffea00!important;color:#000!important;border:1.5px solid #ffea00!important}
+html.hc :is(.hsearch input,.find__field input,.search__row input,.menu__search input,.dp-search input,.cl-search input,.pg-search .pg-q,.st-search input,.fa-search input,.dt-search,.dp-f input[type=search],.st-f input[type=search]){background:#000!important;color:#fff!important}
+html.hc :is(.hsearch input,.find__field input,.search__row input,.menu__search input,.dp-search input,.cl-search input,.pg-search .pg-q,.st-search input,.fa-search input,.dt-search,.dp-f input[type=search],.st-f input[type=search])::placeholder{color:#ffea00!important;opacity:.85}
+html.hc :is(.fa-search svg,.find__field .ico){color:#ffea00!important}
 html.hc :is(.logo img,.navrow__emblem img,.menu__brand img,.footer__brand img){background:#fff;border-radius:6px;padding:3px 6px}
 html.hc .photo__link::after,html.hc .mosaic__tile::after,html.hc[data-hero=photo] .slide__media::after{background:linear-gradient(0deg,#000 0%,rgb(0 0 0/.78) 55%,rgb(0 0 0/.2) 100%)!important}
 html.hc .marquee{mask-image:none!important;-webkit-mask-image:none!important}
@@ -1587,11 +1588,13 @@ html.hc .dt-badge{background:#000!important;color:#ffea00!important;border-color
 /* phone menu: search, sections list, then one section at a time with "Main menu" to go back */
 .menu__search,.menu__back,.menu__extra{display:none}
 @media (max-width:767px){
-  .menu__search{display:flex;align-items:center;gap:.6rem;margin:.2rem 0 .9rem;padding:0 1rem;border:1px solid rgb(255 255 255/.25);border-radius:999px;background:rgb(255 255 255/.08);color:var(--c-purple-100)}
+  .menu__search{display:flex;align-items:center;gap:.45rem;margin:.2rem 0 .9rem;padding:3px 3px 3px 1rem;border:1px solid rgb(255 255 255/.28);border-radius:999px;background:rgb(255 255 255/.08);color:var(--c-purple-100)}
   .menu__search:focus-within{outline:3px solid var(--c-gold-300);outline-offset:2px}
-  .menu__search input{flex:1;min-width:0;border:0;background:none;color:#fff;font:inherit;font-size:1rem;padding:.8rem 0}
+  .menu__search input{flex:1;min-width:0;border:0;background:none;color:#fff;font:inherit;font-size:1rem;padding:.55rem 0}
   .menu__search input:focus{outline:none}
   .menu__search input::placeholder{color:rgb(255 255 255/.6)}
+  .menu__search button{flex:none;width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--c-gold-300);color:var(--c-purple-950);cursor:pointer}
+  .menu__search button:hover{background:#fff;color:var(--c-purple-950)}
   .menu__body{margin-top:0}
   .menu:not(.is-drilled) .menu__panels{display:none}
   .menu.is-drilled :is(.menu__list,.menu__search,.menu__extra){display:none}

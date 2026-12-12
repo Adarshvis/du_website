@@ -7,6 +7,7 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import DATA from '../../data/du/departments.json'
 import { ExtIcon } from '@/components/du/ExtIcon'
+import { handleDirectorySearchSubmit, matchesSearch } from '@/lib/du-match'
 
 type Prog = [string, string, string, string] // label, level, id, full name
 type Row = [string, string, string, string, string, string, string, Prog[]] // id, name, faculty, phone, email, web, deptPage, programmes
@@ -64,7 +65,7 @@ export function DuDepartments({ title }: { title?: string }) {
   }, [q, fac, adm, ready])
 
   const t = q.trim()
-  const passQ = (d: Dept) => !t || norm(d.name).includes(norm(t)) || d.progs.some((p) => norm(p[3]).includes(norm(t)))
+  const passQ = (d: Dept) => !t || matchesSearch(d.name, t) || d.progs.some((p) => matchesSearch(p[3], t))
   const passAdm = (d: Dept) => !adm || d.progs.length > 0
   const passFac = (d: Dept) => !fac.size || fac.has(d.fac)
   const list = useMemo(() => D.filter((d) => passQ(d) && passAdm(d) && passFac(d)), [t, fac, adm]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -80,7 +81,7 @@ export function DuDepartments({ title }: { title?: string }) {
       <section className="dp-hero">
         <div className="wrap">
           <h1>{title || 'Departments'}</h1>
-          <form className="dp-search" role="search" onSubmit={(e) => e.preventDefault()}>
+          <form className="dp-search" role="search" onSubmit={handleDirectorySearchSubmit}>
             <label className="sr" htmlFor="dp-q">Search departments or programmes</label>
             <input id="dp-q" type="search" placeholder="Department or programme, e.g. History, M.Sc. Physics" autoComplete="off" value={q} onChange={(e) => setQ(e.target.value)} />
             <button type="submit" aria-label="Search">

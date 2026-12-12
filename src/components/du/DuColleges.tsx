@@ -7,6 +7,7 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import DATA from '../../data/du/colleges.json'
 import { ExtIcon } from '@/components/du/ExtIcon'
+import { handleDirectorySearchSubmit, matchesSearch } from '@/lib/du-match'
 
 type Prog = [string, string, number, string] // seat-matrix name, programme, seats, programme id
 type Row = [string, string, string, number, number, string, number, string, Prog[]]
@@ -59,7 +60,7 @@ export function DuColleges({ title }: { title?: string }) {
 
   const t = q.trim()
   const courseSeats = (d: College) => (course ? d.progs.filter((p) => p[1] === course).reduce((a, p) => a + p[2], 0) : 0)
-  const passQ = (d: College) => !t || norm(d.name).includes(norm(t)) || d.progs.some((p) => norm(p[0]).includes(norm(t)))
+  const passQ = (d: College) => !t || matchesSearch(d.name, t) || d.progs.some((p) => matchesSearch(p[0], t))
   const passType = (d: College) => !types.size || TYPES.filter(([k]) => types.has(k)).every(([, , f]) => f(d))
   const passCourse = (d: College) => !course || d.progs.some((p) => p[1] === course)
 
@@ -84,7 +85,7 @@ export function DuColleges({ title }: { title?: string }) {
       <section className="cl-hero">
         <div className="wrap">
           <h1>{title || 'Colleges'}</h1>
-          <form className="cl-search" role="search" onSubmit={(e) => e.preventDefault()}>
+          <form className="cl-search" role="search" onSubmit={handleDirectorySearchSubmit}>
             <label className="sr" htmlFor="cl-q">Search colleges or programmes</label>
             <input id="cl-q" type="search" placeholder="College or programme, e.g. Hindu College, B.Com." autoComplete="off" value={q} onChange={(e) => { setQ(e.target.value); reset() }} />
             <button type="submit" aria-label="Search">

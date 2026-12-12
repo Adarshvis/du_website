@@ -7,6 +7,7 @@
  */
 import React, { useEffect, useMemo, useState } from 'react'
 import DATA from '../../data/du/syllabi.json'
+import { handleDirectorySearchSubmit } from '@/lib/du-match'
 
 type Raw = [string, string, string, string, number[], string, string, string, string] // title, level, faculty, subject, semesters, category, date, url, section
 const J = DATA as any
@@ -153,7 +154,7 @@ export function DuSyllabi({ title, level }: { title?: string; level?: string }) 
               </button>
             ))}
           </div>
-          <form className="st-search" role="search" onSubmit={(e) => e.preventDefault()}>
+          <form className="st-search" role="search" onSubmit={handleDirectorySearchSubmit}>
             <label className="sr" htmlFor="st-q">Search syllabi</label>
             <input id="st-q" type="search" placeholder="E.g. History, B.Com, Sem VII, Generic Elective" autoComplete="off" value={qLive} onChange={(e) => setQLive(e.target.value)} />
             <button type="submit" aria-label="Search">

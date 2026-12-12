@@ -328,7 +328,21 @@
     }
     if (!e.target.closest('.dd')) closeDd()
     if (!e.target.closest('.quick')) setQuick(false)
+    if (!e.target.closest('.panel') && !e.target.closest('[aria-controls^="p-"]')) closeAll()
   }, opts)
+
+  // site search bars: trim whitespace; focus input when submitted empty; close open search panel/menu
+  $$('form.hsearch, form.search, form.menu__search, form.findbar').forEach((f) => {
+    f.addEventListener('submit', (e) => {
+      const inp = f.querySelector('input[type="search"], input[name="q"]')
+      if (!inp) return
+      const v = inp.value.trim()
+      if (!v) { e.preventDefault(); inp.focus(); return }
+      inp.value = v
+      if (f.closest('.panel')) closeAll()
+      if (menu && !menu.hidden && f.closest('#menu')) closeMenu()
+    }, opts)
+  })
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       const open = dds.find(b => b.getAttribute('aria-expanded') === 'true')
@@ -759,28 +773,47 @@
     const out = fc.querySelector('.fc__results')
     const status = fc.querySelector('.fc__status')
     const norm = (t) => String(t || '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim()
+    const matchCollege = (name, rawQ) => {
+      const q = norm(rawQ)
+      if (!q) return false
+      const h = norm(name)
+      if (q.split(' ').every((w) => h.includes(w))) return true
+      const qc = q.replace(/\s+/g, '')
+      return qc.length >= 3 && h.replace(/\s+/g, '').includes(qc)
+    }
     const render = () => {
       if (!inp || !out || !status) return
       const q = norm(inp.value)
       out.textContent = ''
       if (!q) { status.textContent = ''; return }
-      const hits = list.filter((c) => norm(c.n).includes(q))
+      const hits = list.filter((c) => matchCollege(c.n, q))
       status.textContent = hits.length ? hits.length + (hits.length === 1 ? ' match' : ' matches') + (hits.length > 6 ? ', showing 6' : '') : 'No college matches that name. Try part of the name, or browse all colleges A–Z.'
       hits.slice(0, 6).forEach((c) => {
         const li = document.createElement('li')
         const a = document.createElement('a')
         a.href = c.h
         a.textContent = c.n
-        if (/^https?:\/\//i.test(c.h)) { a.target = '_blank'; a.rel = 'noopener noreferrer' }
+        if (/^https?:\/\//i.test(c.h)) {
+          a.target = '_blank'; a.rel = 'noopener noreferrer'
+          const sr = document.createElement('span')
+          sr.className = 'sr'
+          sr.textContent = ' (opens external site)'
+          a.appendChild(sr)
+        }
         li.appendChild(a)
         out.appendChild(li)
       })
     }
     inp?.addEventListener('input', render, opts)
+    render()
     fc.querySelector('form')?.addEventListener('submit', (e) => {
       e.preventDefault()
+      if (!inp?.value.trim()) { inp?.focus(); return }
+      render()
       const a = out?.querySelector('a')
-      if (a) window.open(a.href, a.target || '_self')
+      if (!a) { inp.focus(); return }
+      if (a.target === '_blank') window.open(a.href, '_blank', 'noopener,noreferrer')
+      else location.assign(a.href)
     }, opts)
   }
 

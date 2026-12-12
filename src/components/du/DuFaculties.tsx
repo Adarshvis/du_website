@@ -8,6 +8,7 @@
 import React, { useMemo, useState } from 'react'
 import FAC from '../../data/du/faculties.json'
 import DEPTS from '../../data/du/departments.json'
+import { matchesSearch } from '@/lib/du-match'
 
 type Faculty = { id: string; name: string; key: string; phone: string; email: string; page: string }
 type Prog = [string, string, string?]
@@ -25,12 +26,12 @@ const Mail = () => (
 
 export function DuFacultiesBlock({ block }: { block: any }) {
   const [q, setQ] = useState('')
-  const t = q.trim().toLowerCase()
+  const t = q.trim()
   const list = useMemo(
     () =>
       FACULTIES.map((f) => {
         const ds = D.filter((d) => d.fac === f.key)
-        const hit = !t || f.name.toLowerCase().includes(t) || ds.some((d) => d.name.toLowerCase().includes(t))
+        const hit = !t || matchesSearch(f.name, t) || ds.some((d) => matchesSearch(d.name, t))
         return { f, ds, hit }
       }).filter((x) => x.hit),
     [t],
