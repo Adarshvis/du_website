@@ -36,6 +36,7 @@ export const DU_ICON_PATHS: Record<string, React.ReactNode> = {
   award: <><circle cx="12" cy="9" r="6" /><path d="M8.5 14l-1.5 7 5-3 5 3-1.5-7" /></>,
   star: <path d="M12 3l2.7 5.8 6.3.8-4.7 4.3 1.3 6.3L12 17.8 6.1 20.9l1.3-6.3L2.7 9.6l6.3-.8z" />,
   check: <path d="M4 12l5 5L20 6" />,
+  download: <><path d="M12 3v12M7 10l5 5 5-5" /><path d="M5 19h14" /></>,
   building: <><rect x="5" y="3" width="14" height="18" rx="1" /><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M11 21v-3h2v3" /></>,
   briefcase: <><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M9 7V5h6v2M3 13h18" /></>,
   flask: <path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3" />,

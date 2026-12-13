@@ -75,6 +75,14 @@ const CREDITS_PAGE = {
   layout: [{ id: 'credits', blockType: 'duCredits' }],
 }
 
+/** Built-in /du-kulgeet page (Template 5): official DU Kulgeet audio, bilingual lyrics, and poster. */
+const KULGEET_PAGE = {
+  title: 'डीयू कुलगीत · University of Delhi Anthem',
+  metaDescription: 'Official University of Delhi Kulgeet — listen to the MP3 audio and read the lyrics in Hindi and English.',
+  breadcrumbs: [{ label: 'Home', url: '/' }, { label: 'About DU', url: '/about-du' }, { label: 'DU Kulgeet' }],
+  layout: [{ id: 'kulgeet', blockType: 'duKulgeet' }],
+}
+
 /**
  * The page for a slug: the active template's own page, else the same slug in another template
  * translated (content bridge, Template 4 first — see resolvePage), else a built-in search / help page.
@@ -96,6 +104,7 @@ function programmePage(clean: string, template: TemplateKey): any | null {
 }
 
 async function pageFor(clean: string, template: TemplateKey): Promise<any | null> {
+  if (clean === 'du-kulgeet' && template === 'du') return KULGEET_PAGE
   const resolved = await resolvePage(clean, template)
   if (!resolved || resolved.bridgedFrom) {
     const prog = programmePage(clean, template)

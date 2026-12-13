@@ -41,7 +41,7 @@ export function DuAdmissionsCta({ block, headingId }: { block: Any; headingId: s
       <img className="adm-cta__wm" src="/api/du-media/file/college.webp" alt="" aria-hidden="true" loading="lazy" />
       <div className="wrap adm-cta__grid">
         <div className="adm-cta__in">
-          <p className="adm-cta__eyebrow">University of Delhi</p>
+          <p className="adm-cta__eyebrow">Admissions 2026–27</p>
           <h2 id={headingId}>{renderHeading(heading)}</h2>
           {str(block?.text) ? <p className="adm-cta__lead">{block.text}</p> : null}
           {btnLabel && btnUrl ? (

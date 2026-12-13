@@ -217,7 +217,7 @@ export function DuNoticesBlock({ block, uid }: P) {
     <section className={cx('section', 'ne-sec', tint && 'section--tint')} id={anchor} aria-labelledby={noticesHeadingId}>
       <div className="wrap">
         <div className="ne-head">
-          <span className="ne-head__eyebrow">Notices &amp; Updates</span>
+          <span className="ne-head__eyebrow">Campus Bulletins</span>
           <h2 id={noticesHeadingId}>{headTitle}</h2>
           <p className="ne-head__sub">{headSub}</p>
         </div>
@@ -380,15 +380,9 @@ export function DuFocusBlock({ block, uid }: P) {
     <Section sec={block?.sec} className="focus-sec">
       <div className="focus-head">
         <div className="focus-head__left">
-          <span className="focus-head__eyebrow">Latest Highlights &amp; Activities</span>
+          <span className="focus-head__eyebrow">Highlights &amp; Activities</span>
           <h2 id={headingId}>
-            {headTitle === 'DU in Focus' ? (
-              <>
-                DU <em>in</em> Focus
-              </>
-            ) : (
-              headTitle
-            )}
+            {headTitle}
             {str(head?.highlight) ? <span className="h-hi"> {str(head.highlight)}</span> : null}
           </h2>
           {headSub ? <p className="focus-head__sub">{headSub}</p> : null}
@@ -575,7 +569,7 @@ export function DuStatsBlock({ block, uid }: P) {
       <img className="royal__bg" src="/api/du-media/file/college.webp" alt="" aria-hidden="true" loading="lazy" />
       <div className="wrap">
         <header className="royal__head">
-          <p className="royal__eyebrow">{str(block?.eyebrow) || 'University of Delhi'}</p>
+          <p className="royal__eyebrow">{str(block?.eyebrow) || 'By the numbers'}</p>
           <h2 id={headingId} className="stats__title">
             {str(block?.kicker) || 'DU at a glance'}
           </h2>
@@ -623,7 +617,7 @@ export function DuSpotlightBlock({ block, uid }: P) {
     <section className={cx('section rspot royal', block?.sec?.band === 'tint' && 'section--tint')} id={str(block?.sec?.anchor) || undefined} aria-labelledby={hid}>
       <div className="wrap rspot__grid">
         <div className="rspot__intro">
-          <p className="royal__eyebrow royal__eyebrow--left">In focus</p>
+          <p className="royal__eyebrow royal__eyebrow--left">Centenary &amp; Reports</p>
           <h2 id={hid}>{str(head.title) || 'Spotlight'}</h2>
           <p className="royal__tag">{str(head.subtitle) || 'Key moments, milestones and achievements from the University'}</p>
           {hasLink(head.link) ? (
@@ -710,9 +704,17 @@ export function DuExploreBlock({ block, uid }: P) {
     <Section sec={block?.sec} className="explore-sec">
       <div className="explore-syd">
         <div className="explore-syd__left">
-          <span className="explore-head__eyebrow">University of Delhi</span>
-          <h2 id={`${uid}-explore-h`}>{headTitle}</h2>
-          <p className="explore-syd__intro">{headSub}</p>
+          <div className="explore-syd__copy">
+            <span className="explore-head__eyebrow">Directory &amp; Resources</span>
+            <h2 id={`${uid}-explore-h`}>{headTitle}</h2>
+            <p className="explore-syd__intro">{headSub}</p>
+            {headLink ? (
+              <A href={headLink.url} newTab={headLink.newTab} className="explore-syd__cta">
+                {headLink.label} <Icon name="arrow-right" size={16} />
+                <ExtSR href={headLink.url} />
+              </A>
+            ) : null}
+          </div>
           {word?.enabled ? (
             <div className="word-banner word-banner--compact">
               <div className="word-banner__meta">
@@ -747,12 +749,6 @@ export function DuExploreBlock({ block, uid }: P) {
               </li>
             ))}
           </ul>
-          {headLink ? (
-            <A href={headLink.url} newTab={headLink.newTab} className="explore-syd__cta">
-              {headLink.label}
-              <ExtSR href={headLink.url} />
-            </A>
-          ) : null}
         </div>
       </div>
     </Section>
@@ -810,7 +806,7 @@ export function DuAudienceBlock({ block, uid }: P) {
         </div>
       ) : null}
       <Section sec={block?.sec}>
-        <Head head={block?.head} id={`${uid}-aud-h`} />
+        <Head head={block?.head} id={`${uid}-aud-h`} eyebrow="Tailored Gateways" />
         <ul className="aud">
           {items.map((i: Any, k: number) => (
             <li key={k}>
@@ -843,7 +839,7 @@ export function DuMosaicBlock({ block, uid }: P) {
   const tiles = arr(block?.tiles).filter((t: Any) => str(t?.title))
   return (
     <Section sec={block?.sec}>
-      <Head head={block?.head} id={`${uid}-media-h`} />
+      <Head head={block?.head} id={`${uid}-media-h`} eyebrow="Visual Archive" />
       <div className="mosaic">
         <A href={f.url} className="mosaic__tile mosaic__tile--big">
           <Img media={f.image} />
@@ -947,7 +943,7 @@ export function DuPrideBlock({ block, uid }: P) {
       <img className="pride__wm" src="/api/du-media/file/college.webp" alt="" aria-hidden="true" loading="lazy" />
       <div className="wrap pride__wrap">
         <header className="pride__head">
-          <p className="pride__eyebrow">University of Delhi</p>
+          <p className="pride__eyebrow">National Standing</p>
           <h2 id={headingId}>{prideHeading(str(block?.heading) || 'Points of pride')}</h2>
         </header>
         <ul className="pride__list">
@@ -982,7 +978,7 @@ export function DuServicesBlock({ block, uid }: P) {
   const items = arr(block?.items).filter((i: Any) => str(i?.title))
   return (
     <Section sec={block?.sec} className="section--tint">
-      <Head head={block?.head} id={`${uid}-svc-h`} />
+      <Head head={block?.head} id={`${uid}-svc-h`} eyebrow="Campus Support" />
       <ul className="grid4">
         {items.map((i: Any, k: number) => (
           <li key={k} className="svc">
@@ -1057,7 +1053,7 @@ export async function DuSocialBlock({ block, uid }: P) {
 
   return (
     <Section sec={block?.sec}>
-      <Head head={block?.head} id={`${uid}-social-h`} />
+      <Head head={block?.head} id={`${uid}-social-h`} eyebrow="Official Channels" />
       <div className="social">
         {resolvedCols.map(({ col: c, kind, links, embedUrl, xPost }, k: number) => {
           const rawDesc = str(c.desc)
