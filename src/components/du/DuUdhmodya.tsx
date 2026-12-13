@@ -17,9 +17,9 @@ const SIDE_LINKS = [
   { label: 'DU - NAAC', url: '/about-du/du-naac' },
 ]
 
-const SOCIALS: { name: 'facebook' | 'twitter' | 'instagram' | 'linkedin'; label: string; url: string }[] = [
+const SOCIALS: { name: 'facebook' | 'x' | 'instagram' | 'linkedin'; label: string; url: string }[] = [
   { name: 'facebook', label: 'Facebook', url: 'https://www.facebook.com/profile.php?id=100090392176977&mibextid=ZbWKwL' },
-  { name: 'twitter', label: 'X (Twitter)', url: 'https://twitter.com/udhmodya' },
+  { name: 'x', label: 'X (Twitter)', url: 'https://twitter.com/udhmodya' },
   { name: 'instagram', label: 'Instagram', url: 'https://www.instagram.com/udhmodya_foundation/' },
   { name: 'linkedin', label: 'LinkedIn', url: 'https://www.linkedin.com/in/udhmodya-foundation-du-391671267' },
 ]
@@ -91,7 +91,7 @@ export function DuUdhmodyaBlock() {
                 From early-stage ideation to acceleration, Udhmodya extends resource support including seed money, infrastructure, co-working spaces, networking, mentorship, training, and multidisciplinary cohorts bridging the University and industry.
               </p>
               <div className="duf-actions">
-                <a className="btn" href="https://udhmodyadu.in/" target="_blank" rel="noopener noreferrer">
+                <a className="btn btn--primary" href="https://udhmodyadu.in/" target="_blank" rel="noopener noreferrer">
                   Visit udhmodyadu.in <ExtIcon />
                 </a>
                 <a

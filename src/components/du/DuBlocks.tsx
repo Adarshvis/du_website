@@ -38,6 +38,8 @@ import { DuFoundationBlock } from './DuFoundation'
 import { DuUdhmodyaBlock } from './DuUdhmodya'
 import { DuNaacBlock } from './DuNaac'
 import { DuCareersBlock } from './DuCareers'
+import { DuDswBlock } from './DuDsw'
+import { DuCpcBlock } from './DuCpc'
 import type { SideNav } from './DuDataTable'
 
 const COMPONENTS: Record<string, (p: { block: Any; uid: string; sideNav?: SideNav }) => React.ReactNode | Promise<React.ReactNode>> = {
@@ -76,6 +78,8 @@ const COMPONENTS: Record<string, (p: { block: Any; uid: string; sideNav?: SideNa
   duUdhmodya: DuUdhmodyaBlock,
   duNaac: DuNaacBlock,
   duCareers: DuCareersBlock,
+  duDsw: DuDswBlock,
+  duCpc: DuCpcBlock,
 }
 
 export function DuBlocks({ blocks, sideNav }: { blocks: Any[]; sideNav?: SideNav }) {

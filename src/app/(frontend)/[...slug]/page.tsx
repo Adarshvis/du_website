@@ -127,6 +127,28 @@ const BUILTIN_DU_PAGES: Record<
     ],
     layout: [{ id: 'du-careers', blockType: 'duCareers' }],
   },
+  'dean-students-welfare': {
+    title: "Dean Students' Welfare",
+    metaDescription:
+      "For the holistic development of our students, the Office of Dean Students' Welfare strives to create opportunities that promote excellence in academics and beyond.",
+    breadcrumbs: [
+      { label: 'Home', url: '/' },
+      { label: 'Students', url: '/students' },
+      { label: "Dean Students' Welfare" },
+    ],
+    layout: [{ id: 'du-dsw', blockType: 'duDsw' }],
+  },
+  'central-placement-cell': {
+    title: 'Central Placement Cell (CPC)',
+    metaDescription:
+      "The University of Delhi's official placement and internship office under the Dean Students' Welfare.",
+    breadcrumbs: [
+      { label: 'Home', url: '/' },
+      { label: 'Amenities', url: '/amenities' },
+      { label: 'Central Placement Cell' },
+    ],
+    layout: [{ id: 'du-cpc', blockType: 'duCpc' }],
+  },
 }
 
 /**

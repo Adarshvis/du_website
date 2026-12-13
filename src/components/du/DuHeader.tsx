@@ -7,6 +7,7 @@ import React from 'react'
 import { A, arr, cx, Img, isExternalUrl, str, type Any } from './lib'
 import { Accessibility, Icon, PausePlay } from './DuIcons'
 import { DuA11yPanel } from './DuA11yPanel'
+import { DuNavActive } from './DuNavActive'
 
 function ExtLabel({ href, label }: { href?: string | null; label: string }) {
   return (
@@ -351,6 +352,7 @@ export function DuHeader({ data, currentPath }: { data: Any; currentPath?: strin
       </nav>
 
       {/* mobile mega-menu overlay */}
+      <DuNavActive />
       <div className="menu" id="menu" hidden role="dialog" aria-modal="true" aria-label="Main menu">
         <div className="wrap">
           <div className="menu__top">

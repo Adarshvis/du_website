@@ -38,6 +38,8 @@ const NON_ARTICLE_BLOCKS = new Set([
   'duUdhmodya',
   'duNaac',
   'duCareers',
+  'duDsw',
+  'duCpc',
   'duSitemap',
   'duSearchResults',
 ])

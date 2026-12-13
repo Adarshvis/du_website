@@ -694,7 +694,7 @@ export function DuExploreBlock({ block, uid }: P) {
     { label: str(rawItems[0]?.title) || 'Colleges A–Z', url: str(rawItems[0]?.url) || '/academics/colleges' },
     { label: str(rawItems[1]?.title) || 'Departments by Faculty', url: str(rawItems[1]?.url) || '/academics/departments' },
     { label: 'Libraries & Information Services', url: '/libraries' },
-    { label: "Dean Students' Welfare", url: 'https://dsw.du.ac.in/' },
+    { label: "Dean Students' Welfare", url: '/dean-students-welfare' },
     { label: 'Hostels & Campus Stay', url: '/hostels-at-university-of-delhi' },
     { label: 'Scholarships & Opportunities', url: '/opportunities-scholarships' },
     { label: str(rawItems[2]?.title) || 'Public Self Disclosure', url: str(rawItems[2]?.url) || '/public-self-disclosure' },
