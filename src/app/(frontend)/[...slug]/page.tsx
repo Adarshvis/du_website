@@ -83,6 +83,52 @@ const KULGEET_PAGE = {
   layout: [{ id: 'kulgeet', blockType: 'duKulgeet' }],
 }
 
+const BUILTIN_DU_PAGES: Record<
+  string,
+  { title: string; metaDescription: string; breadcrumbs: { label: string; url?: string }[]; layout: any[] }
+> = {
+  'university-of-delhi-foundation': {
+    title: 'University of Delhi Foundation',
+    metaDescription:
+      'A not-for-profit Section-8 company established by the University of Delhi to build and support the Delhi University Endowment Fund.',
+    breadcrumbs: [
+      { label: 'Home', url: '/' },
+      { label: 'Important Links', url: '/important-links' },
+      { label: 'University of Delhi Foundation' },
+    ],
+    layout: [{ id: 'du-foundation', blockType: 'duFoundation' }],
+  },
+  'udhmodya-foundation': {
+    title: 'Udhmodya Foundation',
+    metaDescription:
+      'A Section-8 entrepreneurial incubator of the University of Delhi supporting students, faculty, and budding founders from ideation to acceleration.',
+    breadcrumbs: [
+      { label: 'Home', url: '/' },
+      { label: 'Important Links', url: '/important-links' },
+      { label: 'Udhmodya Foundation' },
+    ],
+    layout: [{ id: 'du-udhmodya', blockType: 'duUdhmodya' }],
+  },
+  'about-du/du-naac': {
+    title: 'DU - NAAC',
+    metaDescription:
+      'The University of Delhi has been awarded the highest NAAC A++ Grade with a CGPA of 3.55 in Cycle 2 Accreditation.',
+    breadcrumbs: [{ label: 'Home', url: '/' }, { label: 'About DU', url: '/about-du' }, { label: 'DU - NAAC' }],
+    layout: [{ id: 'du-naac', blockType: 'duNaac' }],
+  },
+  careers: {
+    title: 'Jobs & Opportunities',
+    metaDescription:
+      'Centralised recruitment advertisements, result notifications, departmental and college posts, and ad-hoc panels at the University of Delhi.',
+    breadcrumbs: [
+      { label: 'Home', url: '/' },
+      { label: 'Important Links', url: '/important-links' },
+      { label: 'Jobs & Opportunities' },
+    ],
+    layout: [{ id: 'du-careers', blockType: 'duCareers' }],
+  },
+}
+
 /**
  * The page for a slug: the active template's own page, else the same slug in another template
  * translated (content bridge, Template 4 first — see resolvePage), else a built-in search / help page.
@@ -106,6 +152,9 @@ function programmePage(clean: string, template: TemplateKey): any | null {
 async function pageFor(clean: string, template: TemplateKey): Promise<any | null> {
   if (clean === 'du-kulgeet' && template === 'du') return KULGEET_PAGE
   const resolved = await resolvePage(clean, template)
+  if (template === 'du' && BUILTIN_DU_PAGES[clean]) {
+    return { ...(resolved || {}), ...BUILTIN_DU_PAGES[clean] }
+  }
   if (!resolved || resolved.bridgedFrom) {
     const prog = programmePage(clean, template)
     if (prog) return prog
