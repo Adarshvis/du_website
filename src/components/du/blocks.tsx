@@ -7,9 +7,9 @@ import { DuDataTable, type SideNav } from './DuDataTable'
 import { DuAdmissionsCta } from './DuAdmissionsCta'
 import React from 'react'
 import { A, arr, cx, hasLink, Head, Img, isExternalUrl, Section, str, type Any } from './lib'
-import { Icon, PausePlay } from './DuIcons'
+import { BrandIcon, Icon, PausePlay } from './DuIcons'
 import { DuRichText } from './DuRichText'
-import { extractXStatusUrl, fetchLatestYouTubeVideos, isAllowedFacebookUrl } from '@/lib/du-social'
+import { extractXHandle, extractXStatusUrl, fetchLatestYouTubeVideos, fetchOfficialDuXPosts, isAllowedFacebookUrl, type XPostEmbed } from '@/lib/du-social'
 
 type P = { block: Any; uid: string }
 
@@ -1008,6 +1008,9 @@ export function DuServicesBlock({ block, uid }: P) {
 /* ---- 14. Social --------------------------------------------------------------------------- */
 export async function DuSocialBlock({ block, uid }: P) {
   const cols = arr(block?.cols).filter((c: Any) => str(c?.title))
+  const hasXCol = cols.some((c: Any) => str(c.icon).toLowerCase() === 'x' || /x\.com|twitter\.com/i.test(str(c.foot?.url)))
+  const xFeedPromise = hasXCol ? fetchOfficialDuXPosts() : Promise.resolve({} as Record<string, XPostEmbed>)
+
   const resolvedCols = await Promise.all(
     cols.map(async (c: Any) => {
       const staticLinks = arr(c.links).filter((l: Any) => str(l?.label) && str(l?.url))
@@ -1016,22 +1019,39 @@ export async function DuSocialBlock({ block, uid }: P) {
 
       const isYouTube = icon === 'youtube' || /youtube\.com|youtu\.be/i.test(footUrl)
       if (isYouTube) {
-        const liveVideos = await fetchLatestYouTubeVideos(footUrl || staticLinks[0]?.url, 4)
-        return { col: c, kind: 'youtube' as const, links: liveVideos.length ? liveVideos : staticLinks, embedUrl: null }
+        const liveVideos = await fetchLatestYouTubeVideos(footUrl || staticLinks[0]?.url, 5)
+        return { col: c, kind: 'youtube' as const, links: liveVideos.length ? liveVideos : staticLinks, embedUrl: null, xPost: null as XPostEmbed | null }
       }
 
       const fbUrl = icon === 'facebook' || /facebook\.com/i.test(footUrl) ? isAllowedFacebookUrl(footUrl) : null
       if (fbUrl) {
-        return { col: c, kind: 'facebook' as const, links: staticLinks, embedUrl: fbUrl }
+        const fbBase = fbUrl.replace(/\/$/, '')
+        const fbLinks = staticLinks.length
+          ? staticLinks
+          : [
+              { label: 'Official Announcements & Feed', url: fbBase },
+              { label: 'Campus Life & Photo Gallery', url: `${fbBase}/photos` },
+              { label: 'Events, Seminars & Broadcasts', url: `${fbBase}/videos` },
+            ]
+        return { col: c, kind: 'facebook' as const, links: fbLinks, embedUrl: fbUrl, xPost: null as XPostEmbed | null }
       }
 
       const isX = icon === 'x' || /x\.com|twitter\.com/i.test(footUrl)
       if (isX) {
-        const tweetUrl = extractXStatusUrl([footUrl, ...staticLinks.map((l: Any) => l.url)])
-        return { col: c, kind: 'x' as const, links: staticLinks, embedUrl: tweetUrl }
+        const directStatus = extractXStatusUrl([footUrl, ...staticLinks.map((l: Any) => l.url)])
+        const xFeed = await xFeedPromise
+        const handle = extractXHandle(footUrl, str(c.title))
+        const livePost = handle ? xFeed[handle] || null : null
+        const embedUrl = directStatus || livePost?.url || null
+        const xPost: XPostEmbed | null = embedUrl
+          ? livePost && livePost.url === embedUrl
+            ? livePost
+            : { handle: handle || 'x', url: embedUrl, text: livePost?.text || '', author: livePost?.author || str(c.title), date: livePost?.date || '' }
+          : null
+        return { col: c, kind: 'x' as const, links: staticLinks, embedUrl, xPost }
       }
 
-      return { col: c, kind: 'default' as const, links: staticLinks, embedUrl: null }
+      return { col: c, kind: 'default' as const, links: staticLinks, embedUrl: null, xPost: null as XPostEmbed | null }
     }),
   )
 
@@ -1039,7 +1059,7 @@ export async function DuSocialBlock({ block, uid }: P) {
     <Section sec={block?.sec}>
       <Head head={block?.head} id={`${uid}-social-h`} />
       <div className="social">
-        {resolvedCols.map(({ col: c, kind, links, embedUrl }, k: number) => {
+        {resolvedCols.map(({ col: c, kind, links, embedUrl, xPost }, k: number) => {
           const rawDesc = str(c.desc)
           const cleanDesc = /posts load when this section scrolls into view/i.test(rawDesc) ? '' : rawDesc
           const fallbackCopy =
@@ -1054,19 +1074,18 @@ export async function DuSocialBlock({ block, uid }: P) {
             <div key={k} className="social__col">
               <div className="social__head">
                 <span className="social__ico">
-                  <Icon name={c.icon || 'globe'} size={20} />
+                  <BrandIcon platform={kind !== 'default' ? kind : str(c.icon) || 'globe'} size={18} />
                 </span>
                 <h3>{c.title}</h3>
               </div>
               {kind === 'facebook' && embedUrl ? (
-                <div className="social__embed" data-social-embed="facebook">
+                <div className="social__embed social__embed--fb" data-social-embed="facebook">
                   <div
                     className="fb-page"
                     data-href={embedUrl}
-                    data-tabs="timeline"
-                    data-width=""
-                    data-height="300"
-                    data-small-header="true"
+                    data-tabs=""
+                    data-width="500"
+                    data-small-header="false"
                     data-adapt-container-width="true"
                     data-hide-cover="false"
                     data-show-facepile="false"
@@ -1078,10 +1097,11 @@ export async function DuSocialBlock({ block, uid }: P) {
                 </div>
               ) : null}
               {kind === 'x' && embedUrl ? (
-                <div className="social__embed" data-social-embed="x">
-                  <blockquote className="twitter-tweet" data-dnt="true">
+                <div className="social__embed social__embed--x" data-social-embed="x">
+                  <blockquote className="twitter-tweet" data-dnt="true" data-conversation="none">
+                    {xPost?.text ? <p>{xPost.text}</p> : null}
                     <a href={embedUrl} target="_blank" rel="noopener noreferrer">
-                      View latest post on X
+                      {xPost?.date ? `${xPost.author} · ${xPost.date}` : 'View latest post on X'}
                     </a>
                   </blockquote>
                 </div>
@@ -1099,14 +1119,18 @@ export async function DuSocialBlock({ block, uid }: P) {
                   ))}
                 </ul>
               ) : null}
-              {str(c.foot?.label) && str(c.foot?.url) ? (
-                <div className="social__foot">
-                  <A href={c.foot.url} newTab className="textlink">
-                    {c.foot.label} <Icon name="arrow-right" size={16} />
-                    <ExtSR href={c.foot.url} />
-                  </A>
-                </div>
-              ) : null}
+              {(() => {
+                const fLabel = str(c.foot?.label) || (kind === 'youtube' ? 'Watch on YouTube' : '')
+                const fUrl = str(c.foot?.url) || (kind === 'youtube' ? 'https://www.youtube.com/c/UnivofDelhi' : '')
+                return fLabel && fUrl ? (
+                  <div className="social__foot">
+                    <A href={fUrl} newTab className="textlink">
+                      {fLabel} <Icon name="arrow-right" size={16} />
+                      <ExtSR href={fUrl} />
+                    </A>
+                  </div>
+                ) : null
+              })()}
             </div>
           )
         })}

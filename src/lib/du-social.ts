@@ -37,6 +37,88 @@ export function extractXStatusUrl(urls: unknown[]): string | null {
   return null
 }
 
+export type XPostEmbed = {
+  handle: string
+  url: string
+  text: string
+  author: string
+  date: string
+}
+
+const FALLBACK_X_POSTS: Record<string, XPostEmbed> = {
+  univofdelhi: {
+    handle: 'univofdelhi',
+    url: 'https://x.com/UnivofDelhi/status/2125225001850999162',
+    text: 'University of Delhi’s Delhi School of Economics and the Institute of Economic Growth signed an MoU with the London School of Economics and Political Science in the presence of our Chancellor, the Hon’ble Vice President of India.',
+    author: 'University of Delhi (@UnivofDelhi)',
+    date: 'November 24, 2026',
+  },
+  cyberdost: {
+    handle: 'cyberdost',
+    url: 'https://x.com/Cyberdost/status/2130671310296752564',
+    text: 'Contest Alert! Win exciting prizes by taking the Pledge, joining the creative Reel contest, testing your knowledge with the Quiz, or participating in the Poll.',
+    author: 'CyberDost I4C (@Cyberdost)',
+    date: 'December 9, 2026',
+  },
+}
+
+export function extractXHandle(rawUrl: unknown, fallbackTitle?: string): string | null {
+  const safe = isAllowedXUrl(rawUrl)
+  if (safe) {
+    try {
+      const seg = new URL(safe).pathname.split('/').filter(Boolean)[0]
+      if (seg) return seg.toLowerCase()
+    } catch {}
+  }
+  if (fallbackTitle) {
+    const m = fallbackTitle.match(/(UnivofDelhi|CyberDost)/i)
+    if (m) return m[1].toLowerCase()
+  }
+  return null
+}
+
+/**
+ * Parses live official X/Twitter blockquote embeds from du.ac.in homepage,
+ * falling back cleanly to the curated latest status embeds when offline/timed out.
+ */
+export async function fetchOfficialDuXPosts(): Promise<Record<string, XPostEmbed>> {
+  const result: Record<string, XPostEmbed> = { ...FALLBACK_X_POSTS }
+  try {
+    const res = await fetch('https://www.du.ac.in/', {
+      signal: AbortSignal.timeout(3000),
+      next: { revalidate: 1800 },
+    } as RequestInit & { next?: { revalidate: number } })
+    if (!res.ok) return result
+    const html = await res.text()
+    const $ = cheerio.load(html)
+    $('blockquote.twitter-tweet').each((_, el) => {
+      const statusA = $(el)
+        .find('a[href*="/status/"]')
+        .filter((__, a) => isAllowedXUrl($(a).attr('href')) !== null)
+        .first()
+      const href = statusA.attr('href')
+      const safe = href ? isAllowedXUrl(href) : null
+      if (!safe) return
+      const handle = extractXHandle(safe)
+      if (!handle) return
+      const text = $(el).find('p').first().text().replace(/\s+/g, ' ').trim()
+      const date = statusA.text().replace(/\s+/g, ' ').trim()
+      const fullText = $(el).text().replace(/\s+/g, ' ').trim()
+      const authorMatch = fullText.match(/—\s*([^()]+?\(@[A-Za-z0-9_]+\))/)
+      result[handle] = {
+        handle,
+        url: safe,
+        text: text || FALLBACK_X_POSTS[handle]?.text || '',
+        author: authorMatch?.[1]?.trim() || FALLBACK_X_POSTS[handle]?.author || `@${handle}`,
+        date: date || FALLBACK_X_POSTS[handle]?.date || '',
+      }
+    })
+  } catch {
+    return result
+  }
+  return result
+}
+
 export function extractYouTubeChannelId(rawUrl: unknown): string {
   const safe = isAllowedSocialUrl(rawUrl, YT_HOSTS)
   if (safe) {

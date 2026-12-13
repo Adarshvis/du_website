@@ -95,6 +95,9 @@
       b.setAttribute('aria-expanded', 'true')
       document.body.style.overflow = 'hidden'
       menu.scrollTop = 0
+      const hp = menu.querySelector('.menu__home'), pp = menu.querySelector('.menu__panels')
+      if (hp) hp.scrollTop = 0
+      if (pp) pp.scrollTop = 0
       void menu.offsetWidth
       requestAnimationFrame(() => menu.classList.add('is-open'))
       ;(phoneMenu() ? menu.querySelector('[data-close="menu"]') : menu.querySelector('[aria-selected=true]'))?.focus({ preventScroll: true })
@@ -103,6 +106,8 @@
       if (!phoneMenu()) return
       menu.classList.add('is-drilled')
       syncMenuPanes(true)
+      const pp = menu.querySelector('.menu__panels')
+      if (pp) pp.scrollTop = 0
       menu.scrollTop = 0
       menu.querySelector('.menu__back')?.focus({ preventScroll: true })
     }, opts))
@@ -1449,9 +1454,13 @@
 
 /* Lazy-load official Facebook Page Plugin & X widgets only when .social scrolls into view */
 ;(function () {
-  let fbLoaded = false, xLoaded = false
   const loadScript = (id, src, onload) => {
-    if (document.getElementById(id)) return
+    const existing = document.getElementById(id)
+    if (existing) {
+      onload?.()
+      if (onload) existing.addEventListener('load', onload, { once: true })
+      return
+    }
     const s = document.createElement('script')
     s.id = id; s.async = true; s.defer = true; s.crossOrigin = 'anonymous'; s.src = src
     if (onload) s.onload = onload
@@ -1459,24 +1468,14 @@
   }
   const activate = (container) => {
     if (container.querySelector('[data-social-embed="facebook"]')) {
-      if (!fbLoaded) {
-        fbLoaded = true
-        loadScript('du-fb-sdk', 'https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v21.0', () => {
-          if (window.FB && window.FB.XFBML) window.FB.XFBML.parse(container)
-        })
-      } else if (window.FB && window.FB.XFBML) {
-        window.FB.XFBML.parse(container)
-      }
+      loadScript('du-fb-sdk', 'https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v21.0', () => {
+        if (window.FB && window.FB.XFBML) window.FB.XFBML.parse(container)
+      })
     }
     if (container.querySelector('[data-social-embed="x"]')) {
-      if (!xLoaded) {
-        xLoaded = true
-        loadScript('du-x-widgets', 'https://platform.x.com/widgets.js', () => {
-          if (window.twttr && window.twttr.widgets) window.twttr.widgets.load(container)
-        })
-      } else if (window.twttr && window.twttr.widgets) {
-        window.twttr.widgets.load(container)
-      }
+      loadScript('du-x-widgets', 'https://platform.x.com/widgets.js', () => {
+        if (window.twttr && window.twttr.widgets) window.twttr.widgets.load(container)
+      })
     }
   }
   const wire = (section) => {
