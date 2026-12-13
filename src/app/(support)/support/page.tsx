@@ -1,10 +1,13 @@
 import React from 'react'
 import Link from 'next/link'
+import { getSiteSettingsData } from '@/lib/payload'
+import { resolveSupportPortalConfig } from '@/lib/supportConfig'
 
-const serverUrl = process.env.NEXT_PUBLIC_SERVER_URL || ''
-const supportEmail = process.env.SUPPORT_EMAIL || 'support@example.com'
+export const dynamic = 'force-dynamic'
 
-export default function SupportPage() {
+export default async function SupportPage() {
+  const portal = resolveSupportPortalConfig(await getSiteSettingsData().catch(() => null))
+  const supportEmail = portal.supportEmail
   return (
     <div className="flex min-h-[100dvh] flex-col bg-white dark:bg-slate-950">
       {/* Header */}
@@ -16,14 +19,22 @@ export default function SupportPage() {
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
               </svg>
             </div>
-            <span className="text-lg font-semibold text-slate-900 dark:text-white">DU Support</span>
+            <span className="text-lg font-semibold text-slate-900 dark:text-white">{portal.portalTitle}</span>
           </Link>
-          <Link
-            href="/support/login"
-            className="rounded-lg bg-blue-600 px-5 py-2 text-sm font-medium text-white shadow-sm transition-[color,background-color,border-color,box-shadow,transform] motion-reduce:transition-none hover:bg-blue-700 hover:shadow-md active:scale-[0.98]"
-          >
-            Sign in
-          </Link>
+          <div className="flex items-center gap-3">
+            <Link
+              href="/support/faq"
+              className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+            >
+              {portal.faqLabel}
+            </Link>
+            <Link
+              href="/support/login"
+              className="rounded-lg bg-blue-600 px-5 py-2 text-sm font-medium text-white shadow-sm transition-[color,background-color,border-color,box-shadow,transform] motion-reduce:transition-none hover:bg-blue-700 hover:shadow-md active:scale-[0.98]"
+            >
+              Sign in
+            </Link>
+          </div>
         </div>
       </header>
 
@@ -40,10 +51,10 @@ export default function SupportPage() {
               Assistance available
             </div>
             <h1 className="text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl dark:text-white">
-              Client Support Space
+              {portal.portalTitle}
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-lg text-slate-600 sm:text-xl dark:text-slate-400">
-              Submit support requests, report an issue, or ask a question. Our team will respond as soon as possible.
+              {portal.portalSubtitle}
             </p>
             <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
               <Link

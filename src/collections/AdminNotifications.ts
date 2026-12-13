@@ -44,6 +44,7 @@ export const AdminNotifications: CollectionConfig = {
         { label: 'Post Published', value: 'post_published' },
         { label: 'Satisfaction', value: 'satisfaction' },
         { label: 'SLA Alert', value: 'sla_alert' },
+        { label: 'Student Grievance', value: 'grievance' },
       ],
     },
     {

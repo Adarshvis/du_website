@@ -1200,6 +1200,7 @@ export interface Config {
     'uq-pages': UqPage;
     'du-pages': DuPage;
     'du-notices': DuNotice;
+    grievances: Grievance;
     news: News;
     events: Event;
     locations: Location;
@@ -1243,6 +1244,7 @@ export interface Config {
     'uq-pages': UqPagesSelect<false> | UqPagesSelect<true>;
     'du-pages': DuPagesSelect<false> | DuPagesSelect<true>;
     'du-notices': DuNoticesSelect<false> | DuNoticesSelect<true>;
+    grievances: GrievancesSelect<false> | GrievancesSelect<true>;
     news: NewsSelect<false> | NewsSelect<true>;
     events: EventsSelect<false> | EventsSelect<true>;
     locations: LocationsSelect<false> | LocationsSelect<true>;
@@ -1299,6 +1301,7 @@ export interface Config {
     'du-theme-settings': DuThemeSetting;
     'du-header': DuHeader;
     'du-footer': DuFooter;
+    'du-grievance-settings': DuGrievanceSetting;
   };
   globalsSelect: {
     alerts: AlertsSelect<false> | AlertsSelect<true>;
@@ -1317,6 +1320,7 @@ export interface Config {
     'du-theme-settings': DuThemeSettingsSelect<false> | DuThemeSettingsSelect<true>;
     'du-header': DuHeaderSelect<false> | DuHeaderSelect<true>;
     'du-footer': DuFooterSelect<false> | DuFooterSelect<true>;
+    'du-grievance-settings': DuGrievanceSettingsSelect<false> | DuGrievanceSettingsSelect<true>;
   };
   locale: null;
   widgets: {
@@ -67295,6 +67299,7 @@ export interface DuPage {
         | DuContactBlock
         | DuLinkListBlock
         | DuNoticeListBlock
+        | DuGrievanceBlock
       )[]
     | null;
   updatedAt: string;
@@ -67869,7 +67874,18 @@ export interface DuFocusBlock {
  * via the `definition` "DuStatsBlock".
  */
 export interface DuStatsBlock {
+  eyebrow?: string | null;
   kicker?: string | null;
+  tagline?: string | null;
+  showBackgroundImage?: boolean | null;
+  /**
+   * Faded right-side background photo for this section. Leave empty to use the default campus image.
+   */
+  backgroundImage?: (number | null) | DuMedia;
+  /**
+   * Pick a colour or paste a hex value. Leave empty for the DU default.
+   */
+  backgroundColor?: string | null;
   items?:
     | {
         /**
@@ -68850,6 +68866,23 @@ export interface DuNoticeListBlock {
   blockType: 'duNoticeList';
 }
 /**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuGrievanceBlock".
+ */
+export interface DuGrievanceBlock {
+  /**
+   * Leave blank to use Globals -> Template 5: Grievance Portal settings (/du-admin/globals/du-grievance-settings), where all fields, dropdown options, OTP, uploads and notifications are configured.
+   */
+  title?: string | null;
+  kicker?: string | null;
+  intro?: string | null;
+  sectionHeading?: string | null;
+  showHelpLinks?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'duGrievance';
+}
+/**
  * Every notice, press release, Spotlight item, lecture, media clipping, exam notice and event. Choose its one category; tick "Also show in Latest" for what matters right now. Automatic: "New" shows for 7 days, the home page shows the newest 20 per tab (pinned first), a tab hides when its category has nothing from the last 12 months, and notices move to the archive when a new session starts on 1 October.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -68890,6 +68923,104 @@ export interface DuNotice {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
+}
+/**
+ * Student, faculty, non-teaching employee, and guest grievances submitted through Template 5 Student Grievance Redressal.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "grievances".
+ */
+export interface Grievance {
+  id: number;
+  referenceNumber: string;
+  status: 'submitted' | 'under_review' | 'in_progress' | 'resolved' | 'rejected' | 'closed';
+  assignedTo?: (number | null) | User;
+  resolutionNotes?: string | null;
+  memberType?: string | null;
+  memberTypeLabel?: string | null;
+  memberId?: string | null;
+  rollNo?: string | null;
+  applicantName: string;
+  contactNo?: string | null;
+  email: string;
+  emailVerified?: boolean | null;
+  address?: string | null;
+  programme?: string | null;
+  college?: string | null;
+  studentLevel?: string | null;
+  organizationUnitCode?: string | null;
+  organizationUnitName?: string | null;
+  categoryGroup?: string | null;
+  categoryGroupLabel?: string | null;
+  category?: string | null;
+  categoryLabel?: string | null;
+  grievanceLevel?: string | null;
+  grievancePriority?: string | null;
+  description: string;
+  proposedSolution?: string | null;
+  hasAttachment?: boolean | null;
+  document?: (number | null) | Media;
+  declarationAccepted?: boolean | null;
+  /**
+   * Values for any additional custom fields added in Template 5: Grievance Portal settings.
+   */
+  extraFields?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  submissionMeta?: {
+    ipAddress?: string | null;
+    userAgent?: string | null;
+    supportTicketNumber?: string | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "users".
+ */
+export interface User {
+  id: number;
+  name?: string | null;
+  /**
+   * Mobile number with country code used to receive two-step verification OTPs via SMS when chosen on login.
+   */
+  phone?: string | null;
+  role: 'admin' | 'editor';
+  /**
+   * Requires a 6-digit verification code via Email or Phone after password login.
+   */
+  twoFactorEnabled?: boolean | null;
+  twoFactorCodeHash?: string | null;
+  twoFactorExpiresAt?: string | null;
+  twoFactorChannel?: string | null;
+  twoFactorAttempts?: number | null;
+  twoFactorChallengeId?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  email: string;
+  resetPasswordToken?: string | null;
+  resetPasswordExpiration?: string | null;
+  salt?: string | null;
+  hash?: string | null;
+  resetPasswordRequestedAt?: string | null;
+  loginAttempts?: number | null;
+  lockUntil?: string | null;
+  sessions?:
+    | {
+        id: string;
+        createdAt?: string | null;
+        expiresAt: string;
+      }[]
+    | null;
+  password?: string | null;
+  collection: 'users';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -68995,6 +69126,7 @@ export interface AdminNotification {
         | 'post_published'
         | 'satisfaction'
         | 'sla_alert'
+        | 'grievance'
       )
     | null;
   link?: string | null;
@@ -69002,47 +69134,6 @@ export interface AdminNotification {
   read?: boolean | null;
   updatedAt: string;
   createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users".
- */
-export interface User {
-  id: number;
-  name?: string | null;
-  /**
-   * Mobile number with country code used to receive two-step verification OTPs via SMS when chosen on login.
-   */
-  phone?: string | null;
-  role: 'admin' | 'editor';
-  /**
-   * Requires a 6-digit verification code via Email or Phone after password login.
-   */
-  twoFactorEnabled?: boolean | null;
-  twoFactorCodeHash?: string | null;
-  twoFactorExpiresAt?: string | null;
-  twoFactorChannel?: string | null;
-  twoFactorAttempts?: number | null;
-  twoFactorChallengeId?: string | null;
-  updatedAt: string;
-  createdAt: string;
-  email: string;
-  resetPasswordToken?: string | null;
-  resetPasswordExpiration?: string | null;
-  salt?: string | null;
-  hash?: string | null;
-  resetPasswordRequestedAt?: string | null;
-  loginAttempts?: number | null;
-  lockUntil?: string | null;
-  sessions?:
-    | {
-        id: string;
-        createdAt?: string | null;
-        expiresAt: string;
-      }[]
-    | null;
-  password?: string | null;
-  collection: 'users';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -69724,6 +69815,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'du-notices';
         value: number | DuNotice;
+      } | null)
+    | ({
+        relationTo: 'grievances';
+        value: number | Grievance;
       } | null)
     | ({
         relationTo: 'news';
@@ -95662,6 +95757,7 @@ export interface DuPagesSelect<T extends boolean = true> {
         duContact?: T | DuContactBlockSelect<T>;
         duLinkList?: T | DuLinkListBlockSelect<T>;
         duNoticeList?: T | DuNoticeListBlockSelect<T>;
+        duGrievance?: T | DuGrievanceBlockSelect<T>;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -95836,7 +95932,12 @@ export interface DuFocusBlockSelect<T extends boolean = true> {
  * via the `definition` "DuStatsBlock_select".
  */
 export interface DuStatsBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
   kicker?: T;
+  tagline?: T;
+  showBackgroundImage?: T;
+  backgroundImage?: T;
+  backgroundColor?: T;
   items?:
     | T
     | {
@@ -96241,6 +96342,19 @@ export interface DuNoticeListBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuGrievanceBlock_select".
+ */
+export interface DuGrievanceBlockSelect<T extends boolean = true> {
+  title?: T;
+  kicker?: T;
+  intro?: T;
+  sectionHeading?: T;
+  showHelpLinks?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "du-notices_select".
  */
 export interface DuNoticesSelect<T extends boolean = true> {
@@ -96255,6 +96369,51 @@ export interface DuNoticesSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "grievances_select".
+ */
+export interface GrievancesSelect<T extends boolean = true> {
+  referenceNumber?: T;
+  status?: T;
+  assignedTo?: T;
+  resolutionNotes?: T;
+  memberType?: T;
+  memberTypeLabel?: T;
+  memberId?: T;
+  rollNo?: T;
+  applicantName?: T;
+  contactNo?: T;
+  email?: T;
+  emailVerified?: T;
+  address?: T;
+  programme?: T;
+  college?: T;
+  studentLevel?: T;
+  organizationUnitCode?: T;
+  organizationUnitName?: T;
+  categoryGroup?: T;
+  categoryGroupLabel?: T;
+  category?: T;
+  categoryLabel?: T;
+  grievanceLevel?: T;
+  grievancePriority?: T;
+  description?: T;
+  proposedSolution?: T;
+  hasAttachment?: T;
+  document?: T;
+  declarationAccepted?: T;
+  extraFields?: T;
+  submissionMeta?:
+    | T
+    | {
+        ipAddress?: T;
+        userAgent?: T;
+        supportTicketNumber?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -97951,6 +98110,32 @@ export interface SiteSetting {
      */
     webhookBodyTemplate?: string | null;
   };
+  supportPortal?: {
+    enabled?: boolean | null;
+    portalTitle?: string | null;
+    helpHeading?: string | null;
+    portalSubtitle?: string | null;
+    helpBody?: string | null;
+    newTicketLabel?: string | null;
+    trackLabel?: string | null;
+    faqLabel?: string | null;
+    supportEmail?: string | null;
+    supportPhone?: string | null;
+    orgLabel?: string | null;
+    orgPlaceholder?: string | null;
+    cat?: {
+      questionLabel?: string | null;
+      questionDesc?: string | null;
+      contentLabel?: string | null;
+      contentDesc?: string | null;
+      bugLabel?: string | null;
+      bugDesc?: string | null;
+      featureLabel?: string | null;
+      featureDesc?: string | null;
+      hostingLabel?: string | null;
+      hostingDesc?: string | null;
+    };
+  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -99333,6 +99518,154 @@ export interface DuFooter {
   createdAt?: string | null;
 }
 /**
+ * Configure every aspect of the Template 5 Student Grievance Redressal form: page headings, field labels/visibility/required rules, Member Types, Colleges, Organization Units/Departments, Categories, OTP verification, file upload limits, notifications, and tracker copy.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "du-grievance-settings".
+ */
+export interface DuGrievanceSetting {
+  id: number;
+  seeded?: boolean | null;
+  pageHeading: string;
+  kicker?: string | null;
+  intro?: string | null;
+  sectionHeading?: string | null;
+  requireDeclaration?: boolean | null;
+  infoBanner?: string | null;
+  declarationText?: string | null;
+  showTrackerTab?: boolean | null;
+  trackerHeading?: string | null;
+  trackerIntro?: string | null;
+  /**
+   * Shown beside/below the form for quick access to UGC regulations, e-Samadhan, and DU cells.
+   */
+  helpLinks?:
+    | {
+        label: string;
+        url: string;
+        newTab?: boolean | null;
+        note?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Reorder, hide/enable, rename labels, toggle required flags, or add new custom fields. Built-in keys: memberType, memberId, rollNo, applicantName, contactNo, email, address, programme, college, studentLevel, studentOu, departmentOu, categoryGroup, category, grievanceLevel, grievancePriority, description, solution, hasUpload, document.
+   */
+  fields?:
+    | {
+        key: string;
+        label: string;
+        enabled?: boolean | null;
+        required?: boolean | null;
+        fieldType: 'text' | 'tel' | 'email' | 'textarea' | 'select' | 'searchable-select' | 'file';
+        visibleFor:
+          'all' | 'student_only' | 'non_student' | 'employee_and_student' | 'employee_only' | 'when_upload_yes';
+        width?: ('half' | 'full') | null;
+        placeholder?: string | null;
+        helpText?: string | null;
+        maxWords?: number | null;
+        id?: string | null;
+      }[]
+    | null;
+  memberTypes?:
+    | {
+        value: string;
+        label: string;
+        enabled?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  studentLevels?:
+    | {
+        value: string;
+        label: string;
+        enabled?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  categoryGroups?:
+    | {
+        value: string;
+        label: string;
+        memberTypes?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  categories?:
+    | {
+        value: string;
+        label: string;
+        groupValue?: string | null;
+        memberTypes?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  grievanceLevels?:
+    | {
+        value: string;
+        label: string;
+        enabled?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  grievancePriorities?:
+    | {
+        value: string;
+        label: string;
+        enabled?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  colleges?:
+    | {
+        value: string;
+        label: string;
+        enabled?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  organizationUnits?:
+    | {
+        code: string;
+        label: string;
+        studentLevels?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  otp?: {
+    enabled?: boolean | null;
+    expiryMinutes?: number | null;
+    resendCooldownSeconds?: number | null;
+    sendButtonLabel?: string | null;
+    verifyButtonLabel?: string | null;
+    otpFieldLabel?: string | null;
+    verifiedMessage?: string | null;
+    emailSubject?: string | null;
+    emailIntro?: string | null;
+  };
+  attachments?: {
+    maxSizeMB?: number | null;
+    allowedExtensions?: string | null;
+  };
+  buttons?: {
+    submitLabel?: string | null;
+    resetLabel?: string | null;
+    successHeading?: string | null;
+    successMessage?: string | null;
+  };
+  notifications?: {
+    sendApplicantConfirmation?: boolean | null;
+    sendStatusUpdateEmail?: boolean | null;
+    createAdminNotification?: boolean | null;
+    confirmationSubject?: string | null;
+    adminAlertEmails?: string | null;
+    adminAlertSubject?: string | null;
+    createSupportTicket?: boolean | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "alerts_select".
  */
@@ -99599,6 +99932,36 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         webhookMethod?: T;
         webhookAuthHeader?: T;
         webhookBodyTemplate?: T;
+      };
+  supportPortal?:
+    | T
+    | {
+        enabled?: T;
+        portalTitle?: T;
+        helpHeading?: T;
+        portalSubtitle?: T;
+        helpBody?: T;
+        newTicketLabel?: T;
+        trackLabel?: T;
+        faqLabel?: T;
+        supportEmail?: T;
+        supportPhone?: T;
+        orgLabel?: T;
+        orgPlaceholder?: T;
+        cat?:
+          | T
+          | {
+              questionLabel?: T;
+              questionDesc?: T;
+              contentLabel?: T;
+              contentDesc?: T;
+              bugLabel?: T;
+              bugDesc?: T;
+              featureLabel?: T;
+              featureDesc?: T;
+              hostingLabel?: T;
+              hostingDesc?: T;
+            };
       };
   updatedAt?: T;
   createdAt?: T;
@@ -100599,6 +100962,153 @@ export interface DuFooterSelect<T extends boolean = true> {
               lng?: T;
               id?: T;
             };
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "du-grievance-settings_select".
+ */
+export interface DuGrievanceSettingsSelect<T extends boolean = true> {
+  seeded?: T;
+  pageHeading?: T;
+  kicker?: T;
+  intro?: T;
+  sectionHeading?: T;
+  requireDeclaration?: T;
+  infoBanner?: T;
+  declarationText?: T;
+  showTrackerTab?: T;
+  trackerHeading?: T;
+  trackerIntro?: T;
+  helpLinks?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        newTab?: T;
+        note?: T;
+        id?: T;
+      };
+  fields?:
+    | T
+    | {
+        key?: T;
+        label?: T;
+        enabled?: T;
+        required?: T;
+        fieldType?: T;
+        visibleFor?: T;
+        width?: T;
+        placeholder?: T;
+        helpText?: T;
+        maxWords?: T;
+        id?: T;
+      };
+  memberTypes?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        enabled?: T;
+        id?: T;
+      };
+  studentLevels?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        enabled?: T;
+        id?: T;
+      };
+  categoryGroups?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        memberTypes?: T;
+        id?: T;
+      };
+  categories?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        groupValue?: T;
+        memberTypes?: T;
+        id?: T;
+      };
+  grievanceLevels?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        enabled?: T;
+        id?: T;
+      };
+  grievancePriorities?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        enabled?: T;
+        id?: T;
+      };
+  colleges?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        enabled?: T;
+        id?: T;
+      };
+  organizationUnits?:
+    | T
+    | {
+        code?: T;
+        label?: T;
+        studentLevels?: T;
+        id?: T;
+      };
+  otp?:
+    | T
+    | {
+        enabled?: T;
+        expiryMinutes?: T;
+        resendCooldownSeconds?: T;
+        sendButtonLabel?: T;
+        verifyButtonLabel?: T;
+        otpFieldLabel?: T;
+        verifiedMessage?: T;
+        emailSubject?: T;
+        emailIntro?: T;
+      };
+  attachments?:
+    | T
+    | {
+        maxSizeMB?: T;
+        allowedExtensions?: T;
+      };
+  buttons?:
+    | T
+    | {
+        submitLabel?: T;
+        resetLabel?: T;
+        successHeading?: T;
+        successMessage?: T;
+      };
+  notifications?:
+    | T
+    | {
+        sendApplicantConfirmation?: T;
+        sendStatusUpdateEmail?: T;
+        createAdminNotification?: T;
+        confirmationSubject?: T;
+        adminAlertEmails?: T;
+        adminAlertSubject?: T;
+        createSupportTicket?: T;
       };
   updatedAt?: T;
   createdAt?: T;

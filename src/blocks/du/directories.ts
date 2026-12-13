@@ -186,4 +186,26 @@ export const DuNoticeList: Block = {
   ],
 }
 
-export const duDirectoryBlocks: Block[] = [DuDepartments, DuColleges, DuProgrammes, DuProgramme, DuSyllabi, DuCentres, DuFaculties, DuSitemap, DuContact, DuLinkList, DuNoticeList]
+/** Student Grievance Redressal portal block: form fields, dropdowns, OTP and alerts come from Template 5: Grievance Portal. */
+export const DuGrievance: Block = {
+  slug: 'duGrievance',
+  labels: { singular: 'Student grievance portal', plural: 'Student grievance portals' },
+  interfaceName: 'DuGrievanceBlock',
+  fields: [
+    {
+      name: 'title',
+      type: 'text',
+      label: 'Page heading override',
+      admin: {
+        description:
+          'Leave blank to use Globals -> Template 5: Grievance Portal settings (/du-admin/globals/du-grievance-settings), where all fields, dropdown options, OTP, uploads and notifications are configured.',
+      },
+    },
+    { name: 'kicker', type: 'text', label: 'Eyebrow / kicker override' },
+    { name: 'intro', type: 'textarea', label: 'Introduction override' },
+    { name: 'sectionHeading', type: 'text', label: 'Form card heading override' },
+    { name: 'showHelpLinks', type: 'checkbox', label: 'Show SGRC & policy links panel', defaultValue: true },
+  ],
+}
+
+export const duDirectoryBlocks: Block[] = [DuDepartments, DuColleges, DuProgrammes, DuProgramme, DuSyllabi, DuCentres, DuFaculties, DuSitemap, DuContact, DuLinkList, DuNoticeList, DuGrievance]

@@ -5,7 +5,7 @@
  */
 import { DuDataTable } from './DuDataTable'
 import React from 'react'
-import { A, arr, cx, hasLink, Head, Img, isExternalUrl, Section, str, type Any } from './lib'
+import { A, arr, cx, hasLink, Head, img, Img, isExternalUrl, Section, str, type Any } from './lib'
 import { Icon, PausePlay } from './DuIcons'
 import { DuRichText } from './DuRichText'
 import { extractXStatusUrl, fetchLatestYouTubeVideos, isAllowedFacebookUrl } from '@/lib/du-social'
@@ -400,9 +400,18 @@ export function DuStatsBlock({ block, uid }: P) {
   const items = arr(block?.items).filter((i: Any) => str(i?.value))
   const anchor = str(block?.sec?.anchor)
   const headingId = `${uid}-stats-h`
+  const showBg = block?.showBackgroundImage !== false
+  const uploadedBg = img(block?.backgroundImage)
+  const bgSrc = showBg ? uploadedBg?.src || '/api/du-media/file/college.webp' : null
+  const bgColor = str(block?.backgroundColor)
   return (
-    <section className="stats royal" id={anchor || undefined} aria-labelledby={headingId}>
-      <img className="royal__bg" src="/api/du-media/file/college.webp" alt="" aria-hidden="true" loading="lazy" />
+    <section
+      className="stats royal"
+      id={anchor || undefined}
+      aria-labelledby={headingId}
+      style={bgColor ? { background: bgColor } : undefined}
+    >
+      {bgSrc ? <img className="royal__bg" src={bgSrc} alt="" aria-hidden="true" loading="lazy" /> : null}
       <div className="wrap">
         <header className="royal__head">
           <p className="royal__eyebrow">{str(block?.eyebrow) || 'University of Delhi'}</p>

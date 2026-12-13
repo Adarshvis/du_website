@@ -17,12 +17,15 @@ import { MessageActions, EditedBadge, DeletedMessage } from './MessageActions'
 import { ReadReceipt } from './ReadReceipt'
 import { TransferAndInviteActions } from './TransferAndInviteActions'
 import { PlainMessageBody } from './MessageBody'
+import { getSiteSettingsData } from '@/lib/payload'
+import { resolveSupportPortalConfig } from '@/lib/supportConfig'
 // Document type for ticket attachments
 type PayloadDocument = { filename?: string; title?: string; url?: string }
 
 const statusConfig: Record<string, { label: string; color: string; bg: string }> = {
   open: { label: 'Open', color: 'text-green-700', bg: 'bg-green-50 text-green-700' },
   waiting_client: { label: 'Waiting', color: 'text-amber-700', bg: 'bg-amber-50 text-amber-700' },
+  closed: { label: 'Closed', color: 'text-slate-700', bg: 'bg-slate-100 text-slate-700' },
   resolved: { label: 'Resolved', color: 'text-blue-700', bg: 'bg-blue-50 text-blue-700' },
 }
 
@@ -123,24 +126,35 @@ export default async function TicketDetailPage({ params }: { params: Promise<{ i
     user,
   })
 
-  // Check if satisfaction survey already exists
+  // Check if satisfaction survey or ticket feedback already exists
   let hasSurvey = false
-  if (ticket.status === 'resolved') {
-    const existingSurvey = await payload.find({
-      collection: 'satisfaction-surveys',
-      where: { ticket: { equals: ticket.id } },
-      limit: 1,
-      depth: 0,
-      overrideAccess: true,
-    })
-    hasSurvey = existingSurvey.docs.length > 0
+  if (ticket.status === 'resolved' || ticket.status === 'closed') {
+    const [existingSurvey, existingFeedback] = await Promise.all([
+      payload.find({
+        collection: 'satisfaction-surveys',
+        where: { ticket: { equals: ticket.id } },
+        limit: 1,
+        depth: 0,
+        overrideAccess: true,
+      }),
+      payload
+        .find({
+          collection: 'ticket-feedback',
+          where: { ticket: { equals: ticket.id } },
+          limit: 1,
+          depth: 0,
+          overrideAccess: true,
+        })
+        .catch(() => ({ docs: [] })),
+    ])
+    hasSurvey = existingSurvey.docs.length > 0 || existingFeedback.docs.length > 0
   }
 
-  const status = statusConfig[ticket.status || 'open']
+  const status = statusConfig[ticket.status || 'open'] || statusConfig.open
   const priority = priorityConfig[ticket.priority || 'normal']
-  const isClosed = ticket.status === 'resolved'
+  const isClosed = ticket.status === 'resolved' || ticket.status === 'closed'
 
-  // Compute the "next-step" banner: resolved → done, last msg from admin → client to play,
+  // Compute the "next-step" banner: resolved/closed → done, last msg from admin → client to play,
   // last msg from client/email → support to play.
   const lastMsg = messages.docs.length > 0 ? messages.docs[messages.docs.length - 1] : null
   const lastMsgFromClient = lastMsg ? (lastMsg.authorType === 'client' || lastMsg.authorType === 'email') : false
@@ -150,8 +164,9 @@ export default async function TicketDetailPage({ params }: { params: Promise<{ i
       ? 'us'
       : 'you'
 
-  // Configurable support phone for urgent help (shown when configured in env).
-  const SUPPORT_PHONE = process.env.NEXT_PUBLIC_SUPPORT_PHONE || ''
+  // Configurable support phone for urgent help (SiteSettings override or env).
+  const portalCfg = resolveSupportPortalConfig(await getSiteSettingsData().catch(() => null))
+  const SUPPORT_PHONE = portalCfg.supportPhone || process.env.NEXT_PUBLIC_SUPPORT_PHONE || ''
   const SUPPORT_PHONE_HREF = SUPPORT_PHONE.replace(/\s+/g, '')
 
   // Compute client initials for avatar
@@ -702,9 +717,9 @@ export default async function TicketDetailPage({ params }: { params: Promise<{ i
                   </Link>
                 </div>
               </div>
-              {/* Satisfaction survey */}
+              {/* Satisfaction & Ticket Feedback */}
               {!hasSurvey && user.collection === 'support-clients' && (
-                <SatisfactionForm ticketId={ticket.id} />
+                <SatisfactionForm ticketId={ticket.id} ticketStatus={ticket.status || 'resolved'} />
               )}
             </div>
           )}

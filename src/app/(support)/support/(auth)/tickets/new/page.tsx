@@ -3,14 +3,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import KbDeflection from './KbDeflection'
-
-const categories = [
-  { label: 'Bug / Issue', shortLabel: 'Bug', desc: 'Something is not working', value: 'bug', icon: '🐛' },
-  { label: 'Content Modification', shortLabel: 'Content', desc: 'Text, image, page', value: 'content', icon: '📝' },
-  { label: 'New Feature', shortLabel: 'Feature', desc: 'Idea, enhancement', value: 'feature', icon: '✨' },
-  { label: 'Question / Help', shortLabel: 'Question', desc: 'Information, advice', value: 'question', icon: '💬' },
-  { label: 'Hosting / Domain', shortLabel: 'Hosting', desc: 'DNS, email, performance', value: 'hosting', icon: '🌐' },
-]
+import { DEFAULT_SUPPORT_CATEGORIES, resolveSupportPortalConfig, type SupportCategoryMeta } from '@/lib/supportConfig'
 
 const templates: Record<string, { subject: string; message: string }> = {
   bug: {
@@ -87,11 +80,11 @@ export default function NewTicketPage() {
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
   const [isDragging, setIsDragging] = useState(false)
+  const [categories, setCategories] = useState<SupportCategoryMeta[]>(DEFAULT_SUPPORT_CATEGORIES)
   // Map of priority -> SLA in hours, loaded from sla-policies when available.
   const [slaByPriority, setSlaByPriority] = useState<Record<string, number>>(SLA_FALLBACK_HOURS)
 
-  // Load SLA policies — try to read first-response targets and override fallback per priority.
-  // Endpoint may not be public; on failure we just keep the fallback.
+  // Load SLA policies + SiteSettings DU category labels cleanly on mount.
   useEffect(() => {
     const fetchSla = async () => {
       try {
@@ -100,12 +93,15 @@ export default function NewTicketPage() {
         const data = await res.json()
         const next: Record<string, number> = { ...SLA_FALLBACK_HOURS }
         for (const policy of data.docs || []) {
-          // SLA policy shape may vary — try common field names defensively.
           const prio = (policy.priority || policy.level || '').toLowerCase()
           const responseHours: number | undefined =
             policy.firstResponseHours ??
             policy.responseTimeHours ??
-            (typeof policy.firstResponseMinutes === 'number' ? policy.firstResponseMinutes / 60 : undefined)
+            (typeof policy.firstResponseTime === 'number'
+              ? policy.firstResponseTime / 60
+              : typeof policy.firstResponseMinutes === 'number'
+                ? policy.firstResponseMinutes / 60
+                : undefined)
           if (prio && typeof responseHours === 'number' && responseHours > 0) {
             next[prio] = responseHours
           }
@@ -113,7 +109,16 @@ export default function NewTicketPage() {
         setSlaByPriority(next)
       } catch { /* keep fallback */ }
     }
+    const fetchPortalCategories = async () => {
+      try {
+        const res = await fetch('/api/globals/site-settings?depth=0')
+        if (!res.ok) return
+        const data = await res.json()
+        setCategories(resolveSupportPortalConfig(data).categories)
+      } catch { /* keep defaults */ }
+    }
     fetchSla()
+    fetchPortalCategories()
   }, [])
 
   const addFiles = useCallback((newFiles: File[]) => {

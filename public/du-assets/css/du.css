@@ -2710,3 +2710,126 @@ html[data-hero=photo] .hero .slide .btn:is(:hover,:focus-visible) svg{transform:
 @media (max-width:480px){.to-top{right:1rem;bottom:max(1rem,env(safe-area-inset-bottom));width:3rem;height:3rem}}
 @media (prefers-reduced-motion:reduce){.to-top,.to-top.is-shown{transform:none}.to-top__bar{transition:none}}
 @media print{.to-top{display:none}}
+
+
+/* ==== Student Grievance Redressal Portal (.grv*) — Template 5 design system ==================== */
+.grv-layout{display:grid;gap:clamp(1.5rem,3vw,2.5rem);align-items:start}
+.grv-layout--split{grid-template-columns:minmax(0,1fr) 340px}
+.grv-main{min-width:0}
+.grv-tabs{display:inline-flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.25rem;padding:.35rem;background:var(--c-surface);border:1px solid var(--c-line);border-radius:999px}
+.grv-tab{border:0;background:transparent;color:var(--c-purple-text);padding:.6rem 1.25rem;border-radius:999px;font-weight:600;font-size:var(--fs-sm);transition:background .15s,color .15s}
+.grv-tab:hover{background:#fff}
+.grv-tab.is-active{background:var(--c-purple-700);color:#fff}
+.grv-card{background:#fff;border:1px solid var(--c-line);border-top:4px solid var(--c-purple-700);border-radius:var(--r);box-shadow:0 6px 24px rgb(41 16 54/.06);overflow:hidden}
+.grv-card__head{padding:1.25rem 1.75rem;background:var(--c-purple-50);border-bottom:1px solid var(--c-line)}
+.grv-card__head h2{margin:0;font-size:var(--fs-xl);color:var(--c-purple-text)}
+.grv-form{padding:1.5rem 1.75rem 1.75rem}
+.grv-intro{margin:0 0 1.25rem;color:var(--c-text);font-size:var(--fs-sm)}
+.grv-notice{margin-bottom:1.35rem;padding:.9rem 1.1rem;border-radius:8px;background:var(--c-purple-50);border:1px solid var(--c-purple-200);border-left:4px solid var(--c-purple-700);color:var(--c-ink);font-size:var(--fs-sm);line-height:1.55}
+.grv-alert{margin-bottom:1.25rem;padding:.85rem 1.1rem;border-radius:8px;font-size:var(--fs-sm);font-weight:500}
+.grv-alert--error{background:#fdeceb;border:1px solid #f4b7b2;border-left:4px solid var(--c-red-700);color:#7c1914}
+.grv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.15rem 1.35rem}
+.grv-field{display:flex;flex-direction:column;gap:.4rem;min-width:0}
+.grv-field--full{grid-column:1 / -1}
+.grv-label{font-size:var(--fs-sm);font-weight:600;color:var(--c-ink);line-height:1.35}
+.grv-req{color:var(--c-red-700);margin-left:.22rem}
+.grv-control{width:100%;font:inherit;font-size:.97rem;line-height:1.4;color:var(--c-ink);background:#fff;border:1.5px solid var(--c-line);border-radius:8px;padding:.62rem .85rem;transition:border-color .15s,box-shadow .15s}
+.grv-control:focus{outline:none;border-color:var(--c-purple-700);box-shadow:0 0 0 3px rgb(101 43 124/.16)}
+.grv-control--err{border-color:var(--c-red-700)}
+.grv-control.is-locked{background:var(--c-surface);color:var(--c-text)}
+.grv-textarea{resize:vertical;min-height:92px}
+.grv-help{margin:.15rem 0 0;font-size:.82rem;color:var(--c-muted);line-height:1.45}
+.grv-err{margin:.15rem 0 0;font-size:.82rem;font-weight:600;color:var(--c-red-700)}
+.grv-wordcount{margin-top:.2rem;font-size:.78rem;color:var(--c-muted);text-align:right}
+.grv-wordcount.is-over{color:var(--c-red-700);font-weight:700}
+
+/* Searchable College / Organization Unit combobox */
+.grv-combo{position:relative}
+.grv-combo__inputwrap{position:relative;display:flex;align-items:center}
+.grv-combo__inputwrap .grv-control{padding-right:2.2rem}
+.grv-combo__clear,.grv-combo__toggle{position:absolute;right:.45rem;top:50%;transform:translateY(-50%);width:1.75rem;height:1.75rem;display:grid;place-items:center;border:0;background:transparent;color:var(--c-muted);border-radius:6px;font-size:1rem;line-height:1}
+.grv-combo__clear:hover,.grv-combo__toggle:hover{background:var(--c-purple-50);color:var(--c-purple-700)}
+.grv-combo__list{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:45;max-height:260px;overflow-y:auto;background:#fff;border:1.5px solid var(--c-purple-200);border-radius:8px;box-shadow:0 12px 28px rgb(41 16 54/.15);padding:.3rem;margin:0;list-style:none}
+.grv-combo__opt{padding:.52rem .75rem;border-radius:6px;font-size:.92rem;color:var(--c-ink);cursor:pointer;line-height:1.35}
+.grv-combo__opt:hover,.grv-combo__opt.is-active{background:var(--c-purple-50);color:var(--c-purple-800)}
+.grv-combo__opt.is-selected{background:var(--c-purple-700);color:#fff;font-weight:600}
+.grv-combo__empty{padding:.6rem .75rem;font-size:.86rem;color:var(--c-muted)}
+
+/* Inline Email + OTP verification */
+.grv-emailbox__row{display:flex;gap:.55rem;align-items:stretch}
+.grv-emailbox__row .grv-control{min-width:0;flex:1}
+.grv-otpbtn{flex:none;white-space:nowrap;border-radius:8px}
+.grv-otpbtn[disabled]{opacity:.55;cursor:not-allowed}
+.grv-otpbox{margin-top:.65rem;padding:.85rem 1rem;background:var(--c-purple-50);border:1px solid var(--c-purple-200);border-radius:8px}
+.grv-otpbox__lbl{display:block;font-size:.84rem;font-weight:600;color:var(--c-purple-text);margin-bottom:.4rem}
+.grv-otpbox__controls{display:flex;gap:.55rem;align-items:center}
+.grv-otpbox__code{max-width:170px;letter-spacing:.2em;font-weight:700;text-align:center}
+.grv-otpbox__msg{margin:.45rem 0 0;font-size:.85rem;font-weight:600}
+.grv-otpbox__msg--ok{color:#146c2e}
+.grv-otpbox__msg--err{color:var(--c-red-700)}
+.grv-otpbox__msg--info{color:var(--c-purple-800)}
+.grv-otpbox__dev{margin:.5rem 0 0;padding:.4rem .65rem;border-radius:6px;background:var(--c-gold-100);border:1px solid var(--c-gold-300);color:var(--c-purple-950);font-size:.82rem}
+
+/* File upload */
+.grv-filebox{padding:.75rem .9rem;background:var(--c-surface);border:1.5px dashed var(--c-purple-200);border-radius:8px}
+.grv-filebox__input{width:100%;font-size:.88rem;color:var(--c-ink)}
+.grv-filebox__picked{margin-top:.45rem;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between;font-size:.84rem;color:var(--c-purple-800);font-weight:500}
+
+/* Declaration & actions */
+.grv-declaration{margin-top:1.35rem;padding:1rem 1.15rem;border-radius:8px;background:var(--c-purple-50);border:1px solid var(--c-purple-200)}
+.grv-declaration__lbl{display:flex;gap:.75rem;align-items:flex-start;cursor:pointer;font-size:var(--fs-sm);color:var(--c-ink);line-height:1.55}
+.grv-declaration__lbl input{margin-top:.25rem;width:1.1rem;height:1.1rem;flex:none;accent-color:var(--c-purple-700)}
+.grv-otp-reminder{margin:.9rem 0 0;font-size:.85rem;color:var(--c-purple-800);font-weight:500}
+.grv-actions{margin-top:1.35rem;display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+.grv-actions .btn[disabled]{opacity:.55;cursor:not-allowed}
+
+/* Success receipt */
+.grv-success{padding:1.75rem}
+.grv-success h3{margin:0 0 .5rem;font-size:var(--fs-xl);color:#146c2e}
+.grv-success p{margin:0 0 1rem;color:var(--c-text)}
+.grv-refbox{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;padding:1rem 1.25rem;background:var(--c-purple-50);border:1.5px solid var(--c-purple-200);border-radius:8px;margin-bottom:1rem}
+.grv-refbox__lbl{display:block;font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;color:var(--c-muted);font-weight:600}
+.grv-refbox__num{font-size:1.25rem;color:var(--c-purple-900);letter-spacing:.04em}
+
+/* Status tracker card */
+.grv-track-card{margin-top:1.5rem;padding:1.25rem;border-radius:8px;background:var(--c-surface);border:1px solid var(--c-line)}
+.grv-track-card__top{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between;padding-bottom:.9rem;border-bottom:1px solid var(--c-line)}
+.grv-status{display:inline-flex;align-items:center;padding:.3rem .85rem;border-radius:999px;font-size:.82rem;font-weight:700;background:var(--c-purple-100);color:var(--c-purple-800)}
+.grv-status--resolved,.grv-status--closed{background:#e3f5e8;color:#146c2e}
+.grv-status--rejected{background:#fdeceb;color:var(--c-red-700)}
+.grv-track-dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.85rem 1.25rem;margin:1rem 0 0}
+.grv-track-dl dt{font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;color:var(--c-muted);font-weight:600}
+.grv-track-dl dd{margin:.2rem 0 0;font-size:.94rem;color:var(--c-ink);font-weight:500}
+.grv-track-notes{margin-top:1rem;padding-top:.9rem;border-top:1px solid var(--c-line)}
+.grv-track-notes h4{margin:0 0 .35rem;font-size:.92rem;color:var(--c-purple-text)}
+.grv-track-notes p{margin:0;white-space:pre-wrap;font-size:.92rem;color:var(--c-text)}
+
+/* Official Links Sidebar */
+.grv-side__card{background:var(--c-surface);border:1px solid var(--c-line);border-radius:var(--r);padding:1.35rem 1.4rem;position:sticky;top:5.25rem}
+.grv-side__card h3{margin:0 0 .35rem;font-size:var(--fs-lg);color:var(--c-purple-text)}
+.grv-side__sub{margin:0 0 1rem;font-size:.86rem;color:var(--c-muted);line-height:1.45}
+.grv-links{display:flex;flex-direction:column;gap:.65rem;margin:0;padding:0;list-style:none}
+.grv-links a{display:block;padding:.75rem .9rem;background:#fff;border:1px solid var(--c-line);border-radius:8px;text-decoration:none;transition:border-color .15s,background .15s}
+.grv-links a:hover{border-color:var(--c-purple-700);background:var(--c-purple-50)}
+.grv-links b{display:flex;align-items:center;gap:.35rem;font-size:.92rem;color:var(--c-purple-700);line-height:1.35}
+.grv-links span{display:block;margin-top:.2rem;font-size:.8rem;color:var(--c-muted);line-height:1.4}
+
+/* High Contrast support */
+html.hc .grv-card,html.hc .grv-side__card,html.hc .grv-tabs,html.hc .grv-notice,html.hc .grv-otpbox,html.hc .grv-declaration,html.hc .grv-filebox,html.hc .grv-refbox,html.hc .grv-track-card,html.hc .grv-links a,html.hc .grv-combo__list{background:#000!important;color:#fff!important;border-color:#ffea00!important}
+html.hc .grv-card__head{background:#111!important;border-bottom-color:#ffea00!important}
+html.hc .grv-control{background:#000!important;color:#fff!important;border-color:#fff!important}
+html.hc .grv-control::placeholder{color:#ffea00!important;opacity:.8}
+html.hc .grv-label,html.hc .grv-declaration__lbl,html.hc .grv-track-dl dd,html.hc .grv-refbox__num,html.hc .grv-card__head h2,html.hc .grv-side__card h3{color:#ffea00!important}
+html.hc .grv-tab.is-active,html.hc .grv-combo__opt.is-selected{background:#ffea00!important;color:#000!important}
+html.hc .grv-combo__opt:hover,html.hc .grv-combo__opt.is-active{background:#222!important;color:#ffea00!important}
+
+@media (max-width:1024px){
+  .grv-layout--split{grid-template-columns:1fr}
+  .grv-side__card{position:static}
+}
+@media (max-width:767px){
+  .grv-grid{grid-template-columns:1fr}
+  .grv-card__head,.grv-form{padding:1.15rem}
+  .grv-emailbox__row,.grv-otpbox__controls{flex-direction:column;align-items:stretch}
+  .grv-otpbox__code{max-width:none}
+}

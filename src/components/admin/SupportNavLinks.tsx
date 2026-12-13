@@ -3,6 +3,7 @@
 import React from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { AdminNotificationBell } from './AdminNotificationBell'
 
 const SUPPORT_LINKS = [
   { href: '/du-admin/support/dashboard', label: 'Support Dashboard' },
@@ -20,6 +21,7 @@ export function SupportNavLinks() {
 
   return (
     <div style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid var(--theme-elevation-150)' }}>
+      <AdminNotificationBell />
       <div
         style={{
           fontSize: '0.75rem',

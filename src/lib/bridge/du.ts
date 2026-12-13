@@ -194,7 +194,14 @@ function duBlock(b: any): Section[] {
       ]
     }
     case 'duStats':
-      return [{ kind: 'stats', title: s(b.kicker) || undefined, items: a(b.items).filter((i: any) => s(i.value)).map((i: any) => ({ value: s(i.value), label: s(i.label) })) }]
+      return [
+        {
+          kind: 'stats',
+          title: s(b.kicker) || undefined,
+          image: b.showBackgroundImage !== false ? m(b.backgroundImage) : undefined,
+          items: a(b.items).filter((i: any) => s(i.value)).map((i: any) => ({ value: s(i.value), label: s(i.label) })),
+        },
+      ]
     case 'duSpot':
       return [
         {
@@ -381,7 +388,15 @@ function sectionToDu(sec: Section): any[] {
         },
       ]
     case 'stats':
-      return [{ id: id(), blockType: 'duStats', kicker: sec.title || 'At a glance', items: a(sec.items).map((i: any) => ({ id: id(), value: `${s(i.prefix)}${s(i.value)}${s(i.suffix)}`, label: s(i.label) })) }]
+      return [
+        {
+          id: id(),
+          blockType: 'duStats',
+          kicker: sec.title || 'At a glance',
+          ...(sec.image?.url ? { backgroundImage: sec.image } : {}),
+          items: a(sec.items).map((i: any) => ({ id: id(), value: `${s(i.prefix)}${s(i.value)}${s(i.suffix)}`, label: s(i.label) })),
+        },
+      ]
     case 'cta':
       return [{ id: id(), blockType: 'duCta', heading: sec.title, text: sec.text, button: sec.button ? { label: sec.button.label, url: cleanHref(sec.button.url), newTab: sec.button.newTab } : undefined }]
     case 'links': {

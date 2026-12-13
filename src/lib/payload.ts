@@ -197,11 +197,11 @@ export const getUbPageBySlug = cache(async (slug: string) => {
 })
 
 /* Template 5 (du) getters — defined before PAGE_OF, which references getDuPageBySlug. */
-const findDuGlobal = cache(async (slug: 'du-theme-settings' | 'du-header' | 'du-footer') => {
+const findDuGlobal = cache(async (slug: 'du-theme-settings' | 'du-header' | 'du-footer' | 'du-grievance-settings') => {
   const payload = await getSafePayload()
   if (!payload) return null
   try {
-    return await payload.findGlobal({ slug, depth: 2 })
+    return await payload.findGlobal({ slug: slug as any, depth: 2 })
   } catch (e) {
     return null
   }
@@ -209,6 +209,7 @@ const findDuGlobal = cache(async (slug: 'du-theme-settings' | 'du-header' | 'du-
 export const getDuThemeSettings = () => findDuGlobal('du-theme-settings')
 export const getDuHeaderData = () => findDuGlobal('du-header')
 export const getDuFooterData = () => findDuGlobal('du-footer')
+export const getDuGrievanceSettingsData = () => findDuGlobal('du-grievance-settings')
 
 /** When Template 5 content last changed: the newest of any du-page and the header / footer globals. */
 export const getDuLastUpdated = cache(async (): Promise<string | null> => {

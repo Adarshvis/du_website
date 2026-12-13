@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react'
 
-export function SatisfactionForm({ ticketId }: { ticketId: number | string }) {
+export function SatisfactionForm({ ticketId, ticketStatus = 'resolved' }: { ticketId: number | string; ticketStatus?: string }) {
   const [rating, setRating] = useState(0)
   const [hoveredRating, setHoveredRating] = useState(0)
   const [comment, setComment] = useState('')
@@ -20,22 +20,42 @@ export function SatisfactionForm({ ticketId }: { ticketId: number | string }) {
     setLoading(true)
     setError('')
 
+    const trimmedComment = comment.trim()
     try {
-      const res = await fetch('/api/support/satisfaction', {
+      // Submit Ticket Feedback (populates `ticket-feedback` + `admin-notifications`),
+      // and when ticket is resolved also submit Satisfaction Survey (for CSAT dashboard).
+      const feedbackPromise = fetch(`/api/support/tickets/${ticketId}/feedback`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
         body: JSON.stringify({
-          ticketId,
           rating,
-          ...(comment.trim() ? { comment: comment.trim() } : {}),
+          ...(trimmedComment ? { comment: trimmedComment } : {}),
         }),
       })
 
-      if (res.ok) {
+      const satisfactionPromise =
+        ticketStatus === 'resolved'
+          ? fetch('/api/support/satisfaction', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              credentials: 'include',
+              body: JSON.stringify({
+                ticketId,
+                rating,
+                ...(trimmedComment ? { comment: trimmedComment } : {}),
+              }),
+            })
+          : Promise.resolve(null)
+
+      const [fbRes, satRes] = await Promise.all([feedbackPromise, satisfactionPromise])
+      const fbOk = fbRes.ok || fbRes.status === 409
+      const satOk = satRes === null || satRes.ok || satRes.status === 409
+
+      if (fbOk || satOk) {
         setSubmitted(true)
       } else {
-        const data = await res.json()
+        const data = await fbRes.json().catch(() => ({}))
         setError(data.error || 'Error submitting feedback.')
       }
     } catch {

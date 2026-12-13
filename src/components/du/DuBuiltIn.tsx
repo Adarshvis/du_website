@@ -13,6 +13,8 @@ import { Breadcrumb } from './DuPage'
 import { DuRichText } from './DuRichText'
 import { DuRuntime } from './DuRuntime'
 import { mediaOf } from '@/lib/payload'
+import type { SupportPortalConfig } from '@/lib/supportConfig'
+import { SupportPortalCta } from '../SupportPortalCta'
 
 function formatDate(iso?: string | null) {
   if (!iso) return null
@@ -390,7 +392,7 @@ export function DuAccessibilityCard() {
  * /help: page header "Help", then the CMS help page (du-pages "help", when there is one) and the Accessibility
  * card in a centred column. A leading heading block that only repeats the title is skipped (the header shows it).
  */
-export function DuHelpView({ page }: { page?: Any }) {
+export function DuHelpView({ page, supportPortal }: { page?: Any; supportPortal?: SupportPortalConfig | null }) {
   const title = str(page?.title) || 'Help'
   const crumbs = arr<{ label: string; url?: string }>(page?.breadcrumbs).filter((c) => str(c?.label))
   const blocks = arr(page?.layout)
@@ -408,6 +410,7 @@ export function DuHelpView({ page }: { page?: Any }) {
         </section>
         <div className="du-help">
           <DuBlocks blocks={body} />
+          <SupportPortalCta config={supportPortal} />
           <DuAccessibilityCard />
         </div>
       </main>

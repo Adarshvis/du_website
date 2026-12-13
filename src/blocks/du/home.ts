@@ -6,7 +6,7 @@
  * tables after the field path; nested arrays set a short dbName through `subTable` (see shared.ts).
  */
 import type { Block, SelectField } from 'payload'
-import { DU_MEDIA, duBlockFields, duImage, duLinkGroup, duLinksArray, subTable } from './shared'
+import { DU_MEDIA, duBlockFields, duColorField, duImage, duLinkGroup, duLinksArray, subTable } from './shared'
 import { ICON_PICKER, withLucideOptions, type LucideOptionValue } from '../../lib/lucideIcons'
 
 /** Inline-SVG + Lucide icon names available to du blocks (rendered by src/components/du/DuIcons.tsx). */
@@ -248,7 +248,22 @@ export const DuStats: Block = {
   interfaceName: 'DuStatsBlock',
   fields: duBlockFields(
     [
-      { name: 'kicker', type: 'text', label: 'Kicker (small uppercase title)', defaultValue: 'DU at a glance' },
+      {
+        type: 'row',
+        fields: [
+          { name: 'eyebrow', type: 'text', label: 'Eyebrow (small uppercase line)', defaultValue: 'University of Delhi', admin: { width: '50%' } },
+          { name: 'kicker', type: 'text', label: 'Heading', defaultValue: 'DU at a glance', admin: { width: '50%' } },
+        ],
+      },
+      { name: 'tagline', type: 'text', label: 'Tagline (italic subtitle)', defaultValue: 'A legacy of excellence, a commitment to the future' },
+      { name: 'showBackgroundImage', type: 'checkbox', label: 'Show background image', defaultValue: true },
+      duImage('backgroundImage', 'Background image', {
+        admin: {
+          description: 'Faded right-side background photo for this section. Leave empty to use the default campus image.',
+          condition: (_: unknown, siblingData: Record<string, unknown>) => siblingData?.showBackgroundImage !== false,
+        },
+      }),
+      duColorField('backgroundColor', 'Section background colour (optional)', '50%'),
       {
         name: 'items',
         type: 'array',

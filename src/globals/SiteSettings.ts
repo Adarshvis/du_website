@@ -318,5 +318,166 @@ export const SiteSettings: GlobalConfig = {
         },
       ],
     },
+    {
+      type: 'collapsible',
+      label: 'Support Portal & Helpdesk Settings',
+      admin: {
+        initCollapsed: true,
+        description:
+          'Configure user-facing Support Portal links/cards on /help and /contact-us, registration labels, contact fallbacks, and ticket category labels.',
+      },
+      fields: [
+        {
+          name: 'supportPortal',
+          type: 'group',
+          label: 'Support Portal',
+          fields: [
+            {
+              name: 'enabled',
+              type: 'checkbox',
+              defaultValue: true,
+              label: 'Show Support Helpdesk cards on /help and /contact-us',
+            },
+            {
+              type: 'row',
+              fields: [
+                {
+                  name: 'portalTitle',
+                  type: 'text',
+                  defaultValue: 'DU Support & Helpdesk',
+                  label: 'Portal Title',
+                  admin: { width: '50%' },
+                },
+                {
+                  name: 'helpHeading',
+                  type: 'text',
+                  defaultValue: 'Need Help or Want to Report an Issue?',
+                  label: '/help & /contact-us Card Heading',
+                  admin: { width: '50%' },
+                },
+              ],
+            },
+            {
+              name: 'portalSubtitle',
+              type: 'textarea',
+              defaultValue:
+                'Submit support requests, report an issue, or track an existing query. Our team will respond as soon as possible.',
+              label: 'Portal Hero Subtitle',
+            },
+            {
+              name: 'helpBody',
+              type: 'textarea',
+              defaultValue:
+                'Browse our Knowledge Base FAQs or submit a tracked support ticket to receive email updates from the University support team.',
+              label: '/help & /contact-us Card Description',
+            },
+            {
+              type: 'row',
+              fields: [
+                {
+                  name: 'newTicketLabel',
+                  type: 'text',
+                  defaultValue: 'Submit a Support Ticket',
+                  label: 'New Ticket Button Label',
+                  admin: { width: '34%' },
+                },
+                {
+                  name: 'trackLabel',
+                  type: 'text',
+                  defaultValue: 'Track My Tickets',
+                  label: 'Track Tickets Button Label',
+                  admin: { width: '33%' },
+                },
+                {
+                  name: 'faqLabel',
+                  type: 'text',
+                  defaultValue: 'Browse FAQ / Help',
+                  label: 'FAQ Button Label',
+                  admin: { width: '33%' },
+                },
+              ],
+            },
+            {
+              type: 'row',
+              fields: [
+                {
+                  name: 'supportEmail',
+                  type: 'text',
+                  label: 'Public Support Email',
+                  admin: { width: '50%', placeholder: 'support@du.ac.in' },
+                },
+                {
+                  name: 'supportPhone',
+                  type: 'text',
+                  label: 'Urgent Support Phone (optional)',
+                  admin: { width: '50%', placeholder: '+91 11 2766 7725' },
+                },
+              ],
+            },
+            {
+              type: 'row',
+              fields: [
+                {
+                  name: 'orgLabel',
+                  type: 'text',
+                  defaultValue: 'Department / College / Roll No.',
+                  label: 'Registration Affiliation Label',
+                  admin: { width: '50%' },
+                },
+                {
+                  name: 'orgPlaceholder',
+                  type: 'text',
+                  defaultValue: 'e.g. Department of Computer Science or Roll No.',
+                  label: 'Registration Affiliation Placeholder',
+                  admin: { width: '50%' },
+                },
+              ],
+            },
+            {
+              name: 'cat',
+              type: 'group',
+              label: 'Ticket Category Display Labels (mapped to plugin enums)',
+              fields: [
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'questionLabel', type: 'text', defaultValue: 'General / Admissions & Exams', label: 'Question Label', admin: { width: '50%' } },
+                    { name: 'questionDesc', type: 'text', defaultValue: 'Admissions, exams, general help', label: 'Question Description', admin: { width: '50%' } },
+                  ],
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'contentLabel', type: 'text', defaultValue: 'Website / Syllabus / Notice', label: 'Content Label', admin: { width: '50%' } },
+                    { name: 'contentDesc', type: 'text', defaultValue: 'Page, notice, or syllabus fix', label: 'Content Description', admin: { width: '50%' } },
+                  ],
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'bugLabel', type: 'text', defaultValue: 'Technical / Portal Issue', label: 'Bug Label', admin: { width: '50%' } },
+                    { name: 'bugDesc', type: 'text', defaultValue: 'Broken link or portal error', label: 'Bug Description', admin: { width: '50%' } },
+                  ],
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'featureLabel', type: 'text', defaultValue: 'New Service / Request', label: 'Feature Label', admin: { width: '50%' } },
+                    { name: 'featureDesc', type: 'text', defaultValue: 'Enhancement or new service', label: 'Feature Description', admin: { width: '50%' } },
+                  ],
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'hostingLabel', type: 'text', defaultValue: 'Account / Email / Access', label: 'Hosting / Access Label', admin: { width: '50%' } },
+                    { name: 'hostingDesc', type: 'text', defaultValue: 'Login, email, or access issue', label: 'Hosting / Access Description', admin: { width: '50%' } },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    },
   ],
 }

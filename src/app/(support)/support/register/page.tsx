@@ -1,8 +1,9 @@
 'use client'
 
-import React, { useState, useRef } from 'react'
+import React, { useState, useRef, useEffect } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
+import { resolveSupportPortalConfig } from '@/lib/supportConfig'
 
 export default function SupportRegisterPage() {
   const router = useRouter()
@@ -15,8 +16,24 @@ export default function SupportRegisterPage() {
   const [confirmPassword, setConfirmPassword] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
+  const [portalTitle, setPortalTitle] = useState('DU Support & Helpdesk')
+  const [orgLabel, setOrgLabel] = useState('Department / College / Roll No.')
+  const [orgPlaceholder, setOrgPlaceholder] = useState('e.g. Department of Computer Science or Roll No.')
   const loadedAt = useRef(Date.now())
   const honeypotRef = useRef<HTMLInputElement>(null)
+
+  useEffect(() => {
+    fetch('/api/globals/site-settings?depth=0')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((s) => {
+        if (!s) return
+        const cfg = resolveSupportPortalConfig(s)
+        setPortalTitle(cfg.portalTitle)
+        setOrgLabel(cfg.orgLabel)
+        setOrgPlaceholder(cfg.orgPlaceholder)
+      })
+      .catch(() => {})
+  }, [])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -98,7 +115,7 @@ export default function SupportRegisterPage() {
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
               </svg>
             </div>
-            <span className="text-lg font-semibold text-slate-900 dark:text-white">DU Support</span>
+            <span className="text-lg font-semibold text-slate-900 dark:text-white">{portalTitle}</span>
           </Link>
           <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Create an account</h1>
           <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
@@ -155,7 +172,7 @@ export default function SupportRegisterPage() {
           {/* Organization */}
           <div className="mb-5">
             <label htmlFor="company" className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
-              Organization / Department <span className="text-red-500">*</span>
+              {orgLabel} <span className="text-red-500">*</span>
             </label>
             <input
               id="company"
@@ -163,7 +180,7 @@ export default function SupportRegisterPage() {
               required
               value={company}
               onChange={(e) => setCompany(e.target.value)}
-              placeholder="Your organization or department"
+              placeholder={orgPlaceholder}
               className={inputClassName}
             />
           </div>

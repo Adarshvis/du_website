@@ -33,6 +33,7 @@ import { DuFacultiesBlock } from './DuFaculties'
 import { DuSitemapBlock } from './DuSitemap'
 import { DuContactBlock, DuLinkListBlock } from './DuContact'
 import { DuNoticeListBlock } from './DuNoticeList'
+import { DuGrievanceBlock } from './DuGrievance'
 
 const COMPONENTS: Record<string, (p: { block: Any; uid: string }) => React.ReactNode | Promise<React.ReactNode>> = {
   duHero: DuHeroBlock,
@@ -64,6 +65,7 @@ const COMPONENTS: Record<string, (p: { block: Any; uid: string }) => React.React
   duContact: DuContactBlock,
   duLinkList: DuLinkListBlock,
   duNoticeList: DuNoticeListBlock,
+  duGrievance: DuGrievanceBlock,
 }
 
 export function DuBlocks({ blocks }: { blocks: Any[] }) {
