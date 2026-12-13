@@ -142,7 +142,13 @@ const U = (re: RegExp) => byLabel(D.utility, re)
 
 /* ============================================================ du-header */
 const recog = [U(/Eminence/), U(/^NAAC/), U(/Grievance/)].map((x) => L(x.label, duHref(x.href)))
-const quick = [U(/Samarth/), U(/कुलगीत/), U(/UoD Foundation/), U(/Udhmodya/)].map((x) => L(x.label, duHref(x.href)))
+const quick = [
+  U(/Samarth/),
+  U(/कुलगीत/),
+  U(/UoD Foundation/),
+  U(/Udhmodya/),
+  L('Helpdesk', '/support'),
+].map((x) => L(x.label, duHref(x.href)))
 
 const directories = [
   {
@@ -260,6 +266,8 @@ const policyLinks = [
   L('Site Map', '/a-z'),
   L('Accessibility Statement', '/accessibility-statement'),
   L('Help', '/help'),
+  L('Support Portal', '/support'),
+  L('Support FAQ', '/support/faq'),
   L('Feedback', '/feedback'),
   L('Terms of Use', '/terms-of-use'),
   L('Copyright Policy', '/copyright-policy'),
@@ -495,7 +503,11 @@ const layout: any[] = [
   },
   {
     blockType: 'duStats',
+    eyebrow: 'University of Delhi',
     kicker: 'DU at a glance',
+    tagline: 'A legacy of excellence, a commitment to the future',
+    showBackgroundImage: true,
+    backgroundImage: await img('college'),
     items: [
       { icon: 'calendar', value: '1922', label: 'Established' },
       { icon: 'layers', value: '16', label: 'Faculties', url: duHref(st(/Faculties/).href) },

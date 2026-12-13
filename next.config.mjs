@@ -5,6 +5,7 @@ const UPLOAD_HARD_LIMIT_MB = Number(process.env.UPLOAD_HARD_LIMIT_MB) > 0 ? Numb
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  ...(process.env.NEXT_DIST_DIR ? { distDir: process.env.NEXT_DIST_DIR } : {}),
   reactStrictMode: true,
   experimental: {
     // Only used if a middleware.ts is ever added: Next then buffers request bodies for it and

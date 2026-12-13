@@ -71,7 +71,7 @@ const MENU_SECTION: Record<string, [string, Kind]> = {
   Alumni: ['alumni', 'rich'],
 }
 /** Pages that already have structured directories built by seed-du-pages (kept as they are). */
-const KEEP_SLUGS = new Set(['academics/colleges', 'departments'])
+const KEEP_SLUGS = new Set(['academics/colleges', 'departments', 'students-grievance-redressal'])
 const D: any = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'docs/du-redesign/mockup/data.json'), 'utf8'))
 /** du.ac.in news articles copied as pages (source "news:<articleid>"); others stay links to du.ac.in. */
 const NEWS_SLUG: Record<string, string> = {

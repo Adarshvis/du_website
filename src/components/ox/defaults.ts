@@ -115,6 +115,8 @@ export const DEFAULT_FOOTER_COLUMNS = [
     heading: 'Quick links',
     links: [
       l('Any questions?', '/contact'),
+      l('Support & Helpdesk', '/support'),
+      l('Support FAQ', '/support/faq'),
       l('Jobs and vacancies', '/careers'),
       l('Term dates', '/content-page'),
       l('Map', '/contact'),

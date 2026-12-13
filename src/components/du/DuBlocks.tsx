@@ -41,6 +41,7 @@ import { DuCareersBlock } from './DuCareers'
 import { DuDswBlock } from './DuDsw'
 import { DuCpcBlock } from './DuCpc'
 import type { SideNav } from './DuDataTable'
+import { DuGrievanceBlock } from './DuGrievance'
 
 const COMPONENTS: Record<string, (p: { block: Any; uid: string; sideNav?: SideNav }) => React.ReactNode | Promise<React.ReactNode>> = {
   duHero: DuHeroBlock,
@@ -80,6 +81,7 @@ const COMPONENTS: Record<string, (p: { block: Any; uid: string; sideNav?: SideNa
   duCareers: DuCareersBlock,
   duDsw: DuDswBlock,
   duCpc: DuCpcBlock,
+  duGrievance: DuGrievanceBlock,
 }
 
 export function DuBlocks({ blocks, sideNav }: { blocks: Any[]; sideNav?: SideNav }) {

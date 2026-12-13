@@ -1190,6 +1190,7 @@ export type SupportedTimezones =
 export interface Config {
   auth: {
     users: UserAuthOperations;
+    'support-clients': SupportClientAuthOperations;
   };
   blocks: {};
   collections: {
@@ -1199,6 +1200,7 @@ export interface Config {
     'uq-pages': UqPage;
     'du-pages': DuPage;
     'du-notices': DuNotice;
+    grievances: Grievance;
     news: News;
     events: Event;
     locations: Location;
@@ -1207,7 +1209,29 @@ export interface Config {
     'ub-media': UbMedia;
     'uq-media': UqMedia;
     'du-media': DuMedia;
+    'admin-notifications': AdminNotification;
+    'admin-roles': AdminRole;
     users: User;
+    tickets: Ticket;
+    'ticket-messages': TicketMessage;
+    'support-clients': SupportClient;
+    'canned-responses': CannedResponse;
+    'ticket-activity-log': TicketActivityLog;
+    'satisfaction-surveys': SatisfactionSurvey;
+    'knowledge-base': KnowledgeBase;
+    'ticket-feedback': TicketFeedback;
+    'ticket-collaborators': TicketCollaborator;
+    'notification-queue': NotificationQueue;
+    'automation-rules': AutomationRule;
+    'support-teams': SupportTeam;
+    'push-subscriptions': PushSubscription;
+    'support-counters': SupportCounter;
+    'auth-logs': AuthLog;
+    'email-logs': EmailLog;
+    'webhook-endpoints': WebhookEndpoint;
+    'sla-policies': SlaPolicy;
+    macros: Macro;
+    'pending-emails': PendingEmail;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -1221,6 +1245,7 @@ export interface Config {
     'uq-pages': UqPagesSelect<false> | UqPagesSelect<true>;
     'du-pages': DuPagesSelect<false> | DuPagesSelect<true>;
     'du-notices': DuNoticesSelect<false> | DuNoticesSelect<true>;
+    grievances: GrievancesSelect<false> | GrievancesSelect<true>;
     news: NewsSelect<false> | NewsSelect<true>;
     events: EventsSelect<false> | EventsSelect<true>;
     locations: LocationsSelect<false> | LocationsSelect<true>;
@@ -1229,7 +1254,29 @@ export interface Config {
     'ub-media': UbMediaSelect<false> | UbMediaSelect<true>;
     'uq-media': UqMediaSelect<false> | UqMediaSelect<true>;
     'du-media': DuMediaSelect<false> | DuMediaSelect<true>;
+    'admin-notifications': AdminNotificationsSelect<false> | AdminNotificationsSelect<true>;
+    'admin-roles': AdminRolesSelect<false> | AdminRolesSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
+    tickets: TicketsSelect<false> | TicketsSelect<true>;
+    'ticket-messages': TicketMessagesSelect<false> | TicketMessagesSelect<true>;
+    'support-clients': SupportClientsSelect<false> | SupportClientsSelect<true>;
+    'canned-responses': CannedResponsesSelect<false> | CannedResponsesSelect<true>;
+    'ticket-activity-log': TicketActivityLogSelect<false> | TicketActivityLogSelect<true>;
+    'satisfaction-surveys': SatisfactionSurveysSelect<false> | SatisfactionSurveysSelect<true>;
+    'knowledge-base': KnowledgeBaseSelect<false> | KnowledgeBaseSelect<true>;
+    'ticket-feedback': TicketFeedbackSelect<false> | TicketFeedbackSelect<true>;
+    'ticket-collaborators': TicketCollaboratorsSelect<false> | TicketCollaboratorsSelect<true>;
+    'notification-queue': NotificationQueueSelect<false> | NotificationQueueSelect<true>;
+    'automation-rules': AutomationRulesSelect<false> | AutomationRulesSelect<true>;
+    'support-teams': SupportTeamsSelect<false> | SupportTeamsSelect<true>;
+    'push-subscriptions': PushSubscriptionsSelect<false> | PushSubscriptionsSelect<true>;
+    'support-counters': SupportCountersSelect<false> | SupportCountersSelect<true>;
+    'auth-logs': AuthLogsSelect<false> | AuthLogsSelect<true>;
+    'email-logs': EmailLogsSelect<false> | EmailLogsSelect<true>;
+    'webhook-endpoints': WebhookEndpointsSelect<false> | WebhookEndpointsSelect<true>;
+    'sla-policies': SlaPoliciesSelect<false> | SlaPoliciesSelect<true>;
+    macros: MacrosSelect<false> | MacrosSelect<true>;
+    'pending-emails': PendingEmailsSelect<false> | PendingEmailsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -1256,6 +1303,8 @@ export interface Config {
     'du-theme-settings': DuThemeSetting;
     'du-header': DuHeader;
     'du-footer': DuFooter;
+    'du-grievance-settings': DuGrievanceSetting;
+    'admin-access-settings': AdminAccessSetting;
   };
   globalsSelect: {
     alerts: AlertsSelect<false> | AlertsSelect<true>;
@@ -1274,18 +1323,38 @@ export interface Config {
     'du-theme-settings': DuThemeSettingsSelect<false> | DuThemeSettingsSelect<true>;
     'du-header': DuHeaderSelect<false> | DuHeaderSelect<true>;
     'du-footer': DuFooterSelect<false> | DuFooterSelect<true>;
+    'du-grievance-settings': DuGrievanceSettingsSelect<false> | DuGrievanceSettingsSelect<true>;
+    'admin-access-settings': AdminAccessSettingsSelect<false> | AdminAccessSettingsSelect<true>;
   };
   locale: null;
   widgets: {
     collections: CollectionsWidget;
   };
-  user: User;
+  user: User | SupportClient;
   jobs: {
     tasks: unknown;
     workflows: unknown;
   };
 }
 export interface UserAuthOperations {
+  forgotPassword: {
+    email: string;
+    password: string;
+  };
+  login: {
+    email: string;
+    password: string;
+  };
+  registerFirstUser: {
+    email: string;
+    password: string;
+  };
+  unlock: {
+    email: string;
+    password: string;
+  };
+}
+export interface SupportClientAuthOperations {
   forgotPassword: {
     email: string;
     password: string;
@@ -67234,6 +67303,7 @@ export interface DuPage {
         | DuContactBlock
         | DuLinkListBlock
         | DuNoticeListBlock
+        | DuGrievanceBlock
       )[]
     | null;
   updatedAt: string;
@@ -67808,7 +67878,18 @@ export interface DuFocusBlock {
  * via the `definition` "DuStatsBlock".
  */
 export interface DuStatsBlock {
+  eyebrow?: string | null;
   kicker?: string | null;
+  tagline?: string | null;
+  showBackgroundImage?: boolean | null;
+  /**
+   * Faded right-side background photo for this section. Leave empty to use the default campus image.
+   */
+  backgroundImage?: (number | null) | DuMedia;
+  /**
+   * Pick a colour or paste a hex value. Leave empty for the DU default.
+   */
+  backgroundColor?: string | null;
   items?:
     | {
         /**
@@ -68789,6 +68870,23 @@ export interface DuNoticeListBlock {
   blockType: 'duNoticeList';
 }
 /**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuGrievanceBlock".
+ */
+export interface DuGrievanceBlock {
+  /**
+   * Leave blank to use Globals -> Template 5: Grievance Portal settings (/du-admin/globals/du-grievance-settings), where all fields, dropdown options, OTP, uploads and notifications are configured.
+   */
+  title?: string | null;
+  kicker?: string | null;
+  intro?: string | null;
+  sectionHeading?: string | null;
+  showHelpLinks?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'duGrievance';
+}
+/**
  * Every notice, press release, Spotlight item, lecture, media clipping, exam notice and event. Choose its one category; tick "Also show in Latest" for what matters right now. Automatic: "New" shows for 7 days, the home page shows the newest 20 per tab (pinned first), a tab hides when its category has nothing from the last 12 months, and notices move to the archive when a new session starts on 1 October.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -68829,6 +68927,263 @@ export interface DuNotice {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
+}
+/**
+ * Student, faculty, non-teaching employee, and guest grievances submitted through Template 5 Student Grievance Redressal.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "grievances".
+ */
+export interface Grievance {
+  id: number;
+  referenceNumber: string;
+  status: 'submitted' | 'under_review' | 'in_progress' | 'resolved' | 'rejected' | 'closed';
+  assignedTo?: (number | null) | User;
+  /**
+   * Officers matched automatically by Department / Category rules or added manually for cross-desk visibility.
+   */
+  routedUsers?: (number | User)[] | null;
+  resolutionNotes?: string | null;
+  memberType?: string | null;
+  memberTypeLabel?: string | null;
+  memberId?: string | null;
+  rollNo?: string | null;
+  applicantName: string;
+  contactNo?: string | null;
+  email: string;
+  emailVerified?: boolean | null;
+  address?: string | null;
+  programme?: string | null;
+  college?: string | null;
+  studentLevel?: string | null;
+  organizationUnitCode?: string | null;
+  organizationUnitName?: string | null;
+  categoryGroup?: string | null;
+  categoryGroupLabel?: string | null;
+  category?: string | null;
+  categoryLabel?: string | null;
+  grievanceLevel?: string | null;
+  grievancePriority?: string | null;
+  description: string;
+  proposedSolution?: string | null;
+  hasAttachment?: boolean | null;
+  document?: (number | null) | Media;
+  declarationAccepted?: boolean | null;
+  /**
+   * Values for any additional custom fields added in Template 5: Grievance Portal settings.
+   */
+  extraFields?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  submissionMeta?: {
+    ipAddress?: string | null;
+    userAgent?: string | null;
+    routingSummary?: string | null;
+    supportTicketNumber?: string | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "users".
+ */
+export interface User {
+  id: number;
+  name?: string | null;
+  /**
+   * Mobile number with country code used to receive two-step verification OTPs via SMS when chosen on login.
+   */
+  phone?: string | null;
+  /**
+   * Controls which CMS sections this user sees and which departments/topics of Student Grievances they handle.
+   */
+  assignedRole?: (number | null) | AdminRole;
+  departmentLabel?: string | null;
+  /**
+   * Use Assigned Permission Role above for granular control.
+   */
+  role: 'admin' | 'editor';
+  inviteStatus?: ('active' | 'pending' | 'suspended') | null;
+  /**
+   * When checked while creating a user, sends an onboarding link so the officer sets their own login password.
+   */
+  sendInviteOnCreate?: boolean | null;
+  /**
+   * Optional: narrow or extend the Departments, Colleges, or Grievance Categories accessible to this specific officer.
+   */
+  userGrievanceOverrides?: {
+    overrideRoleScope?: boolean | null;
+    allowedOrgUnitCodes?:
+      | {
+          [k: string]: unknown;
+        }
+      | unknown[]
+      | string
+      | number
+      | boolean
+      | null;
+    allowedCategoryGroups?:
+      | {
+          [k: string]: unknown;
+        }
+      | unknown[]
+      | string
+      | number
+      | boolean
+      | null;
+    allowedCategories?:
+      | {
+          [k: string]: unknown;
+        }
+      | unknown[]
+      | string
+      | number
+      | boolean
+      | null;
+    allowedColleges?:
+      | {
+          [k: string]: unknown;
+        }
+      | unknown[]
+      | string
+      | number
+      | boolean
+      | null;
+    subjectKeywords?: string | null;
+  };
+  /**
+   * Requires a 6-digit verification code via Email or Phone after password login.
+   */
+  twoFactorEnabled?: boolean | null;
+  inviteSentAt?: string | null;
+  inviteExpiresAt?: string | null;
+  inviteTokenHash?: string | null;
+  twoFactorCodeHash?: string | null;
+  twoFactorExpiresAt?: string | null;
+  twoFactorChannel?: string | null;
+  twoFactorAttempts?: number | null;
+  twoFactorChallengeId?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  email: string;
+  resetPasswordToken?: string | null;
+  resetPasswordExpiration?: string | null;
+  salt?: string | null;
+  hash?: string | null;
+  resetPasswordRequestedAt?: string | null;
+  loginAttempts?: number | null;
+  lockUntil?: string | null;
+  sessions?:
+    | {
+        id: string;
+        createdAt?: string | null;
+        expiresAt: string;
+      }[]
+    | null;
+  password?: string | null;
+  collection: 'users';
+}
+/**
+ * Define admin roles, module permissions, and departmental / issue-subject grievance scopes & automatic routing rules.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "admin-roles".
+ */
+export interface AdminRole {
+  id: number;
+  name: string;
+  slug: string;
+  isSuperAdmin?: boolean | null;
+  description?: string | null;
+  grievancesAccess: 'none' | 'view' | 'manage' | 'full';
+  grievanceSettingsAccess: 'none' | 'view' | 'manage';
+  usersAndRolesAccess: 'none' | 'view' | 'manage' | 'full';
+  duContentAccess: 'none' | 'view' | 'manage' | 'full';
+  sharedContentAccess: 'none' | 'view' | 'manage' | 'full';
+  menusAndThemeAccess: 'none' | 'view' | 'manage';
+  supportAccess: 'none' | 'view' | 'manage' | 'full';
+  /**
+   * Defaults to Content access if set.
+   */
+  mediaAccess?: ('none' | 'view' | 'manage' | 'full') | null;
+  canUpdateGrievanceStatus?: boolean | null;
+  canReassignGrievance?: boolean | null;
+  canDeleteGrievance?: boolean | null;
+  grievanceScopeMode: 'none' | 'assigned_only' | 'scoped' | 'all';
+  /**
+   * OR mode grants access if ANY selected Department, College, Category, or Keyword matches. AND mode requires ALL populated filters to match.
+   */
+  grievanceMatchMode?: ('match_configured' | 'strict_all') | null;
+  autoAssignNewGrievances?: boolean | null;
+  sendEmailOnRoute?: boolean | null;
+  sendBellOnRoute?: boolean | null;
+  allowedOrgUnitCodes?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  allowedCategoryGroups?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  allowedCategories?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  allowedColleges?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  allowedMemberTypes?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  allowedStudentLevels?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  /**
+   * Matches grievances whose Description or Proposed Solution mentions any listed keyword.
+   */
+  subjectKeywords?: string | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -68918,12 +69273,161 @@ export interface Location {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users".
+ * via the `definition` "admin-notifications".
  */
-export interface User {
+export interface AdminNotification {
   id: number;
-  name?: string | null;
-  role: 'admin' | 'editor';
+  title: string;
+  message?: string | null;
+  type?:
+    | (
+        | 'info'
+        | 'new_ticket'
+        | 'client_message'
+        | 'quote_request'
+        | 'urgent_ticket'
+        | 'post_published'
+        | 'satisfaction'
+        | 'sla_alert'
+        | 'grievance'
+      )
+    | null;
+  link?: string | null;
+  recipient?: (number | null) | User;
+  read?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tickets".
+ */
+export interface Ticket {
+  id: number;
+  subject: string;
+  status?: ('open' | 'waiting_client' | 'resolved' | 'closed' | 'escalated') | null;
+  priority?: ('low' | 'normal' | 'high' | 'urgent') | null;
+  client: number | SupportClient;
+  billingType?: ('hourly' | 'flat') | null;
+  flatRateAmount?: number | null;
+  billedAmount?: number | null;
+  paymentStatus?: ('unpaid' | 'partial' | 'paid') | null;
+  paidAt?: string | null;
+  /**
+   * Empty until the ticket is resolved. Cleared if reopened.
+   */
+  aiSummary?: string | null;
+  aiSummaryGeneratedAt?: string | null;
+  aiSummaryStatus?: ('pending' | 'done' | 'error') | null;
+  firstResponseAt?: string | null;
+  resolvedAt?: string | null;
+  slaFirstResponseDue?: string | null;
+  slaResolutionDue?: string | null;
+  slaFirstResponseBreached?: boolean | null;
+  slaResolutionBreached?: boolean | null;
+  slaPausedAt?: string | null;
+  chatSession?: string | null;
+  lastClientReadAt?: string | null;
+  lastAdminReadAt?: string | null;
+  lastClientMessageAt?: string | null;
+  mergedInto?: (number | null) | Ticket;
+  autoCloseRemindedAt?: string | null;
+  /**
+   * Hard deadline set by a manual reminder. The ticket closes after this date without a client reply.
+   */
+  autoCloseScheduledAt?: string | null;
+  waitingSince?: string | null;
+  relanceDelayDays?: ('1' | '2' | '3') | null;
+  satisfactionRemindedAt?: string | null;
+  ticketNumber?: string | null;
+  slaPolicy?: (number | null) | SlaPolicy;
+  category?: ('bug' | 'content' | 'feature' | 'question' | 'hosting') | null;
+  assignedTo?: (number | null) | User;
+  team?: (number | null) | SupportTeam;
+  source?: ('portal' | 'live-chat' | 'email' | 'admin' | 'whatsapp' | 'messenger') | null;
+  tags?:
+    | (
+        | 'urgent-client'
+        | 'facturable'
+        | 'bug-critique'
+        | 'attente-info'
+        | 'evolution'
+        | 'maintenance'
+        | 'design'
+        | 'seo'
+        | 'sms'
+        | 'whatsapp'
+      )[]
+    | null;
+  relatedTickets?: (number | Ticket)[] | null;
+  snoozeUntil?: string | null;
+  billable?: boolean | null;
+  /**
+   * Automatically disabled for flat-fee tickets
+   */
+  showTimeToClient?: boolean | null;
+  totalTimeMinutes?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "support-clients".
+ */
+export interface SupportClient {
+  id: number;
+  company: string;
+  phone?: string | null;
+  firstName: string;
+  lastName: string;
+  city?: string | null;
+  country?: string | null;
+  additionalContacts?:
+    | {
+        email: string;
+        name?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Internal account notes (visible to admins only)
+   */
+  opportunities?: string | null;
+  tier?: ('free' | 'basic' | 'pro' | 'enterprise') | null;
+  accountManager?: (number | null) | User;
+  /**
+   * Email verification on every login
+   */
+  twoFactorEnabled?: boolean | null;
+  twoFactorCode?: string | null;
+  twoFactorExpiry?: string | null;
+  twoFactorVerifiedAt?: string | null;
+  googleId?: string | null;
+  /**
+   * Receive an email on every support reply
+   */
+  notifyOnReply?: boolean | null;
+  /**
+   * Receive an email when a ticket status changes
+   */
+  notifyOnStatusChange?: boolean | null;
+  /**
+   * Receive an email for ticket reminders
+   */
+  notifyReminders?: boolean | null;
+  /**
+   * Receive an email when a ticket is resolved
+   */
+  notifyResolution?: boolean | null;
+  /**
+   * Receive news and product updates
+   */
+  notifyNews?: boolean | null;
+  notificationFrequency?: ('immediate' | 'daily' | 'weekly') | null;
+  /**
+   * Visible to admins only
+   */
+  notes?: string | null;
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -68942,7 +69446,490 @@ export interface User {
       }[]
     | null;
   password?: string | null;
-  collection: 'users';
+  collection: 'support-clients';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sla-policies".
+ */
+export interface SlaPolicy {
+  id: number;
+  /**
+   * E.g. Standard, Premium, Urgent
+   */
+  name: string;
+  /**
+   * Target time in minutes for first response
+   */
+  firstResponseTime: number;
+  /**
+   * Target time in minutes for full resolution
+   */
+  resolutionTime: number;
+  /**
+   * Ticket priority this policy applies to
+   */
+  priority: 'low' | 'normal' | 'high' | 'urgent';
+  /**
+   * Count business hours only (Mon-Fri, 9am-6pm)
+   */
+  businessHoursOnly?: boolean | null;
+  /**
+   * Automatically notify when SLA is breached
+   */
+  escalateOnBreach?: boolean | null;
+  /**
+   * User to notify when SLA is breached
+   */
+  escalateTo?: (number | null) | User;
+  /**
+   * Use this policy for tickets without an explicit SLA (matched by priority)
+   */
+  isDefault?: boolean | null;
+  /**
+   * Scope this policy to a team — overrides the default policy
+   */
+  team?: (number | null) | SupportTeam;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "support-teams".
+ */
+export interface SupportTeam {
+  id: number;
+  name: string;
+  description?: string | null;
+  members?: (number | User)[] | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ticket-messages".
+ */
+export interface TicketMessage {
+  id: number;
+  ticket: number | Ticket;
+  body: string;
+  bodyHtml?: string | null;
+  authorType?: ('client' | 'admin' | 'email') | null;
+  authorClient?: (number | null) | SupportClient;
+  attachments?:
+    | {
+        file: number | Media;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * If set, the message is sent using this alias instead of the authenticated agent
+   */
+  fromAlias?: string | null;
+  isInternal?: boolean | null;
+  isSolution?: boolean | null;
+  mentions?: (number | User)[] | null;
+  skipNotification?: boolean | null;
+  scheduledAt?: string | null;
+  scheduledSent?: boolean | null;
+  editedAt?: string | null;
+  deletedAt?: string | null;
+  emailSentAt?: string | null;
+  emailSentTo?: string | null;
+  emailOpenedAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "canned-responses".
+ */
+export interface CannedResponse {
+  id: number;
+  /**
+   * Short name to identify the canned reply (e.g. "Acknowledgement")
+   */
+  title: string;
+  category?: ('general' | 'bug' | 'content' | 'feature' | 'hosting' | 'closing') | null;
+  /**
+   * Use {{clientName}} for the client first name, {{ticketNumber}} for the ticket number
+   */
+  body: string;
+  sortOrder?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ticket-activity-log".
+ */
+export interface TicketActivityLog {
+  id: number;
+  ticket: number | Ticket;
+  /**
+   * Ex: status_changed, priority_changed, assigned, merged
+   */
+  action: string;
+  /**
+   * Ex: "status: open → in_progress"
+   */
+  detail?: string | null;
+  actorType?: ('admin' | 'client' | 'system') | null;
+  actorEmail?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "satisfaction-surveys".
+ */
+export interface SatisfactionSurvey {
+  id: number;
+  /**
+   * Support ticket or live chat session
+   */
+  source: 'ticket' | 'live-chat';
+  ticket?: (number | null) | Ticket;
+  /**
+   * Live chat session ID
+   */
+  chatSession?: string | null;
+  client: number | SupportClient;
+  /**
+   * 1 = Very dissatisfied, 5 = Very satisfied (CSAT)
+   */
+  rating?: number | null;
+  /**
+   * "Would you recommend us?" — promoter 9-10, passive 7-8, detractor 0-6
+   */
+  nps?: number | null;
+  /**
+   * Free-text client feedback
+   */
+  comment?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "knowledge-base".
+ */
+export interface KnowledgeBase {
+  id: number;
+  title: string;
+  /**
+   * URL-friendly identifier (auto-generated from title if empty)
+   */
+  slug: string;
+  category: 'getting-started' | 'tickets' | 'account' | 'billing' | 'technical' | 'general';
+  /**
+   * Short summary displayed in lists
+   */
+  excerpt?: string | null;
+  body: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  published?: boolean | null;
+  popular?: boolean | null;
+  sortOrder?: number | null;
+  helpfulYes?: number | null;
+  helpfulNo?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ticket-feedback".
+ */
+export interface TicketFeedback {
+  id: number;
+  ticket: number | Ticket;
+  /**
+   * 1 = very dissatisfied, 5 = very satisfied
+   */
+  rating: number;
+  /**
+   * Optional client comment
+   */
+  comment?: string | null;
+  client?: (number | null) | SupportClient;
+  submittedFrom?: ('portal' | 'email' | 'admin') | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ticket-collaborators".
+ */
+export interface TicketCollaborator {
+  id: number;
+  ticket: number | Ticket;
+  client: number | SupportClient;
+  /**
+   * Snapshot of the invited email at invitation time
+   */
+  email?: string | null;
+  role?: ('viewer' | 'collaborator') | null;
+  invitedBy:
+    | {
+        relationTo: 'users';
+        value: number | User;
+      }
+    | {
+        relationTo: 'support-clients';
+        value: number | SupportClient;
+      };
+  acceptedAt?: string | null;
+  invitationToken?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "notification-queue".
+ */
+export interface NotificationQueue {
+  id: number;
+  client: number | SupportClient;
+  type?: string | null;
+  title?: string | null;
+  message?: string | null;
+  ticket?: (number | null) | Ticket;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "automation-rules".
+ */
+export interface AutomationRule {
+  id: number;
+  name: string;
+  enabled?: boolean | null;
+  event?: ('ticket_created' | 'ticket_updated' | 'ticket_status_changed') | null;
+  matchType?: ('all' | 'any') | null;
+  order?: number | null;
+  conditions?:
+    | {
+        field: 'status' | 'priority' | 'category' | 'source' | 'subject';
+        operator: 'equals' | 'not_equals' | 'contains';
+        value: string;
+        id?: string | null;
+      }[]
+    | null;
+  actions?:
+    | {
+        type: 'set_status' | 'set_priority' | 'set_category' | 'assign' | 'add_tag';
+        value: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "push-subscriptions".
+ */
+export interface PushSubscription {
+  id: number;
+  user?: (number | null) | User;
+  endpoint: string;
+  p256dh?: string | null;
+  auth?: string | null;
+  userAgent?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "support-counters".
+ */
+export interface SupportCounter {
+  id: number;
+  key: string;
+  nextValue: number;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "auth-logs".
+ */
+export interface AuthLog {
+  id: number;
+  email: string;
+  success?: boolean | null;
+  action: 'login' | 'logout' | 'forgot-password' | 'register';
+  /**
+   * Failure reason (wrong password, locked account, etc.)
+   */
+  errorReason?: string | null;
+  ipAddress?: string | null;
+  userAgent?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "email-logs".
+ */
+export interface EmailLog {
+  id: number;
+  status: 'success' | 'ignored' | 'error';
+  /**
+   * Action taken (ticket_created, message_added, ignored, error...)
+   */
+  action?: string | null;
+  senderEmail?: string | null;
+  senderName?: string | null;
+  subject?: string | null;
+  /**
+   * TO field (may be empty)
+   */
+  recipientEmail?: string | null;
+  /**
+   * CC field
+   */
+  cc?: string | null;
+  /**
+   * Number of created or updated ticket
+   */
+  ticketNumber?: string | null;
+  /**
+   * Error message if failed
+   */
+  errorMessage?: string | null;
+  /**
+   * Attachment metadata [{filename, size, contentType}]
+   */
+  attachments?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  /**
+   * HTTP response status code
+   */
+  httpStatus?: number | null;
+  /**
+   * Processing time in ms
+   */
+  processingTimeMs?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "webhook-endpoints".
+ */
+export interface WebhookEndpoint {
+  id: number;
+  /**
+   * E.g. Slack notifications, n8n workflow...
+   */
+  name: string;
+  /**
+   * HTTPS webhook URL to call (POST). Private and loopback addresses are rejected.
+   */
+  url: string;
+  /**
+   * Optional secret for signing payloads (HMAC-SHA256, X-Webhook-Signature header)
+   */
+  secret?: string | null;
+  /**
+   * Events that trigger this webhook
+   */
+  events: ('ticket_created' | 'ticket_resolved' | 'ticket_replied' | 'ticket_assigned' | 'sla_breached')[];
+  active?: boolean | null;
+  lastTriggeredAt?: string | null;
+  lastStatus?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "macros".
+ */
+export interface Macro {
+  id: number;
+  /**
+   * Short name to identify the macro (e.g. "Close & thank")
+   */
+  name: string;
+  /**
+   * Optional description of what this macro does
+   */
+  description?: string | null;
+  /**
+   * Ordered list of actions to run
+   */
+  actions: {
+    type: 'set_status' | 'set_priority' | 'add_tag' | 'send_reply' | 'assign';
+    /**
+     * Status, priority, tag, reply body, or user ID depending on type
+     */
+    value: string;
+    id?: string | null;
+  }[];
+  sortOrder?: number | null;
+  /**
+   * Disable to hide the macro without deleting it
+   */
+  isActive?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pending-emails".
+ */
+export interface PendingEmail {
+  id: number;
+  senderEmail: string;
+  senderName?: string | null;
+  subject: string;
+  rawSubject?: string | null;
+  body: string;
+  bodyHtml?: string | null;
+  client?: (number | null) | SupportClient;
+  attachments?:
+    | {
+        file: number | Media;
+        id?: string | null;
+      }[]
+    | null;
+  status?: ('pending' | 'processed' | 'ignored') | null;
+  processedAction?: ('ticket_created' | 'message_added' | 'ignored') | null;
+  processedTicket?: (number | null) | Ticket;
+  processedAt?: string | null;
+  suggestedTickets?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  cc?: string | null;
+  recipientEmail?: string | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -68993,6 +69980,10 @@ export interface PayloadLockedDocument {
         value: number | DuNotice;
       } | null)
     | ({
+        relationTo: 'grievances';
+        value: number | Grievance;
+      } | null)
+    | ({
         relationTo: 'news';
         value: number | News;
       } | null)
@@ -69025,14 +70016,107 @@ export interface PayloadLockedDocument {
         value: number | DuMedia;
       } | null)
     | ({
+        relationTo: 'admin-notifications';
+        value: number | AdminNotification;
+      } | null)
+    | ({
+        relationTo: 'admin-roles';
+        value: number | AdminRole;
+      } | null)
+    | ({
         relationTo: 'users';
         value: number | User;
+      } | null)
+    | ({
+        relationTo: 'tickets';
+        value: number | Ticket;
+      } | null)
+    | ({
+        relationTo: 'ticket-messages';
+        value: number | TicketMessage;
+      } | null)
+    | ({
+        relationTo: 'support-clients';
+        value: number | SupportClient;
+      } | null)
+    | ({
+        relationTo: 'canned-responses';
+        value: number | CannedResponse;
+      } | null)
+    | ({
+        relationTo: 'ticket-activity-log';
+        value: number | TicketActivityLog;
+      } | null)
+    | ({
+        relationTo: 'satisfaction-surveys';
+        value: number | SatisfactionSurvey;
+      } | null)
+    | ({
+        relationTo: 'knowledge-base';
+        value: number | KnowledgeBase;
+      } | null)
+    | ({
+        relationTo: 'ticket-feedback';
+        value: number | TicketFeedback;
+      } | null)
+    | ({
+        relationTo: 'ticket-collaborators';
+        value: number | TicketCollaborator;
+      } | null)
+    | ({
+        relationTo: 'notification-queue';
+        value: number | NotificationQueue;
+      } | null)
+    | ({
+        relationTo: 'automation-rules';
+        value: number | AutomationRule;
+      } | null)
+    | ({
+        relationTo: 'support-teams';
+        value: number | SupportTeam;
+      } | null)
+    | ({
+        relationTo: 'push-subscriptions';
+        value: number | PushSubscription;
+      } | null)
+    | ({
+        relationTo: 'support-counters';
+        value: number | SupportCounter;
+      } | null)
+    | ({
+        relationTo: 'auth-logs';
+        value: number | AuthLog;
+      } | null)
+    | ({
+        relationTo: 'email-logs';
+        value: number | EmailLog;
+      } | null)
+    | ({
+        relationTo: 'webhook-endpoints';
+        value: number | WebhookEndpoint;
+      } | null)
+    | ({
+        relationTo: 'sla-policies';
+        value: number | SlaPolicy;
+      } | null)
+    | ({
+        relationTo: 'macros';
+        value: number | Macro;
+      } | null)
+    | ({
+        relationTo: 'pending-emails';
+        value: number | PendingEmail;
       } | null);
   globalSlug?: string | null;
-  user: {
-    relationTo: 'users';
-    value: number | User;
-  };
+  user:
+    | {
+        relationTo: 'users';
+        value: number | User;
+      }
+    | {
+        relationTo: 'support-clients';
+        value: number | SupportClient;
+      };
   updatedAt: string;
   createdAt: string;
 }
@@ -69042,10 +70126,15 @@ export interface PayloadLockedDocument {
  */
 export interface PayloadPreference {
   id: number;
-  user: {
-    relationTo: 'users';
-    value: number | User;
-  };
+  user:
+    | {
+        relationTo: 'users';
+        value: number | User;
+      }
+    | {
+        relationTo: 'support-clients';
+        value: number | SupportClient;
+      };
   key?: string | null;
   value?:
     | {
@@ -94835,6 +95924,7 @@ export interface DuPagesSelect<T extends boolean = true> {
         duContact?: T | DuContactBlockSelect<T>;
         duLinkList?: T | DuLinkListBlockSelect<T>;
         duNoticeList?: T | DuNoticeListBlockSelect<T>;
+        duGrievance?: T | DuGrievanceBlockSelect<T>;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -95009,7 +96099,12 @@ export interface DuFocusBlockSelect<T extends boolean = true> {
  * via the `definition` "DuStatsBlock_select".
  */
 export interface DuStatsBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
   kicker?: T;
+  tagline?: T;
+  showBackgroundImage?: T;
+  backgroundImage?: T;
+  backgroundColor?: T;
   items?:
     | T
     | {
@@ -95414,6 +96509,19 @@ export interface DuNoticeListBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DuGrievanceBlock_select".
+ */
+export interface DuGrievanceBlockSelect<T extends boolean = true> {
+  title?: T;
+  kicker?: T;
+  intro?: T;
+  sectionHeading?: T;
+  showHelpLinks?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "du-notices_select".
  */
 export interface DuNoticesSelect<T extends boolean = true> {
@@ -95428,6 +96536,53 @@ export interface DuNoticesSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "grievances_select".
+ */
+export interface GrievancesSelect<T extends boolean = true> {
+  referenceNumber?: T;
+  status?: T;
+  assignedTo?: T;
+  routedUsers?: T;
+  resolutionNotes?: T;
+  memberType?: T;
+  memberTypeLabel?: T;
+  memberId?: T;
+  rollNo?: T;
+  applicantName?: T;
+  contactNo?: T;
+  email?: T;
+  emailVerified?: T;
+  address?: T;
+  programme?: T;
+  college?: T;
+  studentLevel?: T;
+  organizationUnitCode?: T;
+  organizationUnitName?: T;
+  categoryGroup?: T;
+  categoryGroupLabel?: T;
+  category?: T;
+  categoryLabel?: T;
+  grievanceLevel?: T;
+  grievancePriority?: T;
+  description?: T;
+  proposedSolution?: T;
+  hasAttachment?: T;
+  document?: T;
+  declarationAccepted?: T;
+  extraFields?: T;
+  submissionMeta?:
+    | T
+    | {
+        ipAddress?: T;
+        userAgent?: T;
+        routingSummary?: T;
+        supportTicketNumber?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -95852,11 +97007,84 @@ export interface DuMediaSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "admin-notifications_select".
+ */
+export interface AdminNotificationsSelect<T extends boolean = true> {
+  title?: T;
+  message?: T;
+  type?: T;
+  link?: T;
+  recipient?: T;
+  read?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "admin-roles_select".
+ */
+export interface AdminRolesSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  isSuperAdmin?: T;
+  description?: T;
+  grievancesAccess?: T;
+  grievanceSettingsAccess?: T;
+  usersAndRolesAccess?: T;
+  duContentAccess?: T;
+  sharedContentAccess?: T;
+  menusAndThemeAccess?: T;
+  supportAccess?: T;
+  mediaAccess?: T;
+  canUpdateGrievanceStatus?: T;
+  canReassignGrievance?: T;
+  canDeleteGrievance?: T;
+  grievanceScopeMode?: T;
+  grievanceMatchMode?: T;
+  autoAssignNewGrievances?: T;
+  sendEmailOnRoute?: T;
+  sendBellOnRoute?: T;
+  allowedOrgUnitCodes?: T;
+  allowedCategoryGroups?: T;
+  allowedCategories?: T;
+  allowedColleges?: T;
+  allowedMemberTypes?: T;
+  allowedStudentLevels?: T;
+  subjectKeywords?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
   name?: T;
+  phone?: T;
+  assignedRole?: T;
+  departmentLabel?: T;
   role?: T;
+  inviteStatus?: T;
+  sendInviteOnCreate?: T;
+  userGrievanceOverrides?:
+    | T
+    | {
+        overrideRoleScope?: T;
+        allowedOrgUnitCodes?: T;
+        allowedCategoryGroups?: T;
+        allowedCategories?: T;
+        allowedColleges?: T;
+        subjectKeywords?: T;
+      };
+  twoFactorEnabled?: T;
+  inviteSentAt?: T;
+  inviteExpiresAt?: T;
+  inviteTokenHash?: T;
+  twoFactorCodeHash?: T;
+  twoFactorExpiresAt?: T;
+  twoFactorChannel?: T;
+  twoFactorAttempts?: T;
+  twoFactorChallengeId?: T;
   updatedAt?: T;
   createdAt?: T;
   email?: T;
@@ -95874,6 +97102,409 @@ export interface UsersSelect<T extends boolean = true> {
         createdAt?: T;
         expiresAt?: T;
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tickets_select".
+ */
+export interface TicketsSelect<T extends boolean = true> {
+  subject?: T;
+  status?: T;
+  priority?: T;
+  client?: T;
+  billingType?: T;
+  flatRateAmount?: T;
+  billedAmount?: T;
+  paymentStatus?: T;
+  paidAt?: T;
+  aiSummary?: T;
+  aiSummaryGeneratedAt?: T;
+  aiSummaryStatus?: T;
+  firstResponseAt?: T;
+  resolvedAt?: T;
+  slaFirstResponseDue?: T;
+  slaResolutionDue?: T;
+  slaFirstResponseBreached?: T;
+  slaResolutionBreached?: T;
+  slaPausedAt?: T;
+  chatSession?: T;
+  lastClientReadAt?: T;
+  lastAdminReadAt?: T;
+  lastClientMessageAt?: T;
+  mergedInto?: T;
+  autoCloseRemindedAt?: T;
+  autoCloseScheduledAt?: T;
+  waitingSince?: T;
+  relanceDelayDays?: T;
+  satisfactionRemindedAt?: T;
+  ticketNumber?: T;
+  slaPolicy?: T;
+  category?: T;
+  assignedTo?: T;
+  team?: T;
+  source?: T;
+  tags?: T;
+  relatedTickets?: T;
+  snoozeUntil?: T;
+  billable?: T;
+  showTimeToClient?: T;
+  totalTimeMinutes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ticket-messages_select".
+ */
+export interface TicketMessagesSelect<T extends boolean = true> {
+  ticket?: T;
+  body?: T;
+  bodyHtml?: T;
+  authorType?: T;
+  authorClient?: T;
+  attachments?:
+    | T
+    | {
+        file?: T;
+        id?: T;
+      };
+  fromAlias?: T;
+  isInternal?: T;
+  isSolution?: T;
+  mentions?: T;
+  skipNotification?: T;
+  scheduledAt?: T;
+  scheduledSent?: T;
+  editedAt?: T;
+  deletedAt?: T;
+  emailSentAt?: T;
+  emailSentTo?: T;
+  emailOpenedAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "support-clients_select".
+ */
+export interface SupportClientsSelect<T extends boolean = true> {
+  company?: T;
+  phone?: T;
+  firstName?: T;
+  lastName?: T;
+  city?: T;
+  country?: T;
+  additionalContacts?:
+    | T
+    | {
+        email?: T;
+        name?: T;
+        id?: T;
+      };
+  opportunities?: T;
+  tier?: T;
+  accountManager?: T;
+  twoFactorEnabled?: T;
+  twoFactorCode?: T;
+  twoFactorExpiry?: T;
+  twoFactorVerifiedAt?: T;
+  googleId?: T;
+  notifyOnReply?: T;
+  notifyOnStatusChange?: T;
+  notifyReminders?: T;
+  notifyResolution?: T;
+  notifyNews?: T;
+  notificationFrequency?: T;
+  notes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  email?: T;
+  resetPasswordToken?: T;
+  resetPasswordExpiration?: T;
+  salt?: T;
+  hash?: T;
+  resetPasswordRequestedAt?: T;
+  loginAttempts?: T;
+  lockUntil?: T;
+  sessions?:
+    | T
+    | {
+        id?: T;
+        createdAt?: T;
+        expiresAt?: T;
+      };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "canned-responses_select".
+ */
+export interface CannedResponsesSelect<T extends boolean = true> {
+  title?: T;
+  category?: T;
+  body?: T;
+  sortOrder?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ticket-activity-log_select".
+ */
+export interface TicketActivityLogSelect<T extends boolean = true> {
+  ticket?: T;
+  action?: T;
+  detail?: T;
+  actorType?: T;
+  actorEmail?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "satisfaction-surveys_select".
+ */
+export interface SatisfactionSurveysSelect<T extends boolean = true> {
+  source?: T;
+  ticket?: T;
+  chatSession?: T;
+  client?: T;
+  rating?: T;
+  nps?: T;
+  comment?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "knowledge-base_select".
+ */
+export interface KnowledgeBaseSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  category?: T;
+  excerpt?: T;
+  body?: T;
+  published?: T;
+  popular?: T;
+  sortOrder?: T;
+  helpfulYes?: T;
+  helpfulNo?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ticket-feedback_select".
+ */
+export interface TicketFeedbackSelect<T extends boolean = true> {
+  ticket?: T;
+  rating?: T;
+  comment?: T;
+  client?: T;
+  submittedFrom?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ticket-collaborators_select".
+ */
+export interface TicketCollaboratorsSelect<T extends boolean = true> {
+  ticket?: T;
+  client?: T;
+  email?: T;
+  role?: T;
+  invitedBy?: T;
+  acceptedAt?: T;
+  invitationToken?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "notification-queue_select".
+ */
+export interface NotificationQueueSelect<T extends boolean = true> {
+  client?: T;
+  type?: T;
+  title?: T;
+  message?: T;
+  ticket?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "automation-rules_select".
+ */
+export interface AutomationRulesSelect<T extends boolean = true> {
+  name?: T;
+  enabled?: T;
+  event?: T;
+  matchType?: T;
+  order?: T;
+  conditions?:
+    | T
+    | {
+        field?: T;
+        operator?: T;
+        value?: T;
+        id?: T;
+      };
+  actions?:
+    | T
+    | {
+        type?: T;
+        value?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "support-teams_select".
+ */
+export interface SupportTeamsSelect<T extends boolean = true> {
+  name?: T;
+  description?: T;
+  members?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "push-subscriptions_select".
+ */
+export interface PushSubscriptionsSelect<T extends boolean = true> {
+  user?: T;
+  endpoint?: T;
+  p256dh?: T;
+  auth?: T;
+  userAgent?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "support-counters_select".
+ */
+export interface SupportCountersSelect<T extends boolean = true> {
+  key?: T;
+  nextValue?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "auth-logs_select".
+ */
+export interface AuthLogsSelect<T extends boolean = true> {
+  email?: T;
+  success?: T;
+  action?: T;
+  errorReason?: T;
+  ipAddress?: T;
+  userAgent?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "email-logs_select".
+ */
+export interface EmailLogsSelect<T extends boolean = true> {
+  status?: T;
+  action?: T;
+  senderEmail?: T;
+  senderName?: T;
+  subject?: T;
+  recipientEmail?: T;
+  cc?: T;
+  ticketNumber?: T;
+  errorMessage?: T;
+  attachments?: T;
+  httpStatus?: T;
+  processingTimeMs?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "webhook-endpoints_select".
+ */
+export interface WebhookEndpointsSelect<T extends boolean = true> {
+  name?: T;
+  url?: T;
+  secret?: T;
+  events?: T;
+  active?: T;
+  lastTriggeredAt?: T;
+  lastStatus?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sla-policies_select".
+ */
+export interface SlaPoliciesSelect<T extends boolean = true> {
+  name?: T;
+  firstResponseTime?: T;
+  resolutionTime?: T;
+  priority?: T;
+  businessHoursOnly?: T;
+  escalateOnBreach?: T;
+  escalateTo?: T;
+  isDefault?: T;
+  team?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "macros_select".
+ */
+export interface MacrosSelect<T extends boolean = true> {
+  name?: T;
+  description?: T;
+  actions?:
+    | T
+    | {
+        type?: T;
+        value?: T;
+        id?: T;
+      };
+  sortOrder?: T;
+  isActive?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pending-emails_select".
+ */
+export interface PendingEmailsSelect<T extends boolean = true> {
+  senderEmail?: T;
+  senderName?: T;
+  subject?: T;
+  rawSubject?: T;
+  body?: T;
+  bodyHtml?: T;
+  client?: T;
+  attachments?:
+    | T
+    | {
+        file?: T;
+        id?: T;
+      };
+  status?: T;
+  processedAction?: T;
+  processedTicket?: T;
+  processedAt?: T;
+  suggestedTickets?: T;
+  cc?: T;
+  recipientEmail?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -96672,6 +98303,60 @@ export interface SiteSetting {
    * Applies to every image uploaded to the Media library. Larger uploads are rejected. Hard ceiling: 500 MB. The web server / reverse proxy must also allow this size (see docs/UPLOADS.md).
    */
   maxImageUploadMB?: number | null;
+  smtp?: {
+    enabled?: boolean | null;
+    host?: string | null;
+    port?: number | null;
+    secure?: boolean | null;
+    user?: string | null;
+    /**
+     * Stored only for Admin users (hidden from public API reads). Leave blank to fall back to .env SMTP_PASS.
+     */
+    pass?: string | null;
+    fromAddress?: string | null;
+    fromName?: string | null;
+    ignoreTls?: boolean | null;
+  };
+  sms?: {
+    enabled?: boolean | null;
+    provider?: ('auto' | 'twilio' | 'webhook') | null;
+    twilioAccountSid?: string | null;
+    twilioAuthToken?: string | null;
+    twilioFromNumber?: string | null;
+    webhookUrl?: string | null;
+    webhookMethod?: ('POST' | 'GET') | null;
+    webhookAuthHeader?: string | null;
+    /**
+     * Optional JSON payload supporting {{phone}}, {{otp}}, and {{message}} placeholders. Defaults to {"to","phone","otp","message"}.
+     */
+    webhookBodyTemplate?: string | null;
+  };
+  supportPortal?: {
+    enabled?: boolean | null;
+    portalTitle?: string | null;
+    helpHeading?: string | null;
+    portalSubtitle?: string | null;
+    helpBody?: string | null;
+    newTicketLabel?: string | null;
+    trackLabel?: string | null;
+    faqLabel?: string | null;
+    supportEmail?: string | null;
+    supportPhone?: string | null;
+    orgLabel?: string | null;
+    orgPlaceholder?: string | null;
+    cat?: {
+      questionLabel?: string | null;
+      questionDesc?: string | null;
+      contentLabel?: string | null;
+      contentDesc?: string | null;
+      bugLabel?: string | null;
+      bugDesc?: string | null;
+      featureLabel?: string | null;
+      featureDesc?: string | null;
+      hostingLabel?: string | null;
+      hostingDesc?: string | null;
+    };
+  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -98054,6 +99739,189 @@ export interface DuFooter {
   createdAt?: string | null;
 }
 /**
+ * Configure every aspect of the Template 5 Student Grievance Redressal form: page headings, field labels/visibility/required rules, Member Types, Colleges, Organization Units/Departments, Categories, OTP verification, file upload limits, notifications, and tracker copy.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "du-grievance-settings".
+ */
+export interface DuGrievanceSetting {
+  id: number;
+  seeded?: boolean | null;
+  pageHeading: string;
+  kicker?: string | null;
+  intro?: string | null;
+  sectionHeading?: string | null;
+  requireDeclaration?: boolean | null;
+  infoBanner?: string | null;
+  declarationText?: string | null;
+  showTrackerTab?: boolean | null;
+  trackerHeading?: string | null;
+  trackerIntro?: string | null;
+  /**
+   * Shown beside/below the form for quick access to UGC regulations, e-Samadhan, and DU cells.
+   */
+  helpLinks?:
+    | {
+        label: string;
+        url: string;
+        newTab?: boolean | null;
+        note?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Reorder, hide/enable, rename labels, toggle required flags, or add new custom fields. Built-in keys: memberType, memberId, rollNo, applicantName, contactNo, email, address, programme, college, studentLevel, studentOu, departmentOu, categoryGroup, category, grievanceLevel, grievancePriority, description, solution, hasUpload, document.
+   */
+  fields?:
+    | {
+        key: string;
+        label: string;
+        enabled?: boolean | null;
+        required?: boolean | null;
+        fieldType: 'text' | 'tel' | 'email' | 'textarea' | 'select' | 'searchable-select' | 'file';
+        visibleFor:
+          'all' | 'student_only' | 'non_student' | 'employee_and_student' | 'employee_only' | 'when_upload_yes';
+        width?: ('half' | 'full') | null;
+        placeholder?: string | null;
+        helpText?: string | null;
+        maxWords?: number | null;
+        id?: string | null;
+      }[]
+    | null;
+  memberTypes?:
+    | {
+        value: string;
+        label: string;
+        enabled?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  studentLevels?:
+    | {
+        value: string;
+        label: string;
+        enabled?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  categoryGroups?:
+    | {
+        value: string;
+        label: string;
+        memberTypes?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  categories?:
+    | {
+        value: string;
+        label: string;
+        groupValue?: string | null;
+        memberTypes?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  grievanceLevels?:
+    | {
+        value: string;
+        label: string;
+        enabled?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  grievancePriorities?:
+    | {
+        value: string;
+        label: string;
+        enabled?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  colleges?:
+    | {
+        value: string;
+        label: string;
+        enabled?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  organizationUnits?:
+    | {
+        code: string;
+        label: string;
+        studentLevels?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  otp?: {
+    enabled?: boolean | null;
+    expiryMinutes?: number | null;
+    resendCooldownSeconds?: number | null;
+    sendButtonLabel?: string | null;
+    verifyButtonLabel?: string | null;
+    otpFieldLabel?: string | null;
+    verifiedMessage?: string | null;
+    emailSubject?: string | null;
+    emailIntro?: string | null;
+  };
+  attachments?: {
+    maxSizeMB?: number | null;
+    allowedExtensions?: string | null;
+  };
+  buttons?: {
+    submitLabel?: string | null;
+    resetLabel?: string | null;
+    successHeading?: string | null;
+    successMessage?: string | null;
+  };
+  notifications?: {
+    sendApplicantConfirmation?: boolean | null;
+    sendStatusUpdateEmail?: boolean | null;
+    createAdminNotification?: boolean | null;
+    confirmationSubject?: string | null;
+    adminAlertEmails?: string | null;
+    adminAlertSubject?: string | null;
+    createSupportTicket?: boolean | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Configure officer email invite templates, invite link expiration, and automated departmental grievance routing email alerts.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "admin-access-settings".
+ */
+export interface AdminAccessSetting {
+  id: number;
+  inviteExpiryHours: number;
+  inviteButtonLabel?: string | null;
+  /**
+   * Supports placeholders: {{name}}, {{email}}, {{role}}, {{scopeSummary}}, {{expiryHours}}
+   */
+  inviteEmailSubject: string;
+  inviteEmailHeading?: string | null;
+  /**
+   * Supports placeholders: {{name}}, {{email}}, {{role}}, {{scopeSummary}}, {{expiryHours}}, {{inviteUrl}}
+   */
+  inviteEmailIntro?: string | null;
+  inviteEmailFooter?: string | null;
+  sendOfficerRoutingEmails?: boolean | null;
+  alwaysNotifySuperAdmins?: boolean | null;
+  /**
+   * Combined with Admin Alert Emails from Template 5: Grievance Portal whenever a grievance is submitted.
+   */
+  extraAdminCopyEmails?: string | null;
+  /**
+   * Supports placeholders: {{ref}}, {{category}}, {{unit}}, {{college}}, {{applicantName}}, {{officerName}}
+   */
+  officerEmailSubject?: string | null;
+  officerEmailHeading?: string | null;
+  officerEmailIntro?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "alerts_select".
  */
@@ -98295,6 +100163,62 @@ export interface SiteSettingsSelect<T extends boolean = true> {
       };
   maxVideoUploadMB?: T;
   maxImageUploadMB?: T;
+  smtp?:
+    | T
+    | {
+        enabled?: T;
+        host?: T;
+        port?: T;
+        secure?: T;
+        user?: T;
+        pass?: T;
+        fromAddress?: T;
+        fromName?: T;
+        ignoreTls?: T;
+      };
+  sms?:
+    | T
+    | {
+        enabled?: T;
+        provider?: T;
+        twilioAccountSid?: T;
+        twilioAuthToken?: T;
+        twilioFromNumber?: T;
+        webhookUrl?: T;
+        webhookMethod?: T;
+        webhookAuthHeader?: T;
+        webhookBodyTemplate?: T;
+      };
+  supportPortal?:
+    | T
+    | {
+        enabled?: T;
+        portalTitle?: T;
+        helpHeading?: T;
+        portalSubtitle?: T;
+        helpBody?: T;
+        newTicketLabel?: T;
+        trackLabel?: T;
+        faqLabel?: T;
+        supportEmail?: T;
+        supportPhone?: T;
+        orgLabel?: T;
+        orgPlaceholder?: T;
+        cat?:
+          | T
+          | {
+              questionLabel?: T;
+              questionDesc?: T;
+              contentLabel?: T;
+              contentDesc?: T;
+              bugLabel?: T;
+              bugDesc?: T;
+              featureLabel?: T;
+              featureDesc?: T;
+              hostingLabel?: T;
+              hostingDesc?: T;
+            };
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -99295,6 +101219,174 @@ export interface DuFooterSelect<T extends boolean = true> {
               id?: T;
             };
       };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "du-grievance-settings_select".
+ */
+export interface DuGrievanceSettingsSelect<T extends boolean = true> {
+  seeded?: T;
+  pageHeading?: T;
+  kicker?: T;
+  intro?: T;
+  sectionHeading?: T;
+  requireDeclaration?: T;
+  infoBanner?: T;
+  declarationText?: T;
+  showTrackerTab?: T;
+  trackerHeading?: T;
+  trackerIntro?: T;
+  helpLinks?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        newTab?: T;
+        note?: T;
+        id?: T;
+      };
+  fields?:
+    | T
+    | {
+        key?: T;
+        label?: T;
+        enabled?: T;
+        required?: T;
+        fieldType?: T;
+        visibleFor?: T;
+        width?: T;
+        placeholder?: T;
+        helpText?: T;
+        maxWords?: T;
+        id?: T;
+      };
+  memberTypes?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        enabled?: T;
+        id?: T;
+      };
+  studentLevels?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        enabled?: T;
+        id?: T;
+      };
+  categoryGroups?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        memberTypes?: T;
+        id?: T;
+      };
+  categories?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        groupValue?: T;
+        memberTypes?: T;
+        id?: T;
+      };
+  grievanceLevels?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        enabled?: T;
+        id?: T;
+      };
+  grievancePriorities?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        enabled?: T;
+        id?: T;
+      };
+  colleges?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        enabled?: T;
+        id?: T;
+      };
+  organizationUnits?:
+    | T
+    | {
+        code?: T;
+        label?: T;
+        studentLevels?: T;
+        id?: T;
+      };
+  otp?:
+    | T
+    | {
+        enabled?: T;
+        expiryMinutes?: T;
+        resendCooldownSeconds?: T;
+        sendButtonLabel?: T;
+        verifyButtonLabel?: T;
+        otpFieldLabel?: T;
+        verifiedMessage?: T;
+        emailSubject?: T;
+        emailIntro?: T;
+      };
+  attachments?:
+    | T
+    | {
+        maxSizeMB?: T;
+        allowedExtensions?: T;
+      };
+  buttons?:
+    | T
+    | {
+        submitLabel?: T;
+        resetLabel?: T;
+        successHeading?: T;
+        successMessage?: T;
+      };
+  notifications?:
+    | T
+    | {
+        sendApplicantConfirmation?: T;
+        sendStatusUpdateEmail?: T;
+        createAdminNotification?: T;
+        confirmationSubject?: T;
+        adminAlertEmails?: T;
+        adminAlertSubject?: T;
+        createSupportTicket?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "admin-access-settings_select".
+ */
+export interface AdminAccessSettingsSelect<T extends boolean = true> {
+  inviteExpiryHours?: T;
+  inviteButtonLabel?: T;
+  inviteEmailSubject?: T;
+  inviteEmailHeading?: T;
+  inviteEmailIntro?: T;
+  inviteEmailFooter?: T;
+  sendOfficerRoutingEmails?: T;
+  alwaysNotifySuperAdmins?: T;
+  extraAdminCopyEmails?: T;
+  officerEmailSubject?: T;
+  officerEmailHeading?: T;
+  officerEmailIntro?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

@@ -101,3 +101,9 @@ reference/oxford-live-2026-11/
 
 # temporary static deploy copy of the DU mock-up
 deploy-du/
+
+.next-verify/
+
+.next-verify/
+.next/
+node_modules/

@@ -8,6 +8,7 @@ import { FooterOsmMap } from '../FooterOsmMap'
 import { A, arr, isExternalUrl, str, type Any } from './lib'
 import { Icon } from './DuIcons'
 import { ExtIcon } from '@/components/du/ExtIcon'
+import { SupportPortalCta } from '../SupportPortalCta'
 
 const ext = (href?: string) => (isExternalUrl(href) ? <span className="sr"> (opens external site)</span> : null)
 
@@ -74,6 +75,7 @@ export function DuContactBlock({ block }: { block: Any; uid: string }) {
           </section>
         ) : null}
       </div>
+      <SupportPortalCta config={block?.supportPortal} />
       {f?.osm?.mode === 'openstreetmap' ? (
         <div className="ct-map">
           <FooterOsmMap osm={f.osm} />

@@ -185,7 +185,7 @@ if ((footerG.columns || [])[0]?.heading !== 'Study at DU') {
       L('Telephone Directory', '/administrative-offices'), L('Libraries', 'https://duls.du.ac.in/duls/dulslibraries'), L('DU Gallery', 'https://glimpses.du.ac.in/'),
     ] },
     { heading: 'Student Welfare', links: [
-      L('Student Grievance Redressal', 'https://app.uod.ac.in/sgr'), L('Anti-Ragging', '/anti-ragging'),
+      { label: 'Student Grievance Redressal', url: '/students-grievance-redressal' }, L('Anti-Ragging', '/anti-ragging'),
       L('Internal Complaints Committee (ICC)', '/internal-complaints-committee-icc'), L('Equal Opportunity Cell', 'http://eoc.du.ac.in/'),
       L('SC/ST Student Grievance', 'http://www.du.ac.in/du/uploads/sc_st_Grievance_1.pdf'), L('Chief Vigilance Officer', '/chief-vigilance-officer'), L('RTI', '/rti'),
     ] },
@@ -235,7 +235,7 @@ for (const p of [
       { label: 'Telephone Directory', url: '/administrative-offices', note: 'Phone numbers of University offices' },
       { label: 'Locate Colleges', url: '/academics/colleges', note: 'Every college, with its programmes and website' },
       { label: 'Departments', url: '/departments', note: 'Each department, with phone and email' },
-      { label: 'Student Grievance Redressal', url: 'https://app.uod.ac.in/sgr', note: 'Raise a grievance online' },
+      { label: 'Student Grievance Redressal', url: '/students-grievance-redressal', note: 'Raise or track a grievance online' },
       { label: 'RTI', url: '/rti', note: 'Right to Information' },
       { label: 'Feedback', url: '/feedback', note: 'Tell us about this website' },
       { label: 'DU Map', url: 'https://maps.google.com/?q=University+of+Delhi', note: 'Directions in Google Maps' },

@@ -19,8 +19,11 @@ import {
   resolvePage,
   getDuHeaderData,
   getDuFooterData,
+  getDuGrievanceSettingsData,
 } from '@/lib/payload'
 import { needsFeeds, templateOf, type TemplateKey } from '@/lib/bridge'
+import { resolveSupportPortalConfig } from '@/lib/supportConfig'
+import { SupportPortalCta } from '@/components/SupportPortalCta'
 import PROGRAMMES from '@/data/du/programmes.json'
 
 type PageProps = {
@@ -149,6 +152,11 @@ const BUILTIN_DU_PAGES: Record<
     ],
     layout: [{ id: 'du-cpc', blockType: 'duCpc' }],
   },
+const GRIEVANCE_FALLBACK_PAGE = {
+  title: 'Student Grievance Redressal',
+  metaDescription: 'Submit and track grievances online with University of Delhi.',
+  breadcrumbs: [{ label: 'Home', url: '/' }, { label: 'Student Grievance Redressal' }],
+  layout: [{ id: 'grv', blockType: 'duGrievance', showHelpLinks: true }],
 }
 
 /**
@@ -184,6 +192,9 @@ async function pageFor(clean: string, template: TemplateKey): Promise<any | null
   }
   const search = clean === 'search' ? SEARCH_PAGE[template] : undefined
   if (search && (!resolved || resolved.bridgedFrom)) return search
+  if (template === 'du' && clean === 'students-grievance-redressal' && (!resolved || resolved.bridgedFrom)) {
+    return GRIEVANCE_FALLBACK_PAGE
+  }
   return resolved || (clean === 'help' ? HELP_PAGE[template] || null : null)
 }
 
@@ -241,7 +252,12 @@ export default async function DynamicPage({ params, searchParams }: PageProps) {
 
   if (clean !== decodedRaw) redirect(clean ? `/${clean}` : '/')
 
-  const template = templateOf(await getSiteSettingsData())
+  const settings = await getSiteSettingsData()
+  const template = templateOf(settings)
+  if (template === 'du' && (clean === 'student-grievance-redressal' || clean === 'grievance' || clean === 'grievance-redressal')) {
+    redirect('/students-grievance-redressal')
+  }
+  const supportPortal = resolveSupportPortalConfig(settings)
   const pageDoc = await pageFor(clean, template)
   // No page anywhere (or `not-found`, which is never borrowed): the active template's own 404.
   if (!pageDoc) notFound()
@@ -275,14 +291,31 @@ export default async function DynamicPage({ params, searchParams }: PageProps) {
     )
   }
 
+  const showHelpCta = clean === 'help' || clean === 'contact' || clean === 'contact-us'
+
   if (template === 'unique') {
-    return <UqPage page={pageDoc} searchParams={await searchParams} path={`/${clean}`} feedback={clean !== 'not-found'} />
+    return (
+      <>
+        <UqPage page={pageDoc} searchParams={await searchParams} path={`/${clean}`} feedback={clean !== 'not-found'} />
+        {showHelpCta ? <SupportPortalCta config={supportPortal} contained /> : null}
+      </>
+    )
   }
   if (template === 'ub') {
-    return <UbPage page={pageDoc} path={`/${clean}`} searchParams={await searchParams} />
+    return (
+      <>
+        <UbPage page={pageDoc} path={`/${clean}`} searchParams={await searchParams} />
+        {showHelpCta ? <SupportPortalCta config={supportPortal} contained /> : null}
+      </>
+    )
   }
   if (template === 'ox') {
-    return <OxPage page={pageDoc} searchParams={await searchParams} path={`/${clean}`} feedback={clean !== 'not-found'} />
+    return (
+      <>
+        <OxPage page={pageDoc} searchParams={await searchParams} path={`/${clean}`} feedback={clean !== 'not-found'} />
+        {showHelpCta ? <SupportPortalCta config={supportPortal} contained /> : null}
+      </>
+    )
   }
   if (template === 'du') {
     const sp = await searchParams
@@ -295,18 +328,24 @@ export default async function DynamicPage({ params, searchParams }: PageProps) {
       const found = await duSearch(q, scope)
       return <DuSearchView query={q} scope={scope} {...found} />
     }
-    if (clean === 'help') return <DuHelpView page={pageDoc} />
+    if (clean === 'help') return <DuHelpView page={pageDoc} supportPortal={supportPortal} />
     // Site Map blocks list the header / footer menus: hand them the two globals
     // Contact Us lists the addresses / phone / email and the campus map kept in the footer settings
     if (Array.isArray(pageDoc?.layout) && pageDoc.layout.some((b: any) => b?.blockType === 'duContact')) {
       const footer = await getDuFooterData()
-      pageDoc.layout = pageDoc.layout.map((b: any) => (b?.blockType === 'duContact' ? { ...b, footer } : b))
+      pageDoc.layout = pageDoc.layout.map((b: any) => (b?.blockType === 'duContact' ? { ...b, footer, supportPortal } : b))
     }
     if (Array.isArray(pageDoc?.layout) && pageDoc.layout.some((b: any) => b?.blockType === 'duSitemap')) {
       const [header, footer] = await Promise.all([getDuHeaderData(), getDuFooterData()])
       pageDoc.layout = pageDoc.layout.map((b: any) => (b?.blockType === 'duSitemap' ? { ...b, menus: { header, footer } } : b))
     }
     const headerNav = clean && clean !== 'home' ? await getDuHeaderData() : undefined
+    if (Array.isArray(pageDoc?.layout) && pageDoc.layout.some((b: any) => b?.blockType === 'duGrievance')) {
+      const grievanceSettings = await getDuGrievanceSettingsData()
+      pageDoc.layout = pageDoc.layout.map((b: any) =>
+        b?.blockType === 'duGrievance' ? { ...b, grievanceSettings } : b,
+      )
+    }
     return <DuPage page={await withDuNoticeFeeds(pageDoc)} path={`/${clean}`} headerNav={headerNav} />
   }
 
@@ -315,13 +354,16 @@ export default async function DynamicPage({ params, searchParams }: PageProps) {
   const [latestNews, upcomingEvents] = feeds ? await Promise.all([getLatestNews(4), getUpcomingEvents(3)]) : [[], []]
 
   return (
-    <BlockRenderer
-      blocks={pageDoc.layout || []}
-      breadcrumbs={pageDoc.breadcrumbs || []}
-      latestNews={latestNews}
-      upcomingEvents={upcomingEvents}
-      wrap
-      pageSlug={clean}
-    />
+    <>
+      <BlockRenderer
+        blocks={pageDoc.layout || []}
+        breadcrumbs={pageDoc.breadcrumbs || []}
+        latestNews={latestNews}
+        upcomingEvents={upcomingEvents}
+        wrap
+        pageSlug={clean}
+      />
+      {showHelpCta ? <SupportPortalCta config={supportPortal} contained /> : null}
+    </>
   )
 }
