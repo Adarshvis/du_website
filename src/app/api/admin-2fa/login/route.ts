@@ -51,9 +51,14 @@ export async function POST(req: Request) {
       if (!msg.includes('TWO_FACTOR_CREDENTIAL_CHECK_PASSED')) {
         const status = typeof err?.status === 'number' && err.status >= 400 ? err.status : 401
         const isLocked = status === 423 || /locked/i.test(msg)
+        const errorMessage = isLocked
+          ? 'Account is temporarily locked due to failed login attempts.'
+          : status === 403 && msg
+            ? msg
+            : 'Invalid email or password.'
         return NextResponse.json(
-          { error: isLocked ? 'Account is temporarily locked due to failed login attempts.' : 'Invalid email or password.' },
-          { status: isLocked ? 423 : 401 },
+          { error: errorMessage },
+          { status: isLocked ? 423 : status === 403 ? 403 : 401 },
         )
       }
     }

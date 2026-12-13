@@ -4,6 +4,7 @@ import { NextResponse } from 'next/server'
 import { getPayload, type Payload } from 'payload'
 import configPromise from '@payload-config'
 import { sendSmtpMail } from '@/lib/adminMessaging'
+import { routeAndNotifyGrievance } from '@/lib/du-grievance-routing'
 import { checkRateLimit, clientIpFromRequest } from '@/lib/adminTwoFactor'
 import {
   countWords,
@@ -343,22 +344,32 @@ export async function POST(req: Request) {
       }
     }
 
-    // Admin Notification Banner Alert
-    if (cfg.notifications.createAdminNotification) {
-      await payload
-        .create({
-          collection: 'admin-notifications',
-          data: {
-            title: `New Grievance ${referenceNumber}`,
-            message: `${val('applicantName') || email} (${memberTypeLabel}) submitted a grievance under "${categoryLabel || 'General'}"${ouName ? ` — ${ouName}` : ''}.`,
-            type: 'grievance',
-            link: `/du-admin/collections/grievances/${created.id}`,
-            read: false,
-          } as any,
-          overrideAccess: true,
-        })
-        .catch((e) => payload.logger.warn({ err: e, msg: '[du-grievance] admin-notification failed' }))
-    }
+    // Departmental / Subject Auto-Routing + Officer & Admin Emails + Scoped Notification Bells
+    const routingResult = await routeAndNotifyGrievance({
+      payload,
+      grievanceId: created.id,
+      submission: {
+        referenceNumber,
+        applicantName: val('applicantName') || 'Applicant',
+        email,
+        contactNo: val('contactNo') || '',
+        memberType: memberTypeVal,
+        memberTypeLabel,
+        studentLevel: val('studentLevel') || undefined,
+        college: val('college') || undefined,
+        organizationUnitCode: matchedOu?.code || ouCode || undefined,
+        organizationUnitName: ouName || undefined,
+        categoryGroup: categoryGroupVal || undefined,
+        categoryGroupLabel: categoryGroupLabel || undefined,
+        category: categoryVal || undefined,
+        categoryLabel: categoryLabel || undefined,
+        grievancePriority: grievancePriorityLabel || undefined,
+        description: val('description') || val('category') || 'Submitted grievance',
+        proposedSolution: val('solution') || undefined,
+      },
+      grievanceConfig: cfg,
+      req,
+    })
 
     // Applicant confirmation email
     if (cfg.notifications.sendApplicantConfirmation && email) {
@@ -390,24 +401,6 @@ export async function POST(req: Request) {
       }).catch((e) => payload.logger.warn({ err: e, msg: '[du-grievance] applicant receipt email failed' }))
     }
 
-    // Nodal Officer / Admin alert emails
-    const alertRecipients = cfg.notifications.adminAlertEmails
-      .split(/[,;\n]+/)
-      .map((s) => s.trim())
-      .filter((s) => EMAIL_RE.test(s))
-    if (alertRecipients.length > 0) {
-      const subject = cfg.notifications.adminAlertSubject.replace(/\{\{ref\}\}/g, referenceNumber)
-      await sendSmtpMail({
-        payload,
-        allowUnconfiguredConsoleFallback: true,
-        message: {
-          to: alertRecipients,
-          subject,
-          text: `New Grievance ${referenceNumber}\nApplicant: ${val('applicantName')} (${memberTypeLabel})\nEmail: ${email}\nPhone: ${val('contactNo')}\nCategory: ${categoryLabel}\nUnit: ${ouName}\nPriority: ${grievancePriorityLabel}\n\nDescription:\n${val('description')}`,
-        },
-      }).catch((e) => payload.logger.warn({ err: e, msg: '[du-grievance] nodal alert email failed' }))
-    }
-
     return NextResponse.json(
       {
         ok: true,
@@ -417,6 +410,7 @@ export async function POST(req: Request) {
         submittedAt: created.createdAt,
         heading: cfg.buttons.successHeading,
         message: cfg.buttons.successMessage,
+        routedCount: routingResult.routedUserIds.length,
         ...(supportTicketNumber ? { supportTicketNumber } : {}),
       },
       { status: 201 },

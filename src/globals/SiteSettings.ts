@@ -2,9 +2,10 @@ import type { FieldAccess, GlobalConfig } from 'payload'
 import { DEFAULT_MAX_IMAGE_MB, UPLOAD_HARD_LIMIT_MB, UPLOAD_SETTINGS_SLUG, clearUploadLimitsCache } from '../collections/Media'
 import { clearMessagingConfigCache } from '../lib/adminMessaging'
 import { FONTS, THEME_ROLES, themeColorFields } from './palette'
+import { resolveEffectivePermissions } from '../lib/rbac'
 
 const isAdminUser: FieldAccess = ({ req }) =>
-  Boolean(req.user && req.user.collection === 'users' && (req.user as { role?: string }).role === 'admin')
+  resolveEffectivePermissions(req.user).isSuperAdmin
 
 export const SiteSettings: GlobalConfig = {
   slug: UPLOAD_SETTINGS_SLUG,

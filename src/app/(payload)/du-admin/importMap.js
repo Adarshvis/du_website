@@ -34,6 +34,9 @@ import { SharedIntoUq as SharedIntoUq_c56eaaee76e74e8e62511d2930b234fd } from '.
 import { TableRowsEditor as TableRowsEditor_8d112a9a62ce1c7670507e4a479dc180 } from '../../../components/admin/TableRowsEditor'
 import { SharedIntoDu as SharedIntoDu_c56eaaee76e74e8e62511d2930b234fd } from '../../../components/admin/SharedPages'
 import { MediaCollectionDescription as MediaCollectionDescription_91dbc3f632299104bcd028a0b917a41d } from '../../../components/admin/UploadLimitDescription'
+import { GrievanceScopePicker as GrievanceScopePicker_9140568c349681b3557d49e4eae601ca } from '../../../components/admin/GrievanceScopePicker'
+import { UserInviteFieldPanel as UserInviteFieldPanel_a905fcf429c067c8a8656aae354968fe } from '../../../components/admin/UserInvitePanel'
+import { UsersInviteBanner as UsersInviteBanner_a905fcf429c067c8a8656aae354968fe } from '../../../components/admin/UserInvitePanel'
 import { default as default_c43158e5c18f60c658ab39e17976e82f } from '@consilioweb/payload-support/components/TicketConversation'
 import { MessagingTestPanel as MessagingTestPanel_586b400b51d58b51da9043258bcc3b93 } from '../../../components/admin/MessagingTestPanel'
 import { SupportNavLinks as SupportNavLinks_8e8e2f4e10093504e9fd218043605015 } from '../../../components/admin/SupportNavLinks'
@@ -89,6 +92,9 @@ export const importMap = {
   "/components/admin/TableRowsEditor#TableRowsEditor": TableRowsEditor_8d112a9a62ce1c7670507e4a479dc180,
   "/components/admin/SharedPages#SharedIntoDu": SharedIntoDu_c56eaaee76e74e8e62511d2930b234fd,
   "/components/admin/UploadLimitDescription#MediaCollectionDescription": MediaCollectionDescription_91dbc3f632299104bcd028a0b917a41d,
+  "/components/admin/GrievanceScopePicker#GrievanceScopePicker": GrievanceScopePicker_9140568c349681b3557d49e4eae601ca,
+  "/components/admin/UserInvitePanel#UserInviteFieldPanel": UserInviteFieldPanel_a905fcf429c067c8a8656aae354968fe,
+  "/components/admin/UserInvitePanel#UsersInviteBanner": UsersInviteBanner_a905fcf429c067c8a8656aae354968fe,
   "@consilioweb/payload-support/components/TicketConversation#default": default_c43158e5c18f60c658ab39e17976e82f,
   "/components/admin/MessagingTestPanel#MessagingTestPanel": MessagingTestPanel_586b400b51d58b51da9043258bcc3b93,
   "/components/admin/SupportNavLinks#SupportNavLinks": SupportNavLinks_8e8e2f4e10093504e9fd218043605015,

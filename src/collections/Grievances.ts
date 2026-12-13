@@ -1,5 +1,14 @@
-import type { CollectionConfig } from 'payload'
+import type { CollectionConfig, FieldAccess } from 'payload'
 import { sendSmtpMail } from '../lib/adminMessaging'
+import {
+  buildGrievanceWhere,
+  hasModuleAccess,
+  isCollectionHidden,
+  resolveEffectivePermissions,
+} from '../lib/rbac'
+
+const canReassignField: FieldAccess = ({ req }) =>
+  resolveEffectivePermissions(req.user).grievanceActions.reassign
 
 const STATUS_LABELS: Record<string, string> = {
   submitted: 'Submitted',
@@ -29,12 +38,13 @@ export const Grievances: CollectionConfig = {
     ],
     description:
       'Student, faculty, non-teaching employee, and guest grievances submitted through Template 5 Student Grievance Redressal.',
+    hidden: isCollectionHidden('grievances', 'view'),
   },
   access: {
-    read: ({ req }) => req.user?.collection === 'users',
-    create: ({ req }) => req.user?.collection === 'users',
-    update: ({ req }) => req.user?.collection === 'users',
-    delete: ({ req }) => req.user?.collection === 'users',
+    read: ({ req }) => buildGrievanceWhere(req.user, false),
+    create: ({ req }) => hasModuleAccess(req.user, 'grievances', 'full'),
+    update: ({ req }) => buildGrievanceWhere(req.user, true),
+    delete: ({ req }) => resolveEffectivePermissions(req.user).grievanceActions.delete,
   },
   hooks: {
     afterChange: [
@@ -121,10 +131,27 @@ export const Grievances: CollectionConfig = {
           name: 'assignedTo',
           type: 'relationship',
           relationTo: 'users',
-          label: 'Assigned Nodal Officer',
+          label: 'Primary Assigned Nodal Officer',
+          access: {
+            update: canReassignField,
+          },
           admin: { width: '30%' },
         },
       ],
+    },
+    {
+      name: 'routedUsers',
+      type: 'relationship',
+      relationTo: 'users',
+      hasMany: true,
+      label: 'All Auto-Routed / Participating Officers',
+      access: {
+        update: canReassignField,
+      },
+      admin: {
+        description:
+          'Officers matched automatically by Department / Category rules or added manually for cross-desk visibility.',
+      },
     },
     {
       name: 'resolutionNotes',
@@ -221,6 +248,7 @@ export const Grievances: CollectionConfig = {
       fields: [
         { name: 'ipAddress', type: 'text', label: 'IP Address', admin: { readOnly: true } },
         { name: 'userAgent', type: 'text', label: 'User Agent', admin: { readOnly: true } },
+        { name: 'routingSummary', type: 'text', label: 'Routing Match Summary', admin: { readOnly: true } },
         { name: 'supportTicketNumber', type: 'text', label: 'Linked Support Ticket #', admin: { readOnly: true } },
       ],
     },

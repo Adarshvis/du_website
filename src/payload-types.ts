@@ -1210,6 +1210,7 @@ export interface Config {
     'uq-media': UqMedia;
     'du-media': DuMedia;
     'admin-notifications': AdminNotification;
+    'admin-roles': AdminRole;
     users: User;
     tickets: Ticket;
     'ticket-messages': TicketMessage;
@@ -1254,6 +1255,7 @@ export interface Config {
     'uq-media': UqMediaSelect<false> | UqMediaSelect<true>;
     'du-media': DuMediaSelect<false> | DuMediaSelect<true>;
     'admin-notifications': AdminNotificationsSelect<false> | AdminNotificationsSelect<true>;
+    'admin-roles': AdminRolesSelect<false> | AdminRolesSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     tickets: TicketsSelect<false> | TicketsSelect<true>;
     'ticket-messages': TicketMessagesSelect<false> | TicketMessagesSelect<true>;
@@ -1302,6 +1304,7 @@ export interface Config {
     'du-header': DuHeader;
     'du-footer': DuFooter;
     'du-grievance-settings': DuGrievanceSetting;
+    'admin-access-settings': AdminAccessSetting;
   };
   globalsSelect: {
     alerts: AlertsSelect<false> | AlertsSelect<true>;
@@ -1321,6 +1324,7 @@ export interface Config {
     'du-header': DuHeaderSelect<false> | DuHeaderSelect<true>;
     'du-footer': DuFooterSelect<false> | DuFooterSelect<true>;
     'du-grievance-settings': DuGrievanceSettingsSelect<false> | DuGrievanceSettingsSelect<true>;
+    'admin-access-settings': AdminAccessSettingsSelect<false> | AdminAccessSettingsSelect<true>;
   };
   locale: null;
   widgets: {
@@ -68935,6 +68939,10 @@ export interface Grievance {
   referenceNumber: string;
   status: 'submitted' | 'under_review' | 'in_progress' | 'resolved' | 'rejected' | 'closed';
   assignedTo?: (number | null) | User;
+  /**
+   * Officers matched automatically by Department / Category rules or added manually for cross-desk visibility.
+   */
+  routedUsers?: (number | User)[] | null;
   resolutionNotes?: string | null;
   memberType?: string | null;
   memberTypeLabel?: string | null;
@@ -68976,6 +68984,7 @@ export interface Grievance {
   submissionMeta?: {
     ipAddress?: string | null;
     userAgent?: string | null;
+    routingSummary?: string | null;
     supportTicketNumber?: string | null;
   };
   updatedAt: string;
@@ -68992,11 +69001,70 @@ export interface User {
    * Mobile number with country code used to receive two-step verification OTPs via SMS when chosen on login.
    */
   phone?: string | null;
+  /**
+   * Controls which CMS sections this user sees and which departments/topics of Student Grievances they handle.
+   */
+  assignedRole?: (number | null) | AdminRole;
+  departmentLabel?: string | null;
+  /**
+   * Use Assigned Permission Role above for granular control.
+   */
   role: 'admin' | 'editor';
+  inviteStatus?: ('active' | 'pending' | 'suspended') | null;
+  /**
+   * When checked while creating a user, sends an onboarding link so the officer sets their own login password.
+   */
+  sendInviteOnCreate?: boolean | null;
+  /**
+   * Optional: narrow or extend the Departments, Colleges, or Grievance Categories accessible to this specific officer.
+   */
+  userGrievanceOverrides?: {
+    overrideRoleScope?: boolean | null;
+    allowedOrgUnitCodes?:
+      | {
+          [k: string]: unknown;
+        }
+      | unknown[]
+      | string
+      | number
+      | boolean
+      | null;
+    allowedCategoryGroups?:
+      | {
+          [k: string]: unknown;
+        }
+      | unknown[]
+      | string
+      | number
+      | boolean
+      | null;
+    allowedCategories?:
+      | {
+          [k: string]: unknown;
+        }
+      | unknown[]
+      | string
+      | number
+      | boolean
+      | null;
+    allowedColleges?:
+      | {
+          [k: string]: unknown;
+        }
+      | unknown[]
+      | string
+      | number
+      | boolean
+      | null;
+    subjectKeywords?: string | null;
+  };
   /**
    * Requires a 6-digit verification code via Email or Phone after password login.
    */
   twoFactorEnabled?: boolean | null;
+  inviteSentAt?: string | null;
+  inviteExpiresAt?: string | null;
+  inviteTokenHash?: string | null;
   twoFactorCodeHash?: string | null;
   twoFactorExpiresAt?: string | null;
   twoFactorChannel?: string | null;
@@ -69021,6 +69089,101 @@ export interface User {
     | null;
   password?: string | null;
   collection: 'users';
+}
+/**
+ * Define admin roles, module permissions, and departmental / issue-subject grievance scopes & automatic routing rules.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "admin-roles".
+ */
+export interface AdminRole {
+  id: number;
+  name: string;
+  slug: string;
+  isSuperAdmin?: boolean | null;
+  description?: string | null;
+  grievancesAccess: 'none' | 'view' | 'manage' | 'full';
+  grievanceSettingsAccess: 'none' | 'view' | 'manage';
+  usersAndRolesAccess: 'none' | 'view' | 'manage' | 'full';
+  duContentAccess: 'none' | 'view' | 'manage' | 'full';
+  sharedContentAccess: 'none' | 'view' | 'manage' | 'full';
+  menusAndThemeAccess: 'none' | 'view' | 'manage';
+  supportAccess: 'none' | 'view' | 'manage' | 'full';
+  /**
+   * Defaults to Content access if set.
+   */
+  mediaAccess?: ('none' | 'view' | 'manage' | 'full') | null;
+  canUpdateGrievanceStatus?: boolean | null;
+  canReassignGrievance?: boolean | null;
+  canDeleteGrievance?: boolean | null;
+  grievanceScopeMode: 'none' | 'assigned_only' | 'scoped' | 'all';
+  /**
+   * OR mode grants access if ANY selected Department, College, Category, or Keyword matches. AND mode requires ALL populated filters to match.
+   */
+  grievanceMatchMode?: ('match_configured' | 'strict_all') | null;
+  autoAssignNewGrievances?: boolean | null;
+  sendEmailOnRoute?: boolean | null;
+  sendBellOnRoute?: boolean | null;
+  allowedOrgUnitCodes?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  allowedCategoryGroups?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  allowedCategories?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  allowedColleges?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  allowedMemberTypes?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  allowedStudentLevels?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  /**
+   * Matches grievances whose Description or Proposed Solution mentions any listed keyword.
+   */
+  subjectKeywords?: string | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -69855,6 +70018,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'admin-notifications';
         value: number | AdminNotification;
+      } | null)
+    | ({
+        relationTo: 'admin-roles';
+        value: number | AdminRole;
       } | null)
     | ({
         relationTo: 'users';
@@ -96378,6 +96545,7 @@ export interface GrievancesSelect<T extends boolean = true> {
   referenceNumber?: T;
   status?: T;
   assignedTo?: T;
+  routedUsers?: T;
   resolutionNotes?: T;
   memberType?: T;
   memberTypeLabel?: T;
@@ -96410,6 +96578,7 @@ export interface GrievancesSelect<T extends boolean = true> {
     | {
         ipAddress?: T;
         userAgent?: T;
+        routingSummary?: T;
         supportTicketNumber?: T;
       };
   updatedAt?: T;
@@ -96852,13 +97021,65 @@ export interface AdminNotificationsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "admin-roles_select".
+ */
+export interface AdminRolesSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  isSuperAdmin?: T;
+  description?: T;
+  grievancesAccess?: T;
+  grievanceSettingsAccess?: T;
+  usersAndRolesAccess?: T;
+  duContentAccess?: T;
+  sharedContentAccess?: T;
+  menusAndThemeAccess?: T;
+  supportAccess?: T;
+  mediaAccess?: T;
+  canUpdateGrievanceStatus?: T;
+  canReassignGrievance?: T;
+  canDeleteGrievance?: T;
+  grievanceScopeMode?: T;
+  grievanceMatchMode?: T;
+  autoAssignNewGrievances?: T;
+  sendEmailOnRoute?: T;
+  sendBellOnRoute?: T;
+  allowedOrgUnitCodes?: T;
+  allowedCategoryGroups?: T;
+  allowedCategories?: T;
+  allowedColleges?: T;
+  allowedMemberTypes?: T;
+  allowedStudentLevels?: T;
+  subjectKeywords?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
   name?: T;
   phone?: T;
+  assignedRole?: T;
+  departmentLabel?: T;
   role?: T;
+  inviteStatus?: T;
+  sendInviteOnCreate?: T;
+  userGrievanceOverrides?:
+    | T
+    | {
+        overrideRoleScope?: T;
+        allowedOrgUnitCodes?: T;
+        allowedCategoryGroups?: T;
+        allowedCategories?: T;
+        allowedColleges?: T;
+        subjectKeywords?: T;
+      };
   twoFactorEnabled?: T;
+  inviteSentAt?: T;
+  inviteExpiresAt?: T;
+  inviteTokenHash?: T;
   twoFactorCodeHash?: T;
   twoFactorExpiresAt?: T;
   twoFactorChannel?: T;
@@ -99666,6 +99887,41 @@ export interface DuGrievanceSetting {
   createdAt?: string | null;
 }
 /**
+ * Configure officer email invite templates, invite link expiration, and automated departmental grievance routing email alerts.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "admin-access-settings".
+ */
+export interface AdminAccessSetting {
+  id: number;
+  inviteExpiryHours: number;
+  inviteButtonLabel?: string | null;
+  /**
+   * Supports placeholders: {{name}}, {{email}}, {{role}}, {{scopeSummary}}, {{expiryHours}}
+   */
+  inviteEmailSubject: string;
+  inviteEmailHeading?: string | null;
+  /**
+   * Supports placeholders: {{name}}, {{email}}, {{role}}, {{scopeSummary}}, {{expiryHours}}, {{inviteUrl}}
+   */
+  inviteEmailIntro?: string | null;
+  inviteEmailFooter?: string | null;
+  sendOfficerRoutingEmails?: boolean | null;
+  alwaysNotifySuperAdmins?: boolean | null;
+  /**
+   * Combined with Admin Alert Emails from Template 5: Grievance Portal whenever a grievance is submitted.
+   */
+  extraAdminCopyEmails?: string | null;
+  /**
+   * Supports placeholders: {{ref}}, {{category}}, {{unit}}, {{college}}, {{applicantName}}, {{officerName}}
+   */
+  officerEmailSubject?: string | null;
+  officerEmailHeading?: string | null;
+  officerEmailIntro?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "alerts_select".
  */
@@ -101110,6 +101366,27 @@ export interface DuGrievanceSettingsSelect<T extends boolean = true> {
         adminAlertSubject?: T;
         createSupportTicket?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "admin-access-settings_select".
+ */
+export interface AdminAccessSettingsSelect<T extends boolean = true> {
+  inviteExpiryHours?: T;
+  inviteButtonLabel?: T;
+  inviteEmailSubject?: T;
+  inviteEmailHeading?: T;
+  inviteEmailIntro?: T;
+  inviteEmailFooter?: T;
+  sendOfficerRoutingEmails?: T;
+  alwaysNotifySuperAdmins?: T;
+  extraAdminCopyEmails?: T;
+  officerEmailSubject?: T;
+  officerEmailHeading?: T;
+  officerEmailIntro?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

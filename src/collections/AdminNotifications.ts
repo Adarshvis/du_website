@@ -1,8 +1,8 @@
 import type { CollectionConfig } from 'payload'
+import { buildNotificationReadWhere, hasModuleAccess, resolveEffectivePermissions } from '../lib/rbac'
 
 /**
- * Admin notifications written by @consilioweb/payload-support hooks (new tickets, client replies,
- * negative feedback) so support alerts appear in Payload instead of failing silently.
+ * Admin notifications written by Grievance auto-routing and @consilioweb/payload-support hooks.
  */
 export const AdminNotifications: CollectionConfig = {
   slug: 'admin-notifications',
@@ -11,15 +11,17 @@ export const AdminNotifications: CollectionConfig = {
     plural: 'Admin Notifications',
   },
   admin: {
-    group: 'Support',
+    group: 'Access & Roles',
     useAsTitle: 'title',
     defaultColumns: ['title', 'type', 'read', 'createdAt'],
+    hidden: ({ user }) =>
+      !hasModuleAccess(user, 'grievances', 'view') && !hasModuleAccess(user, 'support', 'view'),
   },
   access: {
-    read: ({ req }) => req.user?.collection === 'users',
-    create: ({ req }) => req.user?.collection === 'users',
-    update: ({ req }) => req.user?.collection === 'users',
-    delete: ({ req }) => req.user?.collection === 'users',
+    read: ({ req }) => buildNotificationReadWhere(req.user),
+    create: ({ req }) => resolveEffectivePermissions(req.user).isSuperAdmin,
+    update: ({ req }) => buildNotificationReadWhere(req.user),
+    delete: ({ req }) => resolveEffectivePermissions(req.user).isSuperAdmin,
   },
   fields: [
     {

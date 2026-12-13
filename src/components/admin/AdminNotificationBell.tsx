@@ -77,7 +77,7 @@ export function AdminNotificationBell() {
       >
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
           <span aria-hidden>🔔</span>
-          <span>Support Alerts</span>
+          <span>Alerts &amp; Notices</span>
         </span>
         <span
           style={{

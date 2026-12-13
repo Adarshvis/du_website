@@ -6,6 +6,7 @@ import path from 'path'
 import { fileURLToPath } from 'url'
 import sharp from 'sharp'
 import { withRowLabels } from './lib/rowLabels'
+import { applyRbacToCollections, applyRbacToGlobals, applyRbacToSupportCollection } from './lib/rbacConfig'
 
 import { supportPlugin } from '@consilioweb/payload-support'
 import { duSmtpEmailAdapter } from './lib/emailAdapter'
@@ -27,6 +28,7 @@ import { DuPages } from './collections/DuPages'
 import { DuMedia } from './collections/DuMedia'
 import { DuNotices } from './collections/DuNotices'
 import { Grievances } from './collections/Grievances'
+import { AdminRoles } from './collections/AdminRoles'
 
 import { Alerts } from './globals/Alerts'
 import { Header } from './globals/Header'
@@ -43,6 +45,7 @@ import { DuThemeSettings } from './globals/DuThemeSettings'
 import { DuHeader } from './globals/DuHeader'
 import { DuFooter } from './globals/DuFooter'
 import { DuGrievanceSettings } from './globals/DuGrievanceSettings'
+import { AdminAccessSettings } from './globals/AdminAccessSettings'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -60,15 +63,17 @@ const UPLOAD_HARD_LIMIT_BYTES = Math.floor(UPLOAD_HARD_LIMIT_MB * 1024 * 1024)
 
 const enhanceSupportPlugin = (): Plugin => (incomingConfig: Config): Config => ({
   ...incomingConfig,
-  collections: (incomingConfig.collections || []).map((col) =>
-    col.slug === 'knowledge-base'
-      ? {
-          ...col,
-          labels: { singular: 'Knowledge Base Article', plural: 'Knowledge Base' },
-          admin: { ...col.admin, hidden: false, group: 'Support' },
-        }
-      : col,
-  ),
+  collections: (incomingConfig.collections || []).map((col) => {
+    const base =
+      col.slug === 'knowledge-base'
+        ? {
+            ...col,
+            labels: { singular: 'Knowledge Base Article', plural: 'Knowledge Base' },
+            admin: { ...col.admin, hidden: false, group: 'Support' },
+          }
+        : col
+    return applyRbacToSupportCollection(base)
+  }),
 })
 
 export default buildConfig({
@@ -90,8 +95,50 @@ export default buildConfig({
       },
     },
   },
-  collections: withRowLabels([Pages, OxPages, UbPages, UqPages, DuPages, DuNotices, Grievances, News, Events, Locations, Media, OxMedia, UbMedia, UqMedia, DuMedia, AdminNotifications, Users]),
-  globals: withRowLabels([Alerts, Header, Footer, SiteSettings, OxThemeSettings, OxHeader, OxFooter, UbThemeSettings, UbHeader, UbFooter, UqThemeSettings, UqHeader, UqFooter, DuThemeSettings, DuHeader, DuFooter, DuGrievanceSettings]),
+  collections: applyRbacToCollections(
+    withRowLabels([
+      Pages,
+      OxPages,
+      UbPages,
+      UqPages,
+      DuPages,
+      DuNotices,
+      Grievances,
+      News,
+      Events,
+      Locations,
+      Media,
+      OxMedia,
+      UbMedia,
+      UqMedia,
+      DuMedia,
+      AdminNotifications,
+      AdminRoles,
+      Users,
+    ]),
+  ),
+  globals: applyRbacToGlobals(
+    withRowLabels([
+      Alerts,
+      Header,
+      Footer,
+      SiteSettings,
+      OxThemeSettings,
+      OxHeader,
+      OxFooter,
+      UbThemeSettings,
+      UbHeader,
+      UbFooter,
+      UqThemeSettings,
+      UqHeader,
+      UqFooter,
+      DuThemeSettings,
+      DuHeader,
+      DuFooter,
+      DuGrievanceSettings,
+      AdminAccessSettings,
+    ]),
+  ),
   editor: lexicalEditor(),
   email: duSmtpEmailAdapter,
   secret: process.env.PAYLOAD_SECRET || 'du_cms_super_secret_payload_encryption_key_2026_usf_portal!',
