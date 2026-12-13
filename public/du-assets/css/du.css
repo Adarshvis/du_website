@@ -3196,8 +3196,10 @@ a.cred__name:hover{text-decoration:underline;text-underline-offset:4px}
   #main .svc__body{flex:1;padding:.95rem 1.15rem;gap:.75rem;margin-top:0}
   #main .svc__title{font-family:var(--font-body);font-weight:600;font-size:var(--fs-lg);line-height:1.25;color:#5b2e73}
   #main .svc__link:hover .svc__title{color:var(--c-purple-700);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-  #main .svc__go{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--c-purple-50);border:1px solid var(--c-purple-200);color:var(--c-purple-700);transition:background .2s,color .2s,border-color .2s,transform .2s}
-  #main .svc__link:hover .svc__go{background:var(--c-purple-700);border-color:var(--c-purple-700);color:#fff;transform:translateX(2px)}
+  #main .svc__go{position:relative;z-index:3;flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--c-purple-50);border:1px solid var(--c-purple-200);color:var(--c-purple-700);transition:background .2s,color .2s,border-color .2s,transform .2s}
+  #main .svc__go .ico{display:block;width:18px;height:18px;opacity:1;visibility:visible;fill:none;stroke:currentColor;stroke-width:1.8}
+  #main .svc__link:hover .svc__go{background:var(--c-purple-700);border-color:var(--c-purple-700);color:#fff!important;transform:translateX(2px)}
+  #main .svc__link:hover .svc__go .ico{color:#fff!important}
 }
 @media (max-width:767px){
   #main .grid4:has(.svc){grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
