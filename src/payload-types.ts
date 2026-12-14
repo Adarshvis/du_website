@@ -68651,6 +68651,7 @@ export interface DuTableBlock {
     | {
         label: string;
         filter?: boolean | null;
+        urlParam?: string | null;
         id?: string | null;
       }[]
     | null;
@@ -68670,9 +68671,34 @@ export interface DuTableBlock {
   exportable?: boolean | null;
   pageSize?: number | null;
   /**
-   * e.g. "Showing 20 of 64 tenders".
+   * Optional (defaults to 2x initial rows).
+   */
+  pageStep?: number | null;
+  /**
+   * e.g. "Showing 25 of 89 e-resources".
    */
   noun?: string | null;
+  searchPlaceholder?: string | null;
+  exportLabel?: string | null;
+  emptyMessage?: string | null;
+  /**
+   * Displayed cleanly in an editorial banner directly above the directory search & table.
+   */
+  introNote?: string | null;
+  /**
+   * Optional action links/PDFs displayed with the intro banner above the directory.
+   */
+  quickLinks?:
+    | {
+        label: string;
+        /**
+         * Internal path (/admissions) or full URL.
+         */
+        url: string;
+        newTab?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
   head?: DuSectionHead;
   sec?: DuSection;
   id?: string | null;
@@ -96359,13 +96385,27 @@ export interface DuTableBlockSelect<T extends boolean = true> {
     | {
         label?: T;
         filter?: T;
+        urlParam?: T;
         id?: T;
       };
   rows?: T;
   searchable?: T;
   exportable?: T;
   pageSize?: T;
+  pageStep?: T;
   noun?: T;
+  searchPlaceholder?: T;
+  exportLabel?: T;
+  emptyMessage?: T;
+  introNote?: T;
+  quickLinks?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        newTab?: T;
+        id?: T;
+      };
   head?: T | DuSectionHeadSelect<T>;
   sec?: T | DuSectionSelect<T>;
   id?: T;

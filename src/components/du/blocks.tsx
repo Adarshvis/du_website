@@ -1176,14 +1176,39 @@ export function DuSearchResultsBlock({ block }: P) {
 }
 
 export function DuTableBlock({ block, uid, sideNav }: P & { sideNav?: SideNav }) {
-  const columns = arr<Any>(block?.columns).filter((c) => str(c?.label)).map((c) => ({ label: str(c.label), filter: Boolean(c.filter) }))
+  const columns = arr<Any>(block?.columns)
+    .filter((c) => str(c?.label))
+    .map((c) => ({ label: str(c.label), filter: Boolean(c.filter), urlParam: str(c.urlParam) }))
   const rows = arr<Any[]>(block?.rows).filter(Array.isArray)
   if (!columns.length) return null
   const title = str(block?.head?.title)
-  const sub = str(block?.head?.sub)
+  const sub = str(block?.head?.subtitle) || str(block?.head?.sub)
+  const urlFilters: Record<string, string> = {}
+  for (const col of columns) {
+    if (col.filter && col.urlParam) urlFilters[col.urlParam] = col.label
+  }
+  const quickLinks = arr<Any>(block?.quickLinks)
+    .filter((l) => str(l?.label) && str(l?.url))
+    .map((l) => ({ label: str(l.label), url: str(l.url), newTab: Boolean(l?.newTab) }))
+  const headLink = str(block?.head?.link?.label) && str(block?.head?.link?.url)
+    ? { label: str(block.head.link.label), url: str(block.head.link.url), newTab: Boolean(block?.head?.link?.newTab) }
+    : undefined
+  const showStandaloneHero = Boolean(title && !sideNav)
+  const headMeta =
+    (title && sideNav) || str(block?.head?.highlight) || sub || headLink
+      ? {
+          title: sideNav ? title || undefined : undefined,
+          highlight: str(block?.head?.highlight) || undefined,
+          subtitle: sub || undefined,
+          linkStyle: str(block?.head?.linkStyle) || undefined,
+          link: headLink,
+        }
+      : undefined
+  const band = str(block?.sec?.band) || undefined
+
   return (
     <div className="st" id={str(block?.sec?.anchor) || undefined}>
-      {title ? (
+      {showStandaloneHero ? (
         <section className="st-hero" aria-labelledby={`${uid}-table-h`}>
           <div className="wrap">
             <h1 id={`${uid}-table-h`}>{title}</h1>
@@ -1196,11 +1221,20 @@ export function DuTableBlock({ block, uid, sideNav }: P & { sideNav?: SideNav })
           columns={columns}
           rows={rows}
           searchable={block?.searchable !== false}
-          exportable={false}
+          exportable={Boolean(block?.exportable)}
           pageSize={Number(block?.pageSize) || 25}
+          pageStep={Number(block?.pageStep) || undefined}
           noun={str(block?.noun) || 'entries'}
           title={title || 'table'}
+          searchPlaceholder={str(block?.searchPlaceholder) || undefined}
+          exportLabel={str(block?.exportLabel) || undefined}
+          emptyMessage={str(block?.emptyMessage) || undefined}
+          introNote={str(block?.introNote) || undefined}
+          quickLinks={quickLinks}
+          headMeta={headMeta}
+          urlFilters={Object.keys(urlFilters).length ? urlFilters : undefined}
           sideNav={sideNav}
+          band={band}
         />
       </div>
     </div>

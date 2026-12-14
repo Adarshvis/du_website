@@ -659,8 +659,9 @@ export const DuTable: Block = {
         {
           type: 'row',
           fields: [
-            { name: 'label', type: 'text', label: 'Column heading', required: true, admin: { width: '60%' } },
-            { name: 'filter', type: 'checkbox', label: 'Show as filter in the sidebar', defaultValue: false, admin: { width: '40%' } },
+            { name: 'label', type: 'text', label: 'Column heading', required: true, admin: { width: '40%' } },
+            { name: 'filter', type: 'checkbox', label: 'Show as filter in the sidebar', defaultValue: false, admin: { width: '30%' } },
+            { name: 'urlParam', type: 'text', label: 'URL query filter (optional)', admin: { width: '30%', placeholder: 'e.g. category' } },
           ],
         },
       ],
@@ -679,10 +680,34 @@ export const DuTable: Block = {
       fields: [
         { name: 'searchable', type: 'checkbox', label: 'Search box', defaultValue: true, admin: { width: '25%' } },
         { name: 'exportable', type: 'checkbox', label: 'CSV export button', defaultValue: true, admin: { width: '25%' } },
-        { name: 'pageSize', type: 'number', label: 'Rows shown before "Show more"', defaultValue: 25, min: 5, admin: { width: '50%' } },
+        { name: 'pageSize', type: 'number', label: 'Initial rows shown', defaultValue: 25, min: 5, admin: { width: '25%' } },
+        { name: 'pageStep', type: 'number', label: 'Rows added on "Show more"', min: 5, admin: { width: '25%', description: 'Optional (defaults to 2x initial rows).' } },
       ],
     },
-    { name: 'noun', type: 'text', label: 'Item name for the counter (plural)', defaultValue: 'entries', admin: { description: 'e.g. "Showing 20 of 64 tenders".' } },
+    {
+      type: 'row',
+      fields: [
+        { name: 'noun', type: 'text', label: 'Item name for counter (plural)', defaultValue: 'entries', admin: { width: '30%', description: 'e.g. "Showing 25 of 89 e-resources".' } },
+        { name: 'searchPlaceholder', type: 'text', label: 'Search placeholder (optional)', admin: { width: '35%', placeholder: 'Defaults to Search <noun>…' } },
+        { name: 'exportLabel', type: 'text', label: 'CSV button label', defaultValue: 'Export CSV', admin: { width: '35%' } },
+      ],
+    },
+    {
+      name: 'emptyMessage',
+      type: 'text',
+      label: 'Empty filter message (optional)',
+      admin: { placeholder: 'Defaults to "No <noun> match your search."' },
+    },
+    {
+      name: 'introNote',
+      type: 'textarea',
+      label: 'Directory intro note (optional)',
+      admin: { description: 'Displayed cleanly in an editorial banner directly above the directory search & table.' },
+    },
+    duLinksArray('quickLinks', 'Quick links / PDFs above table', {
+      dbName: 'qlinks',
+      description: 'Optional action links/PDFs displayed with the intro banner above the directory.',
+    }),
   ]),
 }
 

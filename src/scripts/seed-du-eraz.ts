@@ -154,14 +154,18 @@ async function main() {
   const snapshot = await loadSnapshot()
   const rows = buildRows(snapshot.items)
 
-  const subtitle =
+  const rawIntro = (
     snapshot.intro ||
-    'A large number of Electronic Resources are available for access through Delhi University Library System, including Reference, Bibliographic, Statistical, Digital Archives, e-Books, and Full Text Sources.'
+    'A large number of Electronic Resources are available for access through Delhi University Library System. It includes the Reference Sources, Bibliographic Sources, Statistical Sources, and Full Text Sources. A brief description of these under given resources including the Subject Coverage, Search Features, Database Services, Document Category, etc. are available through more information for the help of users. The given URL Address directly takes to the concerned database.'
+  ).replace(/\s+\./g, '.')
+
+  const metaDescription =
+    'Electronic Resources available through the Delhi University Library System, including Reference, Bibliographic, Statistical, Digital Archives, e-Books, and Full Text Sources.'
 
   const docData = {
     title: 'e-Resources (A-Z)',
     slug: 'e-resources-a-z',
-    metaDescription: subtitle.slice(0, 200),
+    metaDescription,
     breadcrumbs: [
       { label: 'Home', url: '/' },
       { label: 'Libraries', url: '/libraries' },
@@ -177,25 +181,42 @@ async function main() {
         blockType: 'duTable',
         columns: [
           { label: 'E-Resource', filter: false },
-          { label: 'Category', filter: true },
+          { label: 'Category', filter: true, urlParam: 'category' },
           { label: 'URL Address', filter: false },
           { label: 'More Information', filter: false },
-          { label: 'Collection', filter: true },
+          { label: 'Collection', filter: true, urlParam: 'collection' },
         ],
         rows,
         searchable: true,
         exportable: true,
         pageSize: 25,
+        pageStep: 50,
         noun: 'e-resources',
-        head: {
-          title: 'Alphabetical List of e-Resources',
-          highlight: `(${rows.length})`,
-          subtitle,
-          linkStyle: 'outline',
-          link: {
+        searchPlaceholder: 'Search by database name, category, URL, or e-Shodh Sindhu…',
+        exportLabel: 'Export CSV',
+        emptyMessage: 'No e-resources match your current search or filters.',
+        introNote: rawIntro,
+        quickLinks: [
+          {
             label: 'Syllabus e-Books List (PDF)',
             url: 'https://www.du.ac.in/uploads/01022021_Syllabus-eBooks-List.pdf',
             newTab: true,
+          },
+          {
+            label: 'CRL e-Resources Page (DULS)',
+            url: CRL_URL,
+            newTab: true,
+          },
+        ],
+        head: {
+          title: null,
+          highlight: null,
+          subtitle: null,
+          linkStyle: 'outline',
+          link: {
+            label: null,
+            url: null,
+            newTab: false,
           },
         },
         sec: { band: 'white' },

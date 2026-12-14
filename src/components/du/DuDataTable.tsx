@@ -16,7 +16,15 @@ export type Cell =
   | number
   | null
   | { text?: string; url?: string; img?: string; badges?: CellBadge[]; links?: CellLink[] }
-type Col = { label: string; filter?: boolean }
+type Col = { label: string; filter?: boolean; urlParam?: string }
+export type QuickLink = { label: string; url: string; newTab?: boolean }
+export type TableHeadMeta = {
+  title?: string
+  highlight?: string
+  subtitle?: string
+  linkStyle?: string
+  link?: { label?: string; url?: string; newTab?: boolean }
+}
 
 const cellLinks = (c: Cell): CellLink[] =>
   c && typeof c === 'object' && Array.isArray(c.links) ? c.links.filter((l) => l && (l.url || l.text)) : []
@@ -70,7 +78,43 @@ function Facet({ col, counts, picked, onToggle }: { col: string; counts: [string
 
 const slugOf = (v: string) => v.toLowerCase().replace(/&/g, ' ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
-export function DuDataTable({ columns, rows, searchable = true, exportable = false, pageSize = 25, noun = 'entries', title = 'table', urlFilters, sideNav }: { columns: Col[]; rows: Cell[][]; searchable?: boolean; exportable?: boolean; pageSize?: number; noun?: string; title?: string; urlFilters?: Record<string, string>; sideNav?: SideNav }) {
+export function DuDataTable({
+  columns,
+  rows,
+  searchable = true,
+  exportable = false,
+  pageSize = 25,
+  pageStep,
+  noun = 'entries',
+  title = 'table',
+  searchPlaceholder,
+  exportLabel = 'Export CSV',
+  emptyMessage,
+  introNote,
+  quickLinks,
+  headMeta,
+  urlFilters,
+  sideNav,
+  band,
+}: {
+  columns: Col[]
+  rows: Cell[][]
+  searchable?: boolean
+  exportable?: boolean
+  pageSize?: number
+  pageStep?: number
+  noun?: string
+  title?: string
+  searchPlaceholder?: string
+  exportLabel?: string
+  emptyMessage?: string
+  introNote?: string
+  quickLinks?: QuickLink[]
+  headMeta?: TableHeadMeta
+  urlFilters?: Record<string, string>
+  sideNav?: SideNav
+  band?: string
+}) {
   const [q, setQ] = useState('')
   const [limit, setLimit] = useState(pageSize)
   const [picked, setPicked] = useState<Record<number, Set<string>>>({})
@@ -184,9 +228,55 @@ export function DuDataTable({ columns, rows, searchable = true, exportable = fal
 
   const hasLeftCol = facetCols.length > 0 || Boolean(sideNav?.links?.length)
   const norm = (u: string) => u.replace(/\/+$/, '') || '/'
+  const step = pageStep && pageStep >= 5 ? pageStep : pageSize * 2
+
+  const noteText = (introNote || headMeta?.subtitle || '').trim()
+  const actionLinks: QuickLink[] = []
+  for (const ql of quickLinks || []) {
+    if (ql?.label && ql?.url && !actionLinks.some((x) => x.url === ql.url && x.label === ql.label)) {
+      actionLinks.push(ql)
+    }
+  }
+  const hlLabel = headMeta?.link?.label?.trim()
+  const hlUrl = headMeta?.link?.url?.trim()
+  if (hlLabel && hlUrl && !actionLinks.some((x) => x.url === hlUrl && x.label === hlLabel)) {
+    actionLinks.push({ label: hlLabel, url: hlUrl, newTab: Boolean(headMeta?.link?.newTab) })
+  }
+  const hasIntro = Boolean(headMeta?.title || noteText || actionLinks.length)
 
   return (
-    <div className={'st' + (filtersOpen ? ' is-f' : '')}>
+    <div className={'st' + (filtersOpen ? ' is-f' : '') + (band === 'tint' ? ' st--tint' : '')}>
+      {hasIntro ? (
+        <div className="dt-intro">
+          {headMeta?.title ? (
+            <div className="dt-intro__head">
+              <h2>
+                {headMeta.title}
+                {headMeta.highlight ? <span className="dt-intro__hl"> {headMeta.highlight}</span> : null}
+              </h2>
+            </div>
+          ) : null}
+          {noteText ? <p className="dt-intro__text">{noteText}</p> : null}
+          {actionLinks.length ? (
+            <div className="dt-intro__links">
+              {actionLinks.map((lnk, idx) => {
+                const ext = Boolean(lnk.newTab || /^https?:|\.pdf$/i.test(lnk.url))
+                return ext ? (
+                  <a key={idx} href={lnk.url} target="_blank" rel="noopener noreferrer" className="dt-qlink">
+                    <span>{lnk.label}</span>
+                    <ExtIcon />
+                    <span className="sr"> (opens in new tab)</span>
+                  </a>
+                ) : (
+                  <Link key={idx} href={lnk.url} className="dt-qlink">
+                    <span>{lnk.label}</span>
+                  </Link>
+                )
+              })}
+            </div>
+          ) : null}
+        </div>
+      ) : null}
       <div className={hasLeftCol ? 'st-grid' : undefined}>
         {hasLeftCol ? (
           <div className="st-sidecol">
@@ -229,7 +319,14 @@ export function DuDataTable({ columns, rows, searchable = true, exportable = fal
         <div className="st-main">
           <div className="st-bar">
             {searchable ? (
-              <input className="st-q" type="search" placeholder={`Search ${noun}…`} value={q} onChange={(e) => (setQ(e.target.value), setLimit(pageSize))} aria-label={`Search ${noun}`} />
+              <input
+                className="st-q"
+                type="search"
+                placeholder={searchPlaceholder?.trim() || `Search ${noun}…`}
+                value={q}
+                onChange={(e) => (setQ(e.target.value), setLimit(pageSize))}
+                aria-label={`Search ${noun}`}
+              />
             ) : null}
             {facetCols.length ? (
               <button
@@ -245,6 +342,11 @@ export function DuDataTable({ columns, rows, searchable = true, exportable = fal
             <span className="st-count" aria-live="polite">
               Showing {visible.length} of {filtered.length} {noun}
             </span>
+            {exportable ? (
+              <button type="button" className="st-export" onClick={exportCsv}>
+                {exportLabel?.trim() || 'Export CSV'}
+              </button>
+            ) : null}
           </div>
           {anyPicked ? (
             <div className="st-chips">
@@ -324,14 +426,14 @@ export function DuDataTable({ columns, rows, searchable = true, exportable = fal
               {!visible.length ? (
                 <tr>
                   <td colSpan={columns.length} className="st-none">
-                    No {noun} match your search.
+                    {emptyMessage?.trim() || `No ${noun} match your search.`}
                   </td>
                 </tr>
               ) : null}
             </tbody>
           </table>
           {filtered.length > limit ? (
-            <button type="button" className="st-load" onClick={() => setLimit(limit + pageSize * 2)}>
+            <button type="button" className="st-load" onClick={() => setLimit(limit + step)}>
               Show more ({filtered.length - limit} remaining)
             </button>
           ) : null}

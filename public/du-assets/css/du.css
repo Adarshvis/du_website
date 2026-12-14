@@ -1071,6 +1071,20 @@ html.hc .a11y-reader__bar button{border-color:#ffea00;color:#ffea00}
 .dt-badge--new{background:#fef3c7;color:#92400e;border:1px solid #f59e0b}
 .dt-badge--consortium{background:#e7f5ea;color:#14532d;border:1px solid #86efac}
 html.hc .dt-badge{background:#000!important;color:#ffea00!important;border-color:#ffea00!important}
+.st .st{padding:0}
+.st--tint{background:var(--c-surface);padding:1.25rem;border-radius:var(--r,10px)}
+.dt-intro{margin:0 0 1.35rem;padding:1rem 1.2rem;border-radius:var(--r,10px);background:#faf8fc;border:1px solid var(--c-line);border-left:3px solid var(--c-purple-700)}
+.dt-intro__head h2{margin:0 0 .35rem;font-family:var(--font-body);font-size:1.12rem;font-weight:700;color:var(--c-ink)}
+.dt-intro__hl{font-weight:600;color:var(--c-muted);font-size:.95rem}
+.dt-intro__text{margin:0;font-size:.92rem;line-height:1.62;color:var(--c-text)}
+.dt-intro__links{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
+.dt-qlink{display:inline-flex;align-items:center;gap:.35rem;padding:.34rem .82rem;border-radius:999px;background:#fff;border:1px solid var(--c-purple-200);color:var(--c-purple-text);font-size:.82rem;font-weight:600;text-decoration:none;transition:background .15s,border-color .15s,color .15s}
+.dt-qlink:hover{background:var(--c-purple-700);border-color:var(--c-purple-700);color:#fff}
+.st-export{font:inherit;font-size:.76rem;font-weight:600;padding:.34rem .8rem;border:1px solid var(--c-purple-200);border-radius:999px;background:#fff;color:var(--c-purple-text);cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.st-export:hover{background:var(--c-purple-50);border-color:var(--c-purple-700)}
+html.hc .dt-intro,html.hc .st--tint{background:#000!important;border-color:#ffea00!important;color:#fff!important}
+html.hc .dt-intro__head h2,html.hc .dt-intro__text{color:#fff!important}
+html.hc .dt-qlink,html.hc .st-export{background:#000!important;color:#ffea00!important;border-color:#ffea00!important}
 
 /* ---- Departments directory (duDepartments; port of docs/du-redesign/mockup/departments.html) ---- */
 .dp{padding-bottom:3rem;font-size:.84rem}
@@ -3003,10 +3017,10 @@ a.cred__name:hover{text-decoration:underline;text-underline-offset:4px}
 #main .focus-sec .focus{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1.5rem;align-items:stretch}
 #main .focus-sec .focus__feature{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:1.5rem;align-items:center;padding:1.15rem 1.35rem 1.15rem 1.15rem;border-radius:14px;background:#fff;border:1px solid rgb(101 43 124/.12);box-shadow:0 4px 20px rgb(62 25 82/.04);color:#3e1952;text-decoration:none;transition:border-color .2s,box-shadow .2s,transform .2s}
 #main .focus-sec .focus__feature:hover{border-color:rgb(101 43 124/.28);box-shadow:0 10px 28px rgb(62 25 82/.08);transform:translateY(-2px)}
-#main .focus-sec .focus__img{display:block;border-radius:10px;overflow:hidden;aspect-ratio:4/3;height:100%;background:var(--c-purple-100);box-shadow:inset 0 0 0 1px rgb(101 43 124/.08)}
-#main .focus-sec .focus__img img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+#main .focus-sec .focus__img{position:relative;display:block;width:100%;min-width:0;border-radius:10px;overflow:hidden;aspect-ratio:4/3;height:auto;background:var(--c-purple-100);box-shadow:inset 0 0 0 1px rgb(101 43 124/.08)}
+#main .focus-sec .focus__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .45s cubic-bezier(.22,1,.36,1)}
 #main .focus-sec .focus__feature:hover .focus__img img{transform:scale(1.03)}
-#main .focus-sec .focus__body{position:relative;z-index:1;display:flex;flex-direction:column;gap:.55rem;padding:.35rem .25rem .35rem 0}
+#main .focus-sec .focus__body{position:relative;z-index:1;min-width:0;display:flex;flex-direction:column;gap:.55rem;padding:.35rem .25rem .35rem 0}
 #main .focus-sec .focus__tag{align-self:flex-start;display:inline-flex;align-items:center;gap:.4rem;background:#ede4f5;color:#652b7c;font-size:.66rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:.3rem .85rem;border-radius:999px;margin-bottom:.15rem}
 #main .focus-sec .focus__tag-dot{width:6px;height:6px;border-radius:50%;background:#c59b38}
 #main .focus-sec .focus__date{display:inline-flex;align-items:center;gap:.4rem;font-size:.76rem;font-weight:600;color:#6f617c;letter-spacing:.02em;text-transform:none}
@@ -3466,6 +3480,7 @@ a.cred__name:hover{text-decoration:underline;text-underline-offset:4px}
 @media (max-width:767px){
   .dsw-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 0}
   .dsw-metrics > div{padding:0 .75rem 0 0}.dsw-metrics > div:nth-child(odd){border-left:0}
+}
 
 /* ==== Student Grievance Redressal Portal (.grv*) — Template 5 design system ==================== */
 .grv-layout{display:grid;gap:clamp(1.5rem,3vw,2.5rem);align-items:start}
