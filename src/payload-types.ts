@@ -68892,10 +68892,11 @@ export interface DuNoticeListBlock {
    */
   scope?: ('notices' | 'events') | null;
   /**
-   * Leave empty to include all notice categories.
+   * Leave empty to use the page scope default (all non-event notices, or all events).
    */
   incCats?:
-    ('notifications' | 'press-releases' | 'spotlight' | 'lecture-series' | 'in-media' | 'exams-results')[] | null;
+    | ('notifications' | 'press-releases' | 'spotlight' | 'lecture-series' | 'in-media' | 'exams-results' | 'events')[]
+    | null;
   hero?: {
     subtitle?: string | null;
     showTabs?: boolean | null;
