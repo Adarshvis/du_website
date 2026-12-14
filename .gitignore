@@ -107,3 +107,6 @@ deploy-du/
 .next-verify/
 .next/
 node_modules/
+
+# database backups
+*.dump

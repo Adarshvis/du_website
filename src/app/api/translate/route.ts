@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { checkRateLimit, clientIpFromRequest } from '@/lib/adminTwoFactor'
 
 const MAX_ITEMS = 120
 const MAX_LEN = 2000
@@ -62,6 +63,15 @@ async function translateChunk(items: string[], target: string): Promise<string[]
 }
 
 export async function POST(req: Request) {
+  // Public endpoint backed by Google's free translate API: cap calls per IP so a script can't get us blocked.
+  const rate = checkRateLimit(`translate:ip:${clientIpFromRequest(req)}`, 60, 60 * 1000)
+  if (!rate.allowed) {
+    return NextResponse.json(
+      { error: `Too many translation requests. Retry in ${rate.retryAfterSec}s.` },
+      { status: 429, headers: { 'Retry-After': String(rate.retryAfterSec) } },
+    )
+  }
+
   let body: any
   try {
     body = await req.json()
