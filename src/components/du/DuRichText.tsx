@@ -133,21 +133,46 @@ export function DuRichText({ data }: { data: Any }) {
   const root = data?.root || data
   const children: Any[] = Array.isArray(root?.children) ? root.children : []
   if (!children.length) return null
+
+  // Officer / leadership profile pattern: [upload photo, heading (name), opening bio paragraph, ...]
+  const isProfileLead =
+    children.length >= 3 &&
+    children[0]?.type === 'upload' &&
+    children[1]?.type === 'heading' &&
+    children[2]?.type === 'paragraph'
+
+  const startIdx = isProfileLead ? 3 : 0
+  const bodyNodes = children.slice(startIdx)
+
   // runs of 2+ consecutive images render as a photo grid instead of a stack of figures
   const out: React.ReactNode[] = []
   // images float beside text only; an image with no text around it (e.g. a scanned notice) stays full size
-  const imageOnly = children.every((c) => c?.type === 'upload')
-  for (let i = 0; i < children.length; i++) {
+  const imageOnly = bodyNodes.every((c) => c?.type === 'upload')
+  for (let i = 0; i < bodyNodes.length; i++) {
     let j = i
-    while (children[j]?.type === 'upload') j++
+    while (bodyNodes[j]?.type === 'upload') j++
     if (j - i >= 2) {
       out.push(
         <div key={`g${i}`} className="du-gallery">
-          {children.slice(i, j).map((n, k) => block({ ...n, value: { ...n.value, width: 0 } }, k))}
+          {bodyNodes.slice(i, j).map((n, k) => block({ ...n, value: { ...n.value, width: 0 } }, k))}
         </div>,
       )
       i = j - 1
-    } else out.push(block(imageOnly ? { ...children[i], value: { ...children[i].value, width: 0 } } : children[i], i))
+    } else out.push(block(imageOnly ? { ...bodyNodes[i], value: { ...bodyNodes[i].value, width: 0 } } : bodyNodes[i], i))
   }
-  return <div className="du-prose">{out}</div>
+
+  return (
+    <>
+      {isProfileLead ? (
+        <div className="du-profile">
+          <div className="du-profile__media">{block({ ...children[0], value: { ...children[0].value, width: 0 } }, 'p-img')}</div>
+          <div className="du-profile__body">
+            {block(children[1], 'p-head')}
+            {block(children[2], 'p-bio')}
+          </div>
+        </div>
+      ) : null}
+      {out.length ? <div className="du-prose">{out}</div> : null}
+    </>
+  )
 }

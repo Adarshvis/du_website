@@ -68,10 +68,11 @@ export function Section({ sec, className, children }: { sec?: Any; className?: s
   )
 }
 
-/** Optional `.section__head` (h2 + optional subtitle + right-aligned link/button). */
-export function Head({ head, id }: { head?: Any; id?: string }) {
+/** Optional `.section__head` (optional eyebrow + h2 + optional subtitle + right-aligned link/button). */
+export function Head({ head, id, eyebrow }: { head?: Any; id?: string; eyebrow?: string }) {
   const title = str(head?.title)
   const sub = str(head?.subtitle)
+  const eyebrowText = str(head?.eyebrow) || str(eyebrow)
   if (!title && !hasLink(head?.link)) return null
   const useTextlink = head?.linkStyle === 'textlink'
   const titleEl = title ? (
@@ -84,10 +85,11 @@ export function Head({ head, id }: { head?: Any; id?: string }) {
   )
   return (
     <div className="section__head">
-      {sub ? (
-        <div>
+      {sub || eyebrowText ? (
+        <div className="section__head-main">
+          {eyebrowText ? <span className="section-eyebrow">{eyebrowText}</span> : null}
           {titleEl}
-          <p className="section__sub">{sub}</p>
+          {sub ? <p className="section__sub">{sub}</p> : null}
         </div>
       ) : (
         titleEl
@@ -95,7 +97,7 @@ export function Head({ head, id }: { head?: Any; id?: string }) {
       {hasLink(head?.link) ? (
         <A href={head.link.url} newTab={head.link.newTab} className={useTextlink ? 'textlink' : 'btn btn--outline'}>
           {head.link.label}
-          <Icon name="chevron-right" size={useTextlink ? 16 : 18} />
+          <Icon name="arrow-right" size={16} />
         </A>
       ) : null}
     </div>

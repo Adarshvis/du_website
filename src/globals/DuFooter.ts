@@ -125,6 +125,30 @@ export const DuFooter: GlobalConfig = {
       ],
     },
     {
+      name: 'gov',
+      type: 'group',
+      label: 'Government of India links (one line above the bottom bar)',
+      fields: [
+        { name: 'title', type: 'text', label: 'Label', defaultValue: 'Government of India' },
+        {
+          name: 'links',
+          type: 'array',
+          label: 'Links',
+          dbName: 'du_f_gov',
+          admin: { initCollapsed: true },
+          fields: [
+            {
+              type: 'row',
+              fields: [
+                { name: 'label', type: 'text', required: true, admin: { width: '55%' } },
+                { name: 'url', type: 'text', required: true, admin: { width: '45%' } },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+    {
       name: 'bottomBar',
       type: 'group',
       label: 'Bottom bar',
@@ -181,7 +205,13 @@ export const DuFooter: GlobalConfig = {
             ] },
           ],
         },
-        { name: 'lastUpdated', type: 'text', label: 'Last updated text', defaultValue: 'Last updated: Nov 2026' },
+        {
+          name: 'lastUpdated',
+          type: 'text',
+          label: 'Last updated text (fallback)',
+          defaultValue: 'Last updated: Nov 2026',
+          admin: { description: 'The footer now shows the date the site content last changed, worked out automatically. This text is used only if that date cannot be read.' },
+        },
       ],
     },
     osmFooterGroup(),

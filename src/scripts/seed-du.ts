@@ -82,7 +82,7 @@ const ALT: Record<string, string> = {
   'pride-2': 'Central Science Library at the University of Delhi',
   'pride-3': 'Heritage colonnade at the University of Delhi',
   'service-1': 'Delhi University Computer Centre workstation',
-  'service-2': 'Central Placement Cell student interaction',
+  'service-2': 'Counselling Sessions student interaction',
   'service-3': 'HR and Training workshop at the University of Delhi',
   'service-4': 'Cyber security awareness session at DU',
 }
@@ -141,8 +141,14 @@ const byLabel = (arr: any[], re: RegExp) => arr.find((x) => re.test(x.label || '
 const U = (re: RegExp) => byLabel(D.utility, re)
 
 /* ============================================================ du-header */
-const recog = [U(/Eminence/), U(/^NAAC/)].map((x) => L(x.label, duHref(x.href)))
-const quick = [U(/Samarth/), U(/Grievance/), U(/कुलगीत/), U(/UoD Foundation/), U(/Udhmodya/)].map((x) => L(x.label, duHref(x.href)))
+const recog = [U(/Eminence/), U(/^NAAC/), U(/Grievance/)].map((x) => L(x.label, duHref(x.href)))
+const quick = [
+  U(/Samarth/),
+  U(/कुलगीत/),
+  U(/UoD Foundation/),
+  U(/Udhmodya/),
+  L('Helpdesk', '/support'),
+].map((x) => L(x.label, duHref(x.href)))
 
 const directories = [
   {
@@ -260,6 +266,8 @@ const policyLinks = [
   L('Site Map', '/a-z'),
   L('Accessibility Statement', '/accessibility-statement'),
   L('Help', '/help'),
+  L('Support Portal', '/support'),
+  L('Support FAQ', '/support/faq'),
   L('Feedback', '/feedback'),
   L('Terms of Use', '/terms-of-use'),
   L('Copyright Policy', '/copyright-policy'),
@@ -273,10 +281,10 @@ await payload.updateGlobal({
       logo: logoId,
       logoAlt: 'University of Delhi',
       contacts: [
-        { icon: 'map-pin', title: 'North Campus', text: 'Delhi – 110007' },
-        { icon: 'map-pin', title: 'South Campus', text: 'Benito Juarez Marg, South Moti Bagh, New Delhi – 110021' },
+        { icon: 'map-pin', title: 'North Campus', text: 'Delhi – 110007', url: 'https://maps.app.goo.gl/TWCPqrEffwNUj13WA' },
+        { icon: 'map-pin', title: 'South Campus', text: 'Benito Juarez Marg, South Moti Bagh, New Delhi – 110021', url: 'https://maps.app.goo.gl/1Zo3EKiJwByMhCnJ7' },
       ],
-      mapLink: { label: 'DU Map', url: 'https://maps.google.com/?q=University+of+Delhi' },
+      mapLink: { label: 'DU Map', url: 'https://maps.app.goo.gl/TWCPqrEffwNUj13WA' },
     },
     columns: [...footerGroups, { heading: 'Website policies', links: policyLinks }],
     social: {
@@ -292,7 +300,7 @@ await payload.updateGlobal({
     bottomBar: {
       copyrightText: 'University of Delhi',
       showDynamicYear: true,
-      poweredBy: { label: 'Samarth', url: 'https://du.samarth.ac.in' },
+      poweredBy: { label: 'Samarth', url: 'https://samarth.edu.in/' },
       maintainedBy: { label: 'DUCC', url: '/ducc' },
       securityNote: 'Security audited (OWASP Top 10)',
       hindiDomains: D.footer.all
@@ -354,11 +362,6 @@ const ml = (menuRe: RegExp, linkRe: RegExp) => {
   return (m && m.links.find((l: any) => linkRe.test(l.label))) || { href: '#' }
 }
 
-const colleges = D.colleges
-  .flatMap((g: any) => g.links)
-  .filter((l: any) => l.label)
-  .map((l: any) => ({ name: l.label.trim(), url: duHref(l.href) }))
-
 const rajWord = (D.quick.rajbhasha.word.match(/आज का शब्द\s*-\s*(.+)/) || [])[1] || 'उत्पादकता - Productivity'
 const [wHi, wEn] = rajWord.split(/\s*-\s*/)
 
@@ -409,12 +412,12 @@ const layout: any[] = [
       },
     ],
     tasks: [
+      { icon: 'layers', title: 'Programmes', sub: 'Every UG, PG and Ph.D. programme', url: '/programmes' },
       { icon: 'graduation', title: 'Admissions 2026‑27', sub: 'Programmes, eligibility and how to apply', url: duHref(ic(/Study at DU/).href) },
       { icon: 'clip', title: 'Examination & Results', sub: 'Date sheets, results and notices', url: duHref(ic(/Examination/).href) },
       { icon: 'briefcase', title: 'Work with DU', sub: 'Recruitment and vacancies', url: duHref(ic(/Work with DU/).href) },
       { icon: 'book', title: 'NEP: UGCF 2022 Syllabi', sub: 'Undergraduate curriculum framework', url: duHref(sy(/UGCF/).href) },
       { icon: 'books', title: 'NEP: PGCF 2024 Syllabi', sub: 'Postgraduate curriculum framework', url: duHref(sy(/PGCF/).href) },
-      { icon: 'credit', title: 'Academic Bank of Credits (ABC)', sub: 'Registration and guidance', url: duHref(sy(/Academic Bank/).href) },
     ],
     sec: sec('white'),
   },
@@ -433,7 +436,6 @@ const layout: any[] = [
       L('Postgraduate', duHref(ml(/Courses/, /^Post-Graduate$/).href)),
       L('Ph.D.', duHref(ml(/Courses/, /^Ph\.D\.$/).href)),
       L('Colleges', duHref(ml(/Academics/, /^Colleges$/).href)),
-      L('Departments', duHref(ml(/Academics/, /^Departments$/).href)),
       L('Academic calendar', duHref(ml(/Academics/, /^Academic Calendar$/).href)),
     ],
     sec: sec('white'),
@@ -501,12 +503,16 @@ const layout: any[] = [
   },
   {
     blockType: 'duStats',
+    eyebrow: 'University of Delhi',
     kicker: 'DU at a glance',
+    tagline: 'A legacy of excellence, a commitment to the future',
+    showBackgroundImage: true,
+    backgroundImage: await img('college'),
     items: [
       { icon: 'calendar', value: '1922', label: 'Established' },
       { icon: 'layers', value: '16', label: 'Faculties', url: duHref(st(/Faculties/).href) },
       { icon: 'building', value: '86', label: 'Departments', url: duHref(st(/Departments/).href) },
-      { icon: 'columns', value: '91', label: 'Colleges', url: duHref(st(/Colleges/).href) },
+      { icon: 'columns', value: '90', label: 'Colleges', url: duHref(st(/Colleges/).href) },
       { icon: 'users', value: '7', suffix: ' lakh+', label: 'Students' },
       { icon: 'award', value: 'A++', label: 'NAAC grade' },
     ],
@@ -534,22 +540,10 @@ const layout: any[] = [
     sec: sec('white'),
   },
   {
-    blockType: 'duCollege',
-    image: await img('college'),
-    kicker: 'Find a college',
-    heading: `${colleges.length} colleges and institutions, one University`,
-    placeholder: 'Type a college name, e.g. Hindu',
-    buttonLabel: 'Find',
-    caption: 'Vice Regal Lodge, University of Delhi',
-    browseAll: L('Browse all colleges A–Z', duHref(st(/Colleges/).href)),
-    colleges,
-    sec: sec('white'),
-  },
-  {
     blockType: 'duExplore',
     head: head('Explore the University', { linkStyle: 'outline', link: L('More about DU', '/about-du') }),
     items: [
-      { image: await img('gallery-1'), title: 'Colleges A–Z', text: 'Links to all 91 colleges of the University of Delhi.', url: duHref(st(/Colleges/).href) },
+      { image: await img('gallery-1'), title: 'Colleges A–Z', text: 'Links to all 90 colleges and recognised institutions of the University of Delhi.', url: duHref(st(/Colleges/).href) },
       { image: await img('gallery-2'), title: 'Departments by faculty', text: '86 departments across the University’s 16 faculties.', url: duHref(st(/Departments/).href) },
       { image: await img('gallery-3'), title: 'Public Self Disclosure', text: 'Statutory disclosures of the University.', url: duHref(D.quick.psd.href) },
     ],
@@ -584,6 +578,15 @@ const layout: any[] = [
       { image: await img('aud-6'), tone: 't2', title: 'Alumni', sub: 'Alumni website', url: 'http://alumni.du.ac.in/' },
     ],
     sec: sec('white'),
+  },
+  {
+    blockType: 'duCta',
+    kicker: 'The Office of Dean Students’ Welfare',
+    heading: 'Careers & Placements',
+    text: "The Central Placement Cell (CPC) connects University of Delhi talent with leading employers through campus placements, internships, career workshops and flagship fairs like Avasar.",
+    button: L('Explore opportunities', 'https://placement.du.ac.in/'),
+    image: await img('aud-2'),
+    sec: sec('tint'),
   },
   {
     blockType: 'duMosaic',
@@ -623,7 +626,7 @@ const layout: any[] = [
     head: head('Services'),
     items: [
       { image: await img('service-1'), title: D.services[0]?.label || 'IT Services (DUCC)', url: duHref(D.services[0]?.href) },
-      { image: await img('service-2'), title: D.services[1]?.label || 'Placement Cell', url: duHref(D.services[1]?.href) },
+      { image: await img('service-2'), title: D.services[1]?.label || 'Counselling Sessions', url: duHref(D.services[1]?.href) },
       { image: await img('service-3'), title: D.services[2]?.label || 'HR & Trainings', url: duHref(D.services[2]?.href) },
       { image: await img('service-4'), title: D.services[3]?.label || 'Cyber Security', url: duHref(D.services[3]?.href) },
     ],
@@ -645,13 +648,13 @@ const layout: any[] = [
 const existing = await payload.find({ collection: 'du-pages', where: { slug: { equals: 'home' } }, limit: 1, depth: 0 })
 if (existing.docs[0]) {
   await payload.update({ collection: 'du-pages', id: existing.docs[0].id as any, data: { title: 'Home', layout } as any })
-  log('du-pages home updated (14 sections, 91 colleges, all mockup media).')
+  log('du-pages home updated (14 sections, 90 colleges, all mockup media).')
 } else {
   await payload.create({
     collection: 'du-pages',
     data: { title: 'Home', slug: 'home', metaDescription: 'University of Delhi — admissions, academics, research, colleges, notices and events.', layout } as any,
   })
-  log('du-pages home created (14 sections, 91 colleges, all mockup media).')
+  log('du-pages home created (14 sections, 90 colleges, all mockup media).')
 }
 
 if (process.argv.includes('--activate')) {

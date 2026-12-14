@@ -1,7 +1,8 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { OsmSlippyMap } from './OsmSlippyMap'
+import { ExtIcon } from '@/components/du/ExtIcon'
 
 export type OsmPlace = { label: string; lat: number; lng: number; largerUrl: string }
 
@@ -9,6 +10,17 @@ export type OsmPlace = { label: string; lat: number; lng: number; largerUrl: str
 export function OsmPlacesMap({ title, places, zoom, height }: { title: string; places: OsmPlace[]; zoom: number; height: number }) {
   const [i, setI] = useState(0)
   const p = places[i] || places[0]
+  // the map tiles load only once the map is about to scroll into view (it sits at the foot of every page)
+  const frameRef = useRef<HTMLDivElement>(null)
+  const [near, setNear] = useState(false)
+  useEffect(() => {
+    const el = frameRef.current
+    if (!el || near) return
+    if (typeof IntersectionObserver === 'undefined') { setNear(true); return }
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { setNear(true); io.disconnect() } }, { rootMargin: '400px 0px' })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [near])
   return (
     <>
       <div className="footer-osm__head">
@@ -23,14 +35,15 @@ export function OsmPlacesMap({ title, places, zoom, height }: { title: string; p
           </div>
         ) : null}
         <a className="footer-osm__link" href={p.largerUrl} target="_blank" rel="noopener noreferrer">
-          View larger map ↗
+          View larger map <ExtIcon />
         </a>
       </div>
       <div
+        ref={frameRef}
         className="footer-osm__frame-wrap"
         style={{ '--osm-height': `${height}px`, height: `${height}px`, width: '100%' } as React.CSSProperties}
       >
-        <OsmSlippyMap lat={p.lat} lng={p.lng} zoom={zoom} height={height} title={`${title} – ${p.label}`} />
+        {near ? <OsmSlippyMap lat={p.lat} lng={p.lng} zoom={zoom} height={height} title={`${title} – ${p.label}`} /> : null}
       </div>
     </>
   )

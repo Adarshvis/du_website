@@ -5,13 +5,16 @@
  */
 import React from 'react'
 import Link from 'next/link'
-import { A, arr, str, type Any } from './lib'
+import { A, arr, isExternalUrl, str, type Any } from './lib'
 import { Accessibility, Icon } from './DuIcons'
+import { ExtIcon } from './ExtIcon'
 import { DuBlocks } from './DuBlocks'
 import { Breadcrumb } from './DuPage'
 import { DuRichText } from './DuRichText'
 import { DuRuntime } from './DuRuntime'
 import { mediaOf } from '@/lib/payload'
+import type { SupportPortalConfig } from '@/lib/supportConfig'
+import { SupportPortalCta } from '../SupportPortalCta'
 
 function formatDate(iso?: string | null) {
   if (!iso) return null
@@ -29,20 +32,29 @@ export type DuSearchHit = { title: string; url: string; meta?: string; summary?:
 export function DuSearchView({
   query,
   scope,
+  programmes = [],
+  directories = [],
+  syllabi = [],
   pages,
   news,
   events,
 }: {
   query: string
   scope?: string
+  programmes?: DuSearchHit[]
+  directories?: DuSearchHit[]
+  syllabi?: DuSearchHit[]
   pages: DuSearchHit[]
   news: DuSearchHit[]
   events: DuSearchHit[]
 }) {
-  const total = pages.length + news.length + events.length
+  const total = programmes.length + directories.length + syllabi.length + pages.length + news.length + events.length
   const scopes: { heading: string; hits: DuSearchHit[] }[] = [
-    { heading: 'Pages & Programmes', hits: pages },
-    { heading: 'News & Notices', hits: news },
+    { heading: 'Programmes', hits: programmes },
+    { heading: 'Colleges, Departments & Centres', hits: directories },
+    { heading: 'Syllabi', hits: syllabi },
+    { heading: 'Pages', hits: pages },
+    { heading: 'Notices & News', hits: news },
     { heading: 'Events', hits: events },
   ].filter((g) => g.hits.length > 0)
 
@@ -55,10 +67,10 @@ export function DuSearchView({
             <h1>{query ? `Results for “${query}”` : 'Search University of Delhi'}</h1>
             {query ? (
               <p className="du-pagehead__lead">
-                {total ? `Showing ${total} matching result${total === 1 ? '' : 's'}${scope === 'courses' ? ' (courses & curricula)' : ''}.` : 'No matching pages, notices, or events were found.'}
+                {total ? `Showing ${total} matching result${total === 1 ? '' : 's'}${scope === 'courses' ? ' (programmes & syllabi)' : ''}.` : 'No matching pages, notices, or events were found.'}
               </p>
             ) : (
-              <p className="du-pagehead__lead">Search courses, curricula, departments, notices, news, and events across DU.</p>
+              <p className="du-pagehead__lead">Search programmes, syllabi, departments, notices, news, and events across DU.</p>
             )}
             <form className="du-search__form" action="/search" method="get" role="search">
               <div className="findbar__box">
@@ -66,7 +78,7 @@ export function DuSearchView({
                   <legend className="sr">Search in</legend>
                   <label>
                     <input type="radio" name="scope" value="courses" defaultChecked={scope === 'courses'} />
-                    <span>Courses</span>
+                    <span>Programmes</span>
                   </label>
                   <label>
                     <input type="radio" name="scope" value="site" defaultChecked={scope !== 'courses'} />
@@ -114,7 +126,15 @@ export function DuSearchView({
                   <ul className="du-search__list">
                     {g.hits.map((h, j) => (
                       <li key={j}>
-                        <A href={h.url}>{h.title}</A>
+                        <A href={h.url}>
+                          {h.title}
+                          {isExternalUrl(h.url) ? (
+                            <>
+                              <ExtIcon />
+                              <span className="sr"> (opens external site)</span>
+                            </>
+                          ) : null}
+                        </A>
                         {h.meta || h.summary ? (
                           <p>{[h.meta, h.summary].filter(Boolean).join(' · ')}</p>
                         ) : null}
@@ -372,7 +392,7 @@ export function DuAccessibilityCard() {
  * /help: page header "Help", then the CMS help page (du-pages "help", when there is one) and the Accessibility
  * card in a centred column. A leading heading block that only repeats the title is skipped (the header shows it).
  */
-export function DuHelpView({ page }: { page?: Any }) {
+export function DuHelpView({ page, supportPortal }: { page?: Any; supportPortal?: SupportPortalConfig | null }) {
   const title = str(page?.title) || 'Help'
   const crumbs = arr<{ label: string; url?: string }>(page?.breadcrumbs).filter((c) => str(c?.label))
   const blocks = arr(page?.layout)
@@ -390,6 +410,7 @@ export function DuHelpView({ page }: { page?: Any }) {
         </section>
         <div className="du-help">
           <DuBlocks blocks={body} />
+          <SupportPortalCta config={supportPortal} />
           <DuAccessibilityCard />
         </div>
       </main>

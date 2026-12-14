@@ -55,22 +55,75 @@
 
   const menu = document.getElementById('menu')
   let opener = null
+  let closeTimer = null
+  const syncMenuPanes = (drilled) => {
+    if (!menu) return
+    const phone = matchMedia('(max-width:767px)').matches
+    const homePane = menu.querySelector('.menu__home')
+    const panelsPane = menu.querySelector('.menu__panels')
+    if (homePane) homePane.inert = phone && !!drilled
+    if (panelsPane) panelsPane.inert = phone && !drilled
+  }
   const closeMenu = () => {
     if (!menu) return
-    menu.hidden = true
+    if (closeTimer) { clearTimeout(closeTimer); closeTimer = null }
+    menu.classList.remove('is-open')
     $$('.menu-btn').forEach(b => b.setAttribute('aria-expanded', 'false'))
     document.body.style.overflow = ''
-    opener?.focus()
+    const finish = () => {
+      if (closeTimer) { clearTimeout(closeTimer); closeTimer = null }
+      if (!menu.classList.contains('is-open')) {
+        menu.hidden = true
+        menu.classList.remove('is-drilled')
+        syncMenuPanes(false)
+      }
+      opener?.focus({ preventScroll: true })
+    }
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { finish(); return }
+    closeTimer = setTimeout(finish, 280)
   }
   if (menu) {
+    // phones: the menu is a silky two-pane push/pop slide. Tapping a section slides cleanly into its links
+    const phoneMenu = () => matchMedia('(max-width:767px)').matches
     $$('.menu-btn').forEach(b => b.addEventListener('click', () => {
       opener = b
+      if (closeTimer) { clearTimeout(closeTimer); closeTimer = null }
       closeAll()
+      menu.classList.remove('is-drilled')
+      syncMenuPanes(false)
       menu.hidden = false
       b.setAttribute('aria-expanded', 'true')
       document.body.style.overflow = 'hidden'
-      menu.querySelector('[aria-selected=true]')?.focus()
+      menu.scrollTop = 0
+      const hp = menu.querySelector('.menu__home'), pp = menu.querySelector('.menu__panels')
+      if (hp) hp.scrollTop = 0
+      if (pp) pp.scrollTop = 0
+      void menu.offsetWidth
+      requestAnimationFrame(() => menu.classList.add('is-open'))
+      ;(phoneMenu() ? menu.querySelector('[data-close="menu"]') : menu.querySelector('[aria-selected=true]'))?.focus({ preventScroll: true })
     }, opts))
+    menu.querySelectorAll('.menu__list [role=tab]').forEach(t => t.addEventListener('click', () => {
+      if (!phoneMenu()) return
+      menu.classList.add('is-drilled')
+      syncMenuPanes(true)
+      const pp = menu.querySelector('.menu__panels')
+      if (pp) pp.scrollTop = 0
+      menu.scrollTop = 0
+      menu.querySelector('.menu__back')?.focus({ preventScroll: true })
+    }, opts))
+    menu.addEventListener('click', (e) => {
+      if (e.target instanceof Element && e.target.closest('a[href]')) closeMenu()
+    }, opts)
+    // footer: on phones each link column starts closed and opens on a tap (they stay open without JS)
+    if (matchMedia('(max-width:767px)').matches) document.querySelectorAll('[data-footer-col]').forEach(d => { d.open = false })
+    menu.querySelector('[data-menu-back]')?.addEventListener('click', () => {
+      menu.classList.remove('is-drilled')
+      syncMenuPanes(false)
+      menu.scrollTop = 0
+      menu.querySelector('.menu__list [aria-selected=true]')?.focus({ preventScroll: true })
+    }, opts)
+    matchMedia('(max-width:767px)').addEventListener('change', () => syncMenuPanes(menu.classList.contains('is-drilled')), opts)
+    syncMenuPanes(false)
     menu.addEventListener('keydown', e => {
       if (e.key !== 'Tab') return
       const f = $$('a,button', menu).filter(x => x.offsetParent)
@@ -91,7 +144,8 @@
 
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return
-    if (menu && !menu.hidden) closeMenu()
+    if (menu && !menu.hidden && menu.classList.contains('is-drilled')) menu.querySelector('[data-menu-back]')?.click()
+    else if (menu && !menu.hidden) closeMenu()
     else {
       // focus inside the panel being hidden goes back to the button that opened it (it would be lost otherwise)
       const inPanel = document.activeElement?.closest?.('.panel:not([hidden])')
@@ -136,6 +190,8 @@
   const applyMore = () => $$('.notices').forEach(ol => {
     const btn = ol.parentElement?.querySelector('.more')
     if (!btn) return
+    // phones: the list is a box that scrolls inside (du.css), so nothing is collapsed and there is no "Show more"
+    if (mq.matches) { ol.classList.remove('collapsed'); btn.hidden = true; return }
     if (ol.children.length > 6 && !ol.dataset.expanded) { ol.classList.add('collapsed'); btn.hidden = false }
     else { ol.classList.remove('collapsed'); btn.hidden = true }
   })
@@ -203,6 +259,13 @@
     })
     setMegaOpen()
   }
+  document.addEventListener('click', (e) => {
+    if (e.target && e.target.closest && e.target.closest('.panel a, .dd__panel a')) {
+      closeAll()
+      closeDd()
+    }
+  }, opts)
+  addEventListener('popstate', () => { closeAll(); closeDd() }, opts)
 
   // directory buttons (logo row) - their panels sit under the purple bar, so the pointer crosses the
   // bar to reach them: a grace period keeps the panel open on the way, and the bar's menus wait longer
@@ -306,7 +369,21 @@
     }
     if (!e.target.closest('.dd')) closeDd()
     if (!e.target.closest('.quick')) setQuick(false)
+    if (!e.target.closest('.panel') && !e.target.closest('[aria-controls^="p-"]')) closeAll()
   }, opts)
+
+  // site search bars: trim whitespace; focus input when submitted empty; close open search panel/menu
+  $$('form.hsearch, form.search, form.menu__search, form.findbar').forEach((f) => {
+    f.addEventListener('submit', (e) => {
+      const inp = f.querySelector('input[type="search"], input[name="q"]')
+      if (!inp) return
+      const v = inp.value.trim()
+      if (!v) { e.preventDefault(); inp.focus(); return }
+      inp.value = v
+      if (f.closest('.panel')) closeAll()
+      if (menu && !menu.hidden && f.closest('#menu')) closeMenu()
+    }, opts)
+  })
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       const open = dds.find(b => b.getAttribute('aria-expanded') === 'true')
@@ -704,11 +781,26 @@
     const btn = hl.querySelector('.marquee__btn')
     if (mqEl && lists.length) {
       const fit = () => {
-        lists.forEach(l => { l.style.minWidth = '' })
+        lists.forEach(l => {
+          l.style.minWidth = ''
+          l.querySelectorAll('[data-mq-dup]').forEach(el => el.remove())
+        })
         const w = lists[0].scrollWidth
         const box = mqEl.clientWidth
-        if (w < box) lists.forEach(l => { l.style.minWidth = box + 'px' })
-        mqEl.style.setProperty('--mq-dur', (Math.max(w, box) / 50).toFixed(1) + 's')
+        const reps = w > 0 && w < box ? Math.ceil(box / w) : 1
+        if (reps > 1) {
+          lists.forEach(l => {
+            const orig = Array.from(l.children)
+            for (let r = 1; r < reps; r++) {
+              orig.forEach(item => {
+                const clone = item.cloneNode(true)
+                clone.setAttribute('data-mq-dup', '1')
+                l.appendChild(clone)
+              })
+            }
+          })
+        }
+        mqEl.style.setProperty('--mq-dur', (Math.max(w * reps, box) / 50).toFixed(1) + 's')
       }
       fit()
       addEventListener('resize', fit, opts)
@@ -737,28 +829,47 @@
     const out = fc.querySelector('.fc__results')
     const status = fc.querySelector('.fc__status')
     const norm = (t) => String(t || '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim()
+    const matchCollege = (name, rawQ) => {
+      const q = norm(rawQ)
+      if (!q) return false
+      const h = norm(name)
+      if (q.split(' ').every((w) => h.includes(w))) return true
+      const qc = q.replace(/\s+/g, '')
+      return qc.length >= 3 && h.replace(/\s+/g, '').includes(qc)
+    }
     const render = () => {
       if (!inp || !out || !status) return
       const q = norm(inp.value)
       out.textContent = ''
       if (!q) { status.textContent = ''; return }
-      const hits = list.filter((c) => norm(c.n).includes(q))
+      const hits = list.filter((c) => matchCollege(c.n, q))
       status.textContent = hits.length ? hits.length + (hits.length === 1 ? ' match' : ' matches') + (hits.length > 6 ? ', showing 6' : '') : 'No college matches that name. Try part of the name, or browse all colleges A–Z.'
       hits.slice(0, 6).forEach((c) => {
         const li = document.createElement('li')
         const a = document.createElement('a')
         a.href = c.h
         a.textContent = c.n
-        if (/^https?:\/\//i.test(c.h)) { a.target = '_blank'; a.rel = 'noopener noreferrer' }
+        if (/^https?:\/\//i.test(c.h)) {
+          a.target = '_blank'; a.rel = 'noopener noreferrer'
+          const sr = document.createElement('span')
+          sr.className = 'sr'
+          sr.textContent = ' (opens external site)'
+          a.appendChild(sr)
+        }
         li.appendChild(a)
         out.appendChild(li)
       })
     }
     inp?.addEventListener('input', render, opts)
+    render()
     fc.querySelector('form')?.addEventListener('submit', (e) => {
       e.preventDefault()
+      if (!inp?.value.trim()) { inp?.focus(); return }
+      render()
       const a = out?.querySelector('a')
-      if (a) window.open(a.href, a.target || '_self')
+      if (!a) { inp.focus(); return }
+      if (a.target === '_blank') window.open(a.href, '_blank', 'noopener,noreferrer')
+      else location.assign(a.href)
     }, opts)
   }
 
@@ -1129,7 +1240,7 @@
       try { sessionStorage.setItem('du-a11y-hide', '1') } catch {}
       rootEl.classList.add('a11y-hidebtn')
       closeA11y(true)
-      announce('The accessibility button is hidden until you close this tab. To open the adjustments again, use the button on the Help page.')
+      announce('The floating accessibility button is hidden until you close this tab. The accessibility button in the header still opens these adjustments.')
     }
     const goLink = (v) => {
       if (!v) { a11yPanel?.querySelector('#a11yp-links')?.focus(); return }
@@ -1220,5 +1331,215 @@
     applyA11y()
     syncA11y()
     runFx()
+  }
+})()
+
+/* DU at a glance: numbers count up once, the first time the strip comes into view.
+   Only plain numbers animate (1922, 16, 86, 91, 7); "A++" and the "lakh+" suffix are left as they are.
+   Skipped for reduced motion / the accessibility panel's "Stop animations". */
+;(function () {
+  const run = () => {
+    const strip = document.querySelector('.stats')
+    if (!strip || strip.dataset.counted) return
+    strip.dataset.counted = '1'
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-stop')
+    if (still || !('IntersectionObserver' in window)) return
+    const nums = []
+    strip.querySelectorAll('.stats__list b').forEach((b) => {
+      const node = [...b.childNodes].find((n) => n.nodeType === 3 && /\d/.test(n.textContent))
+      if (!node) return
+      const m = node.textContent.match(/^(\s*)([\d,]+)(.*)$/s)
+      if (!m) return
+      const end = +m[2].replace(/,/g, '')
+      if (!end) return
+      // keep the width steady while counting, so the row does not jump
+      b.style.minWidth = b.getBoundingClientRect().width + 'px'
+      b.setAttribute('aria-label', b.textContent.trim())
+      nums.push({ node, pre: m[1], post: m[3], end, comma: m[2].includes(',') })
+      node.textContent = m[1] + '0' + m[3]
+    })
+    if (!nums.length) return
+    const go = () => {
+      const t0 = performance.now(), dur = 1600
+      const step = (now) => {
+        const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3)
+        nums.forEach((n) => {
+          const v = Math.round(n.end * e)
+          n.node.textContent = n.pre + (n.comma ? v.toLocaleString('en-IN') : v) + n.post
+        })
+        if (k < 1) requestAnimationFrame(step)
+      }
+      requestAnimationFrame(step)
+    }
+    const io = new IntersectionObserver((es) => {
+      if (es.some((x) => x.isIntersecting)) { io.disconnect(); go() }
+    }, { threshold: 0.35 })
+    io.observe(strip)
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run)
+  else run()
+  // client-side navigation back to the home page renders a fresh strip
+  new MutationObserver(() => { const s = document.querySelector('.stats'); if (s && !s.dataset.counted) run() }).observe(document.documentElement, { childList: true, subtree: true })
+})()
+
+/* Spotlight card: arrow & dots switch stories reliably; auto-advances every 7s until interacted. */
+;(function () {
+  const prevCleanup = typeof window !== 'undefined' ? window.__duCleanup : null
+  const rspotAc = typeof AbortController !== 'undefined' ? new AbortController() : null
+  const rspotOpts = rspotAc ? { signal: rspotAc.signal } : undefined
+  if (typeof window !== 'undefined') {
+    window.__duCleanup = () => {
+      prevCleanup?.()
+      rspotAc?.abort()
+    }
+  }
+  const show = (card, n) => {
+    const slides = [...card.querySelectorAll('.rspot__slide')]
+    const dots = [...card.querySelectorAll('[data-rspot-dot]')]
+    if (slides.length < 2) return
+    const curIdx = Math.max(0, slides.findIndex((s) => s.classList.contains('is-active')))
+    const nextIdx = (typeof n === 'number' ? n : curIdx + 1 + slides.length) % slides.length
+    const target = ((nextIdx % slides.length) + slides.length) % slides.length
+    slides.forEach((s, i) => {
+      s.classList.toggle('is-active', i === target)
+      if (i === target) s.removeAttribute('aria-hidden')
+      else s.setAttribute('aria-hidden', 'true')
+    })
+    dots.forEach((d, i) => {
+      if (i === target) d.setAttribute('aria-current', 'true')
+      else d.removeAttribute('aria-current')
+    })
+  }
+  const stopCard = (card) => {
+    const tid = Number(card?.dataset?.rspotTimer || 0)
+    if (tid) { clearInterval(tid); delete card.dataset.rspotTimer }
+  }
+  document.addEventListener('click', (e) => {
+    const next = e.target.closest?.('[data-rspot-next]')
+    if (next) {
+      e.preventDefault(); e.stopPropagation()
+      const card = next.closest('[data-rspot]')
+      if (card) { stopCard(card); show(card) }
+      return
+    }
+    const dot = e.target.closest?.('[data-rspot-dot]')
+    if (dot) {
+      e.preventDefault(); e.stopPropagation()
+      const card = dot.closest('[data-rspot]')
+      if (card) { stopCard(card); show(card, +dot.dataset.rspotDot) }
+    }
+  }, rspotOpts)
+  const wire = (card) => {
+    if (card.dataset.wired) return
+    card.dataset.wired = '1'
+    const slides = card.querySelectorAll('.rspot__slide')
+    if (slides.length < 2) return
+    const stop = () => stopCard(card)
+    card.addEventListener('focusin', stop, rspotOpts)
+    card.addEventListener('mouseenter', stop, rspotOpts)
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-stop')
+    if (!still) {
+      const tid = setInterval(() => show(card), 7000)
+      card.dataset.rspotTimer = String(tid)
+      rspotAc?.signal?.addEventListener('abort', () => clearInterval(tid), { once: true })
+    }
+  }
+  const run = () => document.querySelectorAll('[data-rspot]').forEach(wire)
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run, rspotOpts)
+  else run()
+  const mo = new MutationObserver(run)
+  mo.observe(document.documentElement, { childList: true, subtree: true })
+  rspotAc?.signal?.addEventListener('abort', () => mo.disconnect(), { once: true })
+})()
+
+/* Lazy-load official Facebook Page Plugin & X widgets only when .social scrolls into view */
+;(function () {
+  const loadScript = (id, src, onload) => {
+    const existing = document.getElementById(id)
+    if (existing) {
+      onload?.()
+      if (onload) existing.addEventListener('load', onload, { once: true })
+      return
+    }
+    const s = document.createElement('script')
+    s.id = id; s.async = true; s.defer = true; s.crossOrigin = 'anonymous'; s.src = src
+    if (onload) s.onload = onload
+    document.body.appendChild(s)
+  }
+  const activate = (container) => {
+    if (container.querySelector('[data-social-embed="facebook"]')) {
+      loadScript('du-fb-sdk', 'https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v21.0', () => {
+        if (window.FB && window.FB.XFBML) window.FB.XFBML.parse(container)
+      })
+    }
+    if (container.querySelector('[data-social-embed="x"]')) {
+      loadScript('du-x-widgets', 'https://platform.x.com/widgets.js', () => {
+        if (window.twttr && window.twttr.widgets) window.twttr.widgets.load(container)
+      })
+    }
+  }
+  const wire = (section) => {
+    if (section.dataset.socialWired) return
+    section.dataset.socialWired = '1'
+    if (!section.querySelector('[data-social-embed]')) return
+    if (!('IntersectionObserver' in window)) { activate(section); return }
+    const io = new IntersectionObserver((es) => {
+      if (es.some((e) => e.isIntersecting)) { io.disconnect(); activate(section) }
+    }, { rootMargin: '200px 0px' })
+    io.observe(section)
+  }
+  const run = () => document.querySelectorAll('.social').forEach(wire)
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run)
+  else run()
+  new MutationObserver(run).observe(document.documentElement, { childList: true, subtree: true })
+})()
+
+/* Clicking the header DU logo always lands at the exact top (y = 0), even across Next.js App Router navigations
+   where Next.js otherwise scrolls to the <main> page segment below the layout header. */
+;(function () {
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('.logo, .navrow__emblem')
+    if (!a) return
+    const href = a.getAttribute('href')
+    if (href !== '/' && href !== '/home') return
+    if (location.pathname === '/' || location.pathname === '/home') {
+      e.preventDefault()
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    } else {
+      try { sessionStorage.setItem('du-top', '1') } catch {}
+    }
+  })
+  const snapTop = () => {
+    try {
+      if (!sessionStorage.getItem('du-top')) return
+      sessionStorage.removeItem('du-top')
+      requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+    } catch {}
+  }
+  new MutationObserver(snapTop).observe(document.documentElement, { childList: true, subtree: true })
+
+  // Scroll-in reveals across home sections (Points of Pride 3D turn + shimmer, stats, cards, CPC, Admissions)
+  const revealTargets = [...document.querySelectorAll('.pride, .stats.royal, .aud, .grid4:has(.svc), .cpc, .adm-cta, .explore, .mosaic')]
+  if (revealTargets.length) {
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return
+          e.target.classList.add('is-in')
+          e.target.removeAttribute('data-anim')
+          io.unobserve(e.target)
+        })
+      }, { threshold: 0.01, rootMargin: '0px 0px -40px 0px' })
+      revealTargets.forEach((el) => {
+        if (el.getBoundingClientRect().top < window.innerHeight * 0.95) {
+          el.classList.add('is-in')
+        } else {
+          el.setAttribute('data-anim', 'ready')
+          io.observe(el)
+        }
+      })
+    } else {
+      revealTargets.forEach((el) => el.classList.add('is-in'))
+    }
   }
 })()

@@ -1,7 +1,7 @@
 /**
  * Template 5 (du) interior pages: creates/updates rich `du-pages` records for every internal route
  * referenced across `du-header`, `du-footer`, and `du-pages/home`, plus structured directories
- * (`/academics/colleges` with all 91 colleges grouped A–Z, `/departments` with all 15 faculties /
+ * (`/academics/colleges` with all 90 colleges and institutions grouped A–Z, `/departments` with all 15 faculties /
  * 80 departments, and statutory / accessibility pages), so every link in Template 5 resolves cleanly.
  *
  * Usage: pnpm seed:du-pages
@@ -35,7 +35,7 @@ type Def = {
 
 const SEC = {
   about: ['About DU', '/about-du'] as [string, string],
-  acad: ['Academics', '/courses-syllabi'] as [string, string],
+  acad: ['Academics', '/academics'] as [string, string],
   adm: ['Admissions', '/study-at-du'] as [string, string],
   res: ['Research', '/research-profile'] as [string, string],
   amenities: ['Amenities', '/computer-centre'] as [string, string],
@@ -61,7 +61,7 @@ const DEFS: Def[] = [
     slug: 'about-du',
     title: 'About the University of Delhi',
     section: SEC.about,
-    lead: 'Established in 1922 as a unitary, teaching and residential university by an Act of the Central Legislative Assembly, the University of Delhi is India’s premier institution of higher learning — home to 16 faculties, 86 academic departments, and 91 constituent and affiliated colleges.',
+    lead: 'Established in 1922 as a unitary, teaching and residential university by an Act of the Central Legislative Assembly, the University of Delhi is India’s premier institution of higher learning — home to 16 faculties, 86 academic departments, and 90 constituent and affiliated colleges.',
     more: [
       'Recognised by the Government of India as an Institution of Eminence (IoE) and accredited with the highest A++ grade by NAAC, the University serves more than 7 lakh students across regular, open learning, and research programmes.',
       'Its North, South, East, and West campuses blend historic architecture such as the Vice Regal Lodge with modern laboratories, libraries, and interdisciplinary research centres.',
@@ -141,7 +141,7 @@ const DEFS: Def[] = [
     slug: 'academics/colleges',
     title: 'Colleges A–Z',
     section: SEC.acad,
-    lead: '91 colleges and recognised institutions constitute the University of Delhi across North, South, East, and West Delhi.',
+    lead: '90 colleges and recognised institutions constitute the University of Delhi across North, South, East, and West Delhi.',
     groups: D.colleges.map((g: any) => ({
       heading: g.heading,
       links: g.links.filter((l: any) => l.label).map((l: any) => ({ label: l.label.trim(), url: duHref(l.href) })),
@@ -247,7 +247,7 @@ const DEFS: Def[] = [
         heading: 'Core Directories',
         links: [
           { label: 'About DU', url: '/about-du' },
-          { label: 'Colleges A–Z (91 colleges)', url: '/academics/colleges' },
+          { label: 'Colleges A–Z (90 colleges)', url: '/academics/colleges' },
           { label: 'Departments by faculty', url: '/departments' },
           { label: 'Courses & Syllabi', url: '/courses-syllabi' },
           { label: 'Notices & Updates', url: '/news' },

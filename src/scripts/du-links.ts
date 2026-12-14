@@ -44,6 +44,8 @@ const PAGE_MAP: Record<string, string> = {
   'examination-results': '/examination-results',
   'computer-centre': '/computer-centre',
   ducc: '/ducc',
+  'students-grievance-redressal': '/students-grievance-redressal',
+  'student-grievance-redressal': '/students-grievance-redressal',
 }
 
 export function duHref(raw?: string | null): string {

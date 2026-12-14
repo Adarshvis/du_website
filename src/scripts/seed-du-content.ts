@@ -71,7 +71,7 @@ const MENU_SECTION: Record<string, [string, Kind]> = {
   Alumni: ['alumni', 'rich'],
 }
 /** Pages that already have structured directories built by seed-du-pages (kept as they are). */
-const KEEP_SLUGS = new Set(['academics/colleges', 'departments'])
+const KEEP_SLUGS = new Set(['academics/colleges', 'departments', 'students-grievance-redressal'])
 const D: any = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'docs/du-redesign/mockup/data.json'), 'utf8'))
 /** du.ac.in news articles copied as pages (source "news:<articleid>"); others stay links to du.ac.in. */
 const NEWS_SLUG: Record<string, string> = {
@@ -711,25 +711,9 @@ for (const src of SOURCES) {
   const layout: any[] = [{ blockType: 'duHeading', text: fullTitle, level: 'h2' }]
 
   if (src.kind === 'news') {
-    // accordion of categories → one row per item; "Latest" duplicates take their real category
-    const byUrl = new Map<string, Cell[]>()
-    for (const pane of mb.find('.collapse').toArray()) {
-      const id = $(pane).attr('id')
-      const cat = clean(mb.find(`[data-target="#${id}"], [href="#${id}"]`).first().text()).replace(/^\+\s*/, '') || title
-      for (const r of tenderRows($, $(pane) as any, cat)) {
-        const key = `${(r[0] as any).text}|${r[2]}`
-        const prev = byUrl.get(key)
-        if (!prev || prev[4] === 'Latest') byUrl.set(key, r)
-      }
-    }
-    const rows = [...byUrl.values()].sort((x, y) => Date.parse(y[2] as string) - Date.parse(x[2] as string))
-    const cats = new Set(rows.map((r) => r[4]))
-    const noun = src.page === 'events' ? 'events' : 'notices'
-    layout.push(
-      cats.size > 1
-        ? tableBlock(['Title', 'Category', 'Posted on', 'Year'], rows.map((r) => [r[0], r[4], r[2], r[3]]), { noun, filters: ['Category', 'Year'] })
-        : tableBlock(['Title', 'Posted on', 'Year'], rows.map((r) => [r[0], r[2], r[3]]), { noun, filters: ['Year'] }),
-    )
+    // /news and /events show the live list from Template 5 → Notices (imported by npm run seed:du-notices)
+    layout.length = 0
+    layout.push({ blockType: 'duNoticeList', title: fullTitle, scope: src.page === 'events' ? 'events' : 'notices' })
   } else if (src.kind === 'tenders') {
     const rows = tenderRows($, mb, title)
     allTenders.push(...rows)
@@ -857,12 +841,12 @@ if (!only && !sectionsArg) {
         ...osm,
         mode: 'openstreetmap',
         title: osm.title || 'Campus Location Map',
-        lat: osm.mode === 'openstreetmap' && osm.lat ? osm.lat : 28.6889,
-        lng: osm.mode === 'openstreetmap' && osm.lng ? osm.lng : 77.209,
+        lat: 28.6891794,
+        lng: 77.2150851,
         zoom: osm.zoom || 15,
         height: osm.height || 300,
         placeLabel: 'North Campus',
-        places: [{ label: 'South Campus', lat: 28.5862, lng: 77.1656 }],
+        places: [{ label: 'South Campus', lat: 28.5845358, lng: 77.1636148 }],
       },
     } as any,
   })

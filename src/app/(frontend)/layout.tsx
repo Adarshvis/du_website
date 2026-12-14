@@ -31,8 +31,9 @@ import { withoutMissingMedia } from '@/lib/unique-media'
 import { DuHeader } from '@/components/du/DuHeader'
 import { DuFooter } from '@/components/du/DuFooter'
 import { DuA11yFab } from '@/components/du/DuA11yPanel'
+import { DuToTop } from '@/components/du/DuToTop'
 import { duFontLinks, duLookAttrs, duThemeCss } from '@/components/du/theme'
-import { getDuThemeSettings } from '@/lib/payload'
+import { getDuLastUpdated, getDuThemeSettings } from '@/lib/payload'
 
 const hex = (v?: string | null) => (v && HEX_RE.test(v) ? v : null)
 const fontKey = (v: unknown): keyof typeof FONTS => (typeof v === 'string' && v in FONTS ? (v as keyof typeof FONTS) : 'default')
@@ -270,7 +271,7 @@ export default async function FrontendLayout({
   // Template 5 — DU redesign (du)
   // =========================================================================
   if (settings?.siteTemplate === 'du') {
-    const [{ header: duHeaderData, footer: duFooterData }, duTheme] = await Promise.all([getChrome('du'), getDuThemeSettings()])
+    const [{ header: duHeaderData, footer: duFooterData }, duTheme, duUpdated] = await Promise.all([getChrome('du'), getDuThemeSettings(), getDuLastUpdated()])
     const duCss = duThemeCss(duTheme)
     const look = duLookAttrs(duTheme)
     const site = siteFont(settings)
@@ -297,11 +298,11 @@ export default async function FrontendLayout({
           />
           <link rel="preconnect" href="https://fonts.googleapis.com" />
           <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-          <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Newsreader:opsz,wght@6..72,500&display=swap" precedence="du-fonts" />
+          <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Tiro+Devanagari+Sanskrit&family=Newsreader:opsz,wght@6..72,400&family=Noto+Serif+Devanagari:wght@400&display=swap" precedence="du-fonts" />
           {duFontLinks(duTheme).map((href) => (
             <link key={href} rel="stylesheet" href={href} precedence="du-fonts" />
           ))}
-          <link rel="stylesheet" href="/du-assets/css/du.css?v=4" precedence="du" />
+          <link rel="stylesheet" href="/du-assets/css/du.css?v=218" precedence="du" />
           <link rel="stylesheet" href="/assets/css/footer-osm.css?v=1" precedence="du" />
           {duCss && <style href={`du-theme-${duCss.length}`} precedence="du-theme" dangerouslySetInnerHTML={{ __html: duCss }} />}
           {site.href && <link rel="stylesheet" href={site.href} precedence="site-font" />}
@@ -310,8 +311,9 @@ export default async function FrontendLayout({
         <body>
           <DuHeader data={duHeaderData} />
           {children}
-          <DuFooter data={duFooterData} />
+          <DuFooter data={duFooterData} lastUpdated={duUpdated} />
           <DuA11yFab />
+          <DuToTop />
         </body>
       </html>
     )

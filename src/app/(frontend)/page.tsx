@@ -5,6 +5,7 @@ import { OxPage } from '@/components/ox/OxPage'
 import { UbPage } from '@/components/ub/UbPage'
 import { UqPage } from '@/components/unique/UqPage'
 import { DuPage } from '@/components/du/DuPage'
+import { withDuNoticeFeeds } from '@/lib/du-notices-data'
 import { notFound } from 'next/navigation'
 import {
   getSiteSettingsData,
@@ -47,7 +48,7 @@ export default async function HomePage({ searchParams }: HomeProps) {
   if (template === 'du') {
     const duPage = await resolvePage('home', 'du')
     if (!duPage) notFound()
-    return <DuPage page={{ ...duPage, breadcrumbs: [] }} path="/" />
+    return <DuPage page={{ ...(await withDuNoticeFeeds(duPage)), breadcrumbs: [] }} path="/" />
   }
 
   if (template === 'ox') {

@@ -6,6 +6,7 @@ import { buildOsmUrls } from './FooterOsmMap'
 import type { Footer as FooterType } from '@/payload-types'
 import { HEX_RE } from '@/globals/fields'
 import { cleanHref, isExternalHref } from '@/lib/url'
+import { ExtIcon } from '@/components/du/ExtIcon'
 
 export type FooterProps = {
   footerData?: FooterType | Partial<FooterType> | null
@@ -146,7 +147,7 @@ export const Footer: React.FC<FooterProps> = ({ footerData, logo }) => {
           target="_blank"
           rel="noopener noreferrer"
         >
-          View larger map ↗
+          View larger map <ExtIcon />
         </a>
       </div>
     )
