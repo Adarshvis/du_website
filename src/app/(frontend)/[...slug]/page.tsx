@@ -152,6 +152,8 @@ const BUILTIN_DU_PAGES: Record<
     ],
     layout: [{ id: 'du-cpc', blockType: 'duCpc' }],
   },
+}
+
 const GRIEVANCE_FALLBACK_PAGE = {
   title: 'Student Grievance Redressal',
   metaDescription: 'Submit and track grievances online with University of Delhi.',
