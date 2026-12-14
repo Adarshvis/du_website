@@ -30,11 +30,11 @@ const log = (...a: any[]) => console.log(...a)
 
 /** Root-relative CMS url for a prototype href. `dir` = folder of the page holding the link ('' for root). */
 function fixHref(href: string | undefined, dir: string): string {
-  let h = (href || '').trim().replace(/\{\{root\}\}/g, '')
+  const h = (href || '').trim().replace(/\{\{root\}\}/g, '')
   if (!h) return ''
   if (/^(https?:|mailto:|tel:|#|javascript:|\/\/)/i.test(h)) return h
   const m = h.match(/^([^#?]*)([#?].*)?$/)!
-  let p = m[1]
+  const p = m[1]
   const tail = m[2] || ''
   if (!p) return tail
   let r = path.posix.normalize(path.posix.join(dir, p)).replace(/^(\.\.\/)+/, '')

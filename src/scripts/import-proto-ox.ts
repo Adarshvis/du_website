@@ -83,7 +83,7 @@ function expand(rel: string): string {
 
 /** Prototype href (root-relative after expand) → CMS url. */
 function fixHref(href: string | undefined): string {
-  let h = (href || '').trim()
+  const h = (href || '').trim()
   if (!h) return ''
   if (/^(https?:|mailto:|tel:|#|\?|javascript:|\/\/)/i.test(h)) return h
   const m = h.match(/^([^#?]*)([#?].*)?$/)!
