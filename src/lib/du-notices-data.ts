@@ -86,12 +86,16 @@ export async function getHomeNoticeFeed(): Promise<HomeFeed | null> {
   }
 }
 
-/** /news (every category but Events) or /events: every published notice, newest first. Null when there are none. */
-export async function getNoticeList(scope: 'notices' | 'events'): Promise<FeedItem[] | null> {
+/** /news (every category but Events) or /events (or custom incCats): every published notice, newest first. Null when empty. */
+export async function getNoticeList(scope: 'notices' | 'events', incCats?: string[]): Promise<FeedItem[] | null> {
   const payload = await getSafePayload()
   if (!payload) return null
   try {
-    const where = { and: [PUBLISHED, { category: scope === 'events' ? { equals: 'events' } : { not_equals: 'events' } }] }
+    const cats = Array.isArray(incCats) ? incCats.filter(Boolean) : []
+    const catFilter = cats.length
+      ? { category: { in: cats } }
+      : { category: scope === 'events' ? { equals: 'events' } : { not_equals: 'events' } }
+    const where = { and: [PUBLISHED, catFilter] }
     const r = await payload.find({ collection: 'du-notices', where, sort: ['-postedOn'], limit: 0, pagination: false, depth: 1 })
     return r.docs.length ? r.docs.map(toItem) : null
   } catch (err) {
@@ -104,18 +108,28 @@ export async function getNoticeList(scope: 'notices' | 'events'): Promise<FeedIt
 export async function withDuNoticeFeeds<T extends { layout?: any[] }>(page: T): Promise<T> {
   const layout = Array.isArray(page?.layout) ? page.layout : []
   const wantsHome = layout.some((b: any) => b?.blockType === 'duNotices')
-  const scopes = new Set<'notices' | 'events'>(layout.filter((b: any) => b?.blockType === 'duNoticeList').map((b: any) => (b?.scope === 'events' ? 'events' : 'notices')))
-  if (!wantsHome && !scopes.size) return page
-  const [feed, notices, events] = await Promise.all([
+  const listBlocks = layout.filter((b: any) => b?.blockType === 'duNoticeList')
+  if (!wantsHome && !listBlocks.length) return page
+
+  const listCache = new Map<string, Promise<FeedItem[] | null>>()
+  const fetchForBlock = (b: any) => {
+    const scope: 'notices' | 'events' = b?.scope === 'events' ? 'events' : 'notices'
+    const cats = Array.isArray(b?.incCats) ? [...b.incCats].map(String).filter(Boolean).sort() : []
+    const key = `${scope}:${cats.join(',')}`
+    if (!listCache.has(key)) listCache.set(key, getNoticeList(scope, cats))
+    return listCache.get(key)!
+  }
+
+  const [feed, ...blockLists] = await Promise.all([
     wantsHome ? getHomeNoticeFeed() : null,
-    scopes.has('notices') ? getNoticeList('notices') : null,
-    scopes.has('events') ? getNoticeList('events') : null,
+    ...listBlocks.map((b: any) => fetchForBlock(b)),
   ])
+  let listIdx = 0
   return {
     ...page,
     layout: layout.map((b: any) => {
       if (b?.blockType === 'duNotices') return feed ? { ...b, feed } : b
-      if (b?.blockType === 'duNoticeList') return { ...b, list: (b?.scope === 'events' ? events : notices) || [] }
+      if (b?.blockType === 'duNoticeList') return { ...b, list: blockLists[listIdx++] || [] }
       return b
     }),
   }

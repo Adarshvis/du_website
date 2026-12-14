@@ -68888,9 +68888,203 @@ export interface DuLinkListBlock {
 export interface DuNoticeListBlock {
   title?: string | null;
   /**
-   * The list comes from Template 5 → Notices; add or edit notices there.
+   * Notices are managed in Template 5 → Notices.
    */
   scope?: ('notices' | 'events') | null;
+  /**
+   * Leave empty to include all notice categories.
+   */
+  incCats?:
+    ('notifications' | 'press-releases' | 'spotlight' | 'lecture-series' | 'in-media' | 'exams-results')[] | null;
+  hero?: {
+    subtitle?: string | null;
+    showTabs?: boolean | null;
+    showTabCounts?: boolean | null;
+    defaultTab?: ('all' | 'Current session' | 'Archive') | null;
+    tabAllLabel?: string | null;
+    tabCurrentLabel?: string | null;
+    tabArchiveLabel?: string | null;
+    showSearch?: boolean | null;
+    searchPlaceholder?: string | null;
+  };
+  filters?: {
+    showSidebar?: boolean | null;
+    sidebarPos?: ('left' | 'right') | null;
+    sidebarWidth?: number | null;
+    sidebarSticky?: boolean | null;
+    /**
+     * Use {{count}} for the live result count.
+     */
+    refineLabel?: string | null;
+    clearAllLabel?: string | null;
+    mobileBtnLabel?: string | null;
+  };
+  catFilter?: {
+    enabled?: boolean | null;
+    heading?: string | null;
+    previewCount?: number | null;
+    sortBy?: ('alpha' | 'count' | 'config') | null;
+    defaultExpanded?: boolean | null;
+    searchable?: boolean | null;
+    showCounts?: boolean | null;
+    hideZero?: boolean | null;
+    showAllLabel?: string | null;
+    showLessLabel?: string | null;
+  };
+  yrFilter?: {
+    enabled?: boolean | null;
+    heading?: string | null;
+    previewCount?: number | null;
+    sortBy?: ('desc' | 'asc' | 'count') | null;
+    defaultExpanded?: boolean | null;
+    searchable?: boolean | null;
+    showCounts?: boolean | null;
+    hideZero?: boolean | null;
+    showAllLabel?: string | null;
+    showLessLabel?: string | null;
+  };
+  hlFilter?: {
+    enabled?: boolean | null;
+    heading?: string | null;
+    showCounts?: boolean | null;
+    newOnlyLabel?: string | null;
+    pdfOnlyLabel?: string | null;
+  };
+  tableCfg?: {
+    noun?: string | null;
+    captionText?: string | null;
+    counterText?: string | null;
+    pageSize?: number | null;
+    pageStep?: number | null;
+    loadMoreText?: string | null;
+    emptyText?: string | null;
+    colTitle?: string | null;
+    colCat?: string | null;
+    colDate?: string | null;
+    showCatCol?: boolean | null;
+    showDateCol?: boolean | null;
+    defSort?: ('date_desc' | 'date_asc' | 'title_asc' | 'title_desc') | null;
+    dateFmt?: ('en-GB' | 'en-US' | 'iso') | null;
+    showNewTag?: boolean | null;
+    newTagText?: string | null;
+    showPdfTag?: boolean | null;
+    pdfTagText?: string | null;
+    exportable?: boolean | null;
+    exportLabel?: string | null;
+  };
+  design?: {
+    /**
+     * Pick a colour or paste a hex value. Leave empty for the DU default.
+     */
+    heroBg?: string | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for the DU default.
+     */
+    heroBorder?: string | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for the DU default.
+     */
+    heroTitleCol?: string | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for the DU default.
+     */
+    tabActiveCol?: string | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for the DU default.
+     */
+    searchBorder?: string | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for the DU default.
+     */
+    searchBtnBg?: string | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for the DU default.
+     */
+    searchBtnCol?: string | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for the DU default.
+     */
+    sideBg?: string | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for the DU default.
+     */
+    sideBorder?: string | null;
+    sideRadius?: number | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for the DU default.
+     */
+    sideAccent?: string | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for the DU default.
+     */
+    sideHeadCol?: string | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for the DU default.
+     */
+    sideTextCol?: string | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for the DU default.
+     */
+    sideHoverBg?: string | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for the DU default.
+     */
+    checkColor?: string | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for the DU default.
+     */
+    pillBg?: string | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for the DU default.
+     */
+    pillCol?: string | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for the DU default.
+     */
+    activePillBg?: string | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for the DU default.
+     */
+    activePillCol?: string | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for the DU default.
+     */
+    pageBg?: string | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for the DU default.
+     */
+    rowHoverBg?: string | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for the DU default.
+     */
+    rowBorderCol?: string | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for the DU default.
+     */
+    linkCol?: string | null;
+    stripedRows?: boolean | null;
+    density?: ('compact' | 'comfortable' | 'relaxed') | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for the DU default.
+     */
+    loadMoreCol?: string | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for the DU default.
+     */
+    newTagBg?: string | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for the DU default.
+     */
+    newTagCol?: string | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for the DU default.
+     */
+    pdfTagBg?: string | null;
+    /**
+     * Pick a colour or paste a hex value. Leave empty for the DU default.
+     */
+    pdfTagCol?: string | null;
+  };
   id?: string | null;
   blockName?: string | null;
   blockType: 'duNoticeList';
@@ -96544,6 +96738,126 @@ export interface DuLinkListBlockSelect<T extends boolean = true> {
 export interface DuNoticeListBlockSelect<T extends boolean = true> {
   title?: T;
   scope?: T;
+  incCats?: T;
+  hero?:
+    | T
+    | {
+        subtitle?: T;
+        showTabs?: T;
+        showTabCounts?: T;
+        defaultTab?: T;
+        tabAllLabel?: T;
+        tabCurrentLabel?: T;
+        tabArchiveLabel?: T;
+        showSearch?: T;
+        searchPlaceholder?: T;
+      };
+  filters?:
+    | T
+    | {
+        showSidebar?: T;
+        sidebarPos?: T;
+        sidebarWidth?: T;
+        sidebarSticky?: T;
+        refineLabel?: T;
+        clearAllLabel?: T;
+        mobileBtnLabel?: T;
+      };
+  catFilter?:
+    | T
+    | {
+        enabled?: T;
+        heading?: T;
+        previewCount?: T;
+        sortBy?: T;
+        defaultExpanded?: T;
+        searchable?: T;
+        showCounts?: T;
+        hideZero?: T;
+        showAllLabel?: T;
+        showLessLabel?: T;
+      };
+  yrFilter?:
+    | T
+    | {
+        enabled?: T;
+        heading?: T;
+        previewCount?: T;
+        sortBy?: T;
+        defaultExpanded?: T;
+        searchable?: T;
+        showCounts?: T;
+        hideZero?: T;
+        showAllLabel?: T;
+        showLessLabel?: T;
+      };
+  hlFilter?:
+    | T
+    | {
+        enabled?: T;
+        heading?: T;
+        showCounts?: T;
+        newOnlyLabel?: T;
+        pdfOnlyLabel?: T;
+      };
+  tableCfg?:
+    | T
+    | {
+        noun?: T;
+        captionText?: T;
+        counterText?: T;
+        pageSize?: T;
+        pageStep?: T;
+        loadMoreText?: T;
+        emptyText?: T;
+        colTitle?: T;
+        colCat?: T;
+        colDate?: T;
+        showCatCol?: T;
+        showDateCol?: T;
+        defSort?: T;
+        dateFmt?: T;
+        showNewTag?: T;
+        newTagText?: T;
+        showPdfTag?: T;
+        pdfTagText?: T;
+        exportable?: T;
+        exportLabel?: T;
+      };
+  design?:
+    | T
+    | {
+        heroBg?: T;
+        heroBorder?: T;
+        heroTitleCol?: T;
+        tabActiveCol?: T;
+        searchBorder?: T;
+        searchBtnBg?: T;
+        searchBtnCol?: T;
+        sideBg?: T;
+        sideBorder?: T;
+        sideRadius?: T;
+        sideAccent?: T;
+        sideHeadCol?: T;
+        sideTextCol?: T;
+        sideHoverBg?: T;
+        checkColor?: T;
+        pillBg?: T;
+        pillCol?: T;
+        activePillBg?: T;
+        activePillCol?: T;
+        pageBg?: T;
+        rowHoverBg?: T;
+        rowBorderCol?: T;
+        linkCol?: T;
+        stripedRows?: T;
+        density?: T;
+        loadMoreCol?: T;
+        newTagBg?: T;
+        newTagCol?: T;
+        pdfTagBg?: T;
+        pdfTagCol?: T;
+      };
   id?: T;
   blockName?: T;
 }
