@@ -7,6 +7,8 @@ const UPLOAD_HARD_LIMIT_MB = Number(process.env.UPLOAD_HARD_LIMIT_MB) > 0 ? Numb
 const nextConfig = {
   ...(process.env.NEXT_DIST_DIR ? { distDir: process.env.NEXT_DIST_DIR } : {}),
   reactStrictMode: true,
+  // Lint is run separately (npm run lint); never let lint findings block a server build/deploy.
+  eslint: { ignoreDuringBuilds: true },
   experimental: {
     // Only used if a middleware.ts is ever added: Next then buffers request bodies for it and
     // silently truncates them at 10 MB by default, which would corrupt large uploads to /api/media.

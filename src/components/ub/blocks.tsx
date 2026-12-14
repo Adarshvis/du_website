@@ -957,7 +957,7 @@ function Tabs({ b, ctx }: { b: Any; ctx: UbCtx }) {
   const panels = items.map((t: Any, i) => {
     const blocks = arr(t.blocks)
     return (
-      <div className={cx('ub-tabpanel', mediaDoc(t.image) && 'ub-tabpanel--img')}>
+      <div key={i} className={cx('ub-tabpanel', mediaDoc(t.image) && 'ub-tabpanel--img')}>
         {mediaDoc(t.image) && <Img media={t.image} className="ub-tabpanel__img" decorative />}
         {t.body && <Rich data={t.body} />}
         {blocks.length > 0 && <UbBlocks blocks={blocks} ctx={{ ...ctx, inCol: true, uid: `${ctx.uid}-t${i}` }} />}
