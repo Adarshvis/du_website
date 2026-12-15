@@ -26,6 +26,7 @@
     "seed:du-pages": "tsx --env-file=.env src/scripts/seed-du-pages.ts",
     "seed:du-content": "tsx --env-file=.env src/scripts/seed-du-content.ts",
     "seed:du-directories": "tsx --env-file=.env src/scripts/seed-du-directories.ts",
+    "seed:du-eraz": "tsx --env-file=.env src/scripts/seed-du-eraz.ts",
     "seed:du-notices": "tsx --env-file=.env src/scripts/seed-du-notices.ts",
     "seed:grievance": "tsx --env-file=.env src/scripts/seed-grievance.ts",
     "seed:rbac": "tsx --env-file=.env src/scripts/seed-rbac.ts",

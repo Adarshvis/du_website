@@ -1,4 +1,6 @@
 import type { Block } from 'payload'
+import { duColorField } from './shared'
+import { NOTICE_CATEGORIES } from '../../lib/du-notices'
 
 /**
  * Directory blocks: interactive listings whose rows come from data files built from DU's own sources
@@ -165,23 +167,424 @@ export const DuLinkList: Block = {
   ],
 }
 
-/** /news and /events: every published notice from Template 5 → Notices, with search and filters. */
+/** /news and /events: every published notice from Template 5 → Notices, with fully configurable design, side filters & table options. */
 export const DuNoticeList: Block = {
   slug: 'duNoticeList',
   labels: { singular: 'Notice list', plural: 'Notice lists' },
   interfaceName: 'DuNoticeListBlock',
   fields: [
-    { name: 'title', type: 'text', label: 'Page heading', defaultValue: 'Notices & Updates' },
     {
-      name: 'scope',
-      type: 'select',
-      label: 'Shows',
-      defaultValue: 'notices',
-      options: [
-        { label: 'All notices (every category except Events)', value: 'notices' },
-        { label: 'Events', value: 'events' },
+      type: 'tabs',
+      tabs: [
+        {
+          label: 'Content & Hero',
+          fields: [
+            { name: 'title', type: 'text', label: 'Page heading', defaultValue: 'Notices & Updates' },
+            {
+              name: 'scope',
+              type: 'select',
+              label: 'Source scope',
+              defaultValue: 'notices',
+              options: [
+                { label: 'All notices (every category except Events)', value: 'notices' },
+                { label: 'Events', value: 'events' },
+              ],
+              admin: { description: 'Notices are managed in Template 5 → Notices.' },
+            },
+            {
+              name: 'incCats',
+              type: 'select',
+              label: 'Restrict to categories (optional)',
+              hasMany: true,
+              dbName: 'du_nl_cats',
+              enumName: 'enum_du_nl_cats',
+              options: NOTICE_CATEGORIES.map((c) => ({ label: c.label, value: c.value })),
+              admin: {
+                description: 'Leave empty to use the page scope default (all non-event notices, or all events).',
+              },
+            },
+            {
+              name: 'hero',
+              type: 'group',
+              label: 'Hero Header, Session Tabs & Search',
+              fields: [
+                { name: 'subtitle', type: 'textarea', label: 'Hero subtitle / intro (optional)' },
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'showTabs', type: 'checkbox', label: 'Show session filter tabs', defaultValue: true, admin: { width: '33%' } },
+                    { name: 'showTabCounts', type: 'checkbox', label: 'Show counts inside tabs', defaultValue: true, admin: { width: '33%' } },
+                    {
+                      name: 'defaultTab',
+                      type: 'select',
+                      label: 'Default active tab',
+                      defaultValue: 'all',
+                      admin: { width: '34%' },
+                      options: [
+                        { label: 'All', value: 'all' },
+                        { label: 'Current session', value: 'Current session' },
+                        { label: 'Archive', value: 'Archive' },
+                      ],
+                    },
+                  ],
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'tabAllLabel', type: 'text', label: '"All" tab label', defaultValue: 'All', admin: { width: '33%' } },
+                    { name: 'tabCurrentLabel', type: 'text', label: '"Current session" tab label', defaultValue: 'Current session', admin: { width: '34%' } },
+                    { name: 'tabArchiveLabel', type: 'text', label: '"Archive" tab label', defaultValue: 'Archive', admin: { width: '33%' } },
+                  ],
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'showSearch', type: 'checkbox', label: 'Show search bar', defaultValue: true, admin: { width: '35%' } },
+                    {
+                      name: 'searchPlaceholder',
+                      type: 'text',
+                      label: 'Search input placeholder (optional)',
+                      admin: { width: '65%', placeholder: 'Leave empty for automatic placeholder' },
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+        {
+          label: 'Side Filters',
+          fields: [
+            {
+              name: 'filters',
+              type: 'group',
+              label: 'Sidebar Panel & Layout',
+              fields: [
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'showSidebar', type: 'checkbox', label: 'Show side filter panel', defaultValue: true, admin: { width: '25%' } },
+                    {
+                      name: 'sidebarPos',
+                      type: 'select',
+                      label: 'Sidebar position',
+                      defaultValue: 'left',
+                      admin: { width: '25%' },
+                      options: [
+                        { label: 'Left of list', value: 'left' },
+                        { label: 'Right of list', value: 'right' },
+                      ],
+                    },
+                    { name: 'sidebarWidth', type: 'number', label: 'Sidebar width (px)', defaultValue: 230, min: 180, max: 380, admin: { width: '25%' } },
+                    { name: 'sidebarSticky', type: 'checkbox', label: 'Sticky sidebar on scroll', defaultValue: false, admin: { width: '25%' } },
+                  ],
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    {
+                      name: 'refineLabel',
+                      type: 'text',
+                      label: 'Refine heading template',
+                      defaultValue: 'Refine {{count}} results:',
+                      admin: { width: '40%', description: 'Use {{count}} for the live result count.' },
+                    },
+                    { name: 'clearAllLabel', type: 'text', label: '"Clear all" chip label', defaultValue: 'Clear all', admin: { width: '30%' } },
+                    { name: 'mobileBtnLabel', type: 'text', label: 'Mobile filter button', defaultValue: 'Filters', admin: { width: '30%' } },
+                  ],
+                },
+              ],
+            },
+            {
+              name: 'catFilter',
+              type: 'group',
+              label: 'Category Filter Group',
+              fields: [
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'enabled', type: 'checkbox', label: 'Enable Category filter', defaultValue: true, admin: { width: '25%' } },
+                    { name: 'heading', type: 'text', label: 'Heading', defaultValue: 'Category', admin: { width: '25%' } },
+                    { name: 'previewCount', type: 'number', label: 'Visible before "Show all"', defaultValue: 6, min: 1, max: 50, admin: { width: '25%' } },
+                    {
+                      name: 'sortBy',
+                      type: 'select',
+                      label: 'Option order',
+                      defaultValue: 'alpha',
+                      admin: { width: '25%' },
+                      options: [
+                        { label: 'A → Z (Alphabetical)', value: 'alpha' },
+                        { label: 'Most results first', value: 'count' },
+                        { label: 'Default category order', value: 'config' },
+                      ],
+                    },
+                  ],
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'defaultExpanded', type: 'checkbox', label: 'Expand all initially', defaultValue: false, admin: { width: '25%' } },
+                    { name: 'searchable', type: 'checkbox', label: 'Search box inside filter', defaultValue: false, admin: { width: '25%' } },
+                    { name: 'showCounts', type: 'checkbox', label: 'Show option counts', defaultValue: true, admin: { width: '25%' } },
+                    { name: 'hideZero', type: 'checkbox', label: 'Hide options with 0 results', defaultValue: false, admin: { width: '25%' } },
+                  ],
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'showAllLabel', type: 'text', label: '"Show all" label', defaultValue: 'Show all ({{count}})', admin: { width: '50%' } },
+                    { name: 'showLessLabel', type: 'text', label: '"Show less" label', defaultValue: 'Show less', admin: { width: '50%' } },
+                  ],
+                },
+              ],
+            },
+            {
+              name: 'yrFilter',
+              type: 'group',
+              label: 'Year Filter Group',
+              fields: [
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'enabled', type: 'checkbox', label: 'Enable Year filter', defaultValue: true, admin: { width: '25%' } },
+                    { name: 'heading', type: 'text', label: 'Heading', defaultValue: 'Year', admin: { width: '25%' } },
+                    { name: 'previewCount', type: 'number', label: 'Visible before "Show all"', defaultValue: 6, min: 1, max: 50, admin: { width: '25%' } },
+                    {
+                      name: 'sortBy',
+                      type: 'select',
+                      label: 'Option order',
+                      defaultValue: 'desc',
+                      admin: { width: '25%' },
+                      options: [
+                        { label: 'Newest year first', value: 'desc' },
+                        { label: 'Oldest year first', value: 'asc' },
+                        { label: 'Most results first', value: 'count' },
+                      ],
+                    },
+                  ],
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'defaultExpanded', type: 'checkbox', label: 'Expand all initially', defaultValue: false, admin: { width: '25%' } },
+                    { name: 'searchable', type: 'checkbox', label: 'Search box inside filter', defaultValue: false, admin: { width: '25%' } },
+                    { name: 'showCounts', type: 'checkbox', label: 'Show option counts', defaultValue: true, admin: { width: '25%' } },
+                    { name: 'hideZero', type: 'checkbox', label: 'Hide options with 0 results', defaultValue: false, admin: { width: '25%' } },
+                  ],
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'showAllLabel', type: 'text', label: '"Show all" label', defaultValue: 'Show all ({{count}})', admin: { width: '50%' } },
+                    { name: 'showLessLabel', type: 'text', label: '"Show less" label', defaultValue: 'Show less', admin: { width: '50%' } },
+                  ],
+                },
+              ],
+            },
+            {
+              name: 'hlFilter',
+              type: 'group',
+              label: 'Highlights / Attachment Filter Group',
+              fields: [
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'enabled', type: 'checkbox', label: 'Enable Highlights filter group', defaultValue: false, admin: { width: '34%' } },
+                    { name: 'heading', type: 'text', label: 'Heading', defaultValue: 'Highlights', admin: { width: '33%' } },
+                    { name: 'showCounts', type: 'checkbox', label: 'Show counts', defaultValue: true, admin: { width: '33%' } },
+                  ],
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'newOnlyLabel', type: 'text', label: '"New items" option label', defaultValue: 'New items only', admin: { width: '50%' } },
+                    { name: 'pdfOnlyLabel', type: 'text', label: '"PDF attachments" option label', defaultValue: 'PDF attachments only', admin: { width: '50%' } },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+        {
+          label: 'Table & Paging',
+          fields: [
+            {
+              name: 'tableCfg',
+              type: 'group',
+              label: 'Table Toolbar, Columns & Pagination',
+              fields: [
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'noun', type: 'text', label: 'Item name (plural)', admin: { width: '33%', placeholder: 'notices / events' } },
+                    { name: 'captionText', type: 'text', label: 'Caption prefix (blank = active tab)', admin: { width: '34%', placeholder: 'Use {{count}} if needed' } },
+                    { name: 'counterText', type: 'text', label: 'Counter template', defaultValue: 'Showing {{shown}} of {{total}} {{noun}}', admin: { width: '33%' } },
+                  ],
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'pageSize', type: 'number', label: 'Initial rows shown', defaultValue: 25, min: 5, max: 200, admin: { width: '25%' } },
+                    { name: 'pageStep', type: 'number', label: 'Rows added per "Show more"', min: 5, max: 200, admin: { width: '25%', placeholder: 'Same as initial rows' } },
+                    { name: 'loadMoreText', type: 'text', label: 'Load more button text', defaultValue: 'Show {{next}} more', admin: { width: '25%' } },
+                    { name: 'emptyText', type: 'text', label: 'Empty message', defaultValue: 'No {{noun}} match these filters.', admin: { width: '25%' } },
+                  ],
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'colTitle', type: 'text', label: 'Title column header', defaultValue: 'Title', admin: { width: '33%' } },
+                    { name: 'colCat', type: 'text', label: 'Category column header', defaultValue: 'Category', admin: { width: '34%' } },
+                    { name: 'colDate', type: 'text', label: 'Date column header', defaultValue: 'Posted on', admin: { width: '33%' } },
+                  ],
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'showCatCol', type: 'checkbox', label: 'Show Category column', defaultValue: true, admin: { width: '25%' } },
+                    { name: 'showDateCol', type: 'checkbox', label: 'Show Posted on column', defaultValue: true, admin: { width: '25%' } },
+                    {
+                      name: 'defSort',
+                      type: 'select',
+                      label: 'Default sort order',
+                      defaultValue: 'date_desc',
+                      admin: { width: '25%' },
+                      options: [
+                        { label: 'Newest first', value: 'date_desc' },
+                        { label: 'Oldest first', value: 'date_asc' },
+                        { label: 'Title A → Z', value: 'title_asc' },
+                        { label: 'Title Z → A', value: 'title_desc' },
+                      ],
+                    },
+                    {
+                      name: 'dateFmt',
+                      type: 'select',
+                      label: 'Date display format',
+                      defaultValue: 'en-GB',
+                      admin: { width: '25%' },
+                      options: [
+                        { label: '11 Dec 2026', value: 'en-GB' },
+                        { label: 'Dec 11, 2026', value: 'en-US' },
+                        { label: '2026-12-11 (ISO)', value: 'iso' },
+                      ],
+                    },
+                  ],
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'showNewTag', type: 'checkbox', label: 'Show NEW badge', defaultValue: true, admin: { width: '20%' } },
+                    { name: 'newTagText', type: 'text', label: 'NEW text', defaultValue: 'NEW', admin: { width: '20%' } },
+                    { name: 'showPdfTag', type: 'checkbox', label: 'Show PDF badge', defaultValue: true, admin: { width: '20%' } },
+                    { name: 'pdfTagText', type: 'text', label: 'PDF text', defaultValue: 'PDF', admin: { width: '20%' } },
+                    { name: 'exportable', type: 'checkbox', label: 'Enable CSV export button', defaultValue: false, admin: { width: '20%' } },
+                  ],
+                },
+                {
+                  name: 'exportLabel',
+                  type: 'text',
+                  label: 'CSV export button label',
+                  defaultValue: 'Export CSV',
+                  admin: { condition: (_d, s) => Boolean(s?.exportable) },
+                },
+              ],
+            },
+          ],
+        },
+        {
+          label: 'Design & Colours',
+          fields: [
+            {
+              name: 'design',
+              type: 'group',
+              label: 'Visual Styling Overrides (Leave empty for DU default)',
+              fields: [
+                {
+                  type: 'row',
+                  fields: [
+                    duColorField('heroBg', 'Hero background #f6f2f8', '25%'),
+                    duColorField('heroBorder', 'Hero bottom border #e3d8ec', '25%'),
+                    duColorField('heroTitleCol', 'Hero heading colour', '25%'),
+                    duColorField('tabActiveCol', 'Active tab colour #51216a', '25%'),
+                  ],
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    duColorField('searchBorder', 'Search border #cbbbdc', '33%'),
+                    duColorField('searchBtnBg', 'Search button background #51216a', '33%'),
+                    duColorField('searchBtnCol', 'Search button icon #ffffff', '34%'),
+                  ],
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    duColorField('sideBg', 'Sidebar panel background #f7f2fa', '25%'),
+                    duColorField('sideBorder', 'Sidebar border colour', '25%'),
+                    { name: 'sideRadius', type: 'number', label: 'Sidebar border radius (px)', defaultValue: 10, min: 0, max: 32, admin: { width: '25%' } },
+                    duColorField('sideAccent', 'Sidebar heading accent bar #f5c84c', '25%'),
+                  ],
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    duColorField('sideHeadCol', 'Sidebar group heading #652b7c', '25%'),
+                    duColorField('sideTextCol', 'Filter label colour #1d1622', '25%'),
+                    duColorField('sideHoverBg', 'Filter item hover #ffffff', '25%'),
+                    duColorField('checkColor', 'Checked checkbox colour #51216a', '25%'),
+                  ],
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    duColorField('pillBg', 'Count pill background #ffffff', '25%'),
+                    duColorField('pillCol', 'Count pill text #652b7c', '25%'),
+                    duColorField('activePillBg', 'Checked count pill bg #51216a', '25%'),
+                    duColorField('activePillCol', 'Checked count pill text #ffffff', '25%'),
+                  ],
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    duColorField('pageBg', 'Listing section background', '25%'),
+                    duColorField('rowHoverBg', 'Table row hover #faf8fc', '25%'),
+                    duColorField('rowBorderCol', 'Table row border #d8d1df', '25%'),
+                    duColorField('linkCol', 'Notice link colour #652b7c', '25%'),
+                  ],
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'stripedRows', type: 'checkbox', label: 'Alternate row shading', defaultValue: false, admin: { width: '25%' } },
+                    {
+                      name: 'density',
+                      type: 'select',
+                      label: 'Row spacing',
+                      defaultValue: 'comfortable',
+                      admin: { width: '25%' },
+                      options: [
+                        { label: 'Compact', value: 'compact' },
+                        { label: 'Comfortable (default)', value: 'comfortable' },
+                        { label: 'Relaxed', value: 'relaxed' },
+                      ],
+                    },
+                    duColorField('loadMoreCol', 'Load more button colour #1d1622', '25%'),
+                    duColorField('newTagBg', 'NEW tag background #b3261e', '25%'),
+                  ],
+                },
+                {
+                  type: 'row',
+                  fields: [
+                    duColorField('newTagCol', 'NEW tag text #ffffff', '33%'),
+                    duColorField('pdfTagBg', 'PDF tag background #fff4d6', '33%'),
+                    duColorField('pdfTagCol', 'PDF tag text #7a5a00', '34%'),
+                  ],
+                },
+              ],
+            },
+          ],
+        },
       ],
-      admin: { description: 'The list comes from Template 5 → Notices; add or edit notices there.' },
     },
   ],
 }
