@@ -69286,7 +69286,7 @@ export interface User {
   inviteSentAt?: string | null;
   inviteExpiresAt?: string | null;
   inviteTokenHash?: string | null;
-  twoFactorCodeHash?: string | null;
+  twoFactorCode?: string | null;
   twoFactorExpiresAt?: string | null;
   twoFactorChannel?: string | null;
   twoFactorAttempts?: number | null;
@@ -97435,7 +97435,7 @@ export interface UsersSelect<T extends boolean = true> {
   inviteSentAt?: T;
   inviteExpiresAt?: T;
   inviteTokenHash?: T;
-  twoFactorCodeHash?: T;
+  twoFactorCode?: T;
   twoFactorExpiresAt?: T;
   twoFactorChannel?: T;
   twoFactorAttempts?: T;

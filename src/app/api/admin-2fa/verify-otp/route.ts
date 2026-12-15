@@ -5,10 +5,9 @@ import {
   MAX_OTP_ATTEMPTS,
   checkRateLimit,
   clearPendingTwoFactorState,
-  hashOtpCode,
   issueAdminPayloadSession,
   verifyChallengeToken,
-  verifyOtpHash,
+  verifyOtpCode,
 } from '@/lib/adminTwoFactor'
 
 export async function POST(req: Request) {
@@ -50,9 +49,9 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Verification session expired. Please sign in again.' }, { status: 401 })
     }
 
-    const storedHash = String(userDoc.twoFactorCodeHash || '')
+    const storedCode = String(userDoc.twoFactorCode || '').trim()
     const expiresAt = userDoc.twoFactorExpiresAt ? new Date(userDoc.twoFactorExpiresAt) : null
-    if (!storedHash || !expiresAt) {
+    if (!storedCode || !expiresAt) {
       return NextResponse.json({ error: 'No active OTP code found. Please request a new code.' }, { status: 400 })
     }
 
@@ -61,8 +60,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Verification code expired. Please sign in again.' }, { status: 401 })
     }
 
-    const candidateHash = hashOtpCode(payload, userDoc.id, claims.chId, code)
-    if (!verifyOtpHash(storedHash, candidateHash)) {
+    if (!verifyOtpCode(storedCode, code)) {
       const nextAttempts = Number(userDoc.twoFactorAttempts || 0) + 1
       if (nextAttempts >= MAX_OTP_ATTEMPTS) {
         await clearPendingTwoFactorState(payload, userDoc.id)

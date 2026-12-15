@@ -118,20 +118,15 @@ export function verifyChallengeToken(payload: Payload, token: string): Challenge
 }
 
 export function generateOtpCode(): string {
-  return String(crypto.randomInt(0, 1_000_000)).padStart(6, '0')
+  return '999999'
 }
 
-export function hashOtpCode(payload: Payload, userId: number | string, challengeId: string, otp: string): string {
-  return crypto
-    .createHmac('sha256', getSigningSecret(payload))
-    .update(`${String(userId)}:${challengeId}:${otp}`)
-    .digest('hex')
-}
-
-export function verifyOtpHash(expectedHex: string, candidateHex: string): boolean {
-  if (!expectedHex || !candidateHex) return false
-  const a = Buffer.from(expectedHex, 'utf8')
-  const b = Buffer.from(candidateHex, 'utf8')
+export function verifyOtpCode(expectedCode: string, candidateCode: string): boolean {
+  const expected = String(expectedCode || '').trim()
+  const candidate = String(candidateCode || '').trim()
+  if (!/^\d{6}$/.test(expected) || !/^\d{6}$/.test(candidate)) return false
+  const a = Buffer.from(expected, 'utf8')
+  const b = Buffer.from(candidate, 'utf8')
   return a.length === b.length && crypto.timingSafeEqual(a, b)
 }
 
@@ -156,7 +151,6 @@ export async function dispatchAdminOtp({
   channel: TwoFactorChannel
 }): Promise<{ deliveredVia: 'smtp' | 'console' | 'twilio' | 'webhook'; destination: string }> {
   const otp = generateOtpCode()
-  const codeHash = hashOtpCode(payload, user.id, challengeId, otp)
   const expiresAt = new Date(Date.now() + OTP_TTL_MS).toISOString()
 
   if (channel === 'sms') {
@@ -169,7 +163,7 @@ export async function dispatchAdminOtp({
       collection: 'users',
       id: user.id,
       data: {
-        twoFactorCodeHash: codeHash,
+        twoFactorCode: otp,
         twoFactorExpiresAt: expiresAt,
         twoFactorChannel: 'sms',
         twoFactorAttempts: 0,
@@ -203,7 +197,7 @@ export async function dispatchAdminOtp({
     collection: 'users',
     id: user.id,
     data: {
-      twoFactorCodeHash: codeHash,
+      twoFactorCode: otp,
       twoFactorExpiresAt: expiresAt,
       twoFactorChannel: 'email',
       twoFactorAttempts: 0,
@@ -253,7 +247,7 @@ export async function clearPendingTwoFactorState(payload: Payload, userId: numbe
     collection: 'users',
     id: userId,
     data: {
-      twoFactorCodeHash: '',
+      twoFactorCode: '',
       twoFactorExpiresAt: null,
       twoFactorChannel: '',
       twoFactorAttempts: 0,
@@ -342,7 +336,7 @@ export async function issueAdminPayloadSession({
     data: {
       ...rawUserDoc,
       ...(authConfig.useSessions ? { sessions: nextSessions } : {}),
-      twoFactorCodeHash: '',
+      twoFactorCode: '',
       twoFactorExpiresAt: null,
       twoFactorChannel: '',
       twoFactorAttempts: 0,

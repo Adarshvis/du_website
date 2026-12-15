@@ -349,7 +349,7 @@ export const Users: CollectionConfig = {
       admin: { hidden: true },
     },
     {
-      name: 'twoFactorCodeHash',
+      name: 'twoFactorCode',
       type: 'text',
       access: { create: () => false, read: () => false, update: () => false },
       admin: { hidden: true },

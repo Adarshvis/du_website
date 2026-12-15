@@ -140,7 +140,7 @@ export async function POST(req: Request) {
       id: userDoc.id,
       data: {
         twoFactorChallengeId: challengeId,
-        twoFactorCodeHash: '',
+        twoFactorCode: '',
         twoFactorExpiresAt: null,
         twoFactorAttempts: 0,
       },

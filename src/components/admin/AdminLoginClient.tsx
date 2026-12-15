@@ -43,6 +43,10 @@ const inputStyle: React.CSSProperties = {
 
 const primaryBtnStyle: React.CSSProperties = {
   width: '100%',
+  display: 'inline-flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  gap: 8,
   padding: '11px 16px',
   fontSize: '0.9375rem',
   fontWeight: 600,
@@ -51,6 +55,31 @@ const primaryBtnStyle: React.CSSProperties = {
   cursor: 'pointer',
   background: 'var(--theme-elevation-900, #f4f4f5)',
   color: 'var(--theme-elevation-50, #111113)',
+}
+
+function BtnSpinner() {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      style={{ flexShrink: 0 }}
+    >
+      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="3" opacity="0.25" />
+      <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" strokeWidth="3" strokeLinecap="round">
+        <animateTransform
+          attributeName="transform"
+          type="rotate"
+          from="0 12 12"
+          to="360 12 12"
+          dur="0.75s"
+          repeatCount="indefinite"
+        />
+      </path>
+    </svg>
+  )
 }
 
 const secondaryBtnStyle: React.CSSProperties = {
@@ -201,6 +230,7 @@ export function AdminLoginClient({ redirectTo, forgotHref }: Props) {
     }
 
     setLoading(true)
+    let redirecting = false
     try {
       const res = await fetch('/api/admin-2fa/verify-otp', {
         method: 'POST',
@@ -219,11 +249,12 @@ export function AdminLoginClient({ redirectTo, forgotHref }: Props) {
         return
       }
 
+      redirecting = true
       window.location.assign(redirectTo)
     } catch {
       setError('Network error while verifying code.')
     } finally {
-      setLoading(false)
+      if (!redirecting) setLoading(false)
     }
   }
 
@@ -346,8 +377,20 @@ export function AdminLoginClient({ redirectTo, forgotHref }: Props) {
             </Link>
           </div>
 
-          <button type="submit" disabled={loading} style={{ ...primaryBtnStyle, opacity: loading ? 0.7 : 1 }}>
-            {loading ? 'Verifying credentials...' : 'Continue'}
+          <button
+            type="submit"
+            disabled={loading}
+            aria-busy={loading}
+            style={{ ...primaryBtnStyle, opacity: loading ? 0.78 : 1, cursor: loading ? 'wait' : 'pointer' }}
+          >
+            {loading ? (
+              <>
+                <BtnSpinner />
+                Verifying credentials...
+              </>
+            ) : (
+              'Continue'
+            )}
           </button>
         </form>
       )}
@@ -416,8 +459,20 @@ export function AdminLoginClient({ redirectTo, forgotHref }: Props) {
             )}
           </div>
 
-          <button type="submit" disabled={loading} style={{ ...primaryBtnStyle, marginBottom: 10, opacity: loading ? 0.7 : 1 }}>
-            {loading ? 'Sending OTP...' : 'Send Verification Code'}
+          <button
+            type="submit"
+            disabled={loading}
+            aria-busy={loading}
+            style={{ ...primaryBtnStyle, marginBottom: 10, opacity: loading ? 0.78 : 1, cursor: loading ? 'wait' : 'pointer' }}
+          >
+            {loading ? (
+              <>
+                <BtnSpinner />
+                Sending OTP...
+              </>
+            ) : (
+              'Send Verification Code'
+            )}
           </button>
 
           <button type="button" onClick={resetToCredentials} disabled={loading} style={{ ...secondaryBtnStyle, width: '100%' }}>
@@ -455,8 +510,20 @@ export function AdminLoginClient({ redirectTo, forgotHref }: Props) {
             />
           </div>
 
-          <button type="submit" disabled={loading} style={{ ...primaryBtnStyle, marginBottom: 12, opacity: loading ? 0.7 : 1 }}>
-            {loading ? 'Verifying OTP...' : 'Verify & Sign In'}
+          <button
+            type="submit"
+            disabled={loading}
+            aria-busy={loading}
+            style={{ ...primaryBtnStyle, marginBottom: 12, opacity: loading ? 0.78 : 1, cursor: loading ? 'wait' : 'pointer' }}
+          >
+            {loading ? (
+              <>
+                <BtnSpinner />
+                Verifying OTP...
+              </>
+            ) : (
+              'Verify & Sign In'
+            )}
           </button>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'space-between', alignItems: 'center' }}>
