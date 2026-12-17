@@ -118,7 +118,7 @@ export function verifyChallengeToken(payload: Payload, token: string): Challenge
 }
 
 export function generateOtpCode(): string {
-  return '999999'
+  return crypto.randomInt(0, 1_000_000).toString().padStart(6, '0')
 }
 
 export function verifyOtpCode(expectedCode: string, candidateCode: string): boolean {

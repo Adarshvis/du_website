@@ -208,8 +208,8 @@ function getTransporter(cfg: SmtpConfig): Transporter {
     secure: cfg.secure,
     ...(cfg.user ? { auth: { user: cfg.user, pass: cfg.pass } } : {}),
     ...(cfg.ignoreTls ? { tls: { rejectUnauthorized: false } } : {}),
-    connectionTimeout: 10_000,
-    greetingTimeout: 10_000,
+    connectionTimeout: 20_000,
+    greetingTimeout: 15_000,
     socketTimeout: 15_000,
   })
 
@@ -258,12 +258,41 @@ export async function sendSmtpMail({
     return { deliveredVia: 'console' }
   }
 
+  if (!message.from && !SIMPLE_EMAIL_RE.test(smtp.fromAddress)) {
+    throw new Error(
+      `SMTP sender address "${smtp.fromAddress}" is not a valid email address. Fix SMTP_FROM_ADDRESS in .env or the From Address in Site Settings.`,
+    )
+  }
+
   const transporter = getTransporter(smtp)
-  const info = await transporter.sendMail({
-    ...message,
-    from: formatFrom(message.from, smtp),
-  })
+  const mail = { ...message, from: formatFrom(message.from, smtp) }
+  let info: { messageId?: string } | undefined
+  try {
+    info = await transporter.sendMail(mail)
+  } catch (err) {
+    // Retry once only when the connection itself failed (no message data was sent),
+    // so a flaky network cannot cause a duplicate email.
+    if (!isConnectionPhaseError(err)) throw err
+    payload.logger.warn(`[smtp] connection to ${smtp.host}:${smtp.port} failed (${(err as Error).message}); retrying once`)
+    info = await transporter.sendMail(mail)
+  }
   return { deliveredVia: 'smtp', messageId: info?.messageId }
+}
+
+const SIMPLE_EMAIL_RE = /^[^\s@"<>]+@[^\s@"<>]+\.[^\s@"<>]+$/
+
+// Nodemailer tags every timeout as ETIMEDOUT/'CONN', including a socket timeout after DATA,
+// so use timeoutType to retry only failures that happen before any message data is sent.
+const SETUP_TIMEOUT_TYPES = new Set(['CONNECT_TIMEOUT', 'GREETING_TIMEOUT', 'UPGRADE_TIMEOUT'])
+const UNREACHABLE_RE = /\b(ECONNREFUSED|EHOSTUNREACH|ENETUNREACH|ENOTFOUND|EAI_AGAIN)\b/
+
+function isConnectionPhaseError(err: unknown): boolean {
+  const e = err as { code?: string; timeoutType?: string; message?: string } | null
+  if (!e) return false
+  if (e.code === 'ETIMEDOUT') return Boolean(e.timeoutType && SETUP_TIMEOUT_TYPES.has(e.timeoutType))
+  if (e.code === 'EDNS') return true
+  if (e.code === 'ESOCKET' || e.code === 'ECONNECTION') return UNREACHABLE_RE.test(String(e.message || ''))
+  return false
 }
 
 export async function verifySmtpConnection({
